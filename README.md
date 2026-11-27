@@ -97,6 +97,18 @@ mechcore commits `e01c89dc` and `123d1b90`. All headers, actions, other state
 fields and final results were retained unchanged. The standard append-only rule
 continues to govern ordinary publication.
 
+A subsequent one-time migration updated all 2,562 tournament matches for the
+match header and round-0 state schema refactor: replacing header `rules` with
+top-level `reinforce`, `max_round` (derived from `map_id`), and `base_core`
+(derived from `map_id`); encoding each side's `tech_loadout` in compact positive
+42-character Base64url bitset form (with full catalogs written as `full`) so
+header sides fold onto single flow lines; and moving opening `offers` (with
+explicit `core_modify`) and initial `constructions` into a `kind: state,
+round: 0` segment ahead of round 0's actions. All round 1+ states, actions, Elo
+labels, player seeds, and final results were retained unchanged, and all 2,562
+documents match canonical `mechcore format`. The standard append-only rule
+continues to govern ordinary publication.
+
 ## Tournament verification
 
 The `Tournament matches` workflow runs on additions under `tournaments/` on
