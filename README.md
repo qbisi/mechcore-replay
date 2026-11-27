@@ -87,6 +87,16 @@ across all 2,562 tournament matches into structured offer entries
 the structured-offer schema introduced in mechcore commit `c978d297`. All
 headers, actions, other state fields and final results were retained unchanged.
 
+A subsequent one-time migration moved 31,372 fitted equipment entries back onto
+their units' `equipments` lists, renamed side `equipment` to `equipments` for
+4,755 unfitted stock items across 2,096 affected tournament matches, and
+standardized document tower indices (`0 = energy_tower`, `1 = research_center`)
+across 40,550 `state` blocks and 988 red `strengthen_tower` actions (canonically
+re-sorting 87 dual-strengthen rounds; all 2,562 verified canonical) to match
+mechcore commits `e01c89dc` and `123d1b90`. All headers, actions, other state
+fields and final results were retained unchanged. The standard append-only rule
+continues to govern ordinary publication.
+
 ## Tournament verification
 
 The `Tournament matches` workflow runs on additions under `tournaments/` on
