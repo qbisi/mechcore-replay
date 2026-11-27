@@ -81,6 +81,12 @@ the opening-state schema introduced in mechcore commit `6b855286`. All headers,
 actions, other state fields and final results were retained unchanged. The
 standard append-only rule continues to govern ordinary publication.
 
+A subsequent one-time migration converted 17,713 `reinforce_offers` blocks
+across all 2,562 tournament matches into structured offer entries
+(`{type, name, cost}`, plus `{unit, level, squads}` for unit cards) to match
+the structured-offer schema introduced in mechcore commit `c978d297`. All
+headers, actions, other state fields and final results were retained unchanged.
+
 ## Tournament verification
 
 The `Tournament matches` workflow runs on additions under `tournaments/` on
