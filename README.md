@@ -75,6 +75,12 @@ restored to its upgraded formation and formatted with mechcore master at
 headers, states, Elo labels, loadouts and final results. The standard
 append-only rule continues to govern ordinary publication.
 
+A subsequent one-time migration removed redundant `reinforce_choice: -1` entries
+from round-opening state segments across all 2,562 tournament matches to match
+the opening-state schema introduced in mechcore commit `6b855286`. All headers,
+actions, other state fields and final results were retained unchanged. The
+standard append-only rule continues to govern ordinary publication.
+
 ## Tournament verification
 
 The `Tournament matches` workflow runs on additions under `tournaments/` on
