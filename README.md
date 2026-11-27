@@ -66,6 +66,15 @@ headers, opening decisions and result segments were retained, including
 Elo labels and recorded technology loadouts. The standard append-only rule
 continues to govern ordinary publication.
 
+A subsequent one-time migration repaired 319 tournament matches (440 round-sides)
+whose earlier pre-`ecece355` action normalization had retargeted an
+`intensive_training` release onto a `field_recovery`-recovered unit instead of
+the formation upgraded without a full experience bar. Each affected release was
+restored to its upgraded formation and formatted with mechcore master at
+`af2f23c6` (enforcing the full-bar upgrade check from `bb7262c8`), retaining all
+headers, states, Elo labels, loadouts and final results. The standard
+append-only rule continues to govern ordinary publication.
+
 ## Tournament verification
 
 The `Tournament matches` workflow runs on additions under `tournaments/` on
