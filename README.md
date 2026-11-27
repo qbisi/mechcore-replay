@@ -109,6 +109,13 @@ labels, player seeds, and final results were retained unchanged, and all 2,562
 documents match canonical `mechcore format`. The standard append-only rule
 continues to govern ordinary publication.
 
+A subsequent one-time migration updated all 2,562 tournament matches to move
+`base_core` and each side's `seed` out of the `kind: match` header and into
+`state(0)` (`kind: state, round: 0`) as per-side `reactor_core` and `seed`. All
+round 1+ states, actions, Elo labels, technology loadouts, and final results
+were retained unchanged, and all 2,562 documents match canonical `mechcore format`.
+The standard append-only rule continues to govern ordinary publication.
+
 ## Tournament verification
 
 The `Tournament matches` workflow runs on additions under `tournaments/` on
