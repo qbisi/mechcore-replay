@@ -116,6 +116,15 @@ round 1+ states, actions, Elo labels, technology loadouts, and final results
 were retained unchanged, and all 2,562 documents match canonical `mechcore format`.
 The standard append-only rule continues to govern ordinary publication.
 
+A subsequent one-time migration decoded all 5,124 legacy 42-character Base64url
+`tech_loadout` bitsets across the 2,562 tournament matches (against their
+recorded `2.0.0.5.2340` technology table) into explicit `{unit: [tech, ...]}`
+mappings to match mechcore commit `a229698d`, which removed positional Base64url
+loadout encoding. All non-loadout header metadata, states, actions, Elo labels,
+and final results were retained byte-identical, and all 2,562 documents pass
+`mechcore upgrade`. The standard append-only rule continues to govern ordinary
+publication.
+
 ## Tournament verification
 
 The `Tournament matches` workflow runs on additions under `tournaments/` on
