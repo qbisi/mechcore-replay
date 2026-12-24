@@ -125,6 +125,14 @@ and final results were retained byte-identical, and all 2,562 documents pass
 `mechcore upgrade`. The standard append-only rule continues to govern ordinary
 publication.
 
+A subsequent separately authorized, one-time migration anonymized player names
+across all 2,562 `2.0.0.5.2340` tournament matches (5,124 sides), replacing
+`blue.name` and `red.name` in match headers with `blue` and `red` via mechcore's
+corpus anonymizer. All other header metadata (build, Elo labels, technology
+loadouts), states, actions, and final results were retained byte-identical, and
+documents remain canonical under `mechcore format`. The standard append-only
+rule continues to govern ordinary publication.
+
 ## Tournament verification
 
 The `Tournament matches` workflow runs on additions under `tournaments/` on
