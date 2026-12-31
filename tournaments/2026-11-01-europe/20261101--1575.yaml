@@ -120,7 +120,7 @@ blue:
   unlocked_units: [fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [7228162112405688068, 11460331201287695936, 6115723618617695594, 736437277254390485]
-reinforce_pool:
-  removed: [assault_fang, subsidized_crawler, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, crawler.subsidized, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12680262227738431293, 14637638858092866322, 10177079368466685557, 4278408761221421631]
   reactor_core: 4500
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [crawler, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -280, y: -70}, exp: 82/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -190, y: -70}, exp: 326/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [fang, crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 90, y: -125}, exp: 53/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 210, y: -125}, exp: 121/600, rotated: true}
@@ -232,7 +234,7 @@ blue:
 - {type: move_unit, index: 9, position: {x: -10, y: -70}}
 - {type: release_commander_skill, index: 0, name: shield_airdrop, target: {area: [{x: -153, y: -77}]}}
 red:
-- {type: choose_reinforce_item, index: 1, name: assault_raiden}
+- {type: choose_reinforce_item, index: 1, name: raiden.assault}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [12157280027256459886, 13705790745042673826, 4125530363515664570, 9036332695986362758]
-reinforce_pool:
-  removed: [assault_fang, subsidized_crawler, elite_tarantula, assault_raiden, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
-- {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, crawler.subsidized, tarantula.elite, raiden.assault, void_eye.improved]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [12680262227738431293, 14637638858092866322, 10177079368466685557, 4278408761221421631]
   reactor_core: 4500
@@ -263,7 +267,7 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -153, y: -77}}]}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -280, y: -70}, exp: 171/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -190, y: -70}, exp: 588/650}
@@ -284,7 +288,9 @@ red:
   unlocked_units: [fang, crawler, sabertooth, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [aerial_specialist, assault_raiden]
+  perks: [aerial_specialist]
+  variants:
+    raiden: [assault]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 90, y: -125}, exp: 120/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 210, y: -125}, exp: 191/600, rotated: true}
@@ -326,14 +332,16 @@ red:
 kind: state
 round: 4
 random_state: [8607576873290905331, 7928372970643919563, 11917534307077000266, 1027685248167164738]
-reinforce_pool:
-  removed: [assault_fang, subsidized_crawler, elite_tarantula, extended_range_phantom_ray, assault_raiden, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, crawler.subsidized, tarantula.elite, phantom_ray.extended_range, raiden.assault, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12680262227738431293, 14637638858092866322, 10177079368466685557, 4278408761221421631]
   reactor_core: 3774
@@ -343,7 +351,7 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 15, contraption: 1}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -371,7 +379,9 @@ red:
   unlocked_units: [fang, crawler, sabertooth, tarantula, phantom_ray, raiden]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 2}
-  officers: [aerial_specialist, assault_raiden]
+  perks: [aerial_specialist]
+  variants:
+    raiden: [assault]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 90, y: -125}, exp: 579/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 210, y: -125}, exp: 417/600, rotated: true}
@@ -413,14 +423,16 @@ red:
 kind: state
 round: 5
 random_state: [13259824094625127504, 14124637992037418968, 4909292902684532062, 4235400287594437837]
-reinforce_pool:
-  removed: [assault_fang, subsidized_crawler, elite_tarantula, extended_range_phantom_ray, assault_raiden, improved_void_eye, lightning_storm]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, crawler.subsidized, tarantula.elite, phantom_ray.extended_range, raiden.assault, void_eye.improved, lightning_storm]
+    offers:
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [12680262227738431293, 14637638858092866322, 10177079368466685557, 4278408761221421631]
   reactor_core: 2371
@@ -431,7 +443,7 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   - {index: 1, name: lightning_storm, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -462,7 +474,9 @@ red:
   battle_skills:
   - {index: 0, name: smoke_bomb, cooldown: 3}
   next_index: {unit: 16, contraption: 2}
-  officers: [aerial_specialist, assault_raiden]
+  perks: [aerial_specialist]
+  variants:
+    raiden: [assault]
   techs:
     tarantula: [field_maintenance]
   units:
@@ -516,14 +530,16 @@ red:
 kind: state
 round: 6
 random_state: [17274350775483234409, 15942722304253975913, 7461342049997542768, 3413970103917170062]
-reinforce_pool:
-  removed: [improved_melting_point, elite_wasp, assault_fang, subsidized_crawler, elite_tarantula, extended_range_phantom_ray, assault_raiden, improved_void_eye, lightning_storm]
-reinforce_offers:
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.improved, wasp.elite, fang.assault, crawler.subsidized, tarantula.elite, phantom_ray.extended_range, raiden.assault, void_eye.improved, lightning_storm]
+    offers:
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12680262227738431293, 14637638858092866322, 10177079368466685557, 4278408761221421631]
   reactor_core: 1515
@@ -534,7 +550,7 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -255, y: -72}}]}
   - {index: 1, name: lightning_storm, cooldown: 4}
   next_index: {unit: 19, contraption: 2}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     melting_point: [range_enhancement]
     phantom_ray: [armor_enhancement]
@@ -570,7 +586,9 @@ red:
   battle_skills:
   - {index: 0, name: smoke_bomb, cooldown: 2}
   next_index: {unit: 19, contraption: 2}
-  officers: [aerial_specialist, assault_raiden]
+  perks: [aerial_specialist]
+  variants:
+    raiden: [assault]
   techs:
     wasp: [aerial_specialization]
     tarantula: [field_maintenance]
@@ -632,14 +650,16 @@ red:
 kind: state
 round: 7
 random_state: [10652721218736219839, 8796060649960097007, 18093140704524086611, 2920582938633942549]
-reinforce_pool:
-  removed: [improved_melting_point, elite_wasp, assault_fang, subsidized_crawler, elite_tarantula, extended_range_phantom_ray, assault_raiden, improved_void_eye, lightning_storm]
-reinforce_offers:
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.improved, wasp.elite, fang.assault, crawler.subsidized, tarantula.elite, phantom_ray.extended_range, raiden.assault, void_eye.improved, lightning_storm]
+    offers:
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12680262227738431293, 14637638858092866322, 10177079368466685557, 4278408761221421631]
   reactor_core: 322
@@ -650,7 +670,7 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   - {index: 1, name: lightning_storm, cooldown: 3}
   next_index: {unit: 21, contraption: 2}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     melting_point: [energy_absorption, range_enhancement]
     phantom_ray: [armor_enhancement]
@@ -689,7 +709,9 @@ red:
   - {index: 0, name: smoke_bomb, cooldown: 1}
   - {index: 1, name: smoke_bomb, cooldown: 3}
   next_index: {unit: 21, contraption: 3}
-  officers: [aerial_specialist, assault_raiden]
+  perks: [aerial_specialist]
+  variants:
+    raiden: [assault]
   techs:
     wasp: [high_explosive_ammo, aerial_specialization]
     tarantula: [field_maintenance]
@@ -754,14 +776,16 @@ red:
 kind: state
 round: 8
 random_state: [5377794355760055999, 3462503394016943116, 11110119902933956245, 6035660115400014889]
-reinforce_pool:
-  removed: [improved_melting_point, elite_wasp, assault_fang, subsidized_crawler, elite_tarantula, extended_range_phantom_ray, assault_raiden, improved_void_eye, lightning_storm]
-reinforce_offers:
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.improved, wasp.elite, fang.assault, crawler.subsidized, tarantula.elite, phantom_ray.extended_range, raiden.assault, void_eye.improved, lightning_storm]
+    offers:
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12680262227738431293, 14637638858092866322, 10177079368466685557, 4278408761221421631]
   reactor_core: 322
@@ -773,7 +797,7 @@ blue:
   - {index: 1, name: lightning_storm, cooldown: 2}
   - {index: 2, name: photon_emission, cooldown: 3}
   next_index: {unit: 23, contraption: 3}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     melting_point: [energy_absorption, energy_diffraction, range_enhancement]
     phantom_ray: [armor_enhancement]
@@ -816,7 +840,9 @@ red:
   - {index: 0, name: smoke_bomb, cooldown: 0}
   - {index: 1, name: smoke_bomb, cooldown: 2}
   next_index: {unit: 23, contraption: 3}
-  officers: [aerial_specialist, assault_raiden]
+  perks: [aerial_specialist]
+  variants:
+    raiden: [assault]
   techs:
     wasp: [high_explosive_ammo, aerial_specialization]
     tarantula: [field_maintenance]
@@ -888,14 +914,16 @@ red:
 kind: state
 round: 9
 random_state: [1518766944277948951, 5471433886152091510, 12088118639072037228, 10724509167913865442]
-reinforce_pool:
-  removed: [improved_melting_point, elite_wasp, assault_fang, subsidized_crawler, elite_tarantula, extended_range_phantom_ray, assault_raiden, improved_void_eye, lightning_storm]
-reinforce_offers:
-- {type: unit, name: wraith_3x_lv1, unit: wraith, level: 1, squads: 3, cost: 250}
-- {type: unit, name: centurion_3x_lv1, unit: centurion, level: 1, squads: 3, cost: 250}
-- {type: unit, name: sabertooth_1x_lv6, unit: sabertooth, level: 6, squads: 1, cost: 200}
-- {type: unit, name: scorpion_3x_lv1, unit: scorpion, level: 1, squads: 3, cost: 250}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.improved, wasp.elite, fang.assault, crawler.subsidized, tarantula.elite, phantom_ray.extended_range, raiden.assault, void_eye.improved, lightning_storm]
+    offers:
+    - {type: unit, name: wraith_3x_lv1, unit: wraith, level: 1, squads: 3, cost: 250}
+    - {type: unit, name: centurion_3x_lv1, unit: centurion, level: 1, squads: 3, cost: 250}
+    - {type: unit, name: sabertooth_1x_lv6, unit: sabertooth, level: 6, squads: 1, cost: 200}
+    - {type: unit, name: scorpion_3x_lv1, unit: scorpion, level: 1, squads: 3, cost: 250}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [12680262227738431293, 14637638858092866322, 10177079368466685557, 4278408761221421631]
   reactor_core: 322
@@ -909,7 +937,7 @@ blue:
   - {index: 2, name: photon_emission, cooldown: 2}
   - {index: 3, name: intensive_training, cooldown: 1}
   next_index: {unit: 25, contraption: 3}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     melting_point: [energy_absorption, energy_diffraction, range_enhancement]
     phantom_ray: [armor_enhancement]
@@ -954,7 +982,9 @@ red:
   - {index: 0, name: smoke_bomb, cooldown: 3}
   - {index: 1, name: smoke_bomb, cooldown: 1}
   next_index: {unit: 26, contraption: 4}
-  officers: [aerial_specialist, assault_raiden]
+  perks: [aerial_specialist]
+  variants:
+    raiden: [assault]
   techs:
     melting_point: [range_enhancement]
     wasp: [high_explosive_ammo, aerial_specialization]
@@ -1028,14 +1058,16 @@ red:
 kind: state
 round: 10
 random_state: [10045255094364400257, 13639487699766438426, 8501137290597820571, 9807310212574699865]
-reinforce_pool:
-  removed: [improved_melting_point, elite_wasp, assault_fang, subsidized_crawler, mass_produced_wraith, elite_tarantula, extended_range_phantom_ray, assault_raiden, improved_void_eye, lightning_storm]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.improved, wasp.elite, fang.assault, crawler.subsidized, wraith.mass_produced, tarantula.elite, phantom_ray.extended_range, raiden.assault, void_eye.improved, lightning_storm]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12680262227738431293, 14637638858092866322, 10177079368466685557, 4278408761221421631]
   reactor_core: 322
@@ -1050,7 +1082,7 @@ blue:
   - {index: 3, name: intensive_training, cooldown: 0}
   - {index: 4, name: field_recovery, cooldown: 0}
   next_index: {unit: 30, contraption: 3}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     melting_point: [energy_absorption, energy_diffraction, range_enhancement]
     phantom_ray: [armor_enhancement]
@@ -1098,7 +1130,9 @@ red:
   - {index: 0, name: smoke_bomb, cooldown: 2}
   - {index: 1, name: smoke_bomb, cooldown: 0}
   next_index: {unit: 30, contraption: 7}
-  officers: [aerial_specialist, assault_raiden]
+  perks: [aerial_specialist]
+  variants:
+    raiden: [assault]
   techs:
     melting_point: [range_enhancement]
     wasp: [high_explosive_ammo, aerial_specialization]

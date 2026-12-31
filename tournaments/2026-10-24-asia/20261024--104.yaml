@@ -120,7 +120,7 @@ blue:
   unlocked_units: [mustang, crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -171,14 +171,16 @@ red:
 kind: state
 round: 2
 random_state: [17976801191111940220, 5087784275240517877, 3678302884108456084, 7668782610138783530]
-reinforce_pool:
-  removed: [fortified_mustang, subsidized_crawler, extended_range_sledgehammer, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: elite_fang, cost: 0}
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, crawler.subsidized, sledgehammer.extended_range, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1139154473309513981, 4869372365964193895, 314800088063105162, 15807877716962592495]
   reactor_core: 4522
@@ -186,7 +188,7 @@ blue:
   unlocked_units: [mustang, crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -60, y: -255}, exp: 90/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -90, y: -255}, exp: 90/450, rotated: true}
@@ -203,7 +205,7 @@ red:
   unlocked_units: [fang, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 10, y: -120}, exp: 143/650, rotated: true}
   - {name: void_eye, index: 1, value: 100, position: {x: -110, y: -110}, exp: 508/650, rotated: true}
@@ -218,7 +220,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: subsidized_stormcaller}
+- {type: choose_reinforce_item, index: 2, name: stormcaller.subsidized}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
 - {type: upgrade_technology, unit: crawler, tech: mechanical_rage}
@@ -238,14 +240,16 @@ red:
 kind: state
 round: 3
 random_state: [866914164157220201, 12875140317476253103, 14505054955154382476, 6564993117448896929]
-reinforce_pool:
-  removed: [fortified_mustang, subsidized_crawler, subsidized_stormcaller, extended_range_sledgehammer, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
-- {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, crawler.subsidized, stormcaller.subsidized, sledgehammer.extended_range, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [1139154473309513981, 4869372365964193895, 314800088063105162, 15807877716962592495]
   reactor_core: 3918
@@ -253,7 +257,9 @@ blue:
   unlocked_units: [mustang, crawler, stormcaller, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 1}
-  officers: [sabertooth_specialist, subsidized_stormcaller]
+  perks: [sabertooth_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -275,7 +281,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 10, y: -120}, exp: 222/650, rotated: true}
   - {name: void_eye, index: 1, value: 100, position: {x: -110, y: -110}, exp: 650/650, rotated: true}
@@ -316,14 +322,16 @@ red:
 kind: state
 round: 4
 random_state: [3775825174097264724, 14901593432374367177, 4915882626193831386, 4934971844200824823]
-reinforce_pool:
-  removed: [mass_produced_wasp, fortified_mustang, subsidized_crawler, subsidized_stormcaller, extended_range_sledgehammer, mass_produced_phoenix, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.fortified, crawler.subsidized, stormcaller.subsidized, sledgehammer.extended_range, phoenix.mass_produced, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1139154473309513981, 4869372365964193895, 314800088063105162, 15807877716962592495]
   reactor_core: 3918
@@ -331,7 +339,9 @@ blue:
   unlocked_units: [mustang, crawler, stormcaller, phoenix, sabertooth, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 1}
-  officers: [sabertooth_specialist, subsidized_stormcaller]
+  perks: [sabertooth_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -357,7 +367,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 10, y: -120}, exp: 329/650, rotated: true}
   - {name: void_eye, index: 1, value: 100, position: {x: -110, y: -110}, exp: 650/650, rotated: true}
@@ -409,14 +419,16 @@ red:
 kind: state
 round: 5
 random_state: [12834384587310386498, 11871718724193198414, 12205988530216339845, 1162693227007438838]
-reinforce_pool:
-  removed: [mass_produced_wasp, fortified_mustang, elite_fang, subsidized_crawler, subsidized_stormcaller, extended_range_sledgehammer, mass_produced_phoenix, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: improved_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.subsidized, sledgehammer.extended_range, phoenix.mass_produced, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: steel_ball.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1139154473309513981, 4869372365964193895, 314800088063105162, 15807877716962592495]
   reactor_core: 3918
@@ -425,7 +437,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 13, contraption: 2}
-  officers: [mass_production_fire_control_system, sabertooth_specialist, subsidized_stormcaller]
+  perks: [mass_production_fire_control_system, sabertooth_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     crawler: [mechanical_rage]
     sabertooth: [missile_interceptor]
@@ -453,7 +467,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [mass_production_fire_control_system, cost_control_specialist]
+  perks: [mass_production_fire_control_system, cost_control_specialist]
   techs:
     wasp: [electromagnetic_shot]
     fang: [portable_shield]
@@ -506,14 +520,16 @@ red:
 kind: state
 round: 6
 random_state: [12392708538490948814, 2321039671151666566, 13726056519886401808, 8912555852459562803]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_wasp, fortified_mustang, elite_fang, subsidized_crawler, subsidized_stormcaller, extended_range_sledgehammer, mass_produced_phoenix, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, wasp.mass_produced, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.subsidized, sledgehammer.extended_range, phoenix.mass_produced, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [1139154473309513981, 4869372365964193895, 314800088063105162, 15807877716962592495]
   reactor_core: 3621
@@ -522,7 +538,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 15, contraption: 3}
-  officers: [mass_production_fire_control_system, sabertooth_specialist, subsidized_stormcaller]
+  perks: [mass_production_fire_control_system, sabertooth_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     crawler: [mechanical_rage]
     phoenix: [range_enhancement]
@@ -554,7 +572,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 19, contraption: 0}
-  officers: [advanced_shield_device, mass_production_fire_control_system, cost_control_specialist]
+  perks: [advanced_shield_device, mass_production_fire_control_system, cost_control_specialist]
   techs:
     wasp: [electromagnetic_shot]
     fang: [portable_shield]
@@ -614,14 +632,16 @@ red:
 kind: state
 round: 7
 random_state: [138741754358093032, 8020749208527662640, 3630985532763787922, 10413104347959357226]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_wasp, fortified_mustang, elite_fang, subsidized_crawler, subsidized_stormcaller, extended_range_sledgehammer, mass_produced_phoenix, improved_wraith, extended_range_sabertooth, improved_sandworm, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, wasp.mass_produced, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.subsidized, sledgehammer.extended_range, phoenix.mass_produced, wraith.improved, sabertooth.extended_range, sandworm.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1139154473309513981, 4869372365964193895, 314800088063105162, 15807877716962592495]
   reactor_core: 3621
@@ -630,7 +650,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 19, contraption: 3}
-  officers: [mass_production_fire_control_system, sabertooth_specialist, subsidized_stormcaller]
+  perks: [mass_production_fire_control_system, sabertooth_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     crawler: [mechanical_rage]
     phoenix: [range_enhancement]
@@ -667,7 +689,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 22, contraption: 0}
-  officers: [advanced_shield_device, mass_production_fire_control_system, cost_control_specialist]
+  perks: [advanced_shield_device, mass_production_fire_control_system, cost_control_specialist]
   techs:
     wasp: [electromagnetic_shot]
     fang: [portable_shield]

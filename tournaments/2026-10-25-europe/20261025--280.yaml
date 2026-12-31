@@ -122,7 +122,7 @@ blue:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -180,12 +180,14 @@ red:
 kind: state
 round: 2
 random_state: [16385254248856859321, 2128874420776842235, 14811916060859326113, 7674705248614104814]
-reinforce_offers:
-- {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
-- {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17135193518702402822, 16580891944238795634, 1001615576308526172, 1479308053601630412]
   reactor_core: 3400
@@ -196,7 +198,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -190, y: -105}, exp: 39/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -290, y: -285}, exp: 116/450, rotated: true}
@@ -214,7 +216,7 @@ red:
   unlocked_units: [crawler, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 40, y: -80}, exp: 267/750}
   - {name: vortex, index: 1, value: 100, position: {x: 130, y: -80}, exp: 432/750}
@@ -254,14 +256,16 @@ red:
 kind: state
 round: 3
 random_state: [2224644879716163966, 1973402766503423722, 6103398908905566517, 6981104366295898199]
-reinforce_pool:
-  removed: [elite_wasp, elite_crawler, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: extended_range_sledgehammer, cost: 0}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, crawler.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: sledgehammer.extended_range, cost: 0}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17135193518702402822, 16580891944238795634, 1001615576308526172, 1479308053601630412]
   reactor_core: 2896
@@ -272,7 +276,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     void_eye: [charged_shot]
   units:
@@ -298,7 +302,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 1}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 40, y: -80}, exp: 370/750}
   - {name: vortex, index: 1, value: 100, position: {x: 130, y: -80}, exp: 750/750}
@@ -346,14 +350,16 @@ red:
 kind: state
 round: 4
 random_state: [17245925013379326258, 13238040052807853464, 11326229555616964067, 5307788471617653075]
-reinforce_pool:
-  removed: [elite_wasp, assault_fang, elite_crawler, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, fang.assault, crawler.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17135193518702402822, 16580891944238795634, 1001615576308526172, 1479308053601630412]
   reactor_core: 2748
@@ -365,7 +371,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 3}
   next_index: {unit: 13, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fire_badger: [scorching_fire]
     void_eye: [charged_shot]
@@ -395,7 +401,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 3}
   next_index: {unit: 13, contraption: 2}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 40, y: -80}, exp: 525/750}
   - {name: vortex, index: 1, value: 100, level: 2, position: {x: 130, y: -80}, exp: 1165/1690}
@@ -444,14 +450,16 @@ red:
 kind: state
 round: 5
 random_state: [16414875553185520715, 2764272821291678485, 8646535519022563384, 12258753773894900175]
-reinforce_pool:
-  removed: [elite_wasp, assault_fang, elite_crawler, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, fang.assault, crawler.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [17135193518702402822, 16580891944238795634, 1001615576308526172, 1479308053601630412]
   reactor_core: 1409
@@ -464,7 +472,7 @@ blue:
   - {index: 1, name: underground_threat, cooldown: 2}
   - {index: 2, name: rhino_assault, cooldown: 3}
   next_index: {unit: 16, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fire_badger: [scorching_fire]
     void_eye: [charged_shot, suppression_shots]
@@ -497,7 +505,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 2}
   next_index: {unit: 15, contraption: 3}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -557,14 +565,16 @@ red:
 kind: state
 round: 6
 random_state: [11413627504573462758, 8097930425261115933, 5763064641170801502, 12462725304105483238]
-reinforce_pool:
-  removed: [elite_wasp, assault_fang, elite_crawler, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: assault_melting_point, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, fang.assault, crawler.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: melting_point.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17135193518702402822, 16580891944238795634, 1001615576308526172, 1479308053601630412]
   reactor_core: 1409
@@ -577,7 +587,7 @@ blue:
   - {index: 1, name: underground_threat, cooldown: 1}
   - {index: 2, name: rhino_assault, cooldown: 2}
   next_index: {unit: 20, contraption: 2}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fire_badger: [range_enhancement, scorching_fire]
     void_eye: [charged_shot, suppression_shots]
@@ -614,7 +624,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 1}
   next_index: {unit: 20, contraption: 5}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -680,14 +690,16 @@ red:
 kind: state
 round: 7
 random_state: [13431839518105584550, 10306506688254383232, 17084383592284714266, 14123895754202604357]
-reinforce_pool:
-  removed: [elite_wasp, assault_fang, elite_crawler, elite_tarantula, mass_produced_farseer, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: elite_mustang, cost: 0}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, fang.assault, crawler.elite, tarantula.elite, farseer.mass_produced, void_eye.improved]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: variant, name: mustang.elite, cost: 0}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17135193518702402822, 16580891944238795634, 1001615576308526172, 1479308053601630412]
   reactor_core: 1409
@@ -701,7 +713,7 @@ blue:
   - {index: 2, name: rhino_assault, cooldown: 1}
   - {index: 3, name: intensive_training, cooldown: 1}
   next_index: {unit: 22, contraption: 4}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fire_badger: [range_enhancement, scorching_fire]
     void_eye: [charged_shot, suppression_shots]
@@ -743,7 +755,7 @@ red:
   - {index: 1, name: underground_threat, cooldown: 0}
   - {index: 2, name: intensive_training, cooldown: 1}
   next_index: {unit: 23, contraption: 5}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     tarantula: [range_enhancement, spider_mine]
   units:
@@ -824,14 +836,16 @@ red:
 kind: state
 round: 8
 random_state: [6318220411304380735, 11046241117857920791, 6049421668772615867, 16597663112793936430]
-reinforce_pool:
-  removed: [elite_wasp, assault_fang, elite_crawler, elite_tarantula, mass_produced_farseer, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, fang.assault, crawler.elite, tarantula.elite, farseer.mass_produced, void_eye.improved]
+    offers:
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17135193518702402822, 16580891944238795634, 1001615576308526172, 1479308053601630412]
   reactor_core: 1409
@@ -846,7 +860,7 @@ blue:
   - {index: 3, name: intensive_training, cooldown: 0}
   - {index: 4, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 25, contraption: 9}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fire_badger: [range_enhancement, scorching_fire]
     void_eye: [charged_shot, suppression_shots]
@@ -893,7 +907,7 @@ red:
   - {index: 2, name: intensive_training, cooldown: 0}
   - {index: 3, name: smoke_bomb, cooldown: 3}
   next_index: {unit: 26, contraption: 10}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     tarantula: [range_enhancement, spider_mine]
   units:
@@ -949,7 +963,7 @@ blue:
 - {type: active_energy_tower_skill, name: enhanced_range}
 - {type: release_commander_skill, index: 2, name: rhino_assault, target: {area: [{x: -282, y: 95}]}}
 red:
-- {type: choose_reinforce_item, index: 1, name: fortified_hacker}
+- {type: choose_reinforce_item, index: 1, name: hacker.fortified}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 7}}
 - {type: unlock_unit, name: hacker}

@@ -122,7 +122,7 @@ blue:
   unlocked_units: [mustang, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -141,7 +141,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -185,12 +185,14 @@ red:
 kind: state
 round: 2
 random_state: [13768390096879333295, 8628033432531564989, 5623780412498112651, 10579833218274717135]
-reinforce_offers:
-- {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
-- {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7348678943248131530, 6012864678810297149, 17547315483222611932, 11602751728687344339]
   reactor_core: 3900
@@ -201,7 +203,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 120, y: -190}, exp: 60/750}
   - {name: hound, index: 1, value: 100, position: {x: -120, y: -190}, exp: 72/750}
@@ -223,7 +225,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 80, y: -190}, exp: 199/750}
   - {name: vortex, index: 1, value: 100, position: {x: 0, y: -180}, exp: 234/750}
@@ -266,14 +268,16 @@ red:
 kind: state
 round: 3
 random_state: [17727948342322909205, 13450402063526895530, 11147556865916667416, 10134873322312651074]
-reinforce_pool:
-  removed: [fortified_mustang, assault_fang, subsidized_crawler, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: officer, name: subsidized_marksman, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.assault, crawler.subsidized, tarantula.improved, hound.strike]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: variant, name: marksman.subsidized, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7348678943248131530, 6012864678810297149, 17547315483222611932, 11602751728687344339]
   reactor_core: 3440
@@ -284,7 +288,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 120, y: -190}, exp: 172/750}
   - {name: hound, index: 1, value: 100, position: {x: -120, y: -190}, exp: 110/750}
@@ -311,7 +315,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 80, y: -190}, exp: 601/750}
   - {name: vortex, index: 1, value: 100, position: {x: 0, y: -180}, exp: 513/750}
@@ -339,7 +343,7 @@ blue:
 - {type: active_blueprint, name: attack_enhancement}
 - {type: active_blueprint, name: defense_enhancement}
 red:
-- {type: choose_reinforce_item, index: 3, name: subsidized_marksman}
+- {type: choose_reinforce_item, index: 3, name: marksman.subsidized}
 - {type: release_commander_skill, index: 1, name: field_recovery, target: {unit: 2}}
 - {type: active_energy_tower_skill, name: elite_recruitment}
 - {type: buy_unit, name: marksman}
@@ -357,14 +361,16 @@ red:
 kind: state
 round: 4
 random_state: [13015893865464114373, 2462568309456430018, 13736686464669739200, 2759693942015076287]
-reinforce_pool:
-  removed: [subsidized_marksman, fortified_mustang, assault_fang, subsidized_crawler, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: improved_sabertooth, cost: 0}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.fortified, fang.assault, crawler.subsidized, tarantula.improved, hound.strike]
+    offers:
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: variant, name: sabertooth.improved, cost: 0}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7348678943248131530, 6012864678810297149, 17547315483222611932, 11602751728687344339]
   reactor_core: 3440
@@ -375,7 +381,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     hound: [range_enhancement]
   units:
@@ -407,7 +413,9 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -53, y: 51}, {x: 51, y: 50}]}]}
   next_index: {unit: 15, contraption: 0}
-  officers: [training_specialist, subsidized_marksman]
+  perks: [training_specialist]
+  variants:
+    marksman: [subsidized]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 80, y: -190}, exp: 750/750}
   - {name: vortex, index: 1, value: 100, position: {x: 0, y: -180}, exp: 571/750}
@@ -427,7 +435,7 @@ red:
 kind: action
 round: 4
 blue:
-- {type: choose_reinforce_item, index: 1, name: extended_range_stormcaller}
+- {type: choose_reinforce_item, index: 1, name: stormcaller.extended_range}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 14}}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
@@ -457,14 +465,16 @@ red:
 kind: state
 round: 5
 random_state: [3236550441418839766, 11535922011071569643, 2967514973582796100, 15081754420033874128]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, fortified_mustang, assault_fang, subsidized_crawler, extended_range_stormcaller, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, mustang.fortified, fang.assault, crawler.subsidized, stormcaller.extended_range, tarantula.improved, hound.strike]
+    offers:
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7348678943248131530, 6012864678810297149, 17547315483222611932, 11602751728687344339]
   reactor_core: 3440
@@ -475,7 +485,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [typhoon_specialist, extended_range_stormcaller]
+  perks: [typhoon_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     stormcaller: [heavy_missile]
     hound: [range_enhancement]
@@ -510,7 +522,9 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 17, contraption: 0}
-  officers: [training_specialist, subsidized_marksman]
+  perks: [training_specialist]
+  variants:
+    marksman: [subsidized]
   units:
   - {name: vortex, index: 1, value: 100, position: {x: 0, y: -180}, exp: 750/750}
   - {name: tarantula, index: 3, value: 200, level: 2, position: {x: 75, y: -165}, exp: 1811/3380}
@@ -565,14 +579,16 @@ red:
 kind: state
 round: 6
 random_state: [15726226609874896596, 17119934820975728726, 16728082917983407824, 551263346533346085]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, fortified_mustang, assault_fang, subsidized_crawler, extended_range_stormcaller, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, mustang.fortified, fang.assault, crawler.subsidized, stormcaller.extended_range, tarantula.improved, hound.strike]
+    offers:
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [7348678943248131530, 6012864678810297149, 17547315483222611932, 11602751728687344339]
   reactor_core: 3440
@@ -584,7 +600,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 20, contraption: 1}
-  officers: [typhoon_specialist, extended_range_stormcaller]
+  perks: [typhoon_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     stormcaller: [electromagnetic_explosion, heavy_missile]
     hound: [range_enhancement]
@@ -621,7 +639,9 @@ red:
   - {index: 2, name: sticky_oil_bomb, cooldown: 1}
   - {index: 3, name: intensive_training, cooldown: 1}
   next_index: {unit: 19, contraption: 0}
-  officers: [training_specialist, subsidized_marksman]
+  perks: [training_specialist]
+  variants:
+    marksman: [subsidized]
   techs:
     marksman: [range_enhancement]
     vulcan: [range_enhancement]
@@ -687,15 +707,17 @@ red:
 kind: state
 round: 7
 random_state: [13780985723033356439, 1020929898728225144, 2530487218820743781, 13388474286177836798]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, fortified_mustang, assault_fang, subsidized_crawler, extended_range_stormcaller, improved_sledgehammer, assault_scorpion, improved_tarantula, strike_hound]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, mustang.fortified, fang.assault, crawler.subsidized, stormcaller.extended_range, sledgehammer.improved, scorpion.assault, tarantula.improved, hound.strike]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7348678943248131530, 6012864678810297149, 17547315483222611932, 11602751728687344339]
   reactor_core: 3440
@@ -708,7 +730,9 @@ blue:
   - {index: 1, name: intensive_training, cooldown: 0}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 92, y: 94}, {x: -12, y: 92}]}]}
   next_index: {unit: 25, contraption: 1}
-  officers: [typhoon_specialist, extended_range_stormcaller]
+  perks: [typhoon_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     stormcaller: [electromagnetic_explosion, heavy_missile]
     scorpion: [field_maintenance]
@@ -752,7 +776,9 @@ red:
   - {index: 3, name: intensive_training, cooldown: 0}
   - {index: 4, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 24, contraption: 0}
-  officers: [training_specialist, subsidized_marksman]
+  perks: [training_specialist]
+  variants:
+    marksman: [subsidized]
   techs:
     marksman: [range_enhancement]
     vulcan: [range_enhancement]
@@ -828,15 +854,17 @@ red:
 kind: state
 round: 8
 random_state: [342195404148666939, 13932455243341546526, 166822121094136459, 11598234880952051929]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, fortified_mustang, assault_fang, subsidized_crawler, extended_range_stormcaller, improved_sledgehammer, assault_scorpion, improved_tarantula, strike_hound]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
-- {type: unit, name: mustang_3x_lv1, unit: mustang, level: 1, squads: 3, cost: 0}
-- {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 150}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, mustang.fortified, fang.assault, crawler.subsidized, stormcaller.extended_range, sledgehammer.improved, scorpion.assault, tarantula.improved, hound.strike]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: mustang_3x_lv1, unit: mustang, level: 1, squads: 3, cost: 0}
+    - {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 150}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [7348678943248131530, 6012864678810297149, 17547315483222611932, 11602751728687344339]
   reactor_core: 3440
@@ -850,7 +878,9 @@ blue:
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   - {index: 3, name: rhino_assault, cooldown: 3}
   next_index: {unit: 28, contraption: 5}
-  officers: [typhoon_specialist, extended_range_stormcaller]
+  perks: [typhoon_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     stormcaller: [electromagnetic_explosion, heavy_missile]
     scorpion: [field_maintenance]
@@ -899,7 +929,9 @@ red:
   - {index: 3, name: intensive_training, cooldown: 1}
   - {index: 4, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 27, contraption: 3}
-  officers: [training_specialist, advanced_targeting_system, subsidized_marksman]
+  perks: [training_specialist, advanced_targeting_system]
+  variants:
+    marksman: [subsidized]
   techs:
     marksman: [range_enhancement]
     vulcan: [range_enhancement]
@@ -970,15 +1002,17 @@ red:
 kind: state
 round: 9
 random_state: [3400670266712832606, 15804162153854955851, 4833153838731044020, 12512547853621624635]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, mass_produced_rhino, fortified_mustang, assault_fang, subsidized_crawler, extended_range_stormcaller, improved_sledgehammer, assault_scorpion, improved_tarantula, fortified_farseer, strike_hound]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, rhino.mass_produced, mustang.fortified, fang.assault, crawler.subsidized, stormcaller.extended_range, sledgehammer.improved, scorpion.assault, tarantula.improved, farseer.fortified, hound.strike]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7348678943248131530, 6012864678810297149, 17547315483222611932, 11602751728687344339]
   reactor_core: 599
@@ -993,7 +1027,9 @@ blue:
   - {index: 3, name: rhino_assault, cooldown: 2}
   - {index: 4, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 31, contraption: 7}
-  officers: [typhoon_specialist, extended_range_stormcaller]
+  perks: [typhoon_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     rhino: [whirlwind, armor_enhancement]
     stormcaller: [electromagnetic_explosion, heavy_missile]
@@ -1044,7 +1080,9 @@ red:
   - {index: 3, name: intensive_training, cooldown: 0}
   - {index: 4, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 31, contraption: 3}
-  officers: [training_specialist, advanced_targeting_system, subsidized_marksman]
+  perks: [training_specialist, advanced_targeting_system]
+  variants:
+    marksman: [subsidized]
   techs:
     marksman: [range_enhancement, elite_marksman]
     vulcan: [best_partner, range_enhancement]

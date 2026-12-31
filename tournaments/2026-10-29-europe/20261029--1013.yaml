@@ -122,7 +122,7 @@ blue:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -179,14 +179,16 @@ red:
 kind: state
 round: 2
 random_state: [15787979119926372791, 1994616953480492116, 15558235945145975034, 17291425556732222469]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_sabertooth, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sabertooth.improved, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15109482236522357217, 5748513943751020569, 4498245058737811889, 6900706659357187269]
   reactor_core: 4000
@@ -195,7 +197,7 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -50, y: -160}, rotated: true}
   - {name: hound, index: 1, value: 100, position: {x: 160, y: -160}, rotated: true}
@@ -214,7 +216,7 @@ red:
   unlocked_units: [marksman, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -120, y: -190}, exp: 91/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -190}, exp: 274/650}
@@ -230,7 +232,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: improved_sandworm}
+- {type: choose_reinforce_item, index: 0, name: sandworm.improved}
 - {type: buy_unit, name: sabertooth}
 - {type: buy_unit, name: marksman}
 - {type: upgrade_technology, unit: sabertooth, tech: field_maintenance}
@@ -253,14 +255,16 @@ red:
 kind: state
 round: 3
 random_state: [6019614742799997271, 11484082215781356233, 4633900157254398702, 8054010489009290267]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_sabertooth, improved_sandworm, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: unit, name: sledgehammer_1x_lv3, unit: sledgehammer, level: 3, squads: 1, cost: 150}
-- {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sabertooth.improved, sandworm.improved, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: sledgehammer_1x_lv3, unit: sledgehammer, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [15109482236522357217, 5748513943751020569, 4498245058737811889, 6900706659357187269]
   reactor_core: 3767
@@ -269,7 +273,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist, improved_sandworm]
+  perks: [cost_control_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -292,7 +298,7 @@ red:
   unlocked_units: [marksman, mustang, tarantula, void_eye]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 10, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -120, y: -190}, exp: 263/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -190}, exp: 650/650}
@@ -334,14 +340,16 @@ red:
 kind: state
 round: 4
 random_state: [11770409771424995584, 16893947920349280972, 9013011630561493142, 4168014173746847131]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_sledgehammer, improved_sabertooth, improved_sandworm, improved_tarantula, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sledgehammer.mass_produced, sabertooth.improved, sandworm.improved, tarantula.improved, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15109482236522357217, 5748513943751020569, 4498245058737811889, 6900706659357187269]
   reactor_core: 3767
@@ -350,7 +358,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [cost_control_specialist, improved_sandworm]
+  perks: [cost_control_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     marksman: [range_enhancement]
     sabertooth: [field_maintenance]
@@ -377,7 +387,7 @@ red:
   unlocked_units: [marksman, mustang, fire_badger, tarantula, farseer, void_eye]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 13, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     marksman: [elite_marksman]
   units:
@@ -426,14 +436,16 @@ red:
 kind: state
 round: 5
 random_state: [1457169681747306776, 18427982863575675977, 10547324266166543344, 18422628643206594214]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_sledgehammer, improved_sabertooth, improved_sandworm, improved_tarantula, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sledgehammer.mass_produced, sabertooth.improved, sandworm.improved, tarantula.improved, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [15109482236522357217, 5748513943751020569, 4498245058737811889, 6900706659357187269]
   reactor_core: 3667
@@ -442,7 +454,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [super_supply_enhancement, cost_control_specialist, improved_sandworm]
+  perks: [super_supply_enhancement, cost_control_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     marksman: [range_enhancement]
     sabertooth: [field_maintenance]
@@ -471,7 +485,7 @@ red:
   unlocked_units: [marksman, mustang, fire_badger, tarantula, farseer, hound, void_eye]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 15, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     marksman: [range_enhancement, elite_marksman]
   units:
@@ -531,14 +545,16 @@ red:
 kind: state
 round: 6
 random_state: [9700129388493170575, 8916799207968537494, 15730724573128730190, 7504196459334743254]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_sledgehammer, improved_sabertooth, improved_sandworm, improved_tarantula, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sledgehammer.mass_produced, sabertooth.improved, sandworm.improved, tarantula.improved, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15109482236522357217, 5748513943751020569, 4498245058737811889, 6900706659357187269]
   reactor_core: 2901
@@ -547,7 +563,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [super_supply_enhancement, cost_control_specialist, improved_sandworm]
+  perks: [super_supply_enhancement, cost_control_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     marksman: [range_enhancement, elite_marksman]
     sabertooth: [field_maintenance]
@@ -582,7 +600,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     marksman: [range_enhancement, elite_marksman]
     void_eye: [range_enhancement]
@@ -648,14 +666,16 @@ red:
 kind: state
 round: 7
 random_state: [16627692057197339792, 17660874189697522892, 6430852693386770049, 15092364611914453049]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_sledgehammer, improved_sabertooth, improved_sandworm, improved_tarantula, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sledgehammer.mass_produced, sabertooth.improved, sandworm.improved, tarantula.improved, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15109482236522357217, 5748513943751020569, 4498245058737811889, 6900706659357187269]
   reactor_core: 2306
@@ -664,7 +684,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 0}
-  officers: [super_supply_enhancement, cost_control_specialist, improved_sandworm]
+  perks: [super_supply_enhancement, cost_control_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     marksman: [range_enhancement, elite_marksman]
     mustang: [missile_interceptor]
@@ -704,7 +726,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     marksman: [shooting_squad, range_enhancement, elite_marksman]
     void_eye: [range_enhancement]
@@ -770,14 +792,16 @@ red:
 kind: state
 round: 8
 random_state: [9132403632714260975, 17888492056507358528, 15137083254554045558, 16502135520786603801]
-reinforce_pool:
-  removed: [extended_range_marksman, fortified_mustang, mass_produced_sledgehammer, improved_sabertooth, improved_sandworm, improved_tarantula, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: elite_phoenix, cost: 0}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.fortified, sledgehammer.mass_produced, sabertooth.improved, sandworm.improved, tarantula.improved, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: variant, name: phoenix.elite, cost: 0}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15109482236522357217, 5748513943751020569, 4498245058737811889, 6900706659357187269]
   reactor_core: 2306
@@ -789,7 +813,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 11, y: 168}, {x: 111, y: 197}]}]}
   next_index: {unit: 23, contraption: 0}
-  officers: [super_supply_enhancement, advanced_offensive_tactics, cost_control_specialist, improved_sandworm]
+  perks: [super_supply_enhancement, advanced_offensive_tactics, cost_control_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     marksman: [range_enhancement, elite_marksman]
     mustang: [missile_interceptor]
@@ -832,7 +858,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 2}
-  officers: [supply_specialist, advanced_offensive_tactics]
+  perks: [supply_specialist, advanced_offensive_tactics]
   techs:
     marksman: [shooting_squad, electromagnetic_shot, range_enhancement, elite_marksman]
     void_eye: [range_enhancement]
@@ -901,14 +927,16 @@ red:
 kind: state
 round: 9
 random_state: [16191010073720346056, 12559391000765102447, 6802904235008111699, 1894384163636442011]
-reinforce_pool:
-  removed: [extended_range_marksman, fortified_mustang, mass_produced_sledgehammer, improved_sabertooth, improved_sandworm, improved_tarantula, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: scorpion_1x_lv4, unit: scorpion, level: 4, squads: 1, cost: 200}
-- {type: unit, name: fire_badger_2x_lv3, unit: fire_badger, level: 3, squads: 2, cost: 250}
-- {type: unit, name: fortress_2x_lv1, unit: fortress, level: 1, squads: 2, cost: 250}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.fortified, sledgehammer.mass_produced, sabertooth.improved, sandworm.improved, tarantula.improved, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: scorpion_1x_lv4, unit: scorpion, level: 4, squads: 1, cost: 200}
+    - {type: unit, name: fire_badger_2x_lv3, unit: fire_badger, level: 3, squads: 2, cost: 250}
+    - {type: unit, name: fortress_2x_lv1, unit: fortress, level: 1, squads: 2, cost: 250}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [15109482236522357217, 5748513943751020569, 4498245058737811889, 6900706659357187269]
   reactor_core: 2306
@@ -920,7 +948,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 26, contraption: 4}
-  officers: [super_supply_enhancement, advanced_offensive_tactics, efficient_tech_research, cost_control_specialist, improved_sandworm]
+  perks: [super_supply_enhancement, advanced_offensive_tactics, efficient_tech_research, cost_control_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     marksman: [electromagnetic_shot, range_enhancement, elite_marksman]
     mustang: [missile_interceptor]
@@ -971,7 +1001,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 2}
-  officers: [supply_specialist, advanced_offensive_tactics]
+  perks: [supply_specialist, advanced_offensive_tactics]
   techs:
     marksman: [shooting_squad, electromagnetic_shot, range_enhancement, elite_marksman]
     void_eye: [range_enhancement]

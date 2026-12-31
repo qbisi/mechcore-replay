@@ -120,7 +120,7 @@ blue:
   unlocked_units: [arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -138,7 +138,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,12 +178,14 @@ red:
 kind: state
 round: 2
 random_state: [10355731983440371196, 14620463934578486265, 14824005480579553811, 7906102104517982303]
-reinforce_offers:
-- {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10689957442050634455, 14368236298924932421, 8769218081668522565, 3153325115952509243]
   reactor_core: 4056
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -90, y: -150}, exp: 560/750}
   - {name: arclight, index: 1, value: 100, position: {x: -140, y: -150}, exp: 118/750}
@@ -211,7 +213,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -145, y: -300}, exp: 221/450}
   - {name: crawler, index: 1, value: 100, position: {x: -5, y: -240}, exp: 12/450}
@@ -251,14 +253,16 @@ red:
 kind: state
 round: 3
 random_state: [1878868487721136680, 2516555725664938844, 6996275392813403004, 585742972033289914]
-reinforce_pool:
-  removed: [elite_wasp, elite_crawler, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: officer, name: equipment_expansion, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, crawler.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: perk, name: equipment_expansion, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10689957442050634455, 14368236298924932421, 8769218081668522565, 3153325115952509243]
   reactor_core: 3816
@@ -268,7 +272,7 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -90, y: -150}, exp: 750/750}
   - {name: arclight, index: 1, value: 100, position: {x: -140, y: -150}, exp: 384/750}
@@ -292,7 +296,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -145, y: -300}, exp: 450/450}
   - {name: crawler, index: 1, value: 100, position: {x: -5, y: -240}, exp: 28/450}
@@ -338,14 +342,16 @@ red:
 kind: state
 round: 4
 random_state: [15016691846395336144, 8749799235391160535, 9639336039731694689, 2693851245664658870]
-reinforce_pool:
-  removed: [elite_wasp, elite_crawler, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, crawler.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10689957442050634455, 14368236298924932421, 8769218081668522565, 3153325115952509243]
   reactor_core: 3816
@@ -355,7 +361,7 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 13, contraption: 0}
-  officers: [missile_specialist, supply_enhancement]
+  perks: [missile_specialist, supply_enhancement]
   techs:
     arclight: [range_enhancement]
   units:
@@ -385,7 +391,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist, supply_enhancement]
+  perks: [training_specialist, supply_enhancement]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -145, y: -300}, exp: 450/450}
   - {name: crawler, index: 1, value: 100, position: {x: -5, y: -240}, exp: 40/450}
@@ -437,14 +443,16 @@ red:
 kind: state
 round: 5
 random_state: [1282534825835772046, 16184481092731847449, 16074150982621260861, 17080302775178267946]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_wasp, elite_crawler, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: equipment, name: vanguard_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, wasp.elite, crawler.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: equipment, name: vanguard_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10689957442050634455, 14368236298924932421, 8769218081668522565, 3153325115952509243]
   reactor_core: 3816
@@ -455,7 +463,7 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   next_index: {unit: 15, contraption: 0}
-  officers: [missile_specialist, supply_enhancement]
+  perks: [missile_specialist, supply_enhancement]
   techs:
     arclight: [range_enhancement]
   units:
@@ -487,7 +495,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [advanced_shield_device, training_specialist, supply_enhancement]
+  perks: [advanced_shield_device, training_specialist, supply_enhancement]
   techs:
     arclight: [range_enhancement]
   units:
@@ -543,14 +551,16 @@ red:
 kind: state
 round: 6
 random_state: [15435299336554964421, 8593782714479345372, 4290028281903929083, 14256067598781630900]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_wasp, elite_crawler, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, wasp.elite, crawler.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [10689957442050634455, 14368236298924932421, 8769218081668522565, 3153325115952509243]
   reactor_core: 3816
@@ -561,7 +571,7 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [missile_specialist, supply_enhancement, efficient_light_manufacturing]
+  perks: [missile_specialist, supply_enhancement, efficient_light_manufacturing]
   techs:
     arclight: [range_enhancement]
   units:
@@ -596,7 +606,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [advanced_shield_device, training_specialist, supply_enhancement, efficient_light_manufacturing]
+  perks: [advanced_shield_device, training_specialist, supply_enhancement, efficient_light_manufacturing]
   techs:
     arclight: [shockwave, range_enhancement]
   units:
@@ -670,14 +680,16 @@ red:
 kind: state
 round: 7
 random_state: [13539246493497445956, 18361111271285813261, 17240820471015636566, 17982291342355346785]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_wasp, elite_crawler, subsidized_arclight, extended_range_phoenix, improved_sabertooth, mass_produced_farseer]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: nuke, cost: 200}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, wasp.elite, crawler.elite, arclight.subsidized, phoenix.extended_range, sabertooth.improved, farseer.mass_produced]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: nuke, cost: 200}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10689957442050634455, 14368236298924932421, 8769218081668522565, 3153325115952509243]
   reactor_core: 2374
@@ -689,7 +701,7 @@ blue:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 1}
-  officers: [missile_specialist, supply_enhancement, efficient_light_manufacturing]
+  perks: [missile_specialist, supply_enhancement, efficient_light_manufacturing]
   techs:
     arclight: [range_enhancement, elite_marksman]
     phoenix: [jump_drive]
@@ -730,7 +742,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 3}
-  officers: [advanced_shield_device, training_specialist, supply_enhancement, efficient_light_manufacturing]
+  perks: [advanced_shield_device, training_specialist, supply_enhancement, efficient_light_manufacturing]
   techs:
     arclight: [shockwave, range_enhancement]
     farseer: [range_enhancement]
@@ -804,14 +816,16 @@ red:
 kind: state
 round: 8
 random_state: [10931888992685902428, 10181896901461456573, 9100363313423617788, 738441358643644152]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_wasp, elite_crawler, subsidized_arclight, extended_range_phoenix, improved_sabertooth, mass_produced_farseer, orbital_bombardment]
-reinforce_offers:
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, wasp.elite, crawler.elite, arclight.subsidized, phoenix.extended_range, sabertooth.improved, farseer.mass_produced, orbital_bombardment]
+    offers:
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10689957442050634455, 14368236298924932421, 8769218081668522565, 3153325115952509243]
   reactor_core: 2374
@@ -823,7 +837,7 @@ blue:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 25, contraption: 2}
-  officers: [missile_specialist, supply_enhancement, efficient_light_manufacturing]
+  perks: [missile_specialist, supply_enhancement, efficient_light_manufacturing]
   techs:
     arclight: [shockwave, range_enhancement, elite_marksman]
     phoenix: [jump_drive]
@@ -869,7 +883,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 27, contraption: 3}
-  officers: [advanced_shield_device, training_specialist, supply_enhancement, efficient_light_manufacturing]
+  perks: [advanced_shield_device, training_specialist, supply_enhancement, efficient_light_manufacturing]
   techs:
     crawler: [loose_formation]
     arclight: [shockwave, range_enhancement]
@@ -951,14 +965,16 @@ red:
 kind: state
 round: 9
 random_state: [14808657448477190938, 12998591644946500046, 14631193041820856921, 9169617203106075396]
-reinforce_pool:
-  removed: [advanced_shield_device, improved_melting_point, elite_wasp, elite_crawler, subsidized_arclight, extended_range_phoenix, improved_sabertooth, mass_produced_farseer, orbital_bombardment]
-reinforce_offers:
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, melting_point.improved, wasp.elite, crawler.elite, arclight.subsidized, phoenix.extended_range, sabertooth.improved, farseer.mass_produced, orbital_bombardment]
+    offers:
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10689957442050634455, 14368236298924932421, 8769218081668522565, 3153325115952509243]
   reactor_core: 924
@@ -970,7 +986,7 @@ blue:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 28, contraption: 2}
-  officers: [missile_specialist, mass_produced_laser_sight, supply_enhancement, efficient_light_manufacturing]
+  perks: [missile_specialist, mass_produced_laser_sight, supply_enhancement, efficient_light_manufacturing]
   techs:
     crawler: [subterranean_blitz]
     arclight: [shockwave, range_enhancement, elite_marksman, charged_shot]
@@ -1019,7 +1035,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 30, contraption: 6}
-  officers: [advanced_shield_device, training_specialist, mass_produced_laser_sight, supply_enhancement, efficient_light_manufacturing]
+  perks: [advanced_shield_device, training_specialist, mass_produced_laser_sight, supply_enhancement, efficient_light_manufacturing]
   techs:
     melting_point: [range_enhancement]
     crawler: [loose_formation]

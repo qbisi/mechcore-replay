@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [11099436571057235515, 2966976897971459812, 11106717546702330878, 12968306206575088520]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, mass_produced_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: officer, name: elite_fang, cost: 0}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: extended_range_arclight, cost: 50}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, sledgehammer.mass_produced, hound.strike]
+    offers:
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: variant, name: arclight.extended_range, cost: 50}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12010368113237510425, 4081425910927804333, 9008012805492139006, 13163131410036400067]
   reactor_core: 4800
@@ -190,7 +192,7 @@ blue:
   unlocked_units: [steel_ball, crawler, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 270, y: -135}, exp: 325/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 60, y: -155}, exp: 59/450, rotated: true}
@@ -208,7 +210,7 @@ red:
   unlocked_units: [fang, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     sledgehammer: [armor_piercing_bullets]
   units:
@@ -225,7 +227,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: mass_produced_wasp}
+- {type: choose_reinforce_item, index: 3, name: wasp.mass_produced}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: buy_unit, name: hound}
@@ -235,7 +237,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: -220, y: -160}}
 - {type: move_unit, index: 9, position: {x: -250, y: -215}, rotated: true}
 red:
-- {type: choose_reinforce_item, index: 2, name: extended_range_arclight}
+- {type: choose_reinforce_item, index: 2, name: arclight.extended_range}
 - {type: unlock_unit, name: arclight}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: arclight}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [3501439605753509504, 10107177665373451720, 13645202913992796351, 7412753630575285444]
-reinforce_pool:
-  removed: [mass_produced_wasp, improved_steel_ball, subsidized_crawler, mass_produced_sledgehammer, extended_range_arclight, strike_hound]
-reinforce_offers:
-- {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
-- {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, steel_ball.improved, crawler.subsidized, sledgehammer.mass_produced, arclight.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [12010368113237510425, 4081425910927804333, 9008012805492139006, 13163131410036400067]
   reactor_core: 4800
@@ -266,7 +270,9 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [missile_specialist, mass_produced_wasp]
+  perks: [missile_specialist]
+  variants:
+    wasp: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 270, y: -135}, exp: 349/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 60, y: -155}, exp: 72/450, rotated: true}
@@ -288,7 +294,9 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     sledgehammer: [armor_piercing_bullets]
   units:
@@ -338,14 +346,16 @@ red:
 kind: state
 round: 4
 random_state: [2395732948088613942, 11622226949578940857, 15666936725290802293, 15872000982937379397]
-reinforce_pool:
-  removed: [mass_produced_wasp, improved_steel_ball, subsidized_crawler, mass_produced_sledgehammer, extended_range_arclight, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, steel_ball.improved, crawler.subsidized, sledgehammer.mass_produced, arclight.extended_range, hound.strike]
+    offers:
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12010368113237510425, 4081425910927804333, 9008012805492139006, 13163131410036400067]
   reactor_core: 4800
@@ -357,7 +367,9 @@ blue:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [missile_specialist, mass_produced_wasp]
+  perks: [missile_specialist]
+  variants:
+    wasp: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 270, y: -135}, exp: 425/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 60, y: -155}, exp: 172/450, rotated: true}
@@ -384,7 +396,9 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     sledgehammer: [armor_piercing_bullets]
     arclight: [range_enhancement]
@@ -438,14 +452,16 @@ red:
 kind: state
 round: 5
 random_state: [1811485390326461749, 16902105191471674630, 9740521805152197022, 2799411047487044870]
-reinforce_pool:
-  removed: [mass_produced_wasp, improved_steel_ball, subsidized_crawler, mass_produced_sledgehammer, extended_range_arclight, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, steel_ball.improved, crawler.subsidized, sledgehammer.mass_produced, arclight.extended_range, hound.strike]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12010368113237510425, 4081425910927804333, 9008012805492139006, 13163131410036400067]
   reactor_core: 3662
@@ -458,7 +474,9 @@ blue:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: shield_airdrop, cooldown: 2, standing: [{position: {x: 251, y: -48}}]}
   next_index: {unit: 17, contraption: 0}
-  officers: [missile_specialist, mass_produced_wasp]
+  perks: [missile_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     hound: [range_enhancement]
   units:
@@ -492,7 +510,9 @@ red:
   - {index: 0, name: missile_strike, cooldown: 2}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -111, y: -25}, {x: -214, y: -44}], grid_rows: {0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [240, 1020, 2046, 2046, 4095, 4095, 4095, 4095, 2046, 2046, 1020, 240]}}]}
   next_index: {unit: 17, contraption: 0}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     sledgehammer: [armor_piercing_bullets]
     arclight: [range_enhancement, charged_shot]
@@ -556,14 +576,16 @@ red:
 kind: state
 round: 6
 random_state: [16215352691795564475, 4122793659305880766, 13672252981092717786, 11423896990634244639]
-reinforce_pool:
-  removed: [mass_produced_wasp, improved_steel_ball, subsidized_crawler, mass_produced_sledgehammer, extended_range_arclight, strike_hound]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: marksman_2x_lv4, unit: marksman, level: 4, squads: 2, cost: 150}
-- {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, steel_ball.improved, crawler.subsidized, sledgehammer.mass_produced, arclight.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: marksman_2x_lv4, unit: marksman, level: 4, squads: 2, cost: 150}
+    - {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [12010368113237510425, 4081425910927804333, 9008012805492139006, 13163131410036400067]
   reactor_core: 2408
@@ -577,7 +599,9 @@ blue:
   - {index: 2, name: shield_airdrop, cooldown: 1, standing: [{position: {x: 251, y: -48}}]}
   - {index: 3, name: shield_airdrop, cooldown: 2, standing: [{position: {x: 105, y: -103}}]}
   next_index: {unit: 20, contraption: 0}
-  officers: [missile_specialist, mass_produced_wasp]
+  perks: [missile_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     hound: [range_enhancement]
     vortex: [mobile_power_station]
@@ -616,7 +640,9 @@ red:
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   - {index: 2, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -90, y: -156}}]}
   next_index: {unit: 20, contraption: 0}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     sledgehammer: [armor_piercing_bullets]
     arclight: [range_enhancement, charged_shot]
@@ -682,14 +708,16 @@ red:
 kind: state
 round: 7
 random_state: [4249939676710752409, 3963020504032977319, 15877056322552773415, 8200082017298191516]
-reinforce_pool:
-  removed: [mass_produced_wasp, improved_steel_ball, subsidized_crawler, mass_produced_sledgehammer, extended_range_arclight, improved_scorpion, strike_hound]
-reinforce_offers:
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: officer, name: elite_fang, cost: 0}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, steel_ball.improved, crawler.subsidized, sledgehammer.mass_produced, arclight.extended_range, scorpion.improved, hound.strike]
+    offers:
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12010368113237510425, 4081425910927804333, 9008012805492139006, 13163131410036400067]
   reactor_core: 1286
@@ -704,7 +732,9 @@ blue:
   - {index: 3, name: shield_airdrop, cooldown: 1}
   - {index: 4, name: field_recovery, cooldown: 0}
   next_index: {unit: 25, contraption: 1}
-  officers: [missile_specialist, mass_produced_wasp]
+  perks: [missile_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     hound: [range_enhancement]
     vortex: [mobile_power_station]
@@ -750,7 +780,9 @@ red:
   - {index: 1, name: sticky_oil_bomb, cooldown: 1}
   - {index: 2, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 23, contraption: 3}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     sledgehammer: [armor_piercing_bullets]
     arclight: [range_enhancement, charged_shot]

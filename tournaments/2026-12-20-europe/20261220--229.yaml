@@ -120,7 +120,7 @@ blue:
   unlocked_units: [crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -172,14 +172,16 @@ red:
 kind: state
 round: 2
 random_state: [5164209494987917134, 13869604317604555199, 6606497776798931503, 2253051024957228723]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_crawler, elite_sledgehammer, improved_tarantula]
-reinforce_offers:
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: officer, name: elite_mustang, cost: 0}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.subsidized, sledgehammer.elite, tarantula.improved]
+    offers:
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: variant, name: mustang.elite, cost: 0}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2542656540545742018, 15779589610012835851, 1993836149813909087, 9116937765387124787]
   reactor_core: 4280
@@ -187,7 +189,7 @@ blue:
   unlocked_units: [marksman, crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -60, y: -195}, exp: 2/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 30, y: -275}, exp: 33/450, rotated: true}
@@ -205,7 +207,7 @@ red:
   unlocked_units: [marksman, sledgehammer, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -20, y: -150}, exp: 650/650}
   - {name: marksman, index: 1, value: 100, position: {x: 140, y: -150}, exp: 36/650}
@@ -220,7 +222,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: mass_produced_farseer}
+- {type: choose_reinforce_item, index: 2, name: farseer.mass_produced}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 4}}
 - {type: unlock_unit, name: farseer}
@@ -240,14 +242,16 @@ red:
 kind: state
 round: 3
 random_state: [6727584735159093577, 4684253051622305479, 2644491786119446053, 13375974192294691267]
-reinforce_pool:
-  removed: [mining_outpost, elite_marksman, subsidized_crawler, elite_sledgehammer, improved_tarantula, mass_produced_farseer]
-reinforce_offers:
-- {type: equipment, name: barrier, cost: 100}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.elite, crawler.subsidized, sledgehammer.elite, tarantula.improved, farseer.mass_produced]
+    offers:
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2542656540545742018, 15779589610012835851, 1993836149813909087, 9116937765387124787]
   reactor_core: 4000
@@ -258,7 +262,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 1}
-  officers: [fortified_specialist, mass_produced_farseer]
+  perks: [fortified_specialist]
+  variants:
+    farseer: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -60, y: -195}, exp: 144/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 30, y: -275}, exp: 197/450, rotated: true}
@@ -278,7 +284,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [mining_outpost, marksman_specialist]
+  perks: [mining_outpost, marksman_specialist]
   units:
   - {name: marksman, index: 0, value: 100, level: 2, position: {x: -20, y: -150}, exp: 8/1465}
   - {name: marksman, index: 1, value: 100, position: {x: 140, y: -150}, exp: 390/650}
@@ -322,14 +328,16 @@ red:
 kind: state
 round: 4
 random_state: [4744377954357254963, 13758906547553290289, 588005024528427118, 8497197324909250599]
-reinforce_pool:
-  removed: [mining_outpost, elite_marksman, subsidized_crawler, elite_sledgehammer, improved_tarantula, mass_produced_farseer, acid_blast]
-reinforce_offers:
-- {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.elite, crawler.subsidized, sledgehammer.elite, tarantula.improved, farseer.mass_produced, acid_blast]
+    offers:
+    - {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [2542656540545742018, 15779589610012835851, 1993836149813909087, 9116937765387124787]
   reactor_core: 3800
@@ -340,7 +348,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 2}
-  officers: [fortified_specialist, mass_produced_farseer]
+  perks: [fortified_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     farseer: [burst_mode]
   units:
@@ -366,7 +376,7 @@ red:
   battle_skills:
   - {index: 0, name: acid_blast, cooldown: 3}
   next_index: {unit: 10, contraption: 0}
-  officers: [mining_outpost, marksman_specialist]
+  perks: [mining_outpost, marksman_specialist]
   units:
   - {name: marksman, index: 0, value: 100, level: 2, position: {x: -20, y: -150}, exp: 21/1465}
   - {name: marksman, index: 1, value: 100, position: {x: 140, y: -150}, exp: 650/650}
@@ -410,14 +420,16 @@ red:
 kind: state
 round: 5
 random_state: [9105627780731516579, 979516745513369178, 6991187276227332809, 3607810909466052619]
-reinforce_pool:
-  removed: [mining_outpost, elite_marksman, subsidized_crawler, elite_sledgehammer, subsidized_arclight, improved_tarantula, mass_produced_farseer, acid_blast]
-reinforce_offers:
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: improved_sabertooth, cost: 0}
-- {type: officer, name: improved_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.elite, crawler.subsidized, sledgehammer.elite, arclight.subsidized, tarantula.improved, farseer.mass_produced, acid_blast]
+    offers:
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: sabertooth.improved, cost: 0}
+    - {type: variant, name: steel_ball.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2542656540545742018, 15779589610012835851, 1993836149813909087, 9116937765387124787]
   reactor_core: 3600
@@ -428,7 +440,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 3}
-  officers: [fortified_specialist, mass_produced_farseer]
+  perks: [fortified_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     farseer: [burst_mode, range_enhancement]
   units:
@@ -456,7 +470,7 @@ red:
   battle_skills:
   - {index: 0, name: acid_blast, cooldown: 2}
   next_index: {unit: 13, contraption: 0}
-  officers: [mining_outpost, marksman_specialist]
+  perks: [mining_outpost, marksman_specialist]
   techs:
     marksman: [range_enhancement]
   units:
@@ -507,14 +521,16 @@ red:
 kind: state
 round: 6
 random_state: [5879585248718451960, 14484625117387410326, 660252167370594642, 17512101260735618462]
-reinforce_pool:
-  removed: [mining_outpost, elite_marksman, subsidized_crawler, elite_sledgehammer, subsidized_arclight, improved_scorpion, improved_tarantula, mass_produced_farseer, acid_blast]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.elite, crawler.subsidized, sledgehammer.elite, arclight.subsidized, scorpion.improved, tarantula.improved, farseer.mass_produced, acid_blast]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2542656540545742018, 15779589610012835851, 1993836149813909087, 9116937765387124787]
   reactor_core: 3600
@@ -525,7 +541,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 3}
-  officers: [fortified_specialist, mass_produced_farseer]
+  perks: [fortified_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     arclight: [range_enhancement]
     farseer: [burst_mode, range_enhancement]
@@ -558,7 +576,7 @@ red:
   battle_skills:
   - {index: 0, name: acid_blast, cooldown: 1}
   next_index: {unit: 15, contraption: 1}
-  officers: [mining_outpost, marksman_specialist]
+  perks: [mining_outpost, marksman_specialist]
   techs:
     marksman: [range_enhancement]
     scorpion: [siege_mode]
@@ -615,14 +633,16 @@ red:
 kind: state
 round: 7
 random_state: [3075139698093534623, 7078864386615296026, 13146155414531493666, 6961551579690718320]
-reinforce_pool:
-  removed: [mining_outpost, elite_marksman, subsidized_crawler, elite_sledgehammer, subsidized_arclight, improved_scorpion, improved_tarantula, mass_produced_farseer, lightning_storm, acid_blast]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.elite, crawler.subsidized, sledgehammer.elite, arclight.subsidized, scorpion.improved, tarantula.improved, farseer.mass_produced, lightning_storm, acid_blast]
+    offers:
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [2542656540545742018, 15779589610012835851, 1993836149813909087, 9116937765387124787]
   reactor_core: 3050
@@ -634,7 +654,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: lightning_storm, cooldown: 0}
   next_index: {unit: 22, contraption: 5}
-  officers: [fortified_specialist, mass_produced_farseer]
+  perks: [fortified_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     arclight: [range_enhancement]
     farseer: [burst_mode, range_enhancement]
@@ -671,7 +693,7 @@ red:
   - {index: 0, name: acid_blast, cooldown: 0}
   - {index: 1, name: lightning_storm, cooldown: 0}
   next_index: {unit: 17, contraption: 2}
-  officers: [mining_outpost, marksman_specialist]
+  perks: [mining_outpost, marksman_specialist]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]
@@ -740,15 +762,17 @@ red:
 kind: state
 round: 8
 random_state: [5311052826660705933, 16298705797065799217, 9786109943640815068, 11786498465314761397]
-reinforce_pool:
-  removed: [mining_outpost, elite_marksman, berserk_rhino, elite_mustang, subsidized_crawler, elite_sledgehammer, subsidized_arclight, improved_scorpion, improved_tarantula, mass_produced_farseer, lightning_storm, acid_blast]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.elite, rhino.berserk, mustang.elite, crawler.subsidized, sledgehammer.elite, arclight.subsidized, scorpion.improved, tarantula.improved, farseer.mass_produced, lightning_storm, acid_blast]
+      added: [mustang.fortified]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2542656540545742018, 15779589610012835851, 1993836149813909087, 9116937765387124787]
   reactor_core: 3050
@@ -760,7 +784,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: lightning_storm, cooldown: 4}
   next_index: {unit: 26, contraption: 11}
-  officers: [fortified_specialist, mass_produced_farseer]
+  perks: [fortified_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     marksman: [range_enhancement]
     fang: [range_enhancement]
@@ -807,7 +833,7 @@ red:
   - {index: 0, name: acid_blast, cooldown: 3}
   - {index: 1, name: lightning_storm, cooldown: 4}
   next_index: {unit: 20, contraption: 4}
-  officers: [mining_outpost, marksman_specialist]
+  perks: [mining_outpost, marksman_specialist]
   techs:
     marksman: [range_enhancement]
     rhino: [whirlwind, wreckage_recycling, combat_evolvement]
@@ -878,15 +904,17 @@ red:
 kind: state
 round: 9
 random_state: [17645873360447054353, 14888042055538376121, 8250902320395411977, 16580547125026995683]
-reinforce_pool:
-  removed: [mining_outpost, elite_marksman, berserk_rhino, elite_mustang, subsidized_crawler, elite_sledgehammer, subsidized_arclight, improved_scorpion, improved_tarantula, mass_produced_farseer, lightning_storm, acid_blast]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: improved_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.elite, rhino.berserk, mustang.elite, crawler.subsidized, sledgehammer.elite, arclight.subsidized, scorpion.improved, tarantula.improved, farseer.mass_produced, lightning_storm, acid_blast]
+      added: [mustang.fortified]
+    offers:
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: variant, name: steel_ball.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2542656540545742018, 15779589610012835851, 1993836149813909087, 9116937765387124787]
   reactor_core: 3050
@@ -899,7 +927,9 @@ blue:
   - {index: 1, name: lightning_storm, cooldown: 3}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 20, y: 54}, {x: 16, y: 158}]}]}
   next_index: {unit: 29, contraption: 14}
-  officers: [fortified_specialist, mass_produced_farseer]
+  perks: [fortified_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     marksman: [range_enhancement]
     fang: [range_enhancement]
@@ -949,7 +979,7 @@ red:
   - {index: 0, name: acid_blast, cooldown: 2}
   - {index: 1, name: lightning_storm, cooldown: 3}
   next_index: {unit: 22, contraption: 4}
-  officers: [mining_outpost, marksman_specialist]
+  perks: [mining_outpost, marksman_specialist]
   techs:
     marksman: [range_enhancement]
     rhino: [whirlwind, wreckage_recycling, combat_evolvement]

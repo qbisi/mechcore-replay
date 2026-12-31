@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [marksman, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -177,14 +177,16 @@ red:
 kind: state
 round: 2
 random_state: [17452798094962129828, 6446178053150537020, 14241845080657688209, 2185343799915168476]
-reinforce_pool:
-  removed: [elite_marksman, assault_fang, elite_sledgehammer, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.assault, sledgehammer.elite, tarantula.elite]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1648153562130909398, 8841532494755752874, 9610153110681807080, 3425142402969013710]
   reactor_core: 4340
@@ -193,7 +195,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 95, y: -100}}
   - {name: fang, index: 1, value: 100, position: {x: -185, y: -100}}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [marksman, sledgehammer, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -90, y: -200}, exp: 152/650}
   - {name: marksman, index: 1, value: 100, position: {x: -10, y: -200}, exp: 392/650}
@@ -236,7 +238,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: -170, y: -170}}
 - {type: active_blueprint, name: defense_enhancement}
 red:
-- {type: choose_reinforce_item, index: 1, name: improved_melting_point}
+- {type: choose_reinforce_item, index: 1, name: melting_point.improved}
 - {type: buy_unit, name: sledgehammer}
 - {type: buy_unit, name: sledgehammer}
 - {type: move_unit, index: 6, position: {x: -255, y: -80}}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [16455491399194713626, 5251238090341827615, 10404370776923517070, 16757692347178858246]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, assault_fang, elite_sledgehammer, elite_tarantula]
-reinforce_offers:
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, fang.assault, sledgehammer.elite, tarantula.elite]
+    offers:
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1648153562130909398, 8841532494755752874, 9610153110681807080, 3425142402969013710]
   reactor_core: 4260
@@ -261,7 +265,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     fang: [portable_shield]
   units:
@@ -284,7 +288,9 @@ red:
   unlocked_units: [marksman, sledgehammer, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [fortified_specialist, improved_melting_point]
+  perks: [fortified_specialist]
+  variants:
+    melting_point: [improved]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -90, y: -200}, exp: 468/650}
   - {name: marksman, index: 1, value: 100, position: {x: -10, y: -200}, exp: 650/650}
@@ -325,14 +331,16 @@ red:
 kind: state
 round: 4
 random_state: [16836963509151954361, 2471485178951544389, 4896817001978439028, 1840634698258375792]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, assault_fang, elite_sledgehammer, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, fang.assault, sledgehammer.elite, tarantula.elite]
+    offers:
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [1648153562130909398, 8841532494755752874, 9610153110681807080, 3425142402969013710]
   reactor_core: 4260
@@ -341,7 +349,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     fang: [portable_shield, ignite]
   units:
@@ -366,7 +374,9 @@ red:
   unlocked_units: [marksman, mustang, sledgehammer, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [fortified_specialist, improved_melting_point]
+  perks: [fortified_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -412,14 +422,16 @@ red:
 kind: state
 round: 5
 random_state: [3134847382508872058, 7944317205286616733, 17998102426389929025, 8512209316917327136]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, assault_fang, elite_sledgehammer, elite_tarantula]
-reinforce_offers:
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: officer, name: elite_phoenix, cost: 0}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, fang.assault, sledgehammer.elite, tarantula.elite]
+    offers:
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: variant, name: phoenix.elite, cost: 0}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1648153562130909398, 8841532494755752874, 9610153110681807080, 3425142402969013710]
   reactor_core: 4260
@@ -428,7 +440,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield, ignite]
@@ -457,7 +469,9 @@ red:
   unlocked_units: [marksman, mustang, sledgehammer, fire_badger, tarantula, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [fortified_specialist, improved_melting_point]
+  perks: [fortified_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     marksman: [elite_marksman]
     sledgehammer: [mechanical_rage]
@@ -510,14 +524,16 @@ red:
 kind: state
 round: 6
 random_state: [16858063658894850955, 10154502786992163552, 2563845097909234091, 16354694522157725687]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, assault_fang, elite_sledgehammer, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 50}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, fang.assault, sledgehammer.elite, tarantula.elite]
+    offers:
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 50}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [1648153562130909398, 8841532494755752874, 9610153110681807080, 3425142402969013710]
   reactor_core: 2989
@@ -526,7 +542,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 1}
-  officers: [super_supply_enhancement, cost_control_specialist]
+  perks: [super_supply_enhancement, cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield, ignite]
@@ -559,7 +575,9 @@ red:
   unlocked_units: [marksman, mustang, crawler, sledgehammer, fire_badger, tarantula, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [super_supply_enhancement, fortified_specialist, improved_melting_point]
+  perks: [super_supply_enhancement, fortified_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     marksman: [elite_marksman]
     sledgehammer: [range_enhancement, mechanical_rage]
@@ -617,14 +635,16 @@ red:
 kind: state
 round: 7
 random_state: [10675423676818460750, 17543999373183947077, 14961100143930984748, 13957543601522293608]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, assault_fang, elite_sledgehammer, elite_tarantula]
-reinforce_offers:
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, fang.assault, sledgehammer.elite, tarantula.elite]
+    offers:
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1648153562130909398, 8841532494755752874, 9610153110681807080, 3425142402969013710]
   reactor_core: 1890
@@ -633,7 +653,7 @@ blue:
   blueprints: [defense_enhancement, attack_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 1}
-  officers: [super_supply_enhancement, cost_control_specialist]
+  perks: [super_supply_enhancement, cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield, ignite]
@@ -670,7 +690,9 @@ red:
   unlocked_units: [marksman, mustang, crawler, sledgehammer, fire_badger, tarantula, phantom_ray, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 0}
-  officers: [super_supply_enhancement, fortified_specialist, improved_melting_point]
+  perks: [super_supply_enhancement, fortified_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     marksman: [elite_marksman]
     sledgehammer: [range_enhancement, mechanical_rage]
@@ -730,14 +752,16 @@ red:
 kind: state
 round: 8
 random_state: [2341292364346291398, 7856037821704140970, 14439911734752615096, 15341896994088875073]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, assault_fang, elite_sledgehammer, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: arclight_3x_lv3, unit: arclight, level: 3, squads: 3, cost: 200}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
-- {type: unit, name: rhino_3x_lv1, unit: rhino, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, fang.assault, sledgehammer.elite, tarantula.elite]
+    offers:
+    - {type: unit, name: arclight_3x_lv3, unit: arclight, level: 3, squads: 3, cost: 200}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: rhino_3x_lv1, unit: rhino, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [1648153562130909398, 8841532494755752874, 9610153110681807080, 3425142402969013710]
   reactor_core: 1050
@@ -746,7 +770,7 @@ blue:
   blueprints: [defense_enhancement, attack_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 23, contraption: 1}
-  officers: [super_supply_enhancement, cost_control_specialist]
+  perks: [super_supply_enhancement, cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield, ignite]
@@ -787,7 +811,9 @@ red:
   unlocked_units: [marksman, mustang, crawler, sledgehammer, fire_badger, tarantula, phantom_ray, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 22, contraption: 0}
-  officers: [super_supply_enhancement, fortified_specialist, improved_melting_point]
+  perks: [super_supply_enhancement, fortified_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     marksman: [elite_marksman]
     sledgehammer: [range_enhancement, mechanical_rage]
@@ -848,14 +874,16 @@ red:
 kind: state
 round: 9
 random_state: [5043922019685336334, 319702508459634783, 18374270442452949355, 11313406387239520844]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, assault_fang, elite_sledgehammer, improved_scorpion, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, fang.assault, sledgehammer.elite, scorpion.improved, tarantula.elite]
+    offers:
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1648153562130909398, 8841532494755752874, 9610153110681807080, 3425142402969013710]
   reactor_core: 1050
@@ -864,7 +892,7 @@ blue:
   blueprints: [defense_enhancement, attack_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 27, contraption: 1}
-  officers: [super_supply_enhancement, cost_control_specialist]
+  perks: [super_supply_enhancement, cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield, ignite]
@@ -910,7 +938,9 @@ red:
   unlocked_units: [marksman, mustang, crawler, sledgehammer, fire_badger, tarantula, phantom_ray, abyss, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 23, contraption: 0}
-  officers: [super_supply_enhancement, fortified_specialist, improved_melting_point]
+  perks: [super_supply_enhancement, fortified_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     marksman: [quick_reload, elite_marksman]
     sledgehammer: [range_enhancement, mechanical_rage]
@@ -979,14 +1009,16 @@ red:
 kind: state
 round: 10
 random_state: [16944400849990034094, 7539318942128061220, 6726943805428777426, 8069870656987387395]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, assault_fang, elite_sledgehammer, improved_scorpion, elite_tarantula]
-reinforce_offers:
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, fang.assault, sledgehammer.elite, scorpion.improved, tarantula.elite]
+    offers:
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1648153562130909398, 8841532494755752874, 9610153110681807080, 3425142402969013710]
   reactor_core: 1050
@@ -995,7 +1027,7 @@ blue:
   blueprints: [defense_enhancement, attack_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 29, contraption: 4}
-  officers: [super_supply_enhancement, advanced_offensive_tactics, cost_control_specialist]
+  perks: [super_supply_enhancement, advanced_offensive_tactics, cost_control_specialist]
   techs:
     marksman: [aerial_specialization, range_enhancement]
     fang: [portable_shield, ignite]
@@ -1043,7 +1075,9 @@ red:
   unlocked_units: [marksman, mustang, crawler, sledgehammer, fire_badger, tarantula, phantom_ray, abyss, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 26, contraption: 0}
-  officers: [super_supply_enhancement, advanced_offensive_tactics, fortified_specialist, improved_melting_point]
+  perks: [super_supply_enhancement, advanced_offensive_tactics, fortified_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     marksman: [quick_reload, elite_marksman]
     crawler: [loose_formation]

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [marksman, fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -173,12 +173,14 @@ red:
 kind: state
 round: 2
 random_state: [2321193605537717304, 9396339830645369593, 17837340233264178581, 5962726826881913608]
-reinforce_offers:
-- {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
-- {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5941281794020642291, 11388116343725476886, 6269707516900894829, 13433138058828294015]
   reactor_core: 4300
@@ -186,7 +188,7 @@ blue:
   unlocked_units: [marksman, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -215}, exp: 192/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 185, y: -280}, exp: 187/450}
@@ -204,7 +206,7 @@ red:
   unlocked_units: [marksman, fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -85, y: -130}, exp: 27/600}
   - {name: fang, index: 1, value: 100, position: {x: 85, y: -130}, exp: 10/600}
@@ -236,14 +238,16 @@ red:
 kind: state
 round: 3
 random_state: [8534544589173201482, 14745233093027610577, 18271042487649106552, 13968021796010897824]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, subsidized_crawler, improved_sledgehammer, elite_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.subsidized, sledgehammer.improved, arclight.elite, sabertooth.extended_range]
+    offers:
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5941281794020642291, 11388116343725476886, 6269707516900894829, 13433138058828294015]
   reactor_core: 4300
@@ -254,7 +258,7 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -215}, exp: 275/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 185, y: -280}, exp: 450/450}
@@ -275,7 +279,7 @@ red:
   unlocked_units: [marksman, fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -294,7 +298,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 2, name: fortified_mustang}
+- {type: choose_reinforce_item, index: 2, name: mustang.fortified}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: sledgehammer}
 - {type: move_unit, index: 10, position: {x: -290, y: -285}, rotated: true}
@@ -317,14 +321,16 @@ red:
 kind: state
 round: 4
 random_state: [18164736545288277861, 13516279984540106493, 12579863371568683803, 6837569986252021398]
-reinforce_pool:
-  removed: [smart_marksman, fortified_mustang, assault_fang, subsidized_crawler, improved_sledgehammer, elite_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: equipment, name: barrier, cost: 100}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.fortified, fang.assault, crawler.subsidized, sledgehammer.improved, arclight.elite, sabertooth.extended_range]
+    offers:
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5941281794020642291, 11388116343725476886, 6269707516900894829, 13433138058828294015]
   reactor_core: 4300
@@ -335,7 +341,9 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 12, contraption: 0}
-  officers: [missile_specialist, fortified_mustang]
+  perks: [missile_specialist]
+  variants:
+    mustang: [fortified]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -215}, exp: 393/450, rotated: true}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: 185, y: -280}, exp: 498/1014}
@@ -358,7 +366,7 @@ red:
   unlocked_units: [marksman, fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement]
     arclight: [range_enhancement]
@@ -401,14 +409,16 @@ red:
 kind: state
 round: 5
 random_state: [11554902081658163317, 5924563148616258623, 516746898181441091, 9048647687460874724]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, fortified_mustang, assault_fang, subsidized_crawler, improved_sledgehammer, elite_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, mustang.fortified, fang.assault, crawler.subsidized, sledgehammer.improved, arclight.elite, sabertooth.extended_range]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5941281794020642291, 11388116343725476886, 6269707516900894829, 13433138058828294015]
   reactor_core: 4300
@@ -420,7 +430,9 @@ blue:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   - {index: 1, name: rhino_assault, cooldown: 3}
   next_index: {unit: 14, contraption: 0}
-  officers: [missile_specialist, fortified_mustang]
+  perks: [missile_specialist]
+  variants:
+    mustang: [fortified]
   techs:
     marksman: [range_enhancement]
   units:
@@ -448,7 +460,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement]
     arclight: [range_enhancement]
@@ -501,14 +513,16 @@ red:
 kind: state
 round: 6
 random_state: [11641174689926828470, 15707016395660039881, 16899257916478553003, 2872668264438117436]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, fortified_mustang, assault_fang, subsidized_crawler, improved_sledgehammer, elite_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, mustang.fortified, fang.assault, crawler.subsidized, sledgehammer.improved, arclight.elite, sabertooth.extended_range]
+    offers:
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [5941281794020642291, 11388116343725476886, 6269707516900894829, 13433138058828294015]
   reactor_core: 4300
@@ -521,7 +535,9 @@ blue:
   - {index: 1, name: rhino_assault, cooldown: 2}
   - {index: 2, name: missile_strike, cooldown: 2}
   next_index: {unit: 16, contraption: 0}
-  officers: [missile_specialist, fortified_mustang]
+  perks: [missile_specialist]
+  variants:
+    mustang: [fortified]
   techs:
     marksman: [range_enhancement]
     sledgehammer: [field_maintenance]
@@ -552,7 +568,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement, elite_marksman]
     arclight: [range_enhancement]

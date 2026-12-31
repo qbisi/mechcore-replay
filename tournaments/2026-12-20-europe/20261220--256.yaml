@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -137,7 +137,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 5, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -177,14 +177,16 @@ red:
 kind: state
 round: 2
 random_state: [8542465113260293522, 16877497655518354522, 8592627052251095188, 18319579550856488946]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, subsidized_crawler, elite_arclight, mass_produced_sabertooth, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, crawler.subsidized, arclight.elite, sabertooth.mass_produced, tarantula.elite]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14931595906085177813, 8482822066399546282, 9337851424472515751, 13897927842022871804]
   reactor_core: 3380
@@ -195,7 +197,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -10, y: -125}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 290, y: -285}, exp: 415/450, rotated: true}
@@ -214,7 +216,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 7, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 210, y: -100}, exp: 210/750}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -100}, exp: 104/750, equipments: [basic_fire_control_system]}
@@ -243,7 +245,7 @@ blue:
 - {type: release_contraption, name: missile, position: {x: -228, y: -45}}
 - {type: release_commander_skill, index: 1, name: mobile_beacon_card, target: {area: [{x: -14, y: -123}, {x: 170, y: -45}, {x: 179, y: 154}]}}
 red:
-- {type: choose_reinforce_item, index: 1, name: elite_hacker}
+- {type: choose_reinforce_item, index: 1, name: hacker.elite}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: fang}
 - {type: unlock_unit, name: crawler}
@@ -258,14 +260,16 @@ red:
 kind: state
 round: 3
 random_state: [1902292276549519836, 9329420779799210442, 12305406235342309974, 18190616507163707223]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, subsidized_crawler, elite_hacker, elite_arclight, mass_produced_sabertooth, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: fire_badger_1x_lv2, unit: fire_badger, level: 2, squads: 1, cost: 0}
-- {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
-- {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, crawler.subsidized, hacker.elite, arclight.elite, sabertooth.mass_produced, tarantula.elite]
+    offers:
+    - {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: fire_badger_1x_lv2, unit: fire_badger, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [14931595906085177813, 8482822066399546282, 9337851424472515751, 13897927842022871804]
   reactor_core: 3380
@@ -277,7 +281,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobile_beacon_card, cooldown: 0}
   next_index: {unit: 11, contraption: 1}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -10, y: -125}, exp: 70/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 290, y: -285}, exp: 450/450, rotated: true}
@@ -298,7 +302,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core]
   next_index: {unit: 10, contraption: 1}
-  officers: [basic_equipment_specialist, elite_hacker]
+  perks: [basic_equipment_specialist]
+  variants:
+    hacker: [elite]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 210, y: -100}, exp: 210/750}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -100}, exp: 370/750, equipments: [basic_fire_control_system]}
@@ -353,14 +359,16 @@ red:
 kind: state
 round: 4
 random_state: [17113516638240127696, 7233814319652733653, 15968886773197679280, 18254568707066856187]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, subsidized_crawler, elite_hacker, elite_arclight, assault_scorpion, mass_produced_sabertooth, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, crawler.subsidized, hacker.elite, arclight.elite, scorpion.assault, sabertooth.mass_produced, tarantula.elite]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14931595906085177813, 8482822066399546282, 9337851424472515751, 13897927842022871804]
   reactor_core: 3380
@@ -372,7 +380,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobile_beacon_card, cooldown: 0}
   next_index: {unit: 15, contraption: 1}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -398,7 +406,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 16, contraption: 2}
-  officers: [basic_equipment_specialist, elite_hacker]
+  perks: [basic_equipment_specialist]
+  variants:
+    hacker: [elite]
   techs:
     sabertooth: [missile_interceptor]
     vortex: [machine_learning]
@@ -455,14 +465,16 @@ red:
 kind: state
 round: 5
 random_state: [7797050634941854619, 13136423948604588622, 6957073555014325684, 17726497281222356144]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, subsidized_crawler, elite_hacker, elite_arclight, assault_scorpion, mass_produced_sabertooth, elite_tarantula, orbital_javelin]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, crawler.subsidized, hacker.elite, arclight.elite, scorpion.assault, sabertooth.mass_produced, tarantula.elite, orbital_javelin]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14931595906085177813, 8482822066399546282, 9337851424472515751, 13897927842022871804]
   reactor_core: 2266
@@ -474,7 +486,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobile_beacon_card, cooldown: 0}
   next_index: {unit: 18, contraption: 1}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     fang: [range_enhancement]
     arclight: [range_enhancement]
@@ -505,7 +517,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 18, contraption: 2}
-  officers: [basic_equipment_specialist, elite_hacker]
+  perks: [basic_equipment_specialist]
+  variants:
+    hacker: [elite]
   techs:
     marksman: [range_enhancement]
     sabertooth: [missile_interceptor]
@@ -568,14 +582,16 @@ red:
 kind: state
 round: 6
 random_state: [11707825960214799329, 10992146612161476187, 13201820868189491050, 11153524943894036919]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, subsidized_crawler, elite_hacker, elite_arclight, assault_scorpion, mass_produced_sabertooth, elite_tarantula, orbital_bombardment, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, crawler.subsidized, hacker.elite, arclight.elite, scorpion.assault, sabertooth.mass_produced, tarantula.elite, orbital_bombardment, orbital_javelin]
+    offers:
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [14931595906085177813, 8482822066399546282, 9337851424472515751, 13897927842022871804]
   reactor_core: 1666
@@ -588,7 +604,7 @@ blue:
   - {index: 1, name: mobile_beacon_card, cooldown: 0}
   - {index: 2, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 20, contraption: 5}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     fang: [range_enhancement]
     arclight: [range_enhancement]
@@ -622,7 +638,9 @@ red:
   - {index: 0, name: orbital_javelin, cooldown: 2}
   - {index: 1, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 20, contraption: 3}
-  officers: [basic_equipment_specialist, elite_hacker]
+  perks: [basic_equipment_specialist]
+  variants:
+    hacker: [elite]
   techs:
     marksman: [range_enhancement]
     arclight: [range_enhancement, charged_shot]
@@ -695,14 +713,16 @@ red:
 kind: state
 round: 7
 random_state: [8861905990568177442, 11443607130975885260, 11750233512030697309, 4048399437790248426]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, assault_fang, subsidized_crawler, elite_hacker, elite_arclight, assault_scorpion, mass_produced_sabertooth, elite_tarantula, orbital_bombardment, orbital_javelin]
-reinforce_offers:
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, fang.assault, crawler.subsidized, hacker.elite, arclight.elite, scorpion.assault, sabertooth.mass_produced, tarantula.elite, orbital_bombardment, orbital_javelin]
+    offers:
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14931595906085177813, 8482822066399546282, 9337851424472515751, 13897927842022871804]
   reactor_core: 1300
@@ -716,7 +736,7 @@ blue:
   - {index: 2, name: orbital_bombardment, cooldown: 3}
   - {index: 3, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -212, y: -20}, {x: -112, y: 12}]}]}
   next_index: {unit: 24, contraption: 6}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     fang: [range_enhancement, ignite]
     arclight: [range_enhancement]
@@ -753,7 +773,9 @@ red:
   - {index: 0, name: orbital_javelin, cooldown: 1}
   - {index: 1, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 24, contraption: 3}
-  officers: [basic_equipment_specialist, elite_hacker]
+  perks: [basic_equipment_specialist]
+  variants:
+    hacker: [elite]
   techs:
     marksman: [range_enhancement]
     vulcan: [range_enhancement]
@@ -829,14 +851,16 @@ red:
 kind: state
 round: 8
 random_state: [4509945976272928947, 8865086410694534962, 419625786373226315, 13237385757285528174]
-reinforce_pool:
-  removed: [advanced_shield_device, extended_range_marksman, extended_range_vulcan, assault_fang, subsidized_crawler, elite_hacker, elite_arclight, assault_scorpion, mass_produced_sabertooth, elite_tarantula, orbital_bombardment, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: wasp_1x_lv4, unit: wasp, level: 4, squads: 1, cost: 50}
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
-- {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 250}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.extended_range, vulcan.extended_range, fang.assault, crawler.subsidized, hacker.elite, arclight.elite, scorpion.assault, sabertooth.mass_produced, tarantula.elite, orbital_bombardment, orbital_javelin]
+    offers:
+    - {type: unit, name: wasp_1x_lv4, unit: wasp, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 250}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [14931595906085177813, 8482822066399546282, 9337851424472515751, 13897927842022871804]
   reactor_core: 1100
@@ -850,7 +874,7 @@ blue:
   - {index: 2, name: orbital_bombardment, cooldown: 2}
   - {index: 3, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 27, contraption: 9}
-  officers: [advanced_shield_device, marksman_specialist]
+  perks: [advanced_shield_device, marksman_specialist]
   techs:
     fang: [range_enhancement, ignite]
     arclight: [range_enhancement]
@@ -890,7 +914,9 @@ red:
   - {index: 0, name: orbital_javelin, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 2}
   next_index: {unit: 27, contraption: 3}
-  officers: [advanced_shield_device, basic_equipment_specialist, elite_hacker]
+  perks: [advanced_shield_device, basic_equipment_specialist]
+  variants:
+    hacker: [elite]
   techs:
     marksman: [range_enhancement]
     vulcan: [range_enhancement, scorching_fire]

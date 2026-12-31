@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -180,12 +180,14 @@ red:
 kind: state
 round: 2
 random_state: [1358750455348702093, 2518230749502911825, 98711366826871004, 18115812225977643016]
-reinforce_offers:
-- {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
-- {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
-- {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
-- {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7821356642635283227, 3512225998403354893, 7552552866582235480, 10730343724033336750]
   reactor_core: 3460
@@ -196,7 +198,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 0, y: -185}, exp: 18/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 27/450, rotated: true}
@@ -215,7 +217,7 @@ red:
   unlocked_units: [crawler, tarantula, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 0, y: -225}, exp: 252/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -120, y: -225}, exp: 136/450, rotated: true}
@@ -258,15 +260,17 @@ red:
 kind: state
 round: 3
 random_state: [13019425428936379526, 11188712622559604267, 7353164151398920244, 2169783860488865604]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_crawler, extended_range_sledgehammer, elite_arclight, elite_tarantula, strike_hound]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.subsidized, sledgehammer.extended_range, arclight.elite, tarantula.elite, hound.strike]
+      added: [marksman.subsidized]
+    offers:
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7821356642635283227, 3512225998403354893, 7552552866582235480, 10730343724033336750]
   reactor_core: 3460
@@ -277,7 +281,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 0, y: -185}, exp: 56/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 71/450, rotated: true}
@@ -303,7 +307,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 0, y: -225}, exp: 394/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -120, y: -225}, exp: 208/450, rotated: true}
@@ -345,15 +349,17 @@ red:
 kind: state
 round: 4
 random_state: [16904738585626492851, 5961039961224973080, 9627109264575210763, 10748342150921556953]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_crawler, extended_range_sledgehammer, elite_arclight, assault_scorpion, elite_tarantula, strike_hound]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.subsidized, sledgehammer.extended_range, arclight.elite, scorpion.assault, tarantula.elite, hound.strike]
+      added: [marksman.subsidized]
+    offers:
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7821356642635283227, 3512225998403354893, 7552552866582235480, 10730343724033336750]
   reactor_core: 3460
@@ -364,7 +370,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 0, y: -185}, exp: 75/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 98/450, rotated: true}
@@ -390,7 +396,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 0, y: -225}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -120, y: -225}, exp: 298/450, rotated: true}
@@ -440,15 +446,17 @@ red:
 kind: state
 round: 5
 random_state: [13272188179863120241, 8486311328181156121, 9882855907185424115, 14564802901501435068]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_crawler, extended_range_sledgehammer, elite_arclight, assault_scorpion, elite_tarantula, strike_hound]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.subsidized, sledgehammer.extended_range, arclight.elite, scorpion.assault, tarantula.elite, hound.strike]
+      added: [marksman.subsidized]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7821356642635283227, 3512225998403354893, 7552552866582235480, 10730343724033336750]
   reactor_core: 3460
@@ -459,7 +467,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -489,7 +497,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     hound: [range_enhancement]
   units:
@@ -547,15 +555,17 @@ red:
 kind: state
 round: 6
 random_state: [5752066593238813662, 14688484826798331415, 4235460203467419852, 17864150856240354347]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_crawler, extended_range_sledgehammer, elite_arclight, assault_scorpion, elite_tarantula, strike_hound]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.subsidized, sledgehammer.extended_range, arclight.elite, scorpion.assault, tarantula.elite, hound.strike]
+      added: [marksman.subsidized]
+    offers:
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7821356642635283227, 3512225998403354893, 7552552866582235480, 10730343724033336750]
   reactor_core: 1989
@@ -566,7 +576,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 3}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -598,7 +608,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 2}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     hound: [range_enhancement]
     centurion: [range_enhancement]
@@ -658,15 +668,17 @@ red:
 kind: state
 round: 7
 random_state: [11553005736108824826, 15335940004526428902, 4936817377436928514, 16332044892751525502]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_crawler, extended_range_sledgehammer, elite_arclight, assault_scorpion, elite_tarantula, strike_hound]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
-- {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.subsidized, sledgehammer.extended_range, arclight.elite, scorpion.assault, tarantula.elite, hound.strike]
+      added: [marksman.subsidized]
+    offers:
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [7821356642635283227, 3512225998403354893, 7552552866582235480, 10730343724033336750]
   reactor_core: 309
@@ -677,7 +689,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 6}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     arclight: [shockwave]
     scorpion: [range_enhancement]
@@ -713,7 +725,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 2}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     hound: [range_enhancement]
     centurion: [range_enhancement]

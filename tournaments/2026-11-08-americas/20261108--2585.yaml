@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -140,7 +140,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -177,14 +177,16 @@ red:
 kind: state
 round: 2
 random_state: [6505996093267142326, 10982506895592283200, 8960855059840271459, 11352975655514202339]
-reinforce_pool:
-  removed: [smart_marksman, elite_steel_ball, elite_arclight, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: officer, name: improved_phoenix, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, steel_ball.elite, arclight.elite, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: variant, name: phoenix.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17954685249480928885, 16350187888732078003, 2260089133725651949, 7385614337988340498]
   reactor_core: 4600
@@ -192,7 +194,7 @@ blue:
   unlocked_units: [steel_ball, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 1}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -212,7 +214,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 0, y: -170}}
   - {name: arclight, index: 1, value: 100, position: {x: 120, y: -170}, exp: 220/750}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: mass_produced_overlord}
+- {type: choose_reinforce_item, index: 2, name: overlord.mass_produced}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: overlord}
 - {type: buy_unit, name: overlord}
@@ -236,7 +238,7 @@ blue:
 - {type: move_unit, index: 5, position: {x: -135, y: -265}}
 - {type: release_contraption, name: missile, position: {x: -37, y: -17}}
 red:
-- {type: choose_reinforce_item, index: 1, name: extended_range_stormcaller}
+- {type: choose_reinforce_item, index: 1, name: stormcaller.extended_range}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
 - {type: buy_unit, name: marksman}
@@ -247,14 +249,16 @@ red:
 kind: state
 round: 3
 random_state: [11074990294941695476, 1653704660983954873, 4426858846747495576, 6248386255045271274]
-reinforce_pool:
-  removed: [smart_marksman, elite_steel_ball, mass_produced_overlord, extended_range_stormcaller, elite_arclight, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: fang_2x_lv2, unit: fang, level: 2, squads: 2, cost: 0}
-- {type: unit, name: void_eye_3x_lv1, unit: void_eye, level: 1, squads: 3, cost: 50}
-- {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
-- {type: unit, name: crawler_2x_lv2, unit: crawler, level: 2, squads: 2, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, steel_ball.elite, overlord.mass_produced, stormcaller.extended_range, arclight.elite, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: fang_2x_lv2, unit: fang, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: void_eye_3x_lv1, unit: void_eye, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: crawler_2x_lv2, unit: crawler, level: 2, squads: 2, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [17954685249480928885, 16350187888732078003, 2260089133725651949, 7385614337988340498]
   reactor_core: 4600
@@ -262,7 +266,9 @@ blue:
   unlocked_units: [steel_ball, overlord, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 2}
-  officers: [giant_specialist, mass_produced_overlord]
+  perks: [giant_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     steel_ball: [kinetic_charge]
     overlord: [field_maintenance]
@@ -284,7 +290,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 9, contraption: 0}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 0, y: -170}, exp: 60/750}
   - {name: arclight, index: 1, value: 100, position: {x: 120, y: -170}, exp: 516/750}
@@ -323,14 +331,16 @@ red:
 kind: state
 round: 4
 random_state: [9417867975000657369, 3971902131374975997, 10256259953768316939, 7654625806934051411]
-reinforce_pool:
-  removed: [smart_marksman, assault_melting_point, elite_steel_ball, mass_produced_overlord, extended_range_stormcaller, elite_arclight, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: assault_fang, cost: 0}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, melting_point.assault, steel_ball.elite, overlord.mass_produced, stormcaller.extended_range, arclight.elite, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17954685249480928885, 16350187888732078003, 2260089133725651949, 7385614337988340498]
   reactor_core: 4600
@@ -338,7 +348,9 @@ blue:
   unlocked_units: [steel_ball, overlord, hound, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 3}
-  officers: [giant_specialist, mass_produced_overlord]
+  perks: [giant_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     steel_ball: [kinetic_charge]
     overlord: [field_maintenance]
@@ -363,7 +375,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 11, contraption: 1}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 0, y: -170}, exp: 450/750}
   - {name: arclight, index: 1, value: 100, position: {x: 120, y: -170}, exp: 650/750}
@@ -408,14 +422,16 @@ red:
 kind: state
 round: 5
 random_state: [14322798366423390548, 11076195415638104718, 8742143193447429464, 14322674840646485755]
-reinforce_pool:
-  removed: [smart_marksman, assault_melting_point, elite_steel_ball, mass_produced_overlord, extended_range_stormcaller, elite_arclight, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, melting_point.assault, steel_ball.elite, overlord.mass_produced, stormcaller.extended_range, arclight.elite, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17954685249480928885, 16350187888732078003, 2260089133725651949, 7385614337988340498]
   reactor_core: 4000
@@ -426,7 +442,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 4}
-  officers: [giant_specialist, mass_produced_overlord]
+  perks: [giant_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     melting_point: [energy_absorption]
     steel_ball: [kinetic_charge]
@@ -454,7 +472,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 13, contraption: 1}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   techs:
     melting_point: [energy_absorption]
     sabertooth: [field_maintenance]
@@ -497,14 +517,16 @@ red:
 kind: state
 round: 6
 random_state: [2521925931344857156, 4776794038744239939, 15024319972297625846, 11006842892868162321]
-reinforce_pool:
-  removed: [smart_marksman, assault_melting_point, elite_steel_ball, mass_produced_overlord, extended_range_stormcaller, elite_arclight, extended_range_sabertooth, strike_hound, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, melting_point.assault, steel_ball.elite, overlord.mass_produced, stormcaller.extended_range, arclight.elite, sabertooth.extended_range, hound.strike, orbital_javelin]
+    offers:
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [17954685249480928885, 16350187888732078003, 2260089133725651949, 7385614337988340498]
   reactor_core: 4000
@@ -516,7 +538,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 9, contraption: 4}
-  officers: [giant_specialist, mass_produced_overlord]
+  perks: [giant_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     melting_point: [energy_absorption, range_enhancement]
     steel_ball: [kinetic_charge]
@@ -546,7 +570,9 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 13, contraption: 1}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   techs:
     marksman: [aerial_specialization]
     melting_point: [energy_absorption]
@@ -593,14 +619,16 @@ red:
 kind: state
 round: 7
 random_state: [16244722634677113081, 6405514874197236427, 12180835358663032337, 7738588427820799889]
-reinforce_pool:
-  removed: [mass_produced_fortress, smart_marksman, assault_melting_point, elite_steel_ball, mass_produced_overlord, extended_range_stormcaller, elite_arclight, improved_scorpion, extended_range_sabertooth, strike_hound, orbital_javelin]
-reinforce_offers:
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.smart, melting_point.assault, steel_ball.elite, overlord.mass_produced, stormcaller.extended_range, arclight.elite, scorpion.improved, sabertooth.extended_range, hound.strike, orbital_javelin]
+    offers:
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17954685249480928885, 16350187888732078003, 2260089133725651949, 7385614337988340498]
   reactor_core: 2800
@@ -612,7 +640,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 2}
   next_index: {unit: 10, contraption: 4}
-  officers: [giant_specialist, mass_produced_overlord]
+  perks: [giant_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     fortress: [barrier]
     melting_point: [energy_absorption, range_enhancement]
@@ -643,7 +673,9 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 2}
   next_index: {unit: 15, contraption: 1}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   techs:
     marksman: [aerial_specialization]
     melting_point: [energy_absorption]
@@ -699,14 +731,16 @@ red:
 kind: state
 round: 8
 random_state: [2179404108811056062, 6806410779662400837, 5005682838163526404, 14167242173381110332]
-reinforce_pool:
-  removed: [mass_produced_fortress, smart_marksman, assault_melting_point, elite_steel_ball, mass_produced_overlord, extended_range_stormcaller, elite_arclight, improved_scorpion, extended_range_sabertooth, strike_hound, ion_blast, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 50}
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
-- {type: unit, name: tarantula_3x_lv1, unit: tarantula, level: 1, squads: 3, cost: 0}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.smart, melting_point.assault, steel_ball.elite, overlord.mass_produced, stormcaller.extended_range, arclight.elite, scorpion.improved, sabertooth.extended_range, hound.strike, ion_blast, orbital_javelin]
+    offers:
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: tarantula_3x_lv1, unit: tarantula, level: 1, squads: 3, cost: 0}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [17954685249480928885, 16350187888732078003, 2260089133725651949, 7385614337988340498]
   reactor_core: 1016
@@ -719,7 +753,9 @@ blue:
   - {index: 1, name: orbital_javelin, cooldown: 1}
   - {index: 2, name: ion_blast, cooldown: 0}
   next_index: {unit: 11, contraption: 5}
-  officers: [giant_specialist, mass_produced_overlord]
+  perks: [giant_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     fortress: [barrier]
     melting_point: [energy_absorption, electromagnetic_barrage, range_enhancement]
@@ -750,7 +786,9 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 1}
   next_index: {unit: 18, contraption: 1}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   techs:
     marksman: [aerial_specialization]
     melting_point: [energy_absorption]

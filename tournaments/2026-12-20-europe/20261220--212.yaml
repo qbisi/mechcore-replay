@@ -120,7 +120,7 @@ blue:
   unlocked_units: [tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [mustang, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -172,14 +172,16 @@ red:
 kind: state
 round: 2
 random_state: [3479563431383795734, 3194719990284623507, 10179855317715875497, 16878910904440883074]
-reinforce_pool:
-  removed: [smart_marksman, fortified_mustang, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: assault_melting_point, cost: 0}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.fortified, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: melting_point.assault, cost: 0}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7779408024971570135, 14776085879412233302, 168802399646212886, 17192950055015706134]
   reactor_core: 4600
@@ -187,7 +189,7 @@ blue:
   unlocked_units: [marksman, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 140, y: -200}, exp: 200/650, rotated: true}
   - {name: void_eye, index: 1, value: 100, position: {x: -140, y: -200}, exp: 136/650, rotated: true}
@@ -205,7 +207,7 @@ red:
   unlocked_units: [marksman, mustang, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -30, y: -210}}
   - {name: hound, index: 1, value: 100, position: {x: -30, y: -160}}
@@ -228,7 +230,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 0, y: -170}}
 - {type: move_unit, index: 9, position: {x: -170, y: -170}}
 red:
-- {type: choose_reinforce_item, index: 0, name: assault_melting_point}
+- {type: choose_reinforce_item, index: 0, name: melting_point.assault}
 - {type: buy_unit, name: marksman}
 - {type: upgrade_technology, unit: hound, tech: chamber_compression}
 - {type: move_unit, index: 6, position: {x: -120, y: -170}}
@@ -238,14 +240,16 @@ red:
 kind: state
 round: 3
 random_state: [2518291765473693665, 6413576000177666806, 238876151885399897, 9546370728954758960]
-reinforce_pool:
-  removed: [smart_marksman, assault_melting_point, fortified_mustang, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: officer, name: improved_phoenix, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, melting_point.assault, mustang.fortified, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: variant, name: phoenix.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7779408024971570135, 14776085879412233302, 168802399646212886, 17192950055015706134]
   reactor_core: 4600
@@ -255,7 +259,7 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 140, y: -200}, exp: 484/650, rotated: true}
   - {name: void_eye, index: 1, value: 100, position: {x: -140, y: -200}, exp: 380/650, rotated: true}
@@ -276,7 +280,9 @@ red:
   unlocked_units: [marksman, mustang, crawler, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 1}
-  officers: [typhoon_specialist, assault_melting_point]
+  perks: [typhoon_specialist]
+  variants:
+    melting_point: [assault]
   techs:
     hound: [chamber_compression]
   units:
@@ -318,14 +324,16 @@ red:
 kind: state
 round: 4
 random_state: [13881931580374617410, 3503900792818980702, 8742243980785045145, 169346678692702614]
-reinforce_pool:
-  removed: [smart_marksman, assault_melting_point, fortified_mustang, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, melting_point.assault, mustang.fortified, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [7779408024971570135, 14776085879412233302, 168802399646212886, 17192950055015706134]
   reactor_core: 4245
@@ -335,7 +343,7 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 13, contraption: 0}
-  officers: [additional_deployment_slot, missile_specialist]
+  perks: [additional_deployment_slot, missile_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 140, y: -200}, exp: 608/650, rotated: true}
   - {name: void_eye, index: 1, value: 100, position: {x: -140, y: -200}, exp: 456/650, rotated: true}
@@ -359,7 +367,9 @@ red:
   unlocked_units: [marksman, mustang, crawler, phoenix, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 2}
-  officers: [additional_deployment_slot, typhoon_specialist, assault_melting_point]
+  perks: [additional_deployment_slot, typhoon_specialist]
+  variants:
+    melting_point: [assault]
   techs:
     mustang: [range_enhancement]
     hound: [chamber_compression]
@@ -412,14 +422,16 @@ red:
 kind: state
 round: 5
 random_state: [6381186601323581000, 10850427455157751858, 15455067859707956025, 1349553605640759650]
-reinforce_pool:
-  removed: [smart_marksman, assault_melting_point, fortified_mustang, extended_range_stormcaller, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, melting_point.assault, mustang.fortified, stormcaller.extended_range, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7779408024971570135, 14776085879412233302, 168802399646212886, 17192950055015706134]
   reactor_core: 4245
@@ -430,7 +442,7 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   next_index: {unit: 17, contraption: 3}
-  officers: [additional_deployment_slot, missile_specialist]
+  perks: [additional_deployment_slot, missile_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -464,7 +476,9 @@ red:
   unlocked_units: [marksman, mustang, steel_ball, crawler, stormcaller, phoenix, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 2}
-  officers: [additional_deployment_slot, typhoon_specialist, assault_melting_point]
+  perks: [additional_deployment_slot, typhoon_specialist]
+  variants:
+    melting_point: [assault]
   techs:
     mustang: [range_enhancement]
     typhoon: [maintenance_array]
@@ -523,14 +537,16 @@ red:
 kind: state
 round: 6
 random_state: [5319935125461529401, 16016993029818096652, 4043358871479032852, 3785808685316250435]
-reinforce_pool:
-  removed: [smart_marksman, assault_melting_point, fortified_mustang, extended_range_stormcaller, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, melting_point.assault, mustang.fortified, stormcaller.extended_range, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [7779408024971570135, 14776085879412233302, 168802399646212886, 17192950055015706134]
   reactor_core: 4245
@@ -541,7 +557,7 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 21, contraption: 3}
-  officers: [additional_deployment_slot, missile_specialist, mass_produced_heavy_armor]
+  perks: [additional_deployment_slot, missile_specialist, mass_produced_heavy_armor]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -579,7 +595,9 @@ red:
   unlocked_units: [marksman, mustang, steel_ball, crawler, stormcaller, phoenix, sabertooth, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 2}
-  officers: [additional_deployment_slot, typhoon_specialist, assault_melting_point]
+  perks: [additional_deployment_slot, typhoon_specialist]
+  variants:
+    melting_point: [assault]
   techs:
     marksman: [doubleshot]
     mustang: [range_enhancement]

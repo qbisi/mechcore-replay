@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -174,12 +174,14 @@ red:
 kind: state
 round: 2
 random_state: [13254391909579689236, 5003652028998327377, 3326561478699184320, 17994087213808224966]
-reinforce_offers:
-- {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
-- {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
-- {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
-- {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4835031637552706443, 15702237612921739301, 3547709395014368549, 9522287529061538548]
   reactor_core: 4000
@@ -187,7 +189,7 @@ blue:
   unlocked_units: [marksman, steel_ball, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 40, y: -240}, exp: 192/750}
   - {name: hound, index: 1, value: 100, position: {x: 110, y: -240}, exp: 212/750}
@@ -205,7 +207,7 @@ red:
   unlocked_units: [crawler, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 0, y: -90}, exp: 100/750}
   - {name: arclight, index: 1, value: 100, position: {x: 190, y: -190}, exp: 335/750}
@@ -244,14 +246,16 @@ red:
 kind: state
 round: 3
 random_state: [17899570624699935486, 17089867071109249292, 1790722657570880859, 9374002043891149990]
-reinforce_pool:
-  removed: [improved_wasp, improved_steel_ball, mass_produced_sledgehammer, fortified_arclight, strike_hound]
-reinforce_offers:
-- {type: officer, name: assault_fang, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, steel_ball.improved, sledgehammer.mass_produced, arclight.fortified, hound.strike]
+    offers:
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4835031637552706443, 15702237612921739301, 3547709395014368549, 9522287529061538548]
   reactor_core: 3796
@@ -259,7 +263,7 @@ blue:
   unlocked_units: [marksman, mustang, steel_ball, arclight, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -285,7 +289,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 0, y: -90}, exp: 100/750}
   - {name: arclight, index: 1, value: 100, position: {x: 190, y: -190}, exp: 393/750}
@@ -303,7 +307,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 0, name: assault_fang}
+- {type: choose_reinforce_item, index: 0, name: fang.assault}
 - {type: unlock_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -329,14 +333,16 @@ red:
 kind: state
 round: 4
 random_state: [9374220150092286213, 1337659510287774915, 16876112788685486742, 4657983685766349144]
-reinforce_pool:
-  removed: [improved_wasp, improved_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, strike_hound]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, steel_ball.improved, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, hound.strike]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4835031637552706443, 15702237612921739301, 3547709395014368549, 9522287529061538548]
   reactor_core: 3288
@@ -345,7 +351,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [supply_specialist, assault_fang]
+  perks: [supply_specialist]
+  variants:
+    fang: [assault]
   techs:
     fang: [ignite]
     arclight: [range_enhancement]
@@ -376,7 +384,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     wasp: [range_enhancement]
   units:
@@ -429,14 +437,16 @@ red:
 kind: state
 round: 5
 random_state: [5480144211793994024, 7018137901136526625, 8327825552377465506, 2176569656405083379]
-reinforce_pool:
-  removed: [mass_produced_rhino, improved_wasp, improved_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, strike_hound]
-reinforce_offers:
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [rhino.mass_produced, wasp.improved, steel_ball.improved, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, hound.strike]
+    offers:
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4835031637552706443, 15702237612921739301, 3547709395014368549, 9522287529061538548]
   reactor_core: 2761
@@ -445,7 +455,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 2}
-  officers: [supply_specialist, additional_deployment_slot, assault_fang]
+  perks: [supply_specialist, additional_deployment_slot]
+  variants:
+    fang: [assault]
   techs:
     fang: [ignite]
     arclight: [range_enhancement]
@@ -479,7 +491,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [additional_deployment_slot, quick_supply_specialist]
+  perks: [additional_deployment_slot, quick_supply_specialist]
   techs:
     wasp: [range_enhancement]
   units:
@@ -536,14 +548,16 @@ red:
 kind: state
 round: 6
 random_state: [3615731063648406179, 2811440851306604652, 16789861574494669172, 18240133150013741866]
-reinforce_pool:
-  removed: [mass_produced_rhino, improved_wasp, improved_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, strike_hound]
-reinforce_offers:
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [rhino.mass_produced, wasp.improved, steel_ball.improved, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, hound.strike]
+    offers:
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4835031637552706443, 15702237612921739301, 3547709395014368549, 9522287529061538548]
   reactor_core: 1726
@@ -554,7 +568,9 @@ blue:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 20, contraption: 2}
-  officers: [supply_specialist, additional_deployment_slot, assault_fang]
+  perks: [supply_specialist, additional_deployment_slot]
+  variants:
+    fang: [assault]
   techs:
     wasp: [aerial_specialization]
     steel_ball: [fortified_target_lock]
@@ -593,7 +609,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 1}
-  officers: [additional_deployment_slot, quick_supply_specialist]
+  perks: [additional_deployment_slot, quick_supply_specialist]
   techs:
     rhino: [whirlwind]
     wasp: [range_enhancement]
@@ -657,14 +673,16 @@ red:
 kind: state
 round: 7
 random_state: [1405611711444166482, 121462023458278653, 6332866405519942128, 2253137395984081683]
-reinforce_pool:
-  removed: [mass_produced_rhino, improved_wasp, improved_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, strike_hound]
-reinforce_offers:
-- {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 150}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
-- {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [rhino.mass_produced, wasp.improved, steel_ball.improved, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, hound.strike]
+    offers:
+    - {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 150}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [4835031637552706443, 15702237612921739301, 3547709395014368549, 9522287529061538548]
   reactor_core: 557
@@ -675,7 +693,9 @@ blue:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 23, contraption: 3}
-  officers: [supply_specialist, additional_deployment_slot, advanced_offensive_tactics, assault_fang]
+  perks: [supply_specialist, additional_deployment_slot, advanced_offensive_tactics]
+  variants:
+    fang: [assault]
   techs:
     wasp: [aerial_specialization]
     steel_ball: [fortified_target_lock]
@@ -717,7 +737,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 1}
-  officers: [additional_deployment_slot, quick_supply_specialist]
+  perks: [additional_deployment_slot, quick_supply_specialist]
   techs:
     rhino: [whirlwind]
     wasp: [ground_specialization, range_enhancement]

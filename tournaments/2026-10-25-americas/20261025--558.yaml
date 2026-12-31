@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [marksman, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [9213822388270024912, 8263757402148626822, 2568546731243653137, 5573546334300094516]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_steel_ball, elite_crawler, fortified_arclight]
-reinforce_offers:
-- {type: officer, name: improved_scorpion, cost: 0}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.subsidized, crawler.elite, arclight.fortified]
+    offers:
+    - {type: variant, name: scorpion.improved, cost: 0}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6085165343489710278, 1587373836065396099, 15175330568973384077, 15903559104157971369]
   reactor_core: 3580
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [steel_ball, crawler, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 200, y: -170}, exp: 24/750}
   - {name: arclight, index: 1, value: 100, position: {x: -200, y: -170}}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [marksman, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 170, y: -90}, exp: 241/650}
   - {name: marksman, index: 1, value: 100, position: {x: 260, y: -90}, exp: 189/650}
@@ -222,7 +224,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: elite_hacker}
+- {type: choose_reinforce_item, index: 2, name: hacker.elite}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: arclight}
 - {type: unlock_unit, name: fang}
@@ -247,14 +249,16 @@ red:
 kind: state
 round: 3
 random_state: [17159175906586740684, 454050758227671047, 1721720115845751830, 12946378330260884503]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_steel_ball, elite_crawler, elite_hacker, fortified_arclight]
-reinforce_offers:
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.subsidized, crawler.elite, hacker.elite, arclight.fortified]
+    offers:
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6085165343489710278, 1587373836065396099, 15175330568973384077, 15903559104157971369]
   reactor_core: 3580
@@ -262,7 +266,9 @@ blue:
   unlocked_units: [steel_ball, fang, crawler, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [supply_specialist, elite_hacker]
+  perks: [supply_specialist]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [charged_shot]
   units:
@@ -285,7 +291,7 @@ red:
   unlocked_units: [marksman, fang, crawler, fire_badger]
   tower_strengthen_levels: [1, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 170, y: -90}, exp: 313/650}
   - {name: marksman, index: 1, value: 100, position: {x: 260, y: -90}, exp: 263/650}
@@ -328,14 +334,16 @@ red:
 kind: state
 round: 4
 random_state: [12187047280988943943, 4821440487001277311, 16576585878029009745, 15530711371064677788]
-reinforce_pool:
-  removed: [advanced_power_system, subsidized_marksman, subsidized_steel_ball, elite_crawler, elite_hacker, fortified_arclight]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.subsidized, steel_ball.subsidized, crawler.elite, hacker.elite, arclight.fortified]
+    offers:
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [6085165343489710278, 1587373836065396099, 15175330568973384077, 15903559104157971369]
   reactor_core: 3580
@@ -343,7 +351,9 @@ blue:
   unlocked_units: [steel_ball, fang, crawler, arclight, hound]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 13, contraption: 0}
-  officers: [supply_specialist, advanced_power_system, elite_hacker]
+  perks: [supply_specialist, advanced_power_system]
+  variants:
+    hacker: [elite]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [charged_shot]
@@ -372,7 +382,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 13, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 170, y: -90}, exp: 446/650}
   - {name: marksman, index: 1, value: 100, position: {x: 260, y: -90}, exp: 649/650}
@@ -422,15 +432,17 @@ red:
 kind: state
 round: 5
 random_state: [8022790062831842100, 16867655218575603743, 13028203409083962600, 17126374359694975412]
-reinforce_pool:
-  removed: [advanced_power_system, subsidized_marksman, elite_rhino, subsidized_steel_ball, elite_crawler, elite_hacker, fortified_arclight]
-  added: [berserk_rhino]
-reinforce_offers:
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.subsidized, rhino.elite, steel_ball.subsidized, crawler.elite, hacker.elite, arclight.fortified]
+      added: [rhino.berserk]
+    offers:
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6085165343489710278, 1587373836065396099, 15175330568973384077, 15903559104157971369]
   reactor_core: 3580
@@ -438,7 +450,9 @@ blue:
   unlocked_units: [mustang, steel_ball, fang, crawler, arclight, hound, centurion]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 16, contraption: 0}
-  officers: [supply_specialist, advanced_power_system, elite_hacker]
+  perks: [supply_specialist, advanced_power_system]
+  variants:
+    hacker: [elite]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [charged_shot]
@@ -472,7 +486,7 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 1}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -528,15 +542,17 @@ red:
 kind: state
 round: 6
 random_state: [12782295570581167616, 9835085936497170785, 1714121921028140966, 8327140515018115408]
-reinforce_pool:
-  removed: [advanced_power_system, subsidized_marksman, elite_rhino, subsidized_steel_ball, elite_crawler, elite_hacker, fortified_arclight]
-  added: [berserk_rhino]
-reinforce_offers:
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.subsidized, rhino.elite, steel_ball.subsidized, crawler.elite, hacker.elite, arclight.fortified]
+      added: [rhino.berserk]
+    offers:
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [6085165343489710278, 1587373836065396099, 15175330568973384077, 15903559104157971369]
   reactor_core: 2731
@@ -544,7 +560,9 @@ blue:
   unlocked_units: [mustang, steel_ball, fang, crawler, arclight, hound, void_eye, centurion]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 19, contraption: 0}
-  officers: [supply_specialist, advanced_power_system, efficient_light_manufacturing, elite_hacker]
+  perks: [supply_specialist, advanced_power_system, efficient_light_manufacturing]
+  variants:
+    hacker: [elite]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [charged_shot]
@@ -583,7 +601,7 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 2}
-  officers: [mass_produced_laser_sight, giant_specialist]
+  perks: [mass_produced_laser_sight, giant_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -642,15 +660,17 @@ red:
 kind: state
 round: 7
 random_state: [7646629191732636221, 5365964621087677404, 10445083226531375196, 17934057502557491190]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_fortress, subsidized_marksman, elite_rhino, subsidized_steel_ball, elite_crawler, elite_hacker, fortified_arclight]
-  added: [berserk_rhino]
-reinforce_offers:
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, fortress.extended_range, marksman.subsidized, rhino.elite, steel_ball.subsidized, crawler.elite, hacker.elite, arclight.fortified]
+      added: [rhino.berserk]
+    offers:
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6085165343489710278, 1587373836065396099, 15175330568973384077, 15903559104157971369]
   reactor_core: 2731
@@ -661,7 +681,9 @@ blue:
   battle_skills:
   - {index: 0, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 23, contraption: 2}
-  officers: [supply_specialist, advanced_power_system, efficient_light_manufacturing, elite_hacker]
+  perks: [supply_specialist, advanced_power_system, efficient_light_manufacturing]
+  variants:
+    hacker: [elite]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [range_enhancement, charged_shot]
@@ -705,7 +727,7 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 3}
-  officers: [mass_produced_laser_sight, giant_specialist]
+  perks: [mass_produced_laser_sight, giant_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -771,15 +793,17 @@ red:
 kind: state
 round: 8
 random_state: [1424826522831311846, 9304809301248638427, 1574834149595593458, 3365100021371946053]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_fortress, subsidized_marksman, elite_rhino, subsidized_steel_ball, elite_crawler, elite_hacker, fortified_arclight]
-  added: [berserk_rhino]
-reinforce_offers:
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, fortress.extended_range, marksman.subsidized, rhino.elite, steel_ball.subsidized, crawler.elite, hacker.elite, arclight.fortified]
+      added: [rhino.berserk]
+    offers:
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6085165343489710278, 1587373836065396099, 15175330568973384077, 15903559104157971369]
   reactor_core: 152
@@ -790,7 +814,9 @@ blue:
   battle_skills:
   - {index: 0, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 25, contraption: 2}
-  officers: [supply_specialist, advanced_power_system, efficient_light_manufacturing, elite_hacker]
+  perks: [supply_specialist, advanced_power_system, efficient_light_manufacturing]
+  variants:
+    hacker: [elite]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [range_enhancement, charged_shot]
@@ -836,7 +862,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 26, contraption: 8}
-  officers: [mass_produced_laser_sight, giant_specialist]
+  perks: [mass_produced_laser_sight, giant_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -919,15 +945,17 @@ red:
 kind: state
 round: 9
 random_state: [3631683317752750669, 2727910796987272027, 14176187309805473196, 6828949389811692461]
-reinforce_pool:
-  removed: [advanced_missile_device, advanced_power_system, extended_range_fortress, subsidized_marksman, elite_rhino, mass_produced_wasp, subsidized_steel_ball, elite_crawler, elite_hacker, fortified_arclight]
-  added: [berserk_rhino]
-reinforce_offers:
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, advanced_power_system, fortress.extended_range, marksman.subsidized, rhino.elite, wasp.mass_produced, steel_ball.subsidized, crawler.elite, hacker.elite, arclight.fortified]
+      added: [rhino.berserk]
+    offers:
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6085165343489710278, 1587373836065396099, 15175330568973384077, 15903559104157971369]
   reactor_core: 17
@@ -940,7 +968,9 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 28, contraption: 5}
-  officers: [supply_specialist, advanced_power_system, efficient_light_manufacturing, elite_hacker]
+  perks: [supply_specialist, advanced_power_system, efficient_light_manufacturing]
+  variants:
+    hacker: [elite]
   techs:
     steel_ball: [range_enhancement, kinetic_charge]
     crawler: [subterranean_blitz]
@@ -989,7 +1019,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 29, contraption: 14}
-  officers: [advanced_missile_device, mass_produced_laser_sight, giant_specialist]
+  perks: [advanced_missile_device, mass_produced_laser_sight, giant_specialist]
   techs:
     wasp: [aerial_specialization]
     fire_badger: [range_enhancement]

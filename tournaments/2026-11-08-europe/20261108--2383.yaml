@@ -123,7 +123,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -142,7 +142,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -184,14 +184,16 @@ red:
 kind: state
 round: 2
 random_state: [7514991012480258139, 3227705498548864965, 9678439771312730020, 8707837750088475822]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, elite_sledgehammer, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: assault_melting_point, cost: 0}
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: variant, name: melting_point.assault, cost: 0}
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10140032914283122992, 1863187809739065552, 7850908639850335749, 3229318880963473553]
   reactor_core: 3900
@@ -200,7 +202,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -70, y: -160}, exp: 46/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 20, y: -170}, exp: 245/650}
@@ -221,7 +223,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 160, y: -170}, exp: 209/650}
   - {name: marksman, index: 1, value: 100, position: {x: 70, y: -170}, exp: 405/650}
@@ -237,14 +239,14 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: extended_range_stormcaller}
+- {type: choose_reinforce_item, index: 0, name: stormcaller.extended_range}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
 - {type: buy_unit, name: crawler}
 - {type: move_unit, index: 7, position: {x: 105, y: -110}}
 - {type: move_unit, index: 8, position: {x: -15, y: -260}}
 red:
-- {type: choose_reinforce_item, index: 2, name: mass_produced_overlord}
+- {type: choose_reinforce_item, index: 2, name: overlord.mass_produced}
 - {type: buy_unit, name: sledgehammer}
 - {type: unlock_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -254,14 +256,16 @@ red:
 kind: state
 round: 3
 random_state: [3921930653476268837, 5993583540403030233, 6320480043680291483, 14696798393747314419]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, mass_produced_overlord, extended_range_stormcaller, elite_sledgehammer, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
-- {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
-- {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, overlord.mass_produced, stormcaller.extended_range, sledgehammer.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [13381079803680172401, 17985119103338911717, 6822213818096967477, 18376980754310835299]
   reactor_core: 3460
@@ -270,7 +274,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, secondary_laser_sight]
   next_index: {unit: 9, contraption: 0}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -70, y: -160}, exp: 80/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 20, y: -170}, exp: 423/650}
@@ -293,7 +299,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [training_specialist, mass_produced_overlord]
+  perks: [training_specialist]
+  variants:
+    overlord: [mass_produced]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 160, y: -170}, exp: 551/650}
   - {name: marksman, index: 1, value: 100, position: {x: 70, y: -170}, exp: 650/650}
@@ -339,14 +347,16 @@ red:
 kind: state
 round: 4
 random_state: [13600272710309727483, 12448865700341223515, 8850508935886865170, 9743250521146941600]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, mass_produced_overlord, extended_range_stormcaller, elite_sledgehammer, elite_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, overlord.mass_produced, stormcaller.extended_range, sledgehammer.elite, tarantula.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13775659168897307383, 2200431678767718817, 1300538956104267332, 1689061876954369711]
   reactor_core: 2860
@@ -356,7 +366,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, secondary_heavy_armor]
   next_index: {unit: 12, contraption: 0}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   techs:
     void_eye: [charged_shot]
   units:
@@ -384,7 +396,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist, mass_produced_overlord]
+  perks: [training_specialist]
+  variants:
+    overlord: [mass_produced]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 160, y: -170}, exp: 650/650}
   - {name: marksman, index: 1, value: 100, level: 2, position: {x: 70, y: -170}, exp: 630/1465}
@@ -434,14 +448,16 @@ red:
 kind: state
 round: 5
 random_state: [4485006340684820798, 15102301061101366628, 3732322728702680739, 12770065717496673371]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, elite_crawler, mass_produced_overlord, extended_range_stormcaller, elite_sledgehammer, elite_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, crawler.elite, overlord.mass_produced, stormcaller.extended_range, sledgehammer.elite, tarantula.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13174639835824553465, 12945888195163948306, 12450379994866050227, 5611979087678864862]
   reactor_core: 2088
@@ -451,7 +467,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [heavy_armor, small_amplifying_core, small_amplifying_core]
   next_index: {unit: 14, contraption: 0}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   techs:
     stormcaller: [launcher_overload]
     void_eye: [charged_shot]
@@ -485,7 +503,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [training_specialist, mass_produced_overlord]
+  perks: [training_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -544,14 +564,16 @@ red:
 kind: state
 round: 6
 random_state: [5264012869055419295, 2617426396369050188, 12963722240382623714, 1865332179273507638]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, elite_crawler, mass_produced_overlord, extended_range_stormcaller, elite_sledgehammer, elite_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, crawler.elite, overlord.mass_produced, stormcaller.extended_range, sledgehammer.elite, tarantula.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [5232462204311635253, 12228420028923190360, 823972725779503434, 17228977535542411733]
   reactor_core: 2088
@@ -563,7 +585,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [secondary_equipment_expert, efficient_tech_research, extended_range_stormcaller]
+  perks: [secondary_equipment_expert, efficient_tech_research]
+  variants:
+    stormcaller: [extended_range]
   techs:
     mustang: [range_enhancement]
     stormcaller: [launcher_overload]
@@ -599,7 +623,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [training_specialist, efficient_tech_research, mass_produced_overlord]
+  perks: [training_specialist, efficient_tech_research]
+  variants:
+    overlord: [mass_produced]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -660,14 +686,16 @@ red:
 kind: state
 round: 7
 random_state: [7118256072172521189, 11857898203725150482, 15105135500205388238, 4027761920706042605]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, subsidized_mustang, elite_crawler, mass_produced_overlord, extended_range_stormcaller, elite_sledgehammer, mass_produced_sabertooth, elite_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, mustang.subsidized, crawler.elite, overlord.mass_produced, stormcaller.extended_range, sledgehammer.elite, sabertooth.mass_produced, tarantula.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1022594560664721592, 16881238839822680103, 7315620444410059903, 13524776791731758497]
   reactor_core: 882
@@ -679,7 +707,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 0}
-  officers: [secondary_equipment_expert, efficient_tech_research, extended_range_stormcaller]
+  perks: [secondary_equipment_expert, efficient_tech_research]
+  variants:
+    stormcaller: [extended_range]
   techs:
     vulcan: [range_enhancement]
     mustang: [range_enhancement]
@@ -720,7 +750,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 24, contraption: 0}
-  officers: [training_specialist, efficient_tech_research, mass_produced_overlord]
+  perks: [training_specialist, efficient_tech_research]
+  variants:
+    overlord: [mass_produced]
   techs:
     sledgehammer: [mechanical_rage]
     sabertooth: [range_enhancement]
@@ -790,14 +822,16 @@ red:
 kind: state
 round: 8
 random_state: [2679076390846542113, 6571076698043824110, 2350872774801895212, 6244664640095142103]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, subsidized_mustang, elite_crawler, mass_produced_overlord, extended_range_stormcaller, elite_sledgehammer, mass_produced_sabertooth, elite_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: elite_fang, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, mustang.subsidized, crawler.elite, overlord.mass_produced, stormcaller.extended_range, sledgehammer.elite, sabertooth.mass_produced, tarantula.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6901592468544568638, 9363132153009259744, 83090145473021127, 15902432655970643510]
   reactor_core: 82
@@ -810,7 +844,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: smoke_bomb, cooldown: 3}
   next_index: {unit: 23, contraption: 0}
-  officers: [secondary_equipment_expert, efficient_tech_research, extended_range_stormcaller]
+  perks: [secondary_equipment_expert, efficient_tech_research]
+  variants:
+    stormcaller: [extended_range]
   techs:
     vulcan: [range_enhancement]
     melting_point: [range_enhancement]
@@ -855,7 +891,9 @@ red:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 27, contraption: 0}
-  officers: [training_specialist, efficient_tech_research, mass_produced_overlord]
+  perks: [training_specialist, efficient_tech_research]
+  variants:
+    overlord: [mass_produced]
   techs:
     marksman: [range_enhancement]
     sledgehammer: [range_enhancement, mechanical_rage]
@@ -895,7 +933,7 @@ red:
 kind: action
 round: 8
 blue:
-- {type: choose_reinforce_item, index: 0, name: elite_hacker}
+- {type: choose_reinforce_item, index: 0, name: hacker.elite}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: buy_unit, name: melting_point}
 - {type: buy_unit, name: fang}

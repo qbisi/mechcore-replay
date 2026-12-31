@@ -120,7 +120,7 @@ blue:
   unlocked_units: [mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [rhino, mustang, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [9425194876249786898, 1471674245654342565, 6811162735786014520, 17590268889765938855]
-reinforce_pool:
-  removed: [elite_mustang, elite_crawler, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: elite_stormcaller, cost: 0}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, crawler.elite, void_eye.improved]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: stormcaller.elite, cost: 0}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3548895227981668093, 10715481428186889766, 4287153370644332095, 1778557776253369117]
   reactor_core: 4462
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [mustang, crawler, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 170, y: -140}, exp: 70/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -150}, exp: 82/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [rhino, mustang, crawler, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -120, y: -190}, exp: 296/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -190}, exp: 250/750}
@@ -222,14 +224,14 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: extended_range_vulcan}
+- {type: choose_reinforce_item, index: 0, name: vulcan.extended_range}
 - {type: buy_unit, name: mustang}
 - {type: buy_unit, name: crawler}
 - {type: move_unit, index: 7, position: {x: 5, y: -260}}
 - {type: move_unit, index: 8, position: {x: 5, y: -220}}
 - {type: unlock_unit, name: vulcan}
 red:
-- {type: choose_reinforce_item, index: 0, name: extended_range_vulcan}
+- {type: choose_reinforce_item, index: 0, name: vulcan.extended_range}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -242,14 +244,16 @@ red:
 kind: state
 round: 3
 random_state: [141866738086954940, 14770869655708577362, 11965730563475526898, 7276550043515151979]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, elite_crawler, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, crawler.elite, void_eye.improved]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3548895227981668093, 10715481428186889766, 4287153370644332095, 1778557776253369117]
   reactor_core: 4462
@@ -257,7 +261,9 @@ blue:
   unlocked_units: [vulcan, mustang, crawler, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 170, y: -140}, exp: 180/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -150}, exp: 135/650}
@@ -277,7 +283,9 @@ red:
   unlocked_units: [rhino, mustang, fang, crawler, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [rhino_specialist, extended_range_vulcan]
+  perks: [rhino_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -120, y: -190}, exp: 619/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -190}, exp: 282/750}
@@ -314,14 +322,16 @@ red:
 kind: state
 round: 4
 random_state: [12795066167944220508, 16898003505240927873, 18182242585529706390, 6918432344485258719]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, elite_crawler, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, crawler.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [3548895227981668093, 10715481428186889766, 4287153370644332095, 1778557776253369117]
   reactor_core: 4462
@@ -329,7 +339,9 @@ blue:
   unlocked_units: [vulcan, melting_point, mustang, crawler, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [additional_deployment_slot, giant_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 170, y: -140}, exp: 520/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -150}, exp: 192/650}
@@ -351,7 +363,9 @@ red:
   unlocked_units: [rhino, mustang, fang, crawler, hound, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [additional_deployment_slot, rhino_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, rhino_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -120, y: -190}, exp: 750/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -190}, exp: 498/750}
@@ -399,14 +413,16 @@ red:
 kind: state
 round: 5
 random_state: [10296743757375065583, 4657079445917156198, 14879790315280703274, 9510731946176237510]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, elite_mustang, elite_crawler, improved_wraith, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, mustang.elite, crawler.elite, wraith.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3548895227981668093, 10715481428186889766, 4287153370644332095, 1778557776253369117]
   reactor_core: 4095
@@ -414,7 +430,9 @@ blue:
   unlocked_units: [marksman, vulcan, melting_point, rhino, mustang, crawler, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [additional_deployment_slot, giant_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 170, y: -140}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -150}, exp: 243/650}
@@ -441,7 +459,9 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 0}
-  officers: [additional_deployment_slot, rhino_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, rhino_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [armor_enhancement]
   units:
@@ -499,14 +519,16 @@ red:
 kind: state
 round: 6
 random_state: [17189478043876673906, 3953386388680444892, 9918238962607856142, 12051364492696708500]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, elite_mustang, elite_crawler, improved_wraith, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, mustang.elite, crawler.elite, wraith.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3548895227981668093, 10715481428186889766, 4287153370644332095, 1778557776253369117]
   reactor_core: 4095
@@ -515,7 +537,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 1}
-  officers: [additional_deployment_slot, mass_production_fire_control_system, giant_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, mass_production_fire_control_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [final_blitz]
   units:
@@ -546,7 +570,9 @@ red:
   blueprints: [defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 21, contraption: 0}
-  officers: [additional_deployment_slot, mass_production_fire_control_system, rhino_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, mass_production_fire_control_system, rhino_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [armor_enhancement]
   units:
@@ -603,14 +629,16 @@ red:
 kind: state
 round: 7
 random_state: [2376752372697630749, 3963345047674780685, 6187159465875140199, 10477122942408819048]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, elite_mustang, elite_crawler, improved_wraith, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
-- {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 100}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, mustang.elite, crawler.elite, wraith.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [3548895227981668093, 10715481428186889766, 4287153370644332095, 1778557776253369117]
   reactor_core: 2326
@@ -621,7 +649,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 19, contraption: 1}
-  officers: [additional_deployment_slot, mass_production_fire_control_system, giant_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, mass_production_fire_control_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [final_blitz, armor_enhancement]
   units:
@@ -654,7 +684,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 24, contraption: 0}
-  officers: [additional_deployment_slot, mass_production_fire_control_system, advanced_offensive_tactics, rhino_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, mass_production_fire_control_system, advanced_offensive_tactics, rhino_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [armor_enhancement]
     wasp: [electromagnetic_shot]
@@ -718,14 +750,16 @@ red:
 kind: state
 round: 8
 random_state: [17174114391783403925, 7926296657668412160, 16065140657323945173, 13472126758718135718]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, improved_wasp, elite_mustang, elite_crawler, improved_wraith, mass_produced_farseer, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, wasp.improved, mustang.elite, crawler.elite, wraith.improved, farseer.mass_produced, void_eye.improved]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3548895227981668093, 10715481428186889766, 4287153370644332095, 1778557776253369117]
   reactor_core: 1516
@@ -736,7 +770,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 24, contraption: 1}
-  officers: [additional_deployment_slot, mass_production_fire_control_system, giant_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, mass_production_fire_control_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [final_blitz, armor_enhancement]
     farseer: [photon_emission]
@@ -775,7 +811,9 @@ red:
   blueprints: [attack_enhancement_ii, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 29, contraption: 0}
-  officers: [additional_deployment_slot, mass_production_fire_control_system, advanced_offensive_tactics, rhino_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, mass_production_fire_control_system, advanced_offensive_tactics, rhino_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [armor_enhancement]
     wasp: [electromagnetic_shot]
@@ -849,14 +887,16 @@ red:
 kind: state
 round: 9
 random_state: [5100163345544308400, 5828197659729294706, 13206300684676580954, 397810968468093057]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, improved_wasp, elite_mustang, elite_crawler, improved_wraith, mass_produced_farseer, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: fortress_2x_lv1, unit: fortress, level: 1, squads: 2, cost: 250}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 0}
-- {type: unit, name: stormcaller_2x_lv3, unit: stormcaller, level: 3, squads: 2, cost: 200}
-- {type: unit, name: centurion_1x_lv4, unit: centurion, level: 4, squads: 1, cost: 250}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, wasp.improved, mustang.elite, crawler.elite, wraith.improved, farseer.mass_produced, void_eye.improved]
+    offers:
+    - {type: unit, name: fortress_2x_lv1, unit: fortress, level: 1, squads: 2, cost: 250}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: stormcaller_2x_lv3, unit: stormcaller, level: 3, squads: 2, cost: 200}
+    - {type: unit, name: centurion_1x_lv4, unit: centurion, level: 4, squads: 1, cost: 250}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [3548895227981668093, 10715481428186889766, 4287153370644332095, 1778557776253369117]
   reactor_core: 616
@@ -868,7 +908,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 0}
   next_index: {unit: 27, contraption: 3}
-  officers: [additional_deployment_slot, mass_production_fire_control_system, giant_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, mass_production_fire_control_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [final_blitz, armor_enhancement]
     mustang: [aerial_specialization]
@@ -911,7 +953,9 @@ red:
   blueprints: [attack_enhancement_ii, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 32, contraption: 0}
-  officers: [additional_deployment_slot, mass_production_fire_control_system, advanced_offensive_tactics, rhino_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, mass_production_fire_control_system, advanced_offensive_tactics, rhino_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [armor_enhancement, photon_coating]
     wasp: [electromagnetic_shot]
@@ -987,15 +1031,17 @@ red:
 kind: state
 round: 10
 random_state: [3523117009485336513, 892663936101015753, 4029566118401397231, 6080395078150711356]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, improved_wasp, elite_mustang, elite_crawler, elite_stormcaller, improved_wraith, mass_produced_farseer, improved_void_eye]
-  added: [subsidized_stormcaller]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, wasp.improved, mustang.elite, crawler.elite, stormcaller.elite, wraith.improved, farseer.mass_produced, void_eye.improved]
+      added: [stormcaller.subsidized]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3548895227981668093, 10715481428186889766, 4287153370644332095, 1778557776253369117]
   reactor_core: 616
@@ -1007,7 +1053,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 31, contraption: 7}
-  officers: [additional_deployment_slot, mass_production_fire_control_system, giant_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, mass_production_fire_control_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [final_blitz, armor_enhancement, combat_evolvement]
     mustang: [aerial_specialization]
@@ -1054,7 +1102,9 @@ red:
   blueprints: [attack_enhancement_ii, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 37, contraption: 0}
-  officers: [additional_deployment_slot, mass_production_fire_control_system, advanced_offensive_tactics, rhino_specialist, extended_range_vulcan]
+  perks: [additional_deployment_slot, mass_production_fire_control_system, advanced_offensive_tactics, rhino_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [armor_enhancement, photon_coating]
     wasp: [electromagnetic_shot]

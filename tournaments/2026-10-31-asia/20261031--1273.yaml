@@ -120,7 +120,7 @@ blue:
   unlocked_units: [mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [rhino, mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -171,14 +171,16 @@ red:
 kind: state
 round: 2
 random_state: [12747028269011996100, 3348413940621195333, 6807607819582741910, 131487375016014519]
-reinforce_pool:
-  removed: [fortified_mustang, elite_crawler, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, crawler.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2297922654940502418, 15791833156145516200, 16267327363141719848, 2128296013889545020]
   reactor_core: 5136
@@ -186,7 +188,7 @@ blue:
   unlocked_units: [mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -180, y: -150}, exp: 378/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -10, y: -140}, exp: 68/650}
@@ -203,7 +205,7 @@ red:
   unlocked_units: [rhino, mustang, crawler, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 120, y: -225}, exp: 259/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 0, y: -225}, exp: 156/450, rotated: true}
@@ -218,7 +220,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: improved_war_factory}
+- {type: choose_reinforce_item, index: 3, name: war_factory.improved}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: buy_unit, name: mustang}
 - {type: upgrade_technology, unit: mustang, tech: range_enhancement}
@@ -234,14 +236,16 @@ red:
 kind: state
 round: 3
 random_state: [7281796983795067927, 9004715933488946638, 8484916548628202972, 14025648875797570903]
-reinforce_pool:
-  removed: [fortified_mustang, elite_crawler, improved_war_factory, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
-- {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
-- {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, crawler.elite, war_factory.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [2297922654940502418, 15791833156145516200, 16267327363141719848, 2128296013889545020]
   reactor_core: 5136
@@ -249,7 +253,9 @@ blue:
   unlocked_units: [mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist, improved_war_factory]
+  perks: [fortified_specialist]
+  variants:
+    war_factory: [improved]
   techs:
     mustang: [range_enhancement]
   units:
@@ -269,7 +275,7 @@ red:
   unlocked_units: [rhino, mustang, crawler, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 120, y: -225}, exp: 273/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 0, y: -225}, exp: 226/450, rotated: true}
@@ -309,14 +315,16 @@ red:
 kind: state
 round: 4
 random_state: [668112633506489471, 17432407902192618270, 977087551914202856, 18259241367155929345]
-reinforce_pool:
-  removed: [fortified_mustang, improved_steel_ball, elite_crawler, smart_arclight, improved_war_factory, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, steel_ball.improved, crawler.elite, arclight.smart, war_factory.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2297922654940502418, 15791833156145516200, 16267327363141719848, 2128296013889545020]
   reactor_core: 4543
@@ -324,7 +332,9 @@ blue:
   unlocked_units: [marksman, mustang, arclight, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 1}
-  officers: [fortified_specialist, improved_war_factory]
+  perks: [fortified_specialist]
+  variants:
+    war_factory: [improved]
   techs:
     mustang: [range_enhancement]
   units:
@@ -348,7 +358,7 @@ red:
   unlocked_units: [rhino, mustang, steel_ball, crawler, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   techs:
     centurion: [dual_wield]
   units:
@@ -395,15 +405,17 @@ red:
 kind: state
 round: 5
 random_state: [4806602223363909988, 12011818896507665812, 4970406455104796676, 8078738812316438713]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_rhino, fortified_mustang, improved_steel_ball, elite_crawler, smart_arclight, improved_war_factory, strike_hound, improved_void_eye, orbital_bombardment]
-  added: [mass_produced_rhino]
-reinforce_offers:
-- {type: officer, name: mass_produced_phoenix, cost: 0}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, rhino.elite, mustang.fortified, steel_ball.improved, crawler.elite, arclight.smart, war_factory.improved, hound.strike, void_eye.improved, orbital_bombardment]
+      added: [rhino.mass_produced]
+    offers:
+    - {type: variant, name: phoenix.mass_produced, cost: 0}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2297922654940502418, 15791833156145516200, 16267327363141719848, 2128296013889545020]
   reactor_core: 4543
@@ -413,7 +425,9 @@ blue:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 13, contraption: 2}
-  officers: [fortified_specialist, improved_war_factory]
+  perks: [fortified_specialist]
+  variants:
+    war_factory: [improved]
   techs:
     mustang: [range_enhancement]
   units:
@@ -439,7 +453,7 @@ red:
   unlocked_units: [rhino, mustang, steel_ball, fang, crawler, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   techs:
     centurion: [dual_wield]
   units:
@@ -487,15 +501,17 @@ red:
 kind: state
 round: 6
 random_state: [7379977151342527914, 8497028480407222062, 1789284253000845158, 16688743270120808239]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_rhino, fortified_mustang, improved_steel_ball, elite_crawler, smart_arclight, improved_war_factory, strike_hound, improved_void_eye, orbital_bombardment]
-  added: [mass_produced_rhino]
-reinforce_offers:
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, rhino.elite, mustang.fortified, steel_ball.improved, crawler.elite, arclight.smart, war_factory.improved, hound.strike, void_eye.improved, orbital_bombardment]
+      added: [rhino.mass_produced]
+    offers:
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [2297922654940502418, 15791833156145516200, 16267327363141719848, 2128296013889545020]
   reactor_core: 3803
@@ -505,7 +521,9 @@ blue:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 14, contraption: 3}
-  officers: [fortified_specialist, improved_war_factory]
+  perks: [fortified_specialist]
+  variants:
+    war_factory: [improved]
   techs:
     mustang: [range_enhancement]
   units:
@@ -535,7 +553,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [super_supply_enhancement, rhino_specialist]
+  perks: [super_supply_enhancement, rhino_specialist]
   techs:
     centurion: [range_enhancement, dual_wield]
   units:
@@ -596,15 +614,17 @@ red:
 kind: state
 round: 7
 random_state: [17968216628167144290, 6987156662338367749, 12309799983972652507, 3497865740520797739]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_rhino, fortified_mustang, improved_steel_ball, elite_crawler, smart_arclight, improved_war_factory, strike_hound, improved_void_eye, orbital_bombardment]
-  added: [mass_produced_rhino]
-reinforce_offers:
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, rhino.elite, mustang.fortified, steel_ball.improved, crawler.elite, arclight.smart, war_factory.improved, hound.strike, void_eye.improved, orbital_bombardment]
+      added: [rhino.mass_produced]
+    offers:
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2297922654940502418, 15791833156145516200, 16267327363141719848, 2128296013889545020]
   reactor_core: 3213
@@ -616,7 +636,9 @@ blue:
   - {index: 0, name: orbital_bombardment, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 3}
-  officers: [fortified_specialist, improved_war_factory]
+  perks: [fortified_specialist]
+  variants:
+    war_factory: [improved]
   techs:
     mustang: [range_enhancement]
   units:
@@ -648,7 +670,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 0}
-  officers: [super_supply_enhancement, rhino_specialist]
+  perks: [super_supply_enhancement, rhino_specialist]
   techs:
     steel_ball: [kinetic_charge]
     centurion: [range_enhancement, dual_wield]
@@ -704,15 +726,17 @@ red:
 kind: state
 round: 8
 random_state: [3196391041787367729, 16066825011756123754, 17369804642944264907, 10539075854073541651]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_rhino, fortified_mustang, improved_steel_ball, elite_crawler, smart_arclight, improved_war_factory, strike_hound, improved_void_eye, orbital_bombardment]
-  added: [mass_produced_rhino]
-reinforce_offers:
-- {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 250}
-- {type: unit, name: fortress_1x_lv2, unit: fortress, level: 2, squads: 1, cost: 250}
-- {type: unit, name: sandworm_1x_lv2, unit: sandworm, level: 2, squads: 1, cost: 300}
-- {type: unit, name: phoenix_3x_lv1, unit: phoenix, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, rhino.elite, mustang.fortified, steel_ball.improved, crawler.elite, arclight.smart, war_factory.improved, hound.strike, void_eye.improved, orbital_bombardment]
+      added: [rhino.mass_produced]
+    offers:
+    - {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 250}
+    - {type: unit, name: fortress_1x_lv2, unit: fortress, level: 2, squads: 1, cost: 250}
+    - {type: unit, name: sandworm_1x_lv2, unit: sandworm, level: 2, squads: 1, cost: 300}
+    - {type: unit, name: phoenix_3x_lv1, unit: phoenix, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [2297922654940502418, 15791833156145516200, 16267327363141719848, 2128296013889545020]
   reactor_core: 1666
@@ -724,7 +748,9 @@ blue:
   - {index: 0, name: orbital_bombardment, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 3}
-  officers: [advanced_offensive_tactics, fortified_specialist, improved_war_factory]
+  perks: [advanced_offensive_tactics, fortified_specialist]
+  variants:
+    war_factory: [improved]
   techs:
     mustang: [range_enhancement]
     war_factory: [range_enhancement]
@@ -757,7 +783,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 0}
-  officers: [super_supply_enhancement, advanced_offensive_tactics, rhino_specialist]
+  perks: [super_supply_enhancement, advanced_offensive_tactics, rhino_specialist]
   techs:
     steel_ball: [fortified_target_lock, kinetic_charge]
     centurion: [range_enhancement, dual_wield]

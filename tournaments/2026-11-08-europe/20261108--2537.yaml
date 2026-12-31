@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -172,14 +172,16 @@ red:
 kind: state
 round: 2
 random_state: [15590788069456034497, 10558340953798583045, 5070043126428600876, 2447307258619948992]
-reinforce_pool:
-  removed: [fortified_mustang, improved_steel_ball, elite_fang, subsidized_crawler]
-reinforce_offers:
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, steel_ball.improved, fang.elite, crawler.subsidized]
+    offers:
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6676747787910917531, 11218293858070733459, 2074703233853060061, 8724867463647727271]
   reactor_core: 4346
@@ -187,7 +189,7 @@ blue:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     fang: [armor_piercing_bullets]
   units:
@@ -207,7 +209,7 @@ red:
   unlocked_units: [mustang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -15, y: -60}, exp: 105/450}
   - {name: crawler, index: 1, value: 100, position: {x: -75, y: -60}, exp: 93/450}
@@ -229,21 +231,23 @@ blue:
 - {type: move_unit, index: 7, position: {x: -350, y: 165}}
 - {type: move_unit, index: 8, position: {x: -350, y: 265}}
 red:
-- {type: choose_reinforce_item, index: 1, name: berserk_rhino}
+- {type: choose_reinforce_item, index: 1, name: rhino.berserk}
 - {type: buy_unit, name: mustang}
 - {type: move_unit, index: 6, position: {x: 175, y: -170}}
 ---
 kind: state
 round: 3
 random_state: [10185528115024864156, 703020578310907961, 14329829478243855646, 8615187110073210810]
-reinforce_pool:
-  removed: [quick_teleport, berserk_rhino, fortified_mustang, improved_steel_ball, elite_fang, subsidized_crawler]
-reinforce_offers:
-- {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
-- {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
-- {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, rhino.berserk, mustang.fortified, steel_ball.improved, fang.elite, crawler.subsidized]
+    offers:
+    - {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [6676747787910917531, 11218293858070733459, 2074703233853060061, 8724867463647727271]
   reactor_core: 4346
@@ -251,7 +255,7 @@ blue:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [quick_teleport, quick_supply_specialist]
+  perks: [quick_teleport, quick_supply_specialist]
   techs:
     fang: [range_enhancement, armor_piercing_bullets]
   units:
@@ -273,7 +277,9 @@ red:
   unlocked_units: [mustang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist, berserk_rhino]
+  perks: [elite_specialist]
+  variants:
+    rhino: [berserk]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -15, y: -60}, exp: 206/450}
   - {name: crawler, index: 1, value: 100, position: {x: -75, y: -60}, exp: 200/450}
@@ -311,14 +317,16 @@ red:
 kind: state
 round: 4
 random_state: [13689372921058293790, 8275388875325403033, 5732297856799747637, 8570126211494880564]
-reinforce_pool:
-  removed: [quick_teleport, berserk_rhino, fortified_mustang, improved_steel_ball, elite_fang, subsidized_crawler]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, rhino.berserk, mustang.fortified, steel_ball.improved, fang.elite, crawler.subsidized]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6676747787910917531, 11218293858070733459, 2074703233853060061, 8724867463647727271]
   reactor_core: 3603
@@ -326,7 +334,7 @@ blue:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [quick_teleport, quick_supply_specialist]
+  perks: [quick_teleport, quick_supply_specialist]
   techs:
     fang: [range_enhancement, armor_piercing_bullets]
   units:
@@ -351,7 +359,9 @@ red:
   unlocked_units: [mustang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 2}
-  officers: [elite_specialist, berserk_rhino]
+  perks: [elite_specialist]
+  variants:
+    rhino: [berserk]
   techs:
     mustang: [range_enhancement]
   units:
@@ -395,14 +405,16 @@ red:
 kind: state
 round: 5
 random_state: [7376510086581068268, 12514472346170517240, 12862962299807993836, 5933109718250713507]
-reinforce_pool:
-  removed: [quick_teleport, berserk_rhino, fortified_mustang, improved_steel_ball, elite_fang, subsidized_crawler, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, rhino.berserk, mustang.fortified, steel_ball.improved, fang.elite, crawler.subsidized, sabertooth.improved]
+    offers:
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6676747787910917531, 11218293858070733459, 2074703233853060061, 8724867463647727271]
   reactor_core: 3014
@@ -412,7 +424,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 14, contraption: 0}
-  officers: [quick_teleport, quick_supply_specialist]
+  perks: [quick_teleport, quick_supply_specialist]
   techs:
     fang: [range_enhancement, armor_piercing_bullets]
     sabertooth: [missile_interceptor]
@@ -442,7 +454,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 9, contraption: 3}
-  officers: [elite_specialist, berserk_rhino]
+  perks: [elite_specialist]
+  variants:
+    rhino: [berserk]
   techs:
     rhino: [field_maintenance]
     mustang: [range_enhancement]
@@ -484,14 +498,16 @@ red:
 kind: state
 round: 6
 random_state: [9465514329226022277, 5321568905902021200, 5707340133768680897, 1221397958425246000]
-reinforce_pool:
-  removed: [quick_teleport, berserk_rhino, fortified_mustang, improved_steel_ball, elite_fang, subsidized_crawler, improved_sabertooth]
-reinforce_offers:
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, rhino.berserk, mustang.fortified, steel_ball.improved, fang.elite, crawler.subsidized, sabertooth.improved]
+    offers:
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [6676747787910917531, 11218293858070733459, 2074703233853060061, 8724867463647727271]
   reactor_core: 2084
@@ -501,7 +517,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [quick_teleport, quick_supply_specialist, mass_production_fire_control_system]
+  perks: [quick_teleport, quick_supply_specialist, mass_production_fire_control_system]
   techs:
     fang: [range_enhancement, armor_piercing_bullets]
     sabertooth: [missile_interceptor]
@@ -534,7 +550,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 11, contraption: 3}
-  officers: [mass_production_fire_control_system, elite_specialist, berserk_rhino]
+  perks: [mass_production_fire_control_system, elite_specialist]
+  variants:
+    rhino: [berserk]
   techs:
     rhino: [field_maintenance]
     mustang: [range_enhancement]
@@ -582,15 +600,17 @@ red:
 kind: state
 round: 7
 random_state: [14760466917754639488, 2064083165974548079, 3732731863419296357, 10996259940086253877]
-reinforce_pool:
-  removed: [quick_teleport, berserk_rhino, fortified_mustang, improved_steel_ball, elite_fang, subsidized_crawler, improved_sabertooth, improved_sandworm]
-  added: [mass_produced_sandworm]
-reinforce_offers:
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, rhino.berserk, mustang.fortified, steel_ball.improved, fang.elite, crawler.subsidized, sabertooth.improved, sandworm.improved]
+      added: [sandworm.mass_produced]
+    offers:
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6676747787910917531, 11218293858070733459, 2074703233853060061, 8724867463647727271]
   reactor_core: 718
@@ -600,7 +620,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 18, contraption: 0}
-  officers: [quick_teleport, quick_supply_specialist, mass_production_fire_control_system]
+  perks: [quick_teleport, quick_supply_specialist, mass_production_fire_control_system]
   techs:
     fang: [range_enhancement, armor_piercing_bullets]
     sabertooth: [missile_interceptor, field_entrenchment, range_enhancement]
@@ -635,7 +655,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 3}
-  officers: [mass_production_fire_control_system, elite_specialist, berserk_rhino]
+  perks: [mass_production_fire_control_system, elite_specialist]
+  variants:
+    rhino: [berserk]
   techs:
     rhino: [field_maintenance, photon_coating]
     mustang: [range_enhancement]

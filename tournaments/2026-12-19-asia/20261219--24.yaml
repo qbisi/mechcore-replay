@@ -120,7 +120,7 @@ blue:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -138,7 +138,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [1111837092964067951, 9814651773180087187, 7887300465095340130, 13812460867821959520]
-reinforce_pool:
-  removed: [assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight]
-reinforce_offers:
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: officer, name: mass_produced_rhino, cost: 0}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified]
+    offers:
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: variant, name: rhino.mass_produced, cost: 0}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3683157795397884743, 17840057997243239132, 159628141314379934, 14433886224626202897]
   reactor_core: 4464
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [fang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 125, y: -240}}
   - {name: fang, index: 1, value: 100, position: {x: -20, y: -125}, rotated: true}
@@ -213,7 +215,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 120, y: -165}, exp: 22/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 204/600, rotated: true}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_wasp}
+- {type: choose_reinforce_item, index: 1, name: wasp.mass_produced}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: buy_unit, name: wasp}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [6197096552193101384, 12101778333545229381, 6448789668859121560, 11394183549266569559]
-reinforce_pool:
-  removed: [mass_produced_wasp, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: sabertooth_2x_lv1, unit: sabertooth, level: 1, squads: 2, cost: 100}
-- {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
-- {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: sabertooth_2x_lv1, unit: sabertooth, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [3683157795397884743, 17840057997243239132, 159628141314379934, 14433886224626202897]
   reactor_core: 4030
@@ -263,7 +267,9 @@ blue:
   unlocked_units: [wasp, fang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [aerial_specialist, mass_produced_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [mass_produced]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 125, y: -240}}
   - {name: fang, index: 1, value: 100, position: {x: -20, y: -125}, rotated: true}
@@ -287,7 +293,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 120, y: -165}, exp: 367/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 600/600, rotated: true}
@@ -329,14 +335,16 @@ red:
 kind: state
 round: 4
 random_state: [8264175156749986315, 12830240620237320362, 8120972978458306430, 13716944215492501754]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: equipment, name: regeneration_barrier, cost: 350}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: equipment, name: regeneration_barrier, cost: 350}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3683157795397884743, 17840057997243239132, 159628141314379934, 14433886224626202897]
   reactor_core: 3144
@@ -344,7 +352,9 @@ blue:
   unlocked_units: [wasp, fang, crawler, fire_badger, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [aerial_specialist, mass_produced_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     wasp: [ground_specialization]
     phantom_ray: [sticky_oil_bomb]
@@ -376,7 +386,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     mustang: [range_enhancement]
   units:
@@ -422,14 +432,16 @@ red:
 kind: state
 round: 5
 random_state: [11703783455082944235, 13488204948439740577, 6505623658620599813, 16015658657220345876]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: marksman_3x_lv2, unit: marksman, level: 2, squads: 3, cost: 150}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 200}
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: marksman_3x_lv2, unit: marksman, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 200}
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [3683157795397884743, 17840057997243239132, 159628141314379934, 14433886224626202897]
   reactor_core: 3010
@@ -438,7 +450,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [aerial_specialist, mass_produced_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     wasp: [ground_specialization]
     fire_badger: [range_enhancement]
@@ -473,7 +487,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     mustang: [range_enhancement]
     arclight: [range_enhancement]
@@ -529,14 +543,16 @@ red:
 kind: state
 round: 6
 random_state: [13954044165992310554, 9633477695718091667, 16847342161351432119, 4622342821622269289]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, mass_produced_scorpion, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, scorpion.mass_produced, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3683157795397884743, 17840057997243239132, 159628141314379934, 14433886224626202897]
   reactor_core: 2213
@@ -545,7 +561,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 19, contraption: 0}
-  officers: [aerial_specialist, mass_produced_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     wasp: [ground_specialization]
     scorpion: [range_enhancement]
@@ -584,7 +602,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     mustang: [aerial_specialization, range_enhancement]
     arclight: [range_enhancement]
@@ -640,14 +658,16 @@ red:
 kind: state
 round: 7
 random_state: [2149377612932261146, 13004037982803350217, 9775645274694338811, 9258462466685159089]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, mass_produced_scorpion, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_fire_control_system, cost: 100}
-- {type: officer, name: extended_range_sabertooth, cost: 0}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, scorpion.mass_produced, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: perk, name: mass_produced_fire_control_system, cost: 100}
+    - {type: variant, name: sabertooth.extended_range, cost: 0}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3683157795397884743, 17840057997243239132, 159628141314379934, 14433886224626202897]
   reactor_core: 1423
@@ -656,7 +676,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 22, contraption: 1}
-  officers: [aerial_specialist, efficient_light_manufacturing, mass_produced_wasp]
+  perks: [aerial_specialist, efficient_light_manufacturing]
+  variants:
+    wasp: [mass_produced]
   techs:
     wasp: [ground_specialization]
     scorpion: [range_enhancement]
@@ -699,7 +721,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [training_specialist, efficient_light_manufacturing]
+  perks: [training_specialist, efficient_light_manufacturing]
   techs:
     mustang: [aerial_specialization, range_enhancement]
     fang: [portable_shield]
@@ -770,14 +792,16 @@ red:
 kind: state
 round: 8
 random_state: [10187912227992735553, 11096851002181764435, 14889929658996042693, 13057952753640054621]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, mass_produced_scorpion, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: unit, name: sabertooth_3x_lv1, unit: sabertooth, level: 1, squads: 3, cost: 0}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: unit, name: phoenix_1x_lv5, unit: phoenix, level: 5, squads: 1, cost: 200}
-- {type: unit, name: stormcaller_3x_lv1, unit: stormcaller, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, scorpion.mass_produced, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: sabertooth_3x_lv1, unit: sabertooth, level: 1, squads: 3, cost: 0}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: phoenix_1x_lv5, unit: phoenix, level: 5, squads: 1, cost: 200}
+    - {type: unit, name: stormcaller_3x_lv1, unit: stormcaller, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [3683157795397884743, 17840057997243239132, 159628141314379934, 14433886224626202897]
   reactor_core: 537
@@ -786,7 +810,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 24, contraption: 3}
-  officers: [mass_produced_fire_control_system, aerial_specialist, efficient_light_manufacturing, mass_produced_wasp]
+  perks: [mass_produced_fire_control_system, aerial_specialist, efficient_light_manufacturing]
+  variants:
+    wasp: [mass_produced]
   techs:
     wasp: [ground_specialization]
     scorpion: [range_enhancement]
@@ -831,7 +857,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 22, contraption: 0}
-  officers: [training_specialist, mass_produced_fire_control_system, efficient_light_manufacturing]
+  perks: [training_specialist, mass_produced_fire_control_system, efficient_light_manufacturing]
   techs:
     mustang: [aerial_specialization, range_enhancement, armor_piercing_bullets]
     fang: [portable_shield]

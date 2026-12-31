@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [steel_ball, fang, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [18062482967543873937, 14219271685803039709, 10885538162071607665, 12164417208696450934]
-reinforce_pool:
-  removed: [improved_steel_ball, elite_fang, improved_sledgehammer, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_marksman, cost: 50}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, fang.elite, sledgehammer.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: marksman.extended_range, cost: 50}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1134824794105644895, 12704427434104708038, 13729596698597825562, 2307330333445251984]
   reactor_core: 4600
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [marksman, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -205}, exp: 361/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -205}, exp: 257/600, rotated: true}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [steel_ball, fang, typhoon, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -135}, exp: 219/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 5, y: -130}, exp: 247/600}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: extended_range_marksman}
+- {type: choose_reinforce_item, index: 0, name: marksman.extended_range}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -238,7 +240,7 @@ blue:
 - {type: move_unit, index: 9, position: {x: -170, y: -170}}
 - {type: unlock_unit, name: mustang}
 red:
-- {type: choose_reinforce_item, index: 3, name: assault_fortress}
+- {type: choose_reinforce_item, index: 3, name: fortress.assault}
 - {type: buy_unit, name: void_eye}
 - {type: buy_unit, name: void_eye}
 - {type: upgrade_technology, unit: steel_ball, tech: kinetic_charge}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [18004913766078795780, 10949542240821942298, 8910345879451078379, 8588637508282782965]
-reinforce_pool:
-  removed: [assault_fortress, extended_range_marksman, improved_steel_ball, elite_fang, improved_sledgehammer, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: officer, name: subsidized_mustang, cost: 100}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, marksman.extended_range, steel_ball.improved, fang.elite, sledgehammer.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: variant, name: mustang.subsidized, cost: 100}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1134824794105644895, 12704427434104708038, 13729596698597825562, 2307330333445251984]
   reactor_core: 4600
@@ -264,7 +268,9 @@ blue:
   unlocked_units: [marksman, mustang, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist, extended_range_marksman]
+  perks: [giant_specialist]
+  variants:
+    marksman: [extended_range]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -205}, exp: 427/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -205}, exp: 315/600, rotated: true}
@@ -286,7 +292,9 @@ red:
   unlocked_units: [steel_ball, fang, crawler, typhoon, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [typhoon_specialist, assault_fortress]
+  perks: [typhoon_specialist]
+  variants:
+    fortress: [assault]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -316,7 +324,7 @@ blue:
 - {type: move_unit, index: 11, position: {x: -80, y: -170}}
 - {type: move_unit, index: 12, position: {x: 200, y: -170}}
 red:
-- {type: choose_reinforce_item, index: 1, name: subsidized_mustang}
+- {type: choose_reinforce_item, index: 1, name: mustang.subsidized}
 - {type: unlock_unit, name: mustang}
 - {type: buy_unit, name: mustang}
 - {type: buy_unit, name: mustang}
@@ -329,14 +337,16 @@ red:
 kind: state
 round: 4
 random_state: [5177052393392110728, 12553438515263457737, 17985575079924719656, 14037698919990517114]
-reinforce_pool:
-  removed: [assault_fortress, extended_range_marksman, subsidized_mustang, improved_steel_ball, elite_fang, improved_sledgehammer, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, marksman.extended_range, mustang.subsidized, steel_ball.improved, fang.elite, sledgehammer.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [1134824794105644895, 12704427434104708038, 13729596698597825562, 2307330333445251984]
   reactor_core: 4177
@@ -344,7 +354,9 @@ blue:
   unlocked_units: [marksman, mustang, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [giant_specialist, extended_range_marksman]
+  perks: [giant_specialist]
+  variants:
+    marksman: [extended_range]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -205}, exp: 486/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -205}, exp: 340/600, rotated: true}
@@ -369,7 +381,10 @@ red:
   unlocked_units: [mustang, steel_ball, fang, crawler, typhoon, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [typhoon_specialist, assault_fortress, subsidized_mustang]
+  perks: [typhoon_specialist]
+  variants:
+    fortress: [assault]
+    mustang: [subsidized]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -424,14 +439,16 @@ red:
 kind: state
 round: 5
 random_state: [15922778175669243734, 13870077948959452014, 1288221256457109162, 9897766231845367369]
-reinforce_pool:
-  removed: [assault_fortress, extended_range_marksman, subsidized_mustang, improved_steel_ball, elite_fang, improved_sledgehammer, improved_sandworm, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, marksman.extended_range, mustang.subsidized, steel_ball.improved, fang.elite, sledgehammer.improved, sandworm.improved, void_eye.improved]
+    offers:
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1134824794105644895, 12704427434104708038, 13729596698597825562, 2307330333445251984]
   reactor_core: 2854
@@ -439,7 +456,9 @@ blue:
   unlocked_units: [marksman, mustang, fang, sledgehammer, sandworm]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 1}
-  officers: [giant_specialist, extended_range_marksman]
+  perks: [giant_specialist]
+  variants:
+    marksman: [extended_range]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -205}, exp: 507/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -205}, exp: 387/600, rotated: true}
@@ -469,7 +488,10 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [typhoon_specialist, assault_fortress, subsidized_mustang]
+  perks: [typhoon_specialist]
+  variants:
+    fortress: [assault]
+    mustang: [subsidized]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -524,14 +546,16 @@ red:
 kind: state
 round: 6
 random_state: [2593811422138106395, 18159219139743636227, 437295270256454798, 6851705756108249645]
-reinforce_pool:
-  removed: [assault_fortress, extended_range_marksman, improved_melting_point, subsidized_mustang, improved_steel_ball, elite_fang, improved_sledgehammer, improved_sandworm, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, marksman.extended_range, melting_point.improved, mustang.subsidized, steel_ball.improved, fang.elite, sledgehammer.improved, sandworm.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1134824794105644895, 12704427434104708038, 13729596698597825562, 2307330333445251984]
   reactor_core: 799
@@ -539,7 +563,9 @@ blue:
   unlocked_units: [marksman, melting_point, mustang, fang, sledgehammer, sandworm]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 19, contraption: 2}
-  officers: [giant_specialist, extended_range_marksman]
+  perks: [giant_specialist]
+  variants:
+    marksman: [extended_range]
   techs:
     melting_point: [range_enhancement]
   units:
@@ -573,7 +599,10 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 19, contraption: 0}
-  officers: [typhoon_specialist, assault_fortress, subsidized_mustang]
+  perks: [typhoon_specialist]
+  variants:
+    fortress: [assault]
+    mustang: [subsidized]
   techs:
     steel_ball: [kinetic_charge]
     sandworm: [replicate]

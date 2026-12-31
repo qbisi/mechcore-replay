@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, sledgehammer, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -171,14 +171,16 @@ red:
 kind: state
 round: 2
 random_state: [11545312266537062453, 2895910218255724356, 8414414238937743030, 8354728518979919559]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_steel_ball, elite_sledgehammer, elite_arclight]
-reinforce_offers:
-- {type: officer, name: fortified_overlord, cost: 0}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, steel_ball.subsidized, sledgehammer.elite, arclight.elite]
+    offers:
+    - {type: variant, name: overlord.fortified, cost: 0}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18389373945220282650, 1624816504985747383, 10067845694204469803, 18189404454503609199]
   reactor_core: 4300
@@ -186,7 +188,7 @@ blue:
   unlocked_units: [marksman, sledgehammer, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -160, y: -150}, exp: 158/650}
   - {name: marksman, index: 1, value: 100, position: {x: 150, y: -150}, exp: 158/650}
@@ -204,7 +206,7 @@ red:
   unlocked_units: [steel_ball, overlord, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -140, y: -210}}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -210}}
@@ -228,7 +230,7 @@ blue:
 - {type: move_unit, index: 9, position: {x: -100, y: -150}}
 - {type: release_contraption, name: missile, position: {x: -290, y: -182}}
 red:
-- {type: choose_reinforce_item, index: 0, name: fortified_overlord}
+- {type: choose_reinforce_item, index: 0, name: overlord.fortified}
 - {type: buy_unit, name: overlord}
 - {type: move_unit, index: 6, position: {x: 125, y: -245}}
 - {type: unlock_unit, name: sandworm}
@@ -236,14 +238,16 @@ red:
 kind: state
 round: 3
 random_state: [1417967543781906169, 222817957000286827, 10932609499051932429, 17226235213496525714]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_steel_ball, fortified_overlord, elite_sledgehammer, elite_arclight]
-reinforce_offers:
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, steel_ball.subsidized, overlord.fortified, sledgehammer.elite, arclight.elite]
+    offers:
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18389373945220282650, 1624816504985747383, 10067845694204469803, 18189404454503609199]
   reactor_core: 4300
@@ -252,7 +256,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [deployment_module]
   next_index: {unit: 11, contraption: 1}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -160, y: -150}, exp: 224/650}
   - {name: marksman, index: 1, value: 100, position: {x: 150, y: -150}, exp: 308/650}
@@ -276,7 +280,9 @@ red:
   unlocked_units: [steel_ball, overlord, arclight, sandworm]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist, fortified_overlord]
+  perks: [giant_specialist]
+  variants:
+    overlord: [fortified]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -140, y: -210}}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -210}, exp: 113/750}
@@ -310,14 +316,16 @@ red:
 kind: state
 round: 4
 random_state: [10877959346056255240, 2253493539690747258, 4731210463780208869, 2343153093285618859]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_steel_ball, fortified_overlord, elite_sledgehammer, elite_arclight]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, steel_ball.subsidized, overlord.fortified, sledgehammer.elite, arclight.elite]
+    offers:
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [18389373945220282650, 1624816504985747383, 10067845694204469803, 18189404454503609199]
   reactor_core: 4300
@@ -326,7 +334,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [deployment_module]
   next_index: {unit: 12, contraption: 2}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     marksman: [range_enhancement]
   units:
@@ -355,7 +363,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 8, contraption: 0}
-  officers: [mass_production_fire_control_system, giant_specialist, fortified_overlord]
+  perks: [mass_production_fire_control_system, giant_specialist]
+  variants:
+    overlord: [fortified]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -140, y: -210}, exp: 13/750}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -210}, exp: 113/750}
@@ -391,15 +401,17 @@ red:
 kind: state
 round: 5
 random_state: [2391722812868056239, 2774827741261262999, 17073442852468481921, 417541886436777906]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_steel_ball, fortified_overlord, elite_sledgehammer, elite_arclight, mass_produced_scorpion, improved_sabertooth]
-  added: [extended_range_sabertooth]
-reinforce_offers:
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, steel_ball.subsidized, overlord.fortified, sledgehammer.elite, arclight.elite, scorpion.mass_produced, sabertooth.improved]
+      added: [sabertooth.extended_range]
+    offers:
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18389373945220282650, 1624816504985747383, 10067845694204469803, 18189404454503609199]
   reactor_core: 3872
@@ -408,7 +420,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [deployment_module]
   next_index: {unit: 14, contraption: 2}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     marksman: [range_enhancement]
     scorpion: [siege_mode]
@@ -441,7 +453,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 10, contraption: 1}
-  officers: [mass_production_fire_control_system, giant_specialist, fortified_overlord]
+  perks: [mass_production_fire_control_system, giant_specialist]
+  variants:
+    overlord: [fortified]
   techs:
     overlord: [mothership]
   units:
@@ -491,15 +505,17 @@ red:
 kind: state
 round: 6
 random_state: [16763664406035264607, 15596781757996068468, 15049416056541933919, 2485045768521792911]
-reinforce_pool:
-  removed: [equipment_expansion, smart_marksman, subsidized_steel_ball, fortified_overlord, elite_sledgehammer, elite_arclight, mass_produced_scorpion, improved_sabertooth, orbital_javelin]
-  added: [extended_range_sabertooth]
-reinforce_offers:
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [equipment_expansion, marksman.smart, steel_ball.subsidized, overlord.fortified, sledgehammer.elite, arclight.elite, scorpion.mass_produced, sabertooth.improved, orbital_javelin]
+      added: [sabertooth.extended_range]
+    offers:
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [18389373945220282650, 1624816504985747383, 10067845694204469803, 18189404454503609199]
   reactor_core: 3872
@@ -510,7 +526,7 @@ blue:
   battle_skills:
   - {index: 0, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 16, contraption: 4}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     marksman: [range_enhancement]
     scorpion: [siege_mode]
@@ -546,7 +562,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 2}
-  officers: [mass_production_fire_control_system, equipment_expansion, giant_specialist, fortified_overlord]
+  perks: [mass_production_fire_control_system, equipment_expansion, giant_specialist]
+  variants:
+    overlord: [fortified]
   techs:
     overlord: [mothership]
     scorpion: [siege_mode]

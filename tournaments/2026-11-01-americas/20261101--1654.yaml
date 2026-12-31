@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -182,14 +182,16 @@ red:
 kind: state
 round: 2
 random_state: [9005024078100995926, 13982073597512834835, 14283692571340885637, 10404320210478821201]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: improved_sledgehammer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: sledgehammer.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17500937602557217579, 10146246466781583390, 2078515844569030256, 10842785962378828602]
   reactor_core: 4155
@@ -200,7 +202,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -120, y: -190}, exp: 228/750}
   - {name: hound, index: 1, value: 100, position: {x: 120, y: -190}, exp: 51/750}
@@ -221,7 +223,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -135}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 170, y: -45}, rotated: true}
@@ -236,7 +238,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 1, name: phantom_ray.extended_range}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 0}}
 - {type: buy_unit, name: hound}
 - {type: unlock_unit, name: crawler}
@@ -248,7 +250,7 @@ blue:
 - {type: move_unit, index: 9, position: {x: 310, y: 195}}
 - {type: strengthen_tower, tower: 0}
 red:
-- {type: choose_reinforce_item, index: 3, name: improved_sledgehammer}
+- {type: choose_reinforce_item, index: 3, name: sledgehammer.improved}
 - {type: unlock_unit, name: sledgehammer}
 - {type: buy_unit, name: sledgehammer}
 - {type: buy_unit, name: sledgehammer}
@@ -259,14 +261,16 @@ red:
 kind: state
 round: 3
 random_state: [16579069567830675572, 8351717906341332356, 7496224273128969752, 14975588571420560348]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, improved_sledgehammer, improved_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, sledgehammer.improved, tarantula.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [17500937602557217579, 10146246466781583390, 2078515844569030256, 10842785962378828602]
   reactor_core: 4155
@@ -277,7 +281,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [sabertooth_specialist, extended_range_phantom_ray]
+  perks: [sabertooth_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -120, y: -190}, exp: 408/750}
   - {name: hound, index: 1, value: 100, position: {x: 120, y: -190}, exp: 312/750}
@@ -300,7 +306,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [quick_supply_specialist, improved_sledgehammer]
+  perks: [quick_supply_specialist]
+  variants:
+    sledgehammer: [improved]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -135}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 170, y: -45}, rotated: true}
@@ -348,14 +356,16 @@ red:
 kind: state
 round: 4
 random_state: [13494994063740610820, 18283593588003232931, 12933086368947137222, 5892570007026761410]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, improved_sledgehammer, extended_range_phoenix, mass_produced_sabertooth, improved_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: assault_fang, cost: 0}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, sledgehammer.improved, phoenix.extended_range, sabertooth.mass_produced, tarantula.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17500937602557217579, 10146246466781583390, 2078515844569030256, 10842785962378828602]
   reactor_core: 4155
@@ -366,7 +376,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [sabertooth_specialist, extended_range_phantom_ray]
+  perks: [sabertooth_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -120, y: -190}, exp: 600/750}
   - {name: hound, index: 1, value: 100, position: {x: 120, y: -190}, exp: 473/750}
@@ -392,7 +404,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [quick_supply_specialist, improved_sledgehammer]
+  perks: [quick_supply_specialist]
+  variants:
+    sledgehammer: [improved]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -440,14 +454,16 @@ red:
 kind: state
 round: 5
 random_state: [12669482258647940653, 16659577310724345113, 18381295927840676869, 15732035093760685173]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, improved_sledgehammer, extended_range_phoenix, mass_produced_sabertooth, improved_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, sledgehammer.improved, phoenix.extended_range, sabertooth.mass_produced, tarantula.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17500937602557217579, 10146246466781583390, 2078515844569030256, 10842785962378828602]
   reactor_core: 3275
@@ -458,7 +474,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 1}
-  officers: [sabertooth_specialist, extended_range_phantom_ray]
+  perks: [sabertooth_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -120, y: -190}, exp: 713/750}
   - {name: hound, index: 1, value: 100, position: {x: 120, y: -190}, exp: 745/750}
@@ -488,7 +506,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 3}
   next_index: {unit: 16, contraption: 0}
-  officers: [quick_supply_specialist, improved_sledgehammer]
+  perks: [quick_supply_specialist]
+  variants:
+    sledgehammer: [improved]
   techs:
     sledgehammer: [mechanical_rage, armor_piercing_bullets]
   units:
@@ -542,14 +562,16 @@ red:
 kind: state
 round: 6
 random_state: [170661520909151643, 11142727427631011759, 14848629194880172896, 3894918885575393909]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, improved_sledgehammer, extended_range_phoenix, mass_produced_sabertooth, improved_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye, electromagnetic_blast]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, sledgehammer.improved, phoenix.extended_range, sabertooth.mass_produced, tarantula.improved, phantom_ray.extended_range, hound.strike, void_eye.improved, electromagnetic_blast]
+    offers:
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [17500937602557217579, 10146246466781583390, 2078515844569030256, 10842785962378828602]
   reactor_core: 3275
@@ -561,7 +583,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: electromagnetic_blast, cooldown: 4}
   next_index: {unit: 21, contraption: 1}
-  officers: [sabertooth_specialist, extended_range_phantom_ray]
+  perks: [sabertooth_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     sabertooth: [range_enhancement]
   units:
@@ -596,7 +620,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 2}
   next_index: {unit: 19, contraption: 0}
-  officers: [quick_supply_specialist, improved_sledgehammer]
+  perks: [quick_supply_specialist]
+  variants:
+    sledgehammer: [improved]
   techs:
     sledgehammer: [mechanical_rage, armor_piercing_bullets]
   units:
@@ -660,14 +686,16 @@ red:
 kind: state
 round: 7
 random_state: [5223338268695857572, 10373085052576777855, 3535491272286863671, 4601564852026544620]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, improved_sledgehammer, extended_range_phoenix, mass_produced_sabertooth, improved_tarantula, extended_range_phantom_ray, assault_raiden, strike_hound, improved_void_eye, electromagnetic_blast]
-reinforce_offers:
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, sledgehammer.improved, phoenix.extended_range, sabertooth.mass_produced, tarantula.improved, phantom_ray.extended_range, raiden.assault, hound.strike, void_eye.improved, electromagnetic_blast]
+    offers:
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17500937602557217579, 10146246466781583390, 2078515844569030256, 10842785962378828602]
   reactor_core: 3275
@@ -679,7 +707,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: electromagnetic_blast, cooldown: 3}
   next_index: {unit: 24, contraption: 1}
-  officers: [sabertooth_specialist, extended_range_phantom_ray]
+  perks: [sabertooth_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     sabertooth: [range_enhancement]
   units:
@@ -716,7 +746,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 1}
   next_index: {unit: 23, contraption: 2}
-  officers: [quick_supply_specialist, improved_sledgehammer]
+  perks: [quick_supply_specialist]
+  variants:
+    sledgehammer: [improved]
   techs:
     sledgehammer: [mechanical_rage, armor_piercing_bullets]
   units:
@@ -783,14 +815,16 @@ red:
 kind: state
 round: 8
 random_state: [10218886497711641046, 11910911591013333956, 1074772875838003079, 1896196370485100169]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, improved_sledgehammer, extended_range_phoenix, mass_produced_sabertooth, improved_tarantula, extended_range_phantom_ray, assault_raiden, strike_hound, improved_void_eye, electromagnetic_blast]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, sledgehammer.improved, phoenix.extended_range, sabertooth.mass_produced, tarantula.improved, phantom_ray.extended_range, raiden.assault, hound.strike, void_eye.improved, electromagnetic_blast]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17500937602557217579, 10146246466781583390, 2078515844569030256, 10842785962378828602]
   reactor_core: 1859
@@ -803,7 +837,9 @@ blue:
   - {index: 1, name: electromagnetic_blast, cooldown: 2}
   - {index: 2, name: mobilize_battleship, cooldown: 3}
   next_index: {unit: 26, contraption: 1}
-  officers: [sabertooth_specialist, extended_range_phantom_ray]
+  perks: [sabertooth_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     sabertooth: [range_enhancement]
     raiden: [fork]
@@ -845,7 +881,9 @@ red:
   - {index: 2, name: mobilize_battleship, cooldown: 3}
   - {index: 3, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 25, contraption: 3}
-  officers: [quick_supply_specialist, improved_sledgehammer]
+  perks: [quick_supply_specialist]
+  variants:
+    sledgehammer: [improved]
   techs:
     sledgehammer: [field_maintenance, mechanical_rage, armor_piercing_bullets]
     phoenix: [range_enhancement]

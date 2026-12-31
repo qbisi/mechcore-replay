@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [fang, fire_badger, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [16495857835471982079, 8749412470612647546, 6582119117215109385, 744232018848534161]
-reinforce_pool:
-  removed: [elite_steel_ball, assault_fang, subsidized_crawler]
-reinforce_offers:
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, fang.assault, crawler.subsidized]
+    offers:
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4503813713350913116, 448618680670705505, 13550035427158776357, 14371786423847870552]
   reactor_core: 5298
@@ -198,7 +200,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -70, y: -125}, exp: 63/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -125}, rotated: true}
@@ -216,7 +218,7 @@ red:
   unlocked_units: [fang, crawler, fire_badger, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -250, y: -175}, exp: 133/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -30, y: -175}, exp: 105/600, rotated: true}
@@ -232,7 +234,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: improved_wraith}
+- {type: choose_reinforce_item, index: 0, name: wraith.improved}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 0}}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -257,14 +259,16 @@ red:
 kind: state
 round: 3
 random_state: [12584444456993695801, 2337307595302222818, 16313496341580692943, 16291410002886132257]
-reinforce_pool:
-  removed: [elite_steel_ball, assault_fang, subsidized_crawler, improved_wraith]
-reinforce_offers:
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
-- {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
-- {type: unit, name: marksman_2x_lv2, unit: marksman, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, fang.assault, crawler.subsidized, wraith.improved]
+    offers:
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: marksman_2x_lv2, unit: marksman, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [4503813713350913116, 448618680670705505, 13550035427158776357, 14371786423847870552]
   reactor_core: 4922
@@ -275,7 +279,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [aerial_specialist, improved_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fang: [grenade_launcher]
   units:
@@ -299,7 +305,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -250, y: -175}, exp: 600/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -30, y: -175}, exp: 132/600, rotated: true}
@@ -342,14 +348,16 @@ red:
 kind: state
 round: 4
 random_state: [10895618474987265443, 8803267532104924512, 130943682215099967, 6684621898151753601]
-reinforce_pool:
-  removed: [elite_steel_ball, assault_fang, subsidized_crawler, improved_wraith, improved_scorpion]
-reinforce_offers:
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, fang.assault, crawler.subsidized, wraith.improved, scorpion.improved]
+    offers:
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4503813713350913116, 448618680670705505, 13550035427158776357, 14371786423847870552]
   reactor_core: 4922
@@ -360,7 +368,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [aerial_specialist, improved_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fang: [grenade_launcher, range_enhancement]
   units:
@@ -386,7 +396,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: fang, index: 0, value: 100, level: 2, position: {x: -250, y: -175}, exp: 41/1352, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -30, y: -175}, exp: 132/600, rotated: true}
@@ -441,14 +451,16 @@ red:
 kind: state
 round: 5
 random_state: [17922925688437573507, 6713846717153594452, 8464004522660876551, 18399704665079831066]
-reinforce_pool:
-  removed: [elite_steel_ball, assault_fang, subsidized_crawler, improved_wraith, improved_scorpion, redeployment]
-reinforce_offers:
-- {type: equipment, name: barrier, cost: 100}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, fang.assault, crawler.subsidized, wraith.improved, scorpion.improved, redeployment]
+    offers:
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4503813713350913116, 448618680670705505, 13550035427158776357, 14371786423847870552]
   reactor_core: 4345
@@ -460,7 +472,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [aerial_specialist, improved_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fang: [grenade_launcher, range_enhancement]
   units:
@@ -488,7 +502,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: redeployment, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -538,14 +552,16 @@ red:
 kind: state
 round: 6
 random_state: [4295877429159922538, 2285718930715808226, 14931327969740771030, 1045716108072385676]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_steel_ball, assault_fang, subsidized_crawler, improved_wraith, improved_scorpion, redeployment]
-reinforce_offers:
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.elite, fang.assault, crawler.subsidized, wraith.improved, scorpion.improved, redeployment]
+    offers:
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4503813713350913116, 448618680670705505, 13550035427158776357, 14371786423847870552]
   reactor_core: 3777
@@ -557,7 +573,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [advanced_offensive_tactics, aerial_specialist, improved_wraith]
+  perks: [advanced_offensive_tactics, aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fang: [grenade_launcher, range_enhancement]
   units:
@@ -587,7 +605,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: redeployment, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield]
@@ -644,14 +662,16 @@ red:
 kind: state
 round: 7
 random_state: [13680155077896211611, 7218702779188210101, 10353974469375452214, 11698408120994568858]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_steel_ball, assault_fang, subsidized_crawler, improved_wraith, improved_scorpion, redeployment]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.elite, fang.assault, crawler.subsidized, wraith.improved, scorpion.improved, redeployment]
+    offers:
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [4503813713350913116, 448618680670705505, 13550035427158776357, 14371786423847870552]
   reactor_core: 3124
@@ -663,7 +683,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 1}
-  officers: [advanced_offensive_tactics, aerial_specialist, improved_wraith]
+  perks: [advanced_offensive_tactics, aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fang: [grenade_launcher, range_enhancement]
   units:
@@ -695,7 +717,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: redeployment, cooldown: 0}
   next_index: {unit: 22, contraption: 0}
-  officers: [super_supply_enhancement, typhoon_specialist]
+  perks: [super_supply_enhancement, typhoon_specialist]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield]
@@ -761,14 +783,16 @@ red:
 kind: state
 round: 8
 random_state: [2184485275128974792, 13029914889247045451, 2863701256064997330, 5176919258384475716]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_steel_ball, assault_fang, subsidized_crawler, improved_wraith, improved_scorpion, redeployment]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.elite, fang.assault, crawler.subsidized, wraith.improved, scorpion.improved, redeployment]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4503813713350913116, 448618680670705505, 13550035427158776357, 14371786423847870552]
   reactor_core: 3124
@@ -779,7 +803,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 1}
-  officers: [advanced_offensive_tactics, aerial_specialist, improved_wraith]
+  perks: [advanced_offensive_tactics, aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fang: [grenade_launcher, range_enhancement]
     wraith: [range_enhancement, floating_artillery_array]
@@ -815,7 +841,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: redeployment, cooldown: 0}
   next_index: {unit: 26, contraption: 0}
-  officers: [super_supply_enhancement, typhoon_specialist]
+  perks: [super_supply_enhancement, typhoon_specialist]
   techs:
     marksman: [range_enhancement, elite_marksman]
     fang: [portable_shield]
@@ -893,14 +919,16 @@ red:
 kind: state
 round: 9
 random_state: [18387144399272977726, 5625275009840536351, 5546858878889091715, 5867324089620926505]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_steel_ball, assault_fang, subsidized_crawler, improved_wraith, improved_scorpion, redeployment]
-reinforce_offers:
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: equipment, name: barrier, cost: 100}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.elite, fang.assault, crawler.subsidized, wraith.improved, scorpion.improved, redeployment]
+    offers:
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4503813713350913116, 448618680670705505, 13550035427158776357, 14371786423847870552]
   reactor_core: 1462
@@ -912,7 +940,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: vulcans_descent, cooldown: 3}
   next_index: {unit: 25, contraption: 6}
-  officers: [advanced_offensive_tactics, aerial_specialist, improved_wraith]
+  perks: [advanced_offensive_tactics, aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fang: [grenade_launcher, range_enhancement]
     crawler: [mechanical_rage]
@@ -957,7 +987,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: redeployment, cooldown: 0}
   next_index: {unit: 28, contraption: 0}
-  officers: [super_supply_enhancement, typhoon_specialist]
+  perks: [super_supply_enhancement, typhoon_specialist]
   techs:
     marksman: [range_enhancement, elite_marksman]
     fang: [portable_shield]

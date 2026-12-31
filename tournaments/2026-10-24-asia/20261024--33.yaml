@@ -122,7 +122,7 @@ blue:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -173,14 +173,16 @@ red:
 kind: state
 round: 2
 random_state: [15593662433295574544, 2532945040004235467, 5502150022232105376, 7544170892507874829]
-reinforce_pool:
-  removed: [subsidized_mustang, mass_produced_sabertooth, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, sabertooth.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7733571163410708180, 9023223770934539632, 17834722064859723859, 5517088379109014206]
   reactor_core: 4700
@@ -188,7 +190,7 @@ blue:
   unlocked_units: [mustang, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -200}, exp: 22/750}
   - {name: hound, index: 1, value: 100, position: {x: -140, y: -130}, exp: 22/750}
@@ -206,7 +208,7 @@ red:
   unlocked_units: [crawler, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     void_eye: [aerial_mode]
   units:
@@ -227,7 +229,7 @@ blue:
 - {type: move_unit, index: 6, position: {x: -135, y: -300}}
 - {type: unlock_unit, name: centurion}
 red:
-- {type: choose_reinforce_item, index: 2, name: extended_range_stormcaller}
+- {type: choose_reinforce_item, index: 2, name: stormcaller.extended_range}
 - {type: unlock_unit, name: arclight}
 - {type: active_energy_tower_skill, name: elite_recruitment}
 - {type: buy_unit, name: arclight}
@@ -238,14 +240,16 @@ red:
 kind: state
 round: 3
 random_state: [15508945862841358928, 4160745207404482761, 8897186305028879617, 6657665742396003820]
-reinforce_pool:
-  removed: [subsidized_mustang, extended_range_stormcaller, mass_produced_sabertooth, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: unit, name: sledgehammer_1x_lv3, unit: sledgehammer, level: 3, squads: 1, cost: 150}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, stormcaller.extended_range, sabertooth.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: sledgehammer_1x_lv3, unit: sledgehammer, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [7733571163410708180, 9023223770934539632, 17834722064859723859, 5517088379109014206]
   reactor_core: 4335
@@ -255,7 +259,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -200}, exp: 41/750}
   - {name: hound, index: 1, value: 100, position: {x: -140, y: -130}, exp: 41/750}
@@ -276,7 +280,9 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist, extended_range_stormcaller]
+  perks: [missile_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     void_eye: [aerial_mode]
   units:
@@ -313,15 +319,17 @@ red:
 kind: state
 round: 4
 random_state: [1441466572823780534, 3187995922644372736, 17678821598830334874, 539779514946364805]
-reinforce_pool:
-  removed: [subsidized_mustang, extended_range_stormcaller, extended_range_sledgehammer, smart_arclight, improved_scorpion, mass_produced_sabertooth, strike_hound, improved_void_eye]
-  added: [assault_scorpion]
-reinforce_offers:
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, stormcaller.extended_range, sledgehammer.extended_range, arclight.smart, scorpion.improved, sabertooth.mass_produced, hound.strike, void_eye.improved]
+      added: [scorpion.assault]
+    offers:
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7733571163410708180, 9023223770934539632, 17834722064859723859, 5517088379109014206]
   reactor_core: 4335
@@ -331,7 +339,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -200}, exp: 83/750}
   - {name: hound, index: 1, value: 100, position: {x: -140, y: -130}, exp: 49/750}
@@ -355,7 +363,9 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 10, contraption: 0}
-  officers: [missile_specialist, extended_range_stormcaller]
+  perks: [missile_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     void_eye: [aerial_mode]
   units:
@@ -394,15 +404,17 @@ red:
 kind: state
 round: 5
 random_state: [9238846605814769641, 11114602066877985737, 2200802492681206914, 2054345204957770379]
-reinforce_pool:
-  removed: [assault_melting_point, subsidized_mustang, extended_range_stormcaller, extended_range_sledgehammer, smart_arclight, improved_scorpion, mass_produced_sabertooth, strike_hound, improved_void_eye]
-  added: [assault_scorpion]
-reinforce_offers:
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: extended_range_phoenix, cost: 0}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.assault, mustang.subsidized, stormcaller.extended_range, sledgehammer.extended_range, arclight.smart, scorpion.improved, sabertooth.mass_produced, hound.strike, void_eye.improved]
+      added: [scorpion.assault]
+    offers:
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: variant, name: phoenix.extended_range, cost: 0}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7733571163410708180, 9023223770934539632, 17834722064859723859, 5517088379109014206]
   reactor_core: 4335
@@ -413,7 +425,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [additional_deployment_slot, elite_specialist]
+  perks: [additional_deployment_slot, elite_specialist]
   techs:
     mustang: [armor_piercing_bullets]
   units:
@@ -439,7 +451,9 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   next_index: {unit: 11, contraption: 0}
-  officers: [missile_specialist, extended_range_stormcaller]
+  perks: [missile_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     void_eye: [aerial_mode]
   units:
@@ -488,15 +502,17 @@ red:
 kind: state
 round: 6
 random_state: [898087314085575171, 6843215805956330010, 16605327707494537666, 553767550926617894]
-reinforce_pool:
-  removed: [assault_melting_point, subsidized_mustang, extended_range_stormcaller, extended_range_sledgehammer, smart_arclight, improved_scorpion, mass_produced_sabertooth, strike_hound, improved_void_eye]
-  added: [assault_scorpion]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.assault, mustang.subsidized, stormcaller.extended_range, sledgehammer.extended_range, arclight.smart, scorpion.improved, sabertooth.mass_produced, hound.strike, void_eye.improved]
+      added: [scorpion.assault]
+    offers:
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [7733571163410708180, 9023223770934539632, 17834722064859723859, 5517088379109014206]
   reactor_core: 4335
@@ -507,7 +523,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [additional_deployment_slot, elite_specialist]
+  perks: [additional_deployment_slot, elite_specialist]
   techs:
     mustang: [armor_piercing_bullets]
     sabertooth: [field_maintenance]
@@ -537,7 +553,9 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 14, contraption: 1}
-  officers: [missile_specialist, extended_range_stormcaller]
+  perks: [missile_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     melting_point: [energy_absorption]
     void_eye: [aerial_mode]
@@ -591,15 +609,17 @@ red:
 kind: state
 round: 7
 random_state: [2906904029071934734, 1451014727530649874, 13737102959656038794, 3567817119954857743]
-reinforce_pool:
-  removed: [assault_melting_point, subsidized_mustang, improved_steel_ball, extended_range_stormcaller, extended_range_sledgehammer, smart_arclight, extended_range_phoenix, improved_scorpion, mass_produced_sabertooth, strike_hound, improved_void_eye]
-  added: [assault_scorpion]
-reinforce_offers:
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.assault, mustang.subsidized, steel_ball.improved, stormcaller.extended_range, sledgehammer.extended_range, arclight.smart, phoenix.extended_range, scorpion.improved, sabertooth.mass_produced, hound.strike, void_eye.improved]
+      added: [scorpion.assault]
+    offers:
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7733571163410708180, 9023223770934539632, 17834722064859723859, 5517088379109014206]
   reactor_core: 4335
@@ -610,7 +630,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [additional_deployment_slot, elite_specialist]
+  perks: [additional_deployment_slot, elite_specialist]
   techs:
     mustang: [armor_piercing_bullets]
     sabertooth: [field_maintenance]
@@ -644,7 +664,9 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 17, contraption: 2}
-  officers: [missile_specialist, extended_range_stormcaller]
+  perks: [missile_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     melting_point: [energy_absorption]
     phoenix: [range_enhancement]

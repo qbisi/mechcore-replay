@@ -122,7 +122,7 @@ blue:
   unlocked_units: [sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [marksman, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -177,14 +177,16 @@ red:
 kind: state
 round: 2
 random_state: [10893242911274711946, 5841164003324343745, 15013592664133914388, 87805582934444955]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_sledgehammer, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: officer, name: elite_fang, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sledgehammer.extended_range, tarantula.elite, hound.strike]
+    offers:
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13644916864503239192, 17234372917183214031, 15214095544268029854, 10615330266795138216]
   reactor_core: 4000
@@ -192,7 +194,7 @@ blue:
   unlocked_units: [sledgehammer, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 1}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -190, y: -70}, exp: 18/750}
   - {name: hound, index: 1, value: 100, position: {x: 190, y: -80}}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [marksman, mustang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -170, y: -170}, exp: 255/650}
   - {name: marksman, index: 1, value: 100, position: {x: -100, y: -170}, exp: 202/650}
@@ -226,7 +228,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: fortified_hacker}
+- {type: choose_reinforce_item, index: 3, name: hacker.fortified}
 - {type: buy_unit, name: centurion}
 - {type: move_unit, index: 6, position: {x: -185, y: -105}}
 - {type: release_contraption, name: missile, position: {x: -138, y: -14}}
@@ -242,14 +244,16 @@ red:
 kind: state
 round: 3
 random_state: [7457949451195103475, 14881894734501759481, 18103937136159183412, 15574410034946467355]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_sledgehammer, fortified_hacker, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
-- {type: unit, name: crawler_3x_lv1, unit: crawler, level: 1, squads: 3, cost: 50}
-- {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
-- {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sledgehammer.extended_range, hacker.fortified, tarantula.elite, hound.strike]
+    offers:
+    - {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: crawler_3x_lv1, unit: crawler, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [13644916864503239192, 17234372917183214031, 15214095544268029854, 10615330266795138216]
   reactor_core: 3196
@@ -257,7 +261,9 @@ blue:
   unlocked_units: [steel_ball, sledgehammer, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 3}
-  officers: [fortified_specialist, fortified_hacker]
+  perks: [fortified_specialist]
+  variants:
+    hacker: [fortified]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -190, y: -70}, exp: 26/750}
   - {name: hound, index: 1, value: 100, position: {x: 190, y: -80}, exp: 130/750}
@@ -279,7 +285,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 2}
   - {index: 1, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     tarantula: [spider_mine]
   units:
@@ -322,14 +328,16 @@ red:
 kind: state
 round: 4
 random_state: [11226362186237238959, 14642616997182713221, 11395005350636394393, 4050645433054912814]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_sledgehammer, fortified_hacker, subsidized_arclight, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sledgehammer.extended_range, hacker.fortified, arclight.subsidized, tarantula.elite, hound.strike]
+    offers:
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13644916864503239192, 17234372917183214031, 15214095544268029854, 10615330266795138216]
   reactor_core: 2092
@@ -337,7 +345,9 @@ blue:
   unlocked_units: [mustang, steel_ball, sledgehammer, arclight, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 4}
-  officers: [fortified_specialist, fortified_hacker]
+  perks: [fortified_specialist]
+  variants:
+    hacker: [fortified]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -190, y: -70}, exp: 31/750}
   - {name: hound, index: 1, value: 100, position: {x: 190, y: -80}, exp: 201/750}
@@ -364,7 +374,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 1}
   - {index: 1, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 13, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     tarantula: [spider_mine]
   units:
@@ -411,14 +421,16 @@ red:
 kind: state
 round: 5
 random_state: [12943379371897624186, 5804731898883814199, 3190521148791617089, 2090221734933741541]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_sledgehammer, fortified_hacker, subsidized_arclight, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sledgehammer.extended_range, hacker.fortified, arclight.subsidized, tarantula.elite, hound.strike]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13644916864503239192, 17234372917183214031, 15214095544268029854, 10615330266795138216]
   reactor_core: 2092
@@ -426,7 +438,9 @@ blue:
   unlocked_units: [mustang, steel_ball, crawler, sledgehammer, arclight, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 6}
-  officers: [fortified_specialist, fortified_hacker]
+  perks: [fortified_specialist]
+  variants:
+    hacker: [fortified]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -190, y: -70}, exp: 53/750}
   - {name: hound, index: 1, value: 100, position: {x: 190, y: -80}, exp: 338/750}
@@ -455,7 +469,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 1}
   - {index: 2, name: vulcans_descent, cooldown: 3}
   next_index: {unit: 15, contraption: 1}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     marksman: [range_enhancement]
     tarantula: [spider_mine]
@@ -504,14 +518,16 @@ red:
 kind: state
 round: 6
 random_state: [9831870389542869522, 8628498571858725686, 9522497295313178950, 12666092110032284260]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_marksman, extended_range_sledgehammer, fortified_hacker, subsidized_arclight, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.extended_range, sledgehammer.extended_range, hacker.fortified, arclight.subsidized, tarantula.elite, hound.strike]
+    offers:
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [13644916864503239192, 17234372917183214031, 15214095544268029854, 10615330266795138216]
   reactor_core: 2092
@@ -519,7 +535,9 @@ blue:
   unlocked_units: [mustang, steel_ball, crawler, sledgehammer, arclight, tarantula, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 7}
-  officers: [advanced_power_system, fortified_specialist, fortified_hacker]
+  perks: [advanced_power_system, fortified_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     centurion: [range_enhancement]
   units:
@@ -551,7 +569,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 0}
   - {index: 2, name: vulcans_descent, cooldown: 2}
   next_index: {unit: 18, contraption: 1}
-  officers: [missile_specialist, advanced_defensive_tactics]
+  perks: [missile_specialist, advanced_defensive_tactics]
   techs:
     marksman: [range_enhancement]
     tarantula: [spider_mine]
@@ -609,14 +627,16 @@ red:
 kind: state
 round: 7
 random_state: [2717566918906725364, 16802765769394931218, 9913989524194395976, 7849794771107212080]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_marksman, elite_rhino, elite_wasp, extended_range_sledgehammer, fortified_hacker, subsidized_arclight, improved_scorpion, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.extended_range, rhino.elite, wasp.elite, sledgehammer.extended_range, hacker.fortified, arclight.subsidized, scorpion.improved, tarantula.elite, hound.strike]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13644916864503239192, 17234372917183214031, 15214095544268029854, 10615330266795138216]
   reactor_core: 2092
@@ -624,7 +644,9 @@ blue:
   unlocked_units: [marksman, rhino, mustang, steel_ball, crawler, sledgehammer, arclight, tarantula, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 7}
-  officers: [advanced_power_system, fortified_specialist, fortified_hacker]
+  perks: [advanced_power_system, fortified_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     rhino: [combat_evolvement]
     sledgehammer: [armor_piercing_bullets]
@@ -661,7 +683,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 2}
   - {index: 2, name: vulcans_descent, cooldown: 1}
   next_index: {unit: 21, contraption: 1}
-  officers: [missile_specialist, advanced_defensive_tactics]
+  perks: [missile_specialist, advanced_defensive_tactics]
   techs:
     marksman: [range_enhancement]
     wasp: [electromagnetic_shot, range_enhancement]
@@ -717,14 +739,16 @@ red:
 kind: state
 round: 8
 random_state: [10829408420340070753, 8352210689693281169, 16839319222247081649, 14909450229967959331]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_marksman, elite_rhino, elite_wasp, extended_range_sledgehammer, fortified_hacker, subsidized_arclight, improved_scorpion, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
-- {type: unit, name: phoenix_3x_lv1, unit: phoenix, level: 1, squads: 3, cost: 50}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
-- {type: unit, name: stormcaller_3x_lv1, unit: stormcaller, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.extended_range, rhino.elite, wasp.elite, sledgehammer.extended_range, hacker.fortified, arclight.subsidized, scorpion.improved, tarantula.elite, hound.strike]
+    offers:
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_3x_lv1, unit: phoenix, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: stormcaller_3x_lv1, unit: stormcaller, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [13644916864503239192, 17234372917183214031, 15214095544268029854, 10615330266795138216]
   reactor_core: 2092
@@ -732,7 +756,9 @@ blue:
   unlocked_units: [marksman, melting_point, rhino, mustang, steel_ball, crawler, sledgehammer, arclight, tarantula, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 7}
-  officers: [efficient_tech_research, advanced_power_system, fortified_specialist, fortified_hacker]
+  perks: [efficient_tech_research, advanced_power_system, fortified_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     melting_point: [energy_absorption, energy_diffraction]
     rhino: [combat_evolvement]
@@ -771,7 +797,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 1}
   - {index: 2, name: vulcans_descent, cooldown: 0}
   next_index: {unit: 23, contraption: 2}
-  officers: [missile_specialist, advanced_defensive_tactics, efficient_tech_research]
+  perks: [missile_specialist, advanced_defensive_tactics, efficient_tech_research]
   techs:
     marksman: [range_enhancement]
     melting_point: [range_enhancement]
@@ -843,14 +869,16 @@ red:
 kind: state
 round: 9
 random_state: [5939426627540947769, 16780525063508625247, 2051276447860019551, 13151702741342549305]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_marksman, improved_melting_point, elite_rhino, elite_wasp, extended_range_sledgehammer, fortified_hacker, subsidized_arclight, mass_produced_phoenix, improved_scorpion, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.extended_range, melting_point.improved, rhino.elite, wasp.elite, sledgehammer.extended_range, hacker.fortified, arclight.subsidized, phoenix.mass_produced, scorpion.improved, tarantula.elite, hound.strike]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13644916864503239192, 17234372917183214031, 15214095544268029854, 10615330266795138216]
   reactor_core: 942
@@ -858,7 +886,9 @@ blue:
   unlocked_units: [marksman, melting_point, rhino, mustang, steel_ball, crawler, sledgehammer, arclight, phoenix, fire_badger, tarantula, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 23, contraption: 7}
-  officers: [efficient_tech_research, advanced_power_system, fortified_specialist, fortified_hacker]
+  perks: [efficient_tech_research, advanced_power_system, fortified_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     melting_point: [energy_absorption, energy_diffraction]
     rhino: [combat_evolvement]
@@ -904,7 +934,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 0}
   - {index: 2, name: vulcans_descent, cooldown: 3}
   next_index: {unit: 28, contraption: 2}
-  officers: [missile_specialist, advanced_defensive_tactics, efficient_tech_research]
+  perks: [missile_specialist, advanced_defensive_tactics, efficient_tech_research]
   techs:
     marksman: [range_enhancement]
     melting_point: [energy_absorption, range_enhancement]

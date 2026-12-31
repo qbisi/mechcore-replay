@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [fang, fire_badger, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [17243615065634998861, 14395769122676945917, 10303939429834704846, 944035147096739153]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, improved_sledgehammer, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, sledgehammer.improved, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17191281638531950279, 3818510699552403082, 1382151167320992338, 10112160624381374221]
   reactor_core: 4700
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [marksman, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -80, y: -95}, exp: 157/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -20, y: -95}, exp: 100/600, rotated: true}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [fang, fire_badger, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 115, y: -130}, exp: 108/600}
   - {name: fang, index: 1, value: 100, position: {x: -115, y: -130}, exp: 200/600}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_farseer}
+- {type: choose_reinforce_item, index: 1, name: farseer.mass_produced}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -252,14 +254,16 @@ red:
 kind: state
 round: 3
 random_state: [4726108944391603133, 4998631958683225623, 8788763431286045169, 7959851832564114197]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, improved_sledgehammer, extended_range_sabertooth, mass_produced_farseer, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
-- {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, sledgehammer.improved, sabertooth.extended_range, farseer.mass_produced, void_eye.improved]
+    offers:
+    - {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [17191281638531950279, 3818510699552403082, 1382151167320992338, 10112160624381374221]
   reactor_core: 4500
@@ -269,7 +273,9 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [missile_specialist, mass_produced_farseer]
+  perks: [missile_specialist]
+  variants:
+    farseer: [mass_produced]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -80, y: -95}, exp: 211/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -20, y: -95}, exp: 191/600, rotated: true}
@@ -291,7 +297,7 @@ red:
   unlocked_units: [fang, crawler, fire_badger, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 115, y: -130}, exp: 222/600}
   - {name: fang, index: 1, value: 100, position: {x: -115, y: -130}, exp: 244/600}
@@ -338,14 +344,16 @@ red:
 kind: state
 round: 4
 random_state: [2881970245164324729, 12452117027181103041, 7490495460097250621, 15073765508269635171]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, assault_fang, improved_sledgehammer, mass_produced_phoenix, extended_range_sabertooth, mass_produced_farseer, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, fang.assault, sledgehammer.improved, phoenix.mass_produced, sabertooth.extended_range, farseer.mass_produced, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17191281638531950279, 3818510699552403082, 1382151167320992338, 10112160624381374221]
   reactor_core: 3768
@@ -357,7 +365,9 @@ blue:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [missile_specialist, mass_produced_farseer]
+  perks: [missile_specialist]
+  variants:
+    farseer: [mass_produced]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -80, y: -95}, exp: 275/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -20, y: -95}, exp: 222/600, rotated: true}
@@ -382,7 +392,7 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 1}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 115, y: -130}, exp: 410/600}
   - {name: fang, index: 1, value: 100, position: {x: -115, y: -130}, exp: 256/600}
@@ -435,15 +445,17 @@ red:
 kind: state
 round: 5
 random_state: [553200110507156929, 6477600556639241648, 13579509151419666921, 14949346125028719548]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, assault_fang, elite_stormcaller, improved_sledgehammer, mass_produced_phoenix, extended_range_sabertooth, mass_produced_farseer, improved_void_eye]
-  added: [assault_stormcaller]
-reinforce_offers:
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, fang.assault, stormcaller.elite, sledgehammer.improved, phoenix.mass_produced, sabertooth.extended_range, farseer.mass_produced, void_eye.improved]
+      added: [stormcaller.assault]
+    offers:
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17191281638531950279, 3818510699552403082, 1382151167320992338, 10112160624381374221]
   reactor_core: 3083
@@ -455,7 +467,9 @@ blue:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [missile_specialist, mass_produced_laser_sight, mass_produced_farseer]
+  perks: [missile_specialist, mass_produced_laser_sight]
+  variants:
+    farseer: [mass_produced]
   techs:
     marksman: [range_enhancement]
   units:
@@ -483,7 +497,7 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 2}
-  officers: [mass_produced_laser_sight, fire_badger_specialist]
+  perks: [mass_produced_laser_sight, fire_badger_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -536,15 +550,17 @@ red:
 kind: state
 round: 6
 random_state: [1403927154714641601, 17443602385033919422, 1426107569939476002, 9138348723610433379]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, assault_fang, elite_stormcaller, improved_sledgehammer, mass_produced_phoenix, extended_range_sabertooth, mass_produced_farseer, improved_void_eye, incendiary_bomb]
-  added: [assault_stormcaller]
-reinforce_offers:
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, fang.assault, stormcaller.elite, sledgehammer.improved, phoenix.mass_produced, sabertooth.extended_range, farseer.mass_produced, void_eye.improved, incendiary_bomb]
+      added: [stormcaller.assault]
+    offers:
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [17191281638531950279, 3818510699552403082, 1382151167320992338, 10112160624381374221]
   reactor_core: 1318
@@ -556,7 +572,9 @@ blue:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [missile_specialist, mass_produced_laser_sight, advanced_defensive_tactics, mass_produced_farseer]
+  perks: [missile_specialist, mass_produced_laser_sight, advanced_defensive_tactics]
+  variants:
+    farseer: [mass_produced]
   techs:
     marksman: [assault_mode, range_enhancement]
   units:
@@ -587,7 +605,7 @@ red:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 18, contraption: 4}
-  officers: [mass_produced_laser_sight, fire_badger_specialist]
+  perks: [mass_produced_laser_sight, fire_badger_specialist]
   techs:
     stormcaller: [range_enhancement]
     fire_badger: [range_enhancement]

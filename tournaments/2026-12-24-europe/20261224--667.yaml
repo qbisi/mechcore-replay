@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -138,7 +138,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -178,12 +178,14 @@ red:
 kind: state
 round: 2
 random_state: [12871822736406736675, 2917044501338465392, 5778117140963691183, 5846059936429691905]
-reinforce_offers:
-- {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
-- {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
-- {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
-- {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12357389568753419673, 6284159087926272523, 15367020519278036423, 9165563148106025712]
   reactor_core: 4822
@@ -192,7 +194,7 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -150}, exp: 264/750}
   - {name: vortex, index: 1, value: 100, position: {x: -160, y: -150}, exp: 133/750}
@@ -212,7 +214,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -110, y: -170}, exp: 142/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -40, y: -170}, exp: 280/650}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [3510343290936917166, 4148994404490566031, 11754241840813843107, 10185393427992202260]
-reinforce_pool:
-  removed: [elite_crawler, mass_produced_sledgehammer, extended_range_arclight, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: vanguard_module, cost: 0}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.elite, sledgehammer.mass_produced, arclight.extended_range, void_eye.improved]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: vanguard_module, cost: 0}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12357389568753419673, 6284159087926272523, 15367020519278036423, 9165563148106025712]
   reactor_core: 4822
@@ -264,7 +268,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 2}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -150}, exp: 750/750}
   - {name: vortex, index: 1, value: 100, position: {x: -160, y: -150}, exp: 498/750}
@@ -290,7 +294,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     arclight: [shockwave]
   units:
@@ -333,15 +337,17 @@ red:
 kind: state
 round: 4
 random_state: [11943435936097870988, 10551450713029553999, 4319012940527970284, 7278193270180523367]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, mass_produced_sledgehammer, extended_range_arclight, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.mass_produced, arclight.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12357389568753419673, 6284159087926272523, 15367020519278036423, 9165563148106025712]
   reactor_core: 4822
@@ -350,7 +356,7 @@ blue:
   blueprints: [defense_enhancement, attack_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 2}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     vortex: [mobile_power_station]
   units:
@@ -381,7 +387,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 11, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     arclight: [shockwave]
     void_eye: [range_enhancement]
@@ -428,15 +434,17 @@ red:
 kind: state
 round: 5
 random_state: [16077062261615690147, 5717247142856527968, 7528054087193098378, 13130981780513319212]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, mass_produced_sledgehammer, extended_range_arclight, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.mass_produced, arclight.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12357389568753419673, 6284159087926272523, 15367020519278036423, 9165563148106025712]
   reactor_core: 4822
@@ -445,7 +453,7 @@ blue:
   blueprints: [attack_enhancement_ii, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 2}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     sledgehammer: [armor_enhancement]
     vortex: [mobile_power_station]
@@ -479,7 +487,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     arclight: [shockwave, range_enhancement]
     void_eye: [range_enhancement]
@@ -537,15 +545,17 @@ red:
 kind: state
 round: 6
 random_state: [16439032312238855606, 6232995659873141271, 2483667198815126761, 1145540138350292554]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, mass_produced_sledgehammer, extended_range_arclight, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.mass_produced, arclight.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [12357389568753419673, 6284159087926272523, 15367020519278036423, 9165563148106025712]
   reactor_core: 4822
@@ -554,7 +564,7 @@ blue:
   blueprints: [attack_enhancement_ii, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 3}
-  officers: [efficient_light_manufacturing, cost_control_specialist]
+  perks: [efficient_light_manufacturing, cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     sledgehammer: [armor_enhancement]
@@ -592,7 +602,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 17, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     arclight: [shockwave, range_enhancement]
     void_eye: [energy_shield, range_enhancement]
@@ -658,15 +668,17 @@ red:
 kind: state
 round: 7
 random_state: [11452683332937127442, 13743560273237417075, 4303632978028360080, 2106941148182169720]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, mass_produced_sledgehammer, extended_range_arclight, extended_range_phantom_ray, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: equipment, name: haste_module, cost: 0}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.mass_produced, arclight.extended_range, phantom_ray.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12357389568753419673, 6284159087926272523, 15367020519278036423, 9165563148106025712]
   reactor_core: 4822
@@ -675,7 +687,7 @@ blue:
   blueprints: [attack_enhancement_ii, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 22, contraption: 3}
-  officers: [efficient_light_manufacturing, cost_control_specialist]
+  perks: [efficient_light_manufacturing, cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     sledgehammer: [armor_enhancement]
@@ -717,7 +729,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 22, contraption: 3}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     crawler: [loose_formation]
     arclight: [shockwave, range_enhancement]
@@ -790,15 +802,17 @@ red:
 kind: state
 round: 8
 random_state: [11645646986817902947, 2202030132376654376, 3041133550059954589, 7967324441301395269]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, mass_produced_sledgehammer, extended_range_arclight, extended_range_phantom_ray, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: unit, name: vulcan_1x_lv2, unit: vulcan, level: 2, squads: 1, cost: 200}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
-- {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
-- {type: unit, name: tarantula_3x_lv1, unit: tarantula, level: 1, squads: 3, cost: 0}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.mass_produced, arclight.extended_range, phantom_ray.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: unit, name: vulcan_1x_lv2, unit: vulcan, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: tarantula_3x_lv1, unit: tarantula, level: 1, squads: 3, cost: 0}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [12357389568753419673, 6284159087926272523, 15367020519278036423, 9165563148106025712]
   reactor_core: 4822
@@ -807,7 +821,7 @@ blue:
   blueprints: [attack_enhancement_ii, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 24, contraption: 3}
-  officers: [efficient_light_manufacturing, cost_control_specialist]
+  perks: [efficient_light_manufacturing, cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     sledgehammer: [armor_enhancement]
@@ -852,7 +866,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 25, contraption: 5}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     mustang: [missile_interceptor]
     crawler: [loose_formation]

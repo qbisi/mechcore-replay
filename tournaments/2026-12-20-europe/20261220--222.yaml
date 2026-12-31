@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [rhino, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -175,12 +175,14 @@ red:
 kind: state
 round: 2
 random_state: [9306470217506006586, 15247946581602246401, 3921001986065433915, 1708656102176882719]
-reinforce_offers:
-- {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
-- {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
-- {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
-- {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13339242229124150662, 16570742545567667868, 10976083507558871054, 268012776498268276]
   reactor_core: 4200
@@ -188,7 +190,7 @@ blue:
   unlocked_units: [steel_ball, crawler, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -208,7 +210,7 @@ red:
   unlocked_units: [rhino, crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -130}, exp: 232/750}
   - {name: hound, index: 1, value: 100, position: {x: -70, y: -130}, exp: 168/750}
@@ -247,15 +249,17 @@ red:
 kind: state
 round: 3
 random_state: [9837411252237270012, 14867821872935175342, 17335724716265247673, 10513629255555621113]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, improved_steel_ball, elite_crawler, mass_produced_sabertooth, strike_hound]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: officer, name: improved_fortress, cost: 0}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.improved, crawler.elite, sabertooth.mass_produced, hound.strike]
+      added: [marksman.smart]
+    offers:
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: variant, name: fortress.improved, cost: 0}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13339242229124150662, 16570742545567667868, 10976083507558871054, 268012776498268276]
   reactor_core: 4200
@@ -264,7 +268,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -289,7 +293,7 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -130}, exp: 438/750}
   - {name: hound, index: 1, value: 100, position: {x: -70, y: -130}, exp: 301/750}
@@ -329,15 +333,17 @@ red:
 kind: state
 round: 4
 random_state: [13486730483026444624, 10944017910117856627, 7327693014015375110, 15304144273698375266]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, improved_steel_ball, elite_crawler, mass_produced_sabertooth, strike_hound]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.improved, crawler.elite, sabertooth.mass_produced, hound.strike]
+      added: [marksman.smart]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13339242229124150662, 16570742545567667868, 10976083507558871054, 268012776498268276]
   reactor_core: 4200
@@ -346,7 +352,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [quick_supply_specialist, supply_enhancement]
+  perks: [quick_supply_specialist, supply_enhancement]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -373,7 +379,7 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [supply_enhancement, rhino_specialist]
+  perks: [supply_enhancement, rhino_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -130}, exp: 602/750}
   - {name: hound, index: 1, value: 100, position: {x: -70, y: -130}, exp: 469/750}
@@ -418,15 +424,17 @@ red:
 kind: state
 round: 5
 random_state: [8866129007617892222, 9589223729288520194, 4253616541956572451, 12219623266854161101]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, improved_steel_ball, elite_crawler, assault_scorpion, mass_produced_sabertooth, strike_hound]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.improved, crawler.elite, scorpion.assault, sabertooth.mass_produced, hound.strike]
+      added: [marksman.smart]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13339242229124150662, 16570742545567667868, 10976083507558871054, 268012776498268276]
   reactor_core: 4200
@@ -435,7 +443,7 @@ blue:
   blueprints: [defense_enhancement, attack_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [quick_supply_specialist, supply_enhancement]
+  perks: [quick_supply_specialist, supply_enhancement]
   techs:
     steel_ball: [kinetic_charge]
     hound: [range_enhancement]
@@ -467,7 +475,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [advanced_targeting_system, supply_enhancement, rhino_specialist]
+  perks: [advanced_targeting_system, supply_enhancement, rhino_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -130}, exp: 674/750}
   - {name: hound, index: 1, value: 100, position: {x: -70, y: -130}, exp: 591/750}
@@ -523,15 +531,17 @@ red:
 kind: state
 round: 6
 random_state: [15686981880655382072, 7344082299461974147, 3134249001091398963, 5515064988370811536]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, improved_steel_ball, elite_crawler, assault_scorpion, mass_produced_sabertooth, strike_hound]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.improved, crawler.elite, scorpion.assault, sabertooth.mass_produced, hound.strike]
+      added: [marksman.smart]
+    offers:
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [13339242229124150662, 16570742545567667868, 10976083507558871054, 268012776498268276]
   reactor_core: 4200
@@ -542,7 +552,7 @@ blue:
   battle_skills:
   - {index: 0, name: smoke_bomb, cooldown: 3}
   next_index: {unit: 18, contraption: 0}
-  officers: [quick_supply_specialist, supply_enhancement]
+  perks: [quick_supply_specialist, supply_enhancement]
   techs:
     steel_ball: [kinetic_charge]
     crawler: [subterranean_blitz]
@@ -579,7 +589,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: smoke_bomb, cooldown: 3}
   next_index: {unit: 19, contraption: 0}
-  officers: [advanced_targeting_system, supply_enhancement, rhino_specialist]
+  perks: [advanced_targeting_system, supply_enhancement, rhino_specialist]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -636,15 +646,17 @@ red:
 kind: state
 round: 7
 random_state: [8919431843252626316, 15735674782970696320, 16450104100172267828, 2190834265004275838]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, improved_steel_ball, elite_crawler, assault_scorpion, mass_produced_sabertooth, assault_raiden, strike_hound]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.improved, crawler.elite, scorpion.assault, sabertooth.mass_produced, raiden.assault, hound.strike]
+      added: [marksman.smart]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13339242229124150662, 16570742545567667868, 10976083507558871054, 268012776498268276]
   reactor_core: 4200
@@ -655,7 +667,7 @@ blue:
   battle_skills:
   - {index: 0, name: smoke_bomb, cooldown: 2}
   next_index: {unit: 21, contraption: 0}
-  officers: [quick_supply_specialist, supply_enhancement]
+  perks: [quick_supply_specialist, supply_enhancement]
   techs:
     steel_ball: [kinetic_charge]
     crawler: [subterranean_blitz]
@@ -697,7 +709,7 @@ red:
   - {index: 1, name: smoke_bomb, cooldown: 2}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 68, y: 64}, {x: 172, y: 63}]}]}
   next_index: {unit: 22, contraption: 0}
-  officers: [advanced_targeting_system, supply_enhancement, rhino_specialist]
+  perks: [advanced_targeting_system, supply_enhancement, rhino_specialist]
   techs:
     mustang: [culling_rounds, range_enhancement]
     scorpion: [range_enhancement]
@@ -768,15 +780,17 @@ red:
 kind: state
 round: 8
 random_state: [9857157900691339036, 16157913692324013070, 4727122302314305695, 5999198266141299060]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, improved_steel_ball, elite_crawler, assault_scorpion, mass_produced_sabertooth, assault_raiden, strike_hound, incendiary_bomb]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: unit, name: phantom_ray_3x_lv1, unit: phantom_ray, level: 1, squads: 3, cost: 50}
-- {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 250}
-- {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 200}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.improved, crawler.elite, scorpion.assault, sabertooth.mass_produced, raiden.assault, hound.strike, incendiary_bomb]
+      added: [marksman.smart]
+    offers:
+    - {type: unit, name: phantom_ray_3x_lv1, unit: phantom_ray, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 250}
+    - {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 200}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [13339242229124150662, 16570742545567667868, 10976083507558871054, 268012776498268276]
   reactor_core: 4200
@@ -789,7 +803,7 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 24, contraption: 3}
-  officers: [quick_supply_specialist, supply_enhancement]
+  perks: [quick_supply_specialist, supply_enhancement]
   techs:
     steel_ball: [kinetic_charge]
     crawler: [subterranean_blitz]
@@ -835,7 +849,7 @@ red:
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   - {index: 3, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 25, contraption: 2}
-  officers: [advanced_targeting_system, supply_enhancement, rhino_specialist]
+  perks: [advanced_targeting_system, supply_enhancement, rhino_specialist]
   techs:
     mustang: [culling_rounds, range_enhancement]
     phoenix: [range_enhancement]
@@ -906,15 +920,17 @@ red:
 kind: state
 round: 9
 random_state: [9110777670402868366, 17939100126683747528, 2201288805248742953, 3459079634933181032]
-reinforce_pool:
-  removed: [elite_marksman, assault_melting_point, elite_mustang, improved_steel_ball, elite_crawler, mass_produced_phoenix, assault_scorpion, mass_produced_sabertooth, assault_raiden, strike_hound, incendiary_bomb]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.assault, mustang.elite, steel_ball.improved, crawler.elite, phoenix.mass_produced, scorpion.assault, sabertooth.mass_produced, raiden.assault, hound.strike, incendiary_bomb]
+      added: [marksman.smart]
+    offers:
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13339242229124150662, 16570742545567667868, 10976083507558871054, 268012776498268276]
   reactor_core: 3850
@@ -927,7 +943,7 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 2}
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 30, contraption: 5}
-  officers: [quick_supply_specialist, supply_enhancement]
+  perks: [quick_supply_specialist, supply_enhancement]
   techs:
     steel_ball: [kinetic_charge]
     crawler: [subterranean_blitz]
@@ -982,7 +998,7 @@ red:
   - {index: 2, name: sticky_oil_bomb, cooldown: 1}
   - {index: 3, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 29, contraption: 4}
-  officers: [advanced_targeting_system, supply_enhancement, rhino_specialist]
+  perks: [advanced_targeting_system, supply_enhancement, rhino_specialist]
   techs:
     melting_point: [range_enhancement]
     mustang: [culling_rounds, range_enhancement]

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -137,7 +137,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core]
   next_index: {unit: 5, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [16882012287919711331, 6751917051239350307, 4574244848241643133, 15934327938288364995]
-reinforce_pool:
-  removed: [improved_steel_ball, assault_fang, subsidized_crawler, smart_arclight]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: smart_marksman, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, fang.assault, crawler.subsidized, arclight.smart]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: variant, name: marksman.smart, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2492040612258018442, 6995828892921763773, 8228165306954100411, 10628177498021131642]
   reactor_core: 5366
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [steel_ball, fang, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 160, y: -205}, exp: 117/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -160, y: -205}, exp: 200/600, rotated: true}
@@ -210,7 +212,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_heavy_armor]
   next_index: {unit: 7, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -190, y: -100}, exp: 670/750}
   - {name: vortex, index: 1, value: 100, position: {x: 160, y: -170}, exp: 136/750}
@@ -234,7 +236,7 @@ blue:
 - {type: move_unit, index: 7, position: {x: 165, y: -165}}
 - {type: release_commander_skill, index: 0, name: intensive_training, target: {unit: 7}}
 red:
-- {type: choose_reinforce_item, index: 1, name: improved_wasp}
+- {type: choose_reinforce_item, index: 1, name: wasp.improved}
 - {type: buy_unit, name: crawler}
 - {type: unlock_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -247,14 +249,16 @@ red:
 kind: state
 round: 3
 random_state: [13413492717361231113, 18189089315159978873, 3099748646357368209, 13861128586493047352]
-reinforce_pool:
-  removed: [improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, smart_arclight]
-reinforce_offers:
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: officer, name: smart_marksman, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.smart]
+    offers:
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: variant, name: marksman.smart, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2492040612258018442, 6995828892921763773, 8228165306954100411, 10628177498021131642]
   reactor_core: 5366
@@ -266,7 +270,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     centurion: [melee_mode]
   units:
@@ -287,7 +291,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system, basic_heavy_armor]
   next_index: {unit: 10, contraption: 0}
-  officers: [basic_equipment_specialist, improved_wasp]
+  perks: [basic_equipment_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -190, y: -100}, exp: 670/750}
   - {name: vortex, index: 1, value: 100, position: {x: 160, y: -170}, exp: 420/750}
@@ -335,14 +341,16 @@ red:
 kind: state
 round: 4
 random_state: [541205815714136298, 6058941140872376766, 13826327127987782453, 5101634114982533002]
-reinforce_pool:
-  removed: [advanced_power_system, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, smart_arclight]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.smart]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [2492040612258018442, 6995828892921763773, 8228165306954100411, 10628177498021131642]
   reactor_core: 4728
@@ -354,7 +362,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [advanced_power_system, aerial_specialist]
+  perks: [advanced_power_system, aerial_specialist]
   techs:
     centurion: [melee_mode]
   units:
@@ -377,7 +385,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core]
   next_index: {unit: 13, contraption: 0}
-  officers: [basic_equipment_specialist, advanced_power_system, improved_wasp]
+  perks: [basic_equipment_specialist, advanced_power_system]
+  variants:
+    wasp: [improved]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -190, y: -100}, exp: 750/750}
   - {name: vortex, index: 1, value: 100, position: {x: 160, y: -170}, exp: 560/750}
@@ -429,14 +439,16 @@ red:
 kind: state
 round: 5
 random_state: [6736712328777727645, 3177700004195726475, 4454245438762000786, 13900516811337802531]
-reinforce_pool:
-  removed: [advanced_power_system, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, smart_arclight, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: extended_range_sledgehammer, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.smart, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: variant, name: sledgehammer.extended_range, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2492040612258018442, 6995828892921763773, 8228165306954100411, 10628177498021131642]
   reactor_core: 4728
@@ -448,7 +460,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 1}
-  officers: [advanced_power_system, aerial_specialist]
+  perks: [advanced_power_system, aerial_specialist]
   techs:
     centurion: [melee_mode]
   units:
@@ -475,7 +487,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core]
   next_index: {unit: 17, contraption: 2}
-  officers: [basic_equipment_specialist, advanced_power_system, improved_wasp]
+  perks: [basic_equipment_specialist, advanced_power_system]
+  variants:
+    wasp: [improved]
   units:
   - {name: vortex, index: 0, value: 100, level: 2, position: {x: -190, y: -100}, exp: 5/1690}
   - {name: vortex, index: 1, value: 100, position: {x: 160, y: -170}, exp: 750/750}
@@ -531,14 +545,16 @@ red:
 kind: state
 round: 6
 random_state: [27763105505208679, 10326968709433108792, 7141050750589962300, 2873177604176339996]
-reinforce_pool:
-  removed: [advanced_power_system, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, smart_arclight, extended_range_phantom_ray]
-reinforce_offers:
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: equipment, name: regeneration_barrier, cost: 350}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.smart, phantom_ray.extended_range]
+    offers:
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: equipment, name: regeneration_barrier, cost: 350}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2492040612258018442, 6995828892921763773, 8228165306954100411, 10628177498021131642]
   reactor_core: 4728
@@ -551,7 +567,7 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: intensive_training, cooldown: 1}
   next_index: {unit: 17, contraption: 1}
-  officers: [advanced_power_system, aerial_specialist]
+  perks: [advanced_power_system, aerial_specialist]
   techs:
     fang: [range_enhancement]
     centurion: [melee_mode]
@@ -584,7 +600,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 18, contraption: 2}
-  officers: [basic_equipment_specialist, advanced_power_system, improved_wasp]
+  perks: [basic_equipment_specialist, advanced_power_system]
+  variants:
+    wasp: [improved]
   techs:
     steel_ball: [kinetic_charge]
     phantom_ray: [armor_enhancement]
@@ -652,14 +670,16 @@ red:
 kind: state
 round: 7
 random_state: [14116181841854366449, 14884002669997395510, 10207369897899612192, 2056094398905542008]
-reinforce_pool:
-  removed: [advanced_power_system, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, smart_arclight, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.smart, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [2492040612258018442, 6995828892921763773, 8228165306954100411, 10628177498021131642]
   reactor_core: 4728
@@ -672,7 +692,7 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: intensive_training, cooldown: 0}
   next_index: {unit: 20, contraption: 1}
-  officers: [advanced_power_system, aerial_specialist]
+  perks: [advanced_power_system, aerial_specialist]
   techs:
     fang: [range_enhancement]
     centurion: [melee_mode]
@@ -708,7 +728,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 20, contraption: 3}
-  officers: [basic_equipment_specialist, advanced_power_system, improved_wasp]
+  perks: [basic_equipment_specialist, advanced_power_system]
+  variants:
+    wasp: [improved]
   techs:
     wasp: [range_enhancement]
     steel_ball: [kinetic_charge]
@@ -782,14 +804,16 @@ red:
 kind: state
 round: 8
 random_state: [16231460007125441587, 17374791258546717728, 2316908846051339161, 16247683943746341671]
-reinforce_pool:
-  removed: [advanced_power_system, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, smart_arclight, assault_scorpion, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.smart, scorpion.assault, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2492040612258018442, 6995828892921763773, 8228165306954100411, 10628177498021131642]
   reactor_core: 4728
@@ -802,7 +826,7 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: intensive_training, cooldown: 1}
   next_index: {unit: 24, contraption: 1}
-  officers: [advanced_power_system, aerial_specialist]
+  perks: [advanced_power_system, aerial_specialist]
   techs:
     fang: [range_enhancement]
     scorpion: [range_enhancement]
@@ -845,7 +869,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 25, contraption: 4}
-  officers: [basic_equipment_specialist, advanced_power_system, improved_wasp]
+  perks: [basic_equipment_specialist, advanced_power_system]
+  variants:
+    wasp: [improved]
   techs:
     wasp: [range_enhancement]
     steel_ball: [kinetic_charge]

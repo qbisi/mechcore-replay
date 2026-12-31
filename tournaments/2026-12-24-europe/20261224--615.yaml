@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [marksman, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [6488066890860295271, 13802962533793598583, 2953921667946805026, 7321959624358493371]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_crawler, improved_sledgehammer, fortified_arclight, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, crawler.elite, sledgehammer.improved, arclight.fortified, tarantula.improved]
+    offers:
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11901501208676339174, 10658009765640307829, 15682745992193894724, 10121815575336897642]
   reactor_core: 3900
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [crawler, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -60, y: -150}, exp: 282/750}
   - {name: arclight, index: 1, value: 100, position: {x: -140, y: -150}, exp: 93/750}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [marksman, crawler, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 60, y: -150}, exp: 240/650}
   - {name: marksman, index: 1, value: 100, position: {x: 140, y: -150}, exp: 265/650}
@@ -222,7 +224,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: extended_range_vulcan}
+- {type: choose_reinforce_item, index: 3, name: vulcan.extended_range}
 - {type: unlock_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
@@ -232,7 +234,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: -160, y: -170}}
 - {type: move_unit, index: 9, position: {x: 160, y: -170}}
 red:
-- {type: choose_reinforce_item, index: 3, name: extended_range_vulcan}
+- {type: choose_reinforce_item, index: 3, name: vulcan.extended_range}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: unlock_unit, name: fang}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [8105482357197625606, 4512187338115092863, 6403419604809070453, 10907448350163561016]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, elite_crawler, improved_sledgehammer, fortified_arclight, improved_tarantula]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: mass_produced_fire_control_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, crawler.elite, sledgehammer.improved, arclight.fortified, tarantula.improved]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: perk, name: mass_produced_fire_control_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11901501208676339174, 10658009765640307829, 15682745992193894724, 10121815575336897642]
   reactor_core: 3900
@@ -260,7 +264,9 @@ blue:
   unlocked_units: [marksman, crawler, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -60, y: -150}, exp: 317/750}
   - {name: arclight, index: 1, value: 100, position: {x: -140, y: -150}, exp: 358/750}
@@ -281,7 +287,9 @@ red:
   unlocked_units: [marksman, fang, crawler, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [typhoon_specialist, extended_range_vulcan]
+  perks: [typhoon_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 60, y: -150}, exp: 510/650}
   - {name: marksman, index: 1, value: 100, position: {x: 140, y: -150}, exp: 650/650}
@@ -323,14 +331,16 @@ red:
 kind: state
 round: 4
 random_state: [1805137726815724588, 5449457863455725465, 4720510075685420522, 372200850267761605]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, elite_crawler, improved_sledgehammer, fortified_arclight, improved_tarantula]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, crawler.elite, sledgehammer.improved, arclight.fortified, tarantula.improved]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [11901501208676339174, 10658009765640307829, 15682745992193894724, 10121815575336897642]
   reactor_core: 3200
@@ -342,7 +352,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [mass_produced_fire_control_system, giant_specialist, extended_range_vulcan]
+  perks: [mass_produced_fire_control_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -60, y: -150}, exp: 387/750}
   - {name: arclight, index: 2, value: 100, position: {x: -220, y: -150}, exp: 268/750}
@@ -366,7 +378,9 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 13, contraption: 1}
-  officers: [typhoon_specialist, extended_range_vulcan]
+  perks: [typhoon_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     tarantula: [field_maintenance]
   units:
@@ -418,14 +432,16 @@ red:
 kind: state
 round: 5
 random_state: [10019631652541231226, 5414248902552872561, 17585832896227819962, 7687443266782476494]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, elite_rhino, elite_crawler, improved_sledgehammer, fortified_arclight, improved_tarantula, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, rhino.elite, crawler.elite, sledgehammer.improved, arclight.fortified, tarantula.improved, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11901501208676339174, 10658009765640307829, 15682745992193894724, 10121815575336897642]
   reactor_core: 3000
@@ -437,7 +453,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [mass_produced_fire_control_system, giant_specialist, extended_range_vulcan]
+  perks: [mass_produced_fire_control_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     marksman: [electromagnetic_shot]
     phantom_ray: [sticky_oil_bomb]
@@ -467,7 +485,9 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 2}
   next_index: {unit: 17, contraption: 1}
-  officers: [typhoon_specialist, extended_range_vulcan]
+  perks: [typhoon_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [armor_enhancement]
     tarantula: [field_maintenance]
@@ -526,14 +546,16 @@ red:
 kind: state
 round: 6
 random_state: [15964823905591494732, 8765867301631485410, 15699735219416116240, 17628006231130739343]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, elite_rhino, elite_crawler, improved_sledgehammer, fortified_arclight, improved_tarantula, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, rhino.elite, crawler.elite, sledgehammer.improved, arclight.fortified, tarantula.improved, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [11901501208676339174, 10658009765640307829, 15682745992193894724, 10121815575336897642]
   reactor_core: 2052
@@ -545,7 +567,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [super_supply_enhancement, mass_produced_fire_control_system, giant_specialist, extended_range_vulcan]
+  perks: [super_supply_enhancement, mass_produced_fire_control_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     marksman: [electromagnetic_shot]
     vulcan: [scorching_fire]
@@ -578,7 +602,9 @@ red:
   - {index: 0, name: underground_threat, cooldown: 1}
   - {index: 1, name: rhino_assault, cooldown: 3}
   next_index: {unit: 19, contraption: 1}
-  officers: [typhoon_specialist, extended_range_vulcan]
+  perks: [typhoon_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [armor_enhancement]
     mustang: [missile_interceptor]
@@ -648,14 +674,16 @@ red:
 kind: state
 round: 7
 random_state: [5105519703300456915, 10715407653638547319, 3064783250952287221, 17308780246164149796]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, elite_rhino, improved_wasp, elite_crawler, improved_sledgehammer, fortified_arclight, improved_tarantula, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, rhino.elite, wasp.improved, crawler.elite, sledgehammer.improved, arclight.fortified, tarantula.improved, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11901501208676339174, 10658009765640307829, 15682745992193894724, 10121815575336897642]
   reactor_core: 1102
@@ -666,7 +694,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [super_supply_enhancement, mass_produced_fire_control_system, giant_specialist, extended_range_vulcan]
+  perks: [super_supply_enhancement, mass_produced_fire_control_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     marksman: [electromagnetic_shot]
     vulcan: [range_enhancement, scorching_fire]
@@ -705,7 +735,9 @@ red:
   - {index: 0, name: underground_threat, cooldown: 0}
   - {index: 1, name: rhino_assault, cooldown: 2}
   next_index: {unit: 25, contraption: 3}
-  officers: [typhoon_specialist, extended_range_vulcan]
+  perks: [typhoon_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [armor_enhancement]
     wasp: [aerial_specialization]
@@ -780,14 +812,16 @@ red:
 kind: state
 round: 8
 random_state: [259156102084483251, 15197349555828292748, 1077404746766372324, 2862330115687659519]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, elite_rhino, improved_wasp, elite_crawler, improved_sledgehammer, fortified_arclight, improved_tarantula, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
-- {type: unit, name: stormcaller_3x_lv1, unit: stormcaller, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, rhino.elite, wasp.improved, crawler.elite, sledgehammer.improved, arclight.fortified, tarantula.improved, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: stormcaller_3x_lv1, unit: stormcaller, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [11901501208676339174, 10658009765640307829, 15682745992193894724, 10121815575336897642]
   reactor_core: 1102
@@ -799,7 +833,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 25, contraption: 2}
-  officers: [super_supply_enhancement, mass_produced_fire_control_system, giant_specialist, extended_range_vulcan]
+  perks: [super_supply_enhancement, mass_produced_fire_control_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     fortress: [anti_air_barrage]
     marksman: [electromagnetic_shot]
@@ -841,7 +877,9 @@ red:
   - {index: 1, name: rhino_assault, cooldown: 1}
   - {index: 2, name: missile_strike, cooldown: 2}
   next_index: {unit: 28, contraption: 3}
-  officers: [typhoon_specialist, extended_range_vulcan]
+  perks: [typhoon_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     rhino: [armor_enhancement]
     wasp: [energy_shield, aerial_specialization]

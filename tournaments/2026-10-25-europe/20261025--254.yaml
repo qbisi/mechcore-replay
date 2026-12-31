@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [16154955933926779034, 10944931239285121696, 9463898438280657037, 2572065978812309793]
-reinforce_pool:
-  removed: [subsidized_steel_ball, subsidized_crawler, elite_arclight, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, crawler.subsidized, arclight.elite, sabertooth.improved, hound.strike]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8085048105410093921, 2261698289549478983, 416915513830507375, 16709027619021976463]
   reactor_core: 4200
@@ -198,7 +200,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 70, y: -150}, exp: 311/750}
   - {name: arclight, index: 1, value: 100, position: {x: -140, y: -150}, exp: 192/750}
@@ -216,7 +218,7 @@ red:
   unlocked_units: [crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 140, y: -190}, exp: 211/750}
   - {name: hound, index: 1, value: 100, position: {x: -140, y: -190}, exp: 107/750}
@@ -244,7 +246,7 @@ blue:
 - {type: release_commander_skill, index: 1, name: intensive_training, target: {unit: 5}}
 - {type: upgrade_unit, index: 5}
 red:
-- {type: choose_reinforce_item, index: 1, name: elite_hacker}
+- {type: choose_reinforce_item, index: 1, name: hacker.elite}
 - {type: buy_unit, name: hound}
 - {type: buy_unit, name: hound}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -257,14 +259,16 @@ red:
 kind: state
 round: 3
 random_state: [2983528046250117025, 12733760828920006326, 7813846912755192154, 3531936597382150692]
-reinforce_pool:
-  removed: [subsidized_steel_ball, subsidized_crawler, elite_hacker, elite_arclight, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, crawler.subsidized, hacker.elite, arclight.elite, sabertooth.improved, hound.strike]
+    offers:
+    - {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [8085048105410093921, 2261698289549478983, 416915513830507375, 16709027619021976463]
   reactor_core: 3720
@@ -276,7 +280,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 9, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -296,7 +300,9 @@ red:
   unlocked_units: [fang, crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist, elite_hacker]
+  perks: [giant_specialist]
+  variants:
+    hacker: [elite]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 140, y: -190}, exp: 532/750}
   - {name: hound, index: 1, value: 100, position: {x: -140, y: -190}, exp: 281/750}
@@ -339,14 +345,16 @@ red:
 kind: state
 round: 4
 random_state: [15736316759265105970, 14702680017560857651, 2188961956730799421, 1506569345937195521]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, subsidized_steel_ball, subsidized_crawler, elite_hacker, elite_arclight, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, steel_ball.subsidized, crawler.subsidized, hacker.elite, arclight.elite, sabertooth.improved, hound.strike]
+    offers:
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8085048105410093921, 2261698289549478983, 416915513830507375, 16709027619021976463]
   reactor_core: 3720
@@ -358,7 +366,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -382,7 +390,9 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [giant_specialist, elite_hacker]
+  perks: [giant_specialist]
+  variants:
+    hacker: [elite]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 140, y: -190}, exp: 665/750}
   - {name: hound, index: 1, value: 100, position: {x: -140, y: -190}, exp: 447/750}
@@ -434,14 +444,16 @@ red:
 kind: state
 round: 5
 random_state: [5816942336387538642, 3732019650470542706, 12944418665686249744, 14924808461601105322]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, subsidized_steel_ball, subsidized_crawler, elite_hacker, elite_arclight, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 200}
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, steel_ball.subsidized, crawler.subsidized, hacker.elite, arclight.elite, sabertooth.improved, hound.strike]
+    offers:
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [8085048105410093921, 2261698289549478983, 416915513830507375, 16709027619021976463]
   reactor_core: 2662
@@ -453,7 +465,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 16, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -479,7 +491,9 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 1}
-  officers: [giant_specialist, elite_hacker]
+  perks: [giant_specialist]
+  variants:
+    hacker: [elite]
   techs:
     hacker: [range_enhancement]
   units:
@@ -535,15 +549,17 @@ red:
 kind: state
 round: 6
 random_state: [5964311516367670624, 5888194787899025089, 4055755072965414587, 3724104515317248610]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, improved_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, elite_hacker, elite_arclight, improved_sabertooth, strike_hound]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: officer, name: mass_produced_sledgehammer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, wasp.improved, steel_ball.subsidized, fang.elite, crawler.subsidized, hacker.elite, arclight.elite, sabertooth.improved, hound.strike]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: variant, name: sledgehammer.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8085048105410093921, 2261698289549478983, 416915513830507375, 16709027619021976463]
   reactor_core: 1788
@@ -555,7 +571,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     vulcan: [range_enhancement]
     steel_ball: [kinetic_charge]
@@ -585,7 +601,9 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 1}
-  officers: [giant_specialist, elite_hacker]
+  perks: [giant_specialist]
+  variants:
+    hacker: [elite]
   techs:
     rhino: [whirlwind]
     hacker: [range_enhancement]
@@ -653,15 +671,17 @@ red:
 kind: state
 round: 7
 random_state: [12396855650726323523, 13243587353820469243, 14482215357765600120, 13530084852889569812]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, improved_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, elite_hacker, elite_arclight, improved_sabertooth, strike_hound]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, wasp.improved, steel_ball.subsidized, fang.elite, crawler.subsidized, hacker.elite, arclight.elite, sabertooth.improved, hound.strike]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8085048105410093921, 2261698289549478983, 416915513830507375, 16709027619021976463]
   reactor_core: 378
@@ -673,7 +693,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 22, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     vulcan: [range_enhancement]
     steel_ball: [range_enhancement, kinetic_charge]
@@ -705,7 +725,9 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 23, contraption: 1}
-  officers: [giant_specialist, elite_hacker]
+  perks: [giant_specialist]
+  variants:
+    hacker: [elite]
   techs:
     rhino: [whirlwind]
     hacker: [range_enhancement]
@@ -781,15 +803,17 @@ red:
 kind: state
 round: 8
 random_state: [13580780915909827554, 873259287672521079, 764126400945131781, 10364229638406410018]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, improved_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, elite_hacker, elite_arclight, improved_sabertooth, assault_raiden, strike_hound]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, wasp.improved, steel_ball.subsidized, fang.elite, crawler.subsidized, hacker.elite, arclight.elite, sabertooth.improved, raiden.assault, hound.strike]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8085048105410093921, 2261698289549478983, 416915513830507375, 16709027619021976463]
   reactor_core: 378
@@ -801,7 +825,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 25, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     vulcan: [range_enhancement]
     steel_ball: [range_enhancement, kinetic_charge]
@@ -838,7 +862,9 @@ red:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 25, contraption: 6}
-  officers: [giant_specialist, elite_hacker]
+  perks: [giant_specialist]
+  variants:
+    hacker: [elite]
   techs:
     rhino: [whirlwind]
     hacker: [range_enhancement]
@@ -916,15 +942,17 @@ red:
 kind: state
 round: 9
 random_state: [4047472421854747228, 16221958657719157996, 2257583946756277539, 5171786061923412503]
-reinforce_pool:
-  removed: [extended_range_vulcan, mass_produced_rhino, improved_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, elite_hacker, elite_arclight, improved_sabertooth, assault_raiden, strike_hound]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 0}
-- {type: unit, name: sandworm_2x_lv1, unit: sandworm, level: 1, squads: 2, cost: 250}
-- {type: unit, name: stormcaller_2x_lv3, unit: stormcaller, level: 3, squads: 2, cost: 200}
-- {type: unit, name: scorpion_1x_lv4, unit: scorpion, level: 4, squads: 1, cost: 200}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, rhino.mass_produced, wasp.improved, steel_ball.subsidized, fang.elite, crawler.subsidized, hacker.elite, arclight.elite, sabertooth.improved, raiden.assault, hound.strike]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: sandworm_2x_lv1, unit: sandworm, level: 1, squads: 2, cost: 250}
+    - {type: unit, name: stormcaller_2x_lv3, unit: stormcaller, level: 3, squads: 2, cost: 200}
+    - {type: unit, name: scorpion_1x_lv4, unit: scorpion, level: 4, squads: 1, cost: 200}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [8085048105410093921, 2261698289549478983, 416915513830507375, 16709027619021976463]
   reactor_core: 378
@@ -937,7 +965,7 @@ blue:
   - {index: 1, name: intensive_training, cooldown: 1}
   - {index: 2, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 27, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     vulcan: [range_enhancement]
     steel_ball: [range_enhancement, kinetic_charge]
@@ -976,7 +1004,9 @@ red:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   - {index: 1, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 28, contraption: 9}
-  officers: [giant_specialist, elite_hacker]
+  perks: [giant_specialist]
+  variants:
+    hacker: [elite]
   techs:
     marksman: [range_enhancement]
     rhino: [whirlwind]

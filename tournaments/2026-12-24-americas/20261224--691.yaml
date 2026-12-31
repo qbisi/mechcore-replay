@@ -120,7 +120,7 @@ blue:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [13154214667191721013, 10694262215599908988, 18339496013210166443, 8348107152179416273]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, extended_range_sledgehammer]
-reinforce_offers:
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, sledgehammer.extended_range]
+    offers:
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17866186085250830001, 9207264883878480192, 12806701927314043044, 13750453434611749076]
   reactor_core: 3672
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -10, y: -115}, exp: 13/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -250, y: -115}, exp: 271/600, rotated: true}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [marksman, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 0, y: -170}, exp: 361/650}
   - {name: marksman, index: 1, value: 100, position: {x: 120, y: -170}, exp: 194/650}
@@ -222,13 +224,13 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: subsidized_stormcaller}
+- {type: choose_reinforce_item, index: 0, name: stormcaller.subsidized}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
 - {type: move_unit, index: 7, position: {x: -105, y: -150}}
 red:
-- {type: choose_reinforce_item, index: 0, name: subsidized_stormcaller}
+- {type: choose_reinforce_item, index: 0, name: stormcaller.subsidized}
 - {type: buy_unit, name: sledgehammer}
 - {type: buy_unit, name: marksman}
 - {type: move_unit, index: 7, position: {x: 185, y: -130}}
@@ -238,14 +240,16 @@ red:
 kind: state
 round: 3
 random_state: [2660226611867807566, 2231549158736802033, 8550147497558119190, 2591515674935091883]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, subsidized_stormcaller, extended_range_sledgehammer]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
-- {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
-- {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, stormcaller.subsidized, sledgehammer.extended_range]
+    offers:
+    - {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [17866186085250830001, 9207264883878480192, 12806701927314043044, 13750453434611749076]
   reactor_core: 3672
@@ -253,7 +257,9 @@ blue:
   unlocked_units: [marksman, fang, stormcaller, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [supply_specialist, subsidized_stormcaller]
+  perks: [supply_specialist]
+  variants:
+    stormcaller: [subsidized]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -10, y: -115}, exp: 13/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -250, y: -115}, exp: 557/600, rotated: true}
@@ -273,7 +279,9 @@ red:
   unlocked_units: [marksman, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 1}
-  officers: [fortified_specialist, subsidized_stormcaller]
+  perks: [fortified_specialist]
+  variants:
+    stormcaller: [subsidized]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 0, y: -170}, exp: 383/650}
   - {name: marksman, index: 1, value: 100, position: {x: 120, y: -170}, exp: 511/650}
@@ -313,14 +321,16 @@ red:
 kind: state
 round: 4
 random_state: [4046743833659061074, 14245085207405423965, 10679695955639036587, 7455647051115425827]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, subsidized_stormcaller, extended_range_sledgehammer, fortified_farseer]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, stormcaller.subsidized, sledgehammer.extended_range, farseer.fortified]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17866186085250830001, 9207264883878480192, 12806701927314043044, 13750453434611749076]
   reactor_core: 3112
@@ -328,7 +338,9 @@ blue:
   unlocked_units: [marksman, mustang, fang, stormcaller, phoenix, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [supply_specialist, subsidized_stormcaller]
+  perks: [supply_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -353,7 +365,9 @@ red:
   unlocked_units: [marksman, fang, sledgehammer, typhoon, farseer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 3}
-  officers: [fortified_specialist, subsidized_stormcaller]
+  perks: [fortified_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     farseer: [missile_interceptor]
   units:
@@ -398,14 +412,16 @@ red:
 kind: state
 round: 5
 random_state: [10389302601421493188, 1214204538336833773, 3736167120404899370, 4701649299385026334]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, subsidized_stormcaller, extended_range_sledgehammer, fortified_farseer]
-reinforce_offers:
-- {type: commander_skill, name: nuke, cost: 200}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, stormcaller.subsidized, sledgehammer.extended_range, farseer.fortified]
+    offers:
+    - {type: commander_skill, name: nuke, cost: 200}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17866186085250830001, 9207264883878480192, 12806701927314043044, 13750453434611749076]
   reactor_core: 3112
@@ -415,7 +431,9 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 15, contraption: 0}
-  officers: [supply_specialist, subsidized_stormcaller]
+  perks: [supply_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     stormcaller: [heavy_missile]
     fire_badger: [range_enhancement]
@@ -444,7 +462,9 @@ red:
   unlocked_units: [marksman, fang, sledgehammer, typhoon, farseer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 3}
-  officers: [fortified_specialist, subsidized_stormcaller]
+  perks: [fortified_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     farseer: [missile_interceptor]
   units:
@@ -502,14 +522,16 @@ red:
 kind: state
 round: 6
 random_state: [4283411197605367302, 12108152285937520333, 14632270441457938462, 3464492074059685968]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, subsidized_stormcaller, extended_range_sledgehammer, fortified_farseer]
-reinforce_offers:
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, stormcaller.subsidized, sledgehammer.extended_range, farseer.fortified]
+    offers:
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17866186085250830001, 9207264883878480192, 12806701927314043044, 13750453434611749076]
   reactor_core: 2612
@@ -519,7 +541,9 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 2}
   next_index: {unit: 18, contraption: 0}
-  officers: [supply_specialist, mass_produced_laser_sight, subsidized_stormcaller]
+  perks: [supply_specialist, mass_produced_laser_sight]
+  variants:
+    stormcaller: [subsidized]
   techs:
     stormcaller: [launcher_overload, heavy_missile]
     fire_badger: [range_enhancement]
@@ -551,7 +575,9 @@ red:
   unlocked_units: [marksman, mustang, fang, sledgehammer, typhoon, farseer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 6}
-  officers: [mass_produced_laser_sight, fortified_specialist, subsidized_stormcaller]
+  perks: [mass_produced_laser_sight, fortified_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     farseer: [missile_interceptor, range_enhancement]
   units:
@@ -610,14 +636,16 @@ red:
 kind: state
 round: 7
 random_state: [4284997661636600428, 9613518671626991267, 800369794313822499, 11480561455067856341]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, subsidized_stormcaller, extended_range_sledgehammer, fortified_farseer, electromagnetic_impact]
-reinforce_offers:
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
-- {type: unit, name: crawler_3x_lv3, unit: crawler, level: 3, squads: 3, cost: 0}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, stormcaller.subsidized, sledgehammer.extended_range, farseer.fortified, electromagnetic_impact]
+    offers:
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: crawler_3x_lv3, unit: crawler, level: 3, squads: 3, cost: 0}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [17866186085250830001, 9207264883878480192, 12806701927314043044, 13750453434611749076]
   reactor_core: 2612
@@ -628,7 +656,9 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 1}
   - {index: 1, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 21, contraption: 2}
-  officers: [supply_specialist, mass_produced_laser_sight, subsidized_stormcaller]
+  perks: [supply_specialist, mass_produced_laser_sight]
+  variants:
+    stormcaller: [subsidized]
   techs:
     stormcaller: [launcher_overload, heavy_missile]
     phoenix: [range_enhancement]
@@ -668,7 +698,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 11}
-  officers: [mass_produced_laser_sight, fortified_specialist, subsidized_stormcaller]
+  perks: [mass_produced_laser_sight, fortified_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     farseer: [missile_interceptor, range_enhancement]
   units:
@@ -729,14 +761,16 @@ red:
 kind: state
 round: 8
 random_state: [4505496634312810700, 3376938188977394321, 16116369077251658363, 16135665464180267687]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_mustang, elite_fang, subsidized_stormcaller, extended_range_sledgehammer, extended_range_phoenix, fortified_farseer, electromagnetic_impact]
-reinforce_offers:
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: nuke, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.subsidized, fang.elite, stormcaller.subsidized, sledgehammer.extended_range, phoenix.extended_range, farseer.fortified, electromagnetic_impact]
+    offers:
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: nuke, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17866186085250830001, 9207264883878480192, 12806701927314043044, 13750453434611749076]
   reactor_core: 2612
@@ -747,7 +781,9 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 0}
   - {index: 1, name: electromagnetic_impact, cooldown: 1}
   next_index: {unit: 26, contraption: 2}
-  officers: [supply_specialist, mass_produced_laser_sight, subsidized_stormcaller]
+  perks: [supply_specialist, mass_produced_laser_sight]
+  variants:
+    stormcaller: [subsidized]
   techs:
     stormcaller: [range_enhancement, launcher_overload, heavy_missile]
     phoenix: [range_enhancement]
@@ -792,7 +828,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 21, contraption: 14}
-  officers: [mass_produced_laser_sight, fortified_specialist, subsidized_stormcaller]
+  perks: [mass_produced_laser_sight, fortified_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     mustang: [aerial_specialization]
     farseer: [missile_interceptor, range_enhancement]

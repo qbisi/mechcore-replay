@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [12131902176297348222, 4496627119455135375, 17493132918628393133, 10146646882895247163]
-reinforce_pool:
-  removed: [elite_crawler, extended_range_sledgehammer, extended_range_sabertooth, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.elite, sledgehammer.extended_range, sabertooth.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9669650351465981123, 5677431096306039093, 14708695853019341780, 14711922298152104675]
   reactor_core: 4000
@@ -195,7 +197,7 @@ blue:
   unlocked_units: [marksman, crawler, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -150, y: -285}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -285}, exp: 238/450, rotated: true}
@@ -218,7 +220,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 230, y: -70}, exp: 87/750}
   - {name: hound, index: 1, value: 100, position: {x: 140, y: -70}, exp: 257/750}
@@ -242,7 +244,7 @@ blue:
 - {type: move_unit, index: 9, position: {x: -5, y: -160}}
 - {type: release_commander_skill, index: 0, name: electromagnetic_impact, target: {area: [{x: -138, y: 47}]}}
 red:
-- {type: choose_reinforce_item, index: 3, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 3, name: phantom_ray.extended_range}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 0}}
 - {type: unlock_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
@@ -257,15 +259,17 @@ red:
 kind: state
 round: 3
 random_state: [7435212648828692468, 15929869449143874488, 12400645955762615414, 17214056726034918708]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, extended_range_sledgehammer, extended_range_sabertooth, extended_range_phantom_ray, strike_hound, improved_void_eye]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.extended_range, sabertooth.extended_range, phantom_ray.extended_range, hound.strike, void_eye.improved]
+      added: [marksman.extended_range]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9669650351465981123, 5677431096306039093, 14708695853019341780, 14711922298152104675]
   reactor_core: 3600
@@ -275,7 +279,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 10, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -150, y: -285}, exp: 20/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -285}, exp: 287/450, rotated: true}
@@ -300,7 +304,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [quick_supply_specialist, extended_range_phantom_ray]
+  perks: [quick_supply_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 230, y: -70}, exp: 277/750}
   - {name: hound, index: 1, value: 100, position: {x: 140, y: -70}, exp: 478/750}
@@ -348,15 +354,17 @@ red:
 kind: state
 round: 4
 random_state: [8532145666854943315, 13953122689870449505, 13872444130127493660, 13798552652585215081]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, extended_range_sledgehammer, extended_range_sabertooth, extended_range_phantom_ray, strike_hound, improved_void_eye]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.extended_range, sabertooth.extended_range, phantom_ray.extended_range, hound.strike, void_eye.improved]
+      added: [marksman.extended_range]
+    offers:
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [9669650351465981123, 5677431096306039093, 14708695853019341780, 14711922298152104675]
   reactor_core: 3600
@@ -368,7 +376,7 @@ blue:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 2}
-  officers: [mass_produced_laser_sight, marksman_specialist]
+  perks: [mass_produced_laser_sight, marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -150, y: -285}, exp: 112/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -285}, exp: 450/450, rotated: true}
@@ -395,7 +403,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_laser_sight, extended_range_phantom_ray]
+  perks: [quick_supply_specialist, mass_produced_laser_sight]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 230, y: -70}, exp: 473/750}
   - {name: hound, index: 1, value: 100, position: {x: 140, y: -70}, exp: 532/750}
@@ -442,15 +452,17 @@ red:
 kind: state
 round: 5
 random_state: [4579358428676463095, 10848186761254989378, 16665647375656711433, 295310270543691097]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, extended_range_sledgehammer, mass_produced_wraith, improved_scorpion, extended_range_sabertooth, extended_range_phantom_ray, strike_hound, improved_void_eye]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.extended_range, wraith.mass_produced, scorpion.improved, sabertooth.extended_range, phantom_ray.extended_range, hound.strike, void_eye.improved]
+      added: [marksman.extended_range]
+    offers:
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9669650351465981123, 5677431096306039093, 14708695853019341780, 14711922298152104675]
   reactor_core: 2948
@@ -462,7 +474,7 @@ blue:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 3}
-  officers: [mass_produced_laser_sight, marksman_specialist]
+  perks: [mass_produced_laser_sight, marksman_specialist]
   techs:
     sledgehammer: [range_enhancement]
   units:
@@ -493,7 +505,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_laser_sight, extended_range_phantom_ray]
+  perks: [quick_supply_specialist, mass_produced_laser_sight]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     hound: [range_enhancement]
   units:
@@ -552,15 +566,17 @@ red:
 kind: state
 round: 6
 random_state: [8889795680181412013, 9456547447631859241, 10366048497053566463, 18353138619515596319]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, extended_range_sledgehammer, mass_produced_wraith, improved_scorpion, extended_range_sabertooth, extended_range_phantom_ray, strike_hound, improved_void_eye, redeployment]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.extended_range, wraith.mass_produced, scorpion.improved, sabertooth.extended_range, phantom_ray.extended_range, hound.strike, void_eye.improved, redeployment]
+      added: [marksman.extended_range]
+    offers:
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [9669650351465981123, 5677431096306039093, 14708695853019341780, 14711922298152104675]
   reactor_core: 2948
@@ -572,7 +588,7 @@ blue:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 3}
-  officers: [mass_produced_laser_sight, marksman_specialist]
+  perks: [mass_produced_laser_sight, marksman_specialist]
   techs:
     sledgehammer: [range_enhancement]
   units:
@@ -607,7 +623,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_laser_sight, extended_range_phantom_ray]
+  perks: [quick_supply_specialist, mass_produced_laser_sight]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     phantom_ray: [stealth_cloak]
     hound: [range_enhancement]
@@ -669,15 +687,17 @@ red:
 kind: state
 round: 7
 random_state: [2654887681558017678, 12787255794301033165, 1137571716003550617, 9020067160653544158]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, extended_range_sledgehammer, mass_produced_wraith, improved_scorpion, extended_range_sabertooth, extended_range_phantom_ray, fortified_farseer, strike_hound, improved_void_eye, redeployment]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, sledgehammer.extended_range, wraith.mass_produced, scorpion.improved, sabertooth.extended_range, phantom_ray.extended_range, farseer.fortified, hound.strike, void_eye.improved, redeployment]
+      added: [marksman.extended_range]
+    offers:
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9669650351465981123, 5677431096306039093, 14708695853019341780, 14711922298152104675]
   reactor_core: 1190
@@ -689,7 +709,7 @@ blue:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 4}
-  officers: [mass_produced_laser_sight, marksman_specialist]
+  perks: [mass_produced_laser_sight, marksman_specialist]
   techs:
     sledgehammer: [range_enhancement]
   units:
@@ -728,7 +748,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_laser_sight, extended_range_phantom_ray]
+  perks: [quick_supply_specialist, mass_produced_laser_sight]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     sabertooth: [range_enhancement, secondary_armament]
     phantom_ray: [stealth_cloak]
@@ -779,7 +801,7 @@ blue:
 - {type: active_energy_tower_skill, name: high_mobility}
 - {type: unlock_unit, name: steel_ball}
 red:
-- {type: choose_reinforce_item, index: 2, name: berserk_rhino}
+- {type: choose_reinforce_item, index: 2, name: rhino.berserk}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: active_energy_tower_skill, name: mass_recruitment}

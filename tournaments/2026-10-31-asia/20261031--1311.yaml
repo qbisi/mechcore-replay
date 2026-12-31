@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [9182682384497367667, 8223570984006508590, 3488813922982531837, 9220878901648882972]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_steel_ball, subsidized_crawler, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.elite, crawler.subsidized, sabertooth.improved, hound.strike]
+    offers:
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16834378691074214175, 17003576594498496839, 18374548723726132158, 2360590932795251910]
   reactor_core: 4700
@@ -193,7 +195,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 6, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -145, y: -20}, exp: 268/450}
   - {name: crawler, index: 1, value: 100, position: {x: -275, y: -20}, exp: 438/450}
@@ -209,7 +211,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -260, y: -210}, exp: 356/750}
   - {name: hound, index: 1, value: 100, position: {x: -140, y: -220}, exp: 182/750}
@@ -224,7 +226,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: improved_sandworm}
+- {type: choose_reinforce_item, index: 2, name: sandworm.improved}
 - {type: unlock_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [12793711996910802745, 16612894487725028383, 7831384405978173160, 10444570881191223020]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_steel_ball, subsidized_crawler, improved_sabertooth, improved_sandworm, strike_hound]
-reinforce_offers:
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.elite, crawler.subsidized, sabertooth.improved, sandworm.improved, hound.strike]
+    offers:
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16834378691074214175, 17003576594498496839, 18374548723726132158, 2360590932795251910]
   reactor_core: 3660
@@ -266,7 +270,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [sabertooth_specialist, improved_sandworm]
+  perks: [sabertooth_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     steel_ball: [energy_absorption]
   units:
@@ -287,7 +293,7 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 2}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -260, y: -210}, exp: 486/750}
   - {name: hound, index: 1, value: 100, position: {x: -140, y: -220}, exp: 242/750}
@@ -315,7 +321,7 @@ blue:
 - {type: upgrade_unit, index: 3}
 - {type: unlock_unit, name: sandworm}
 red:
-- {type: choose_reinforce_item, index: 1, name: fortified_mustang}
+- {type: choose_reinforce_item, index: 1, name: mustang.fortified}
 - {type: unlock_unit, name: mustang}
 - {type: buy_unit, name: mustang}
 - {type: buy_unit, name: mustang}
@@ -328,14 +334,16 @@ red:
 kind: state
 round: 4
 random_state: [16322653792747466438, 11525320382723774820, 16477436865834388298, 873608134351374741]
-reinforce_pool:
-  removed: [subsidized_marksman, fortified_mustang, elite_steel_ball, subsidized_crawler, improved_sabertooth, improved_sandworm, strike_hound]
-reinforce_offers:
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.fortified, steel_ball.elite, crawler.subsidized, sabertooth.improved, sandworm.improved, hound.strike]
+    offers:
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [16834378691074214175, 17003576594498496839, 18374548723726132158, 2360590932795251910]
   reactor_core: 3130
@@ -346,7 +354,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [sabertooth_specialist, improved_sandworm]
+  perks: [sabertooth_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     steel_ball: [energy_absorption]
     sabertooth: [range_enhancement]
@@ -368,7 +378,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 2}
-  officers: [cost_control_specialist, fortified_mustang]
+  perks: [cost_control_specialist]
+  variants:
+    mustang: [fortified]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -260, y: -210}, exp: 737/750}
   - {name: hound, index: 1, value: 100, position: {x: -140, y: -220}, exp: 750/750}
@@ -409,14 +421,16 @@ red:
 kind: state
 round: 5
 random_state: [6625550927554291664, 8659397769117320163, 15955260121712735023, 13561896462993384994]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_marksman, assault_melting_point, fortified_mustang, elite_steel_ball, subsidized_crawler, improved_sabertooth, improved_sandworm, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.subsidized, melting_point.assault, mustang.fortified, steel_ball.elite, crawler.subsidized, sabertooth.improved, sandworm.improved, hound.strike]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16834378691074214175, 17003576594498496839, 18374548723726132158, 2360590932795251910]
   reactor_core: 1880
@@ -427,7 +441,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [sabertooth_specialist, improved_sandworm]
+  perks: [sabertooth_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     steel_ball: [energy_absorption]
     sabertooth: [range_enhancement]
@@ -451,7 +467,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 2}
-  officers: [cost_control_specialist, fortified_mustang]
+  perks: [cost_control_specialist]
+  variants:
+    mustang: [fortified]
   techs:
     marksman: [electromagnetic_shot]
     melting_point: [range_enhancement]
@@ -510,14 +528,16 @@ red:
 kind: state
 round: 6
 random_state: [17945000993176653319, 1542618673968065361, 9240363934090927487, 11722695166097662250]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_marksman, assault_melting_point, fortified_mustang, elite_steel_ball, subsidized_crawler, improved_sabertooth, improved_sandworm, strike_hound]
-reinforce_offers:
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.subsidized, melting_point.assault, mustang.fortified, steel_ball.elite, crawler.subsidized, sabertooth.improved, sandworm.improved, hound.strike]
+    offers:
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [16834378691074214175, 17003576594498496839, 18374548723726132158, 2360590932795251910]
   reactor_core: 1880
@@ -528,7 +548,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [efficient_light_manufacturing, sabertooth_specialist, improved_sandworm]
+  perks: [efficient_light_manufacturing, sabertooth_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     steel_ball: [energy_absorption]
     crawler: [mechanical_rage, replicate]
@@ -557,7 +579,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 3}
-  officers: [efficient_light_manufacturing, cost_control_specialist, fortified_mustang]
+  perks: [efficient_light_manufacturing, cost_control_specialist]
+  variants:
+    mustang: [fortified]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     melting_point: [range_enhancement]
@@ -623,14 +647,16 @@ red:
 kind: state
 round: 7
 random_state: [11663449218427611087, 16848168503651310732, 14413254432022989882, 479467948048565394]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_marksman, assault_melting_point, fortified_mustang, elite_steel_ball, subsidized_crawler, mass_produced_wraith, improved_sabertooth, improved_sandworm, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.subsidized, melting_point.assault, mustang.fortified, steel_ball.elite, crawler.subsidized, wraith.mass_produced, sabertooth.improved, sandworm.improved, hound.strike]
+    offers:
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16834378691074214175, 17003576594498496839, 18374548723726132158, 2360590932795251910]
   reactor_core: 709
@@ -641,7 +667,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [efficient_light_manufacturing, sabertooth_specialist, improved_sandworm]
+  perks: [efficient_light_manufacturing, sabertooth_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     steel_ball: [energy_absorption]
     crawler: [mechanical_rage, replicate]
@@ -675,7 +703,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 3}
-  officers: [efficient_light_manufacturing, cost_control_specialist, fortified_mustang]
+  perks: [efficient_light_manufacturing, cost_control_specialist]
+  variants:
+    mustang: [fortified]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     melting_point: [range_enhancement]
@@ -738,14 +768,16 @@ red:
 kind: state
 round: 8
 random_state: [16442482583088166530, 11033019123607389697, 4430089486199889528, 7730755343830603503]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_marksman, assault_melting_point, fortified_mustang, elite_steel_ball, subsidized_crawler, mass_produced_wraith, improved_sabertooth, improved_sandworm, strike_hound, lightning_storm]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.subsidized, melting_point.assault, mustang.fortified, steel_ball.elite, crawler.subsidized, wraith.mass_produced, sabertooth.improved, sandworm.improved, hound.strike, lightning_storm]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16834378691074214175, 17003576594498496839, 18374548723726132158, 2360590932795251910]
   reactor_core: 709
@@ -757,7 +789,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: lightning_storm, cooldown: 0}
   next_index: {unit: 22, contraption: 0}
-  officers: [efficient_light_manufacturing, sabertooth_specialist, improved_sandworm]
+  perks: [efficient_light_manufacturing, sabertooth_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     steel_ball: [energy_absorption, kinetic_charge]
     crawler: [mechanical_rage, replicate]
@@ -792,7 +826,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 5}
-  officers: [additional_deployment_slot, efficient_light_manufacturing, cost_control_specialist, fortified_mustang]
+  perks: [additional_deployment_slot, efficient_light_manufacturing, cost_control_specialist]
+  variants:
+    mustang: [fortified]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     melting_point: [range_enhancement]
@@ -865,14 +901,16 @@ red:
 kind: state
 round: 9
 random_state: [13397639361594558267, 3546113425781934639, 10999720264348304545, 1075941863423983054]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_marksman, assault_melting_point, fortified_mustang, elite_steel_ball, subsidized_crawler, mass_produced_wraith, improved_sabertooth, improved_sandworm, strike_hound, lightning_storm]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.subsidized, melting_point.assault, mustang.fortified, steel_ball.elite, crawler.subsidized, wraith.mass_produced, sabertooth.improved, sandworm.improved, hound.strike, lightning_storm]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16834378691074214175, 17003576594498496839, 18374548723726132158, 2360590932795251910]
   reactor_core: 709
@@ -885,7 +923,9 @@ blue:
   - {index: 1, name: lightning_storm, cooldown: 4}
   - {index: 2, name: underground_threat, cooldown: 3}
   next_index: {unit: 25, contraption: 1}
-  officers: [efficient_light_manufacturing, sabertooth_specialist, improved_sandworm]
+  perks: [efficient_light_manufacturing, sabertooth_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     steel_ball: [energy_absorption, kinetic_charge]
     crawler: [mechanical_rage, replicate]
@@ -924,7 +964,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 3}
   next_index: {unit: 27, contraption: 5}
-  officers: [additional_deployment_slot, efficient_light_manufacturing, cost_control_specialist, fortified_mustang]
+  perks: [additional_deployment_slot, efficient_light_manufacturing, cost_control_specialist]
+  variants:
+    mustang: [fortified]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     melting_point: [electromagnetic_barrage, range_enhancement]

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -173,14 +173,16 @@ red:
 kind: state
 round: 2
 random_state: [5553149262404316077, 819239619191832964, 15046757266930341415, 8682719816753891281]
-reinforce_pool:
-  removed: [subsidized_steel_ball, mass_produced_sledgehammer, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, sledgehammer.mass_produced, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1686663250887120353, 10646651408322022974, 11690487196260556053, 7868710827281824578]
   reactor_core: 5100
@@ -188,7 +190,7 @@ blue:
   unlocked_units: [steel_ball, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -130, y: -140}, exp: 33/750}
   - {name: hound, index: 1, value: 100, position: {x: -80, y: -140}}
@@ -205,7 +207,7 @@ red:
   unlocked_units: [sledgehammer, sabertooth, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -120, y: -190}, exp: 236/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -190}, exp: 110/750}
@@ -220,11 +222,11 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: improved_void_eye}
+- {type: choose_reinforce_item, index: 2, name: void_eye.improved}
 - {type: release_contraption, name: missile, position: {x: -89, y: -12}}
 - {type: unlock_unit, name: fang}
 red:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_overlord}
+- {type: choose_reinforce_item, index: 1, name: overlord.mass_produced}
 - {type: unlock_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
 - {type: buy_unit, name: vortex}
@@ -234,14 +236,16 @@ red:
 kind: state
 round: 3
 random_state: [4194424413634457890, 17536846682752372849, 9940337628949500375, 16830506258301655517]
-reinforce_pool:
-  removed: [subsidized_steel_ball, mass_produced_overlord, mass_produced_sledgehammer, extended_range_sabertooth, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
-- {type: unit, name: marksman_3x_lv1, unit: marksman, level: 1, squads: 3, cost: 50}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, overlord.mass_produced, sledgehammer.mass_produced, sabertooth.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: marksman_3x_lv1, unit: marksman, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [1686663250887120353, 10646651408322022974, 11690487196260556053, 7868710827281824578]
   reactor_core: 5100
@@ -249,7 +253,9 @@ blue:
   unlocked_units: [steel_ball, fang, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 1}
-  officers: [elite_specialist, improved_void_eye]
+  perks: [elite_specialist]
+  variants:
+    void_eye: [improved]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -130, y: -140}, exp: 139/750}
   - {name: hound, index: 1, value: 100, position: {x: -80, y: -140}, exp: 13/750}
@@ -266,7 +272,9 @@ red:
   unlocked_units: [sledgehammer, sabertooth, phantom_ray, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_overlord]
+  perks: [quick_supply_specialist]
+  variants:
+    overlord: [mass_produced]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -120, y: -190}, exp: 472/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -190}, exp: 190/750}
@@ -308,14 +316,16 @@ red:
 kind: state
 round: 4
 random_state: [11546127689861219165, 1462127072476013171, 4854931995567814451, 9332991041919735405]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_steel_ball, mass_produced_overlord, mass_produced_sledgehammer, extended_range_sabertooth, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, steel_ball.subsidized, overlord.mass_produced, sledgehammer.mass_produced, sabertooth.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1686663250887120353, 10646651408322022974, 11690487196260556053, 7868710827281824578]
   reactor_core: 3904
@@ -323,7 +333,9 @@ blue:
   unlocked_units: [marksman, mustang, steel_ball, fang, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 2}
-  officers: [elite_specialist, improved_void_eye]
+  perks: [elite_specialist]
+  variants:
+    void_eye: [improved]
   techs:
     mustang: [missile_interceptor]
   units:
@@ -349,7 +361,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_overlord]
+  perks: [quick_supply_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     vortex: [range_enhancement]
   units:
@@ -403,14 +417,16 @@ red:
 kind: state
 round: 5
 random_state: [1303802853656052721, 5603394719216786972, 14113208324621384351, 9866648416323045074]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_mustang, subsidized_steel_ball, mass_produced_overlord, mass_produced_sledgehammer, extended_range_sabertooth, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.subsidized, steel_ball.subsidized, overlord.mass_produced, sledgehammer.mass_produced, sabertooth.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1686663250887120353, 10646651408322022974, 11690487196260556053, 7868710827281824578]
   reactor_core: 2564
@@ -418,7 +434,9 @@ blue:
   unlocked_units: [marksman, mustang, steel_ball, fang, sledgehammer, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 2}
-  officers: [mass_produced_laser_sight, elite_specialist, improved_void_eye]
+  perks: [mass_produced_laser_sight, elite_specialist]
+  variants:
+    void_eye: [improved]
   techs:
     mustang: [missile_interceptor]
   units:
@@ -444,7 +462,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_laser_sight, mass_produced_overlord]
+  perks: [quick_supply_specialist, mass_produced_laser_sight]
+  variants:
+    overlord: [mass_produced]
   techs:
     marksman: [range_enhancement]
     vortex: [range_enhancement]
@@ -494,14 +514,16 @@ red:
 kind: state
 round: 6
 random_state: [10139753815655813387, 2201519738139227404, 9045355610001500477, 3595517643295934505]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_mustang, subsidized_steel_ball, mass_produced_overlord, mass_produced_sledgehammer, extended_range_sabertooth, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 150}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.subsidized, steel_ball.subsidized, overlord.mass_produced, sledgehammer.mass_produced, sabertooth.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 150}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [1686663250887120353, 10646651408322022974, 11690487196260556053, 7868710827281824578]
   reactor_core: 1324
@@ -509,7 +531,9 @@ blue:
   unlocked_units: [marksman, mustang, steel_ball, fang, sledgehammer, hound, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 2}
-  officers: [mass_produced_laser_sight, elite_specialist, improved_void_eye]
+  perks: [mass_produced_laser_sight, elite_specialist]
+  variants:
+    void_eye: [improved]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]
@@ -538,7 +562,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_laser_sight, mass_produced_overlord]
+  perks: [quick_supply_specialist, mass_produced_laser_sight]
+  variants:
+    overlord: [mass_produced]
   techs:
     marksman: [range_enhancement]
     vortex: [range_enhancement]

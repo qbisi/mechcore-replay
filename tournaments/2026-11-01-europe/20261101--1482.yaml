@@ -121,7 +121,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -137,7 +137,7 @@ red:
   unlocked_units: [sledgehammer, sabertooth, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [15863367655429467707, 1109359328559657494, 15162844684169993176, 11974525513309929470]
-reinforce_pool:
-  removed: [elite_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: officer, name: elite_tarantula, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: elite_mustang, cost: 0}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, fang.assault, crawler.elite, sledgehammer.mass_produced, hound.strike]
+    offers:
+    - {type: variant, name: tarantula.elite, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: mustang.elite, cost: 0}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17220336383191360941, 10717260811507636443, 2720868798161767233, 11710670277113678603]
   reactor_core: 3936
@@ -191,7 +193,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, secondary_heavy_armor]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -190}, exp: 21/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}}
@@ -209,7 +211,7 @@ red:
   unlocked_units: [crawler, sledgehammer, sabertooth, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 40, y: -190}, exp: 285/750}
   - {name: vortex, index: 1, value: 100, position: {x: 170, y: -190}, exp: 156/750}
@@ -224,7 +226,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: elite_mustang}
+- {type: choose_reinforce_item, index: 2, name: mustang.elite}
 - {type: unlock_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [4923317587078921603, 1563461067897153535, 18116169933542219938, 14403473368471145467]
-reinforce_pool:
-  removed: [advanced_missile_device, elite_mustang, elite_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
-- {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
-- {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, mustang.elite, steel_ball.elite, fang.assault, crawler.elite, sledgehammer.mass_produced, hound.strike]
+    offers:
+    - {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [15619925838385755773, 6882556420678219319, 8998611195632905964, 15166442151160568262]
   reactor_core: 3204
@@ -261,7 +265,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, secondary_heavy_armor, secondary_heavy_armor]
   next_index: {unit: 10, contraption: 0}
-  officers: [secondary_equipment_expert, elite_mustang]
+  perks: [secondary_equipment_expert]
+  variants:
+    mustang: [elite]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -190}, exp: 95/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 10/750}
@@ -282,7 +288,7 @@ red:
   unlocked_units: [fang, crawler, sledgehammer, sabertooth, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [advanced_missile_device, sabertooth_specialist]
+  perks: [advanced_missile_device, sabertooth_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 40, y: -190}, exp: 485/750}
   - {name: vortex, index: 1, value: 100, position: {x: 170, y: -190}, exp: 628/750}
@@ -327,14 +333,16 @@ red:
 kind: state
 round: 4
 random_state: [8689649818010892893, 17689614051635763170, 12297486227443834972, 3563882737947191100]
-reinforce_pool:
-  removed: [advanced_missile_device, extended_range_marksman, elite_mustang, elite_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, extended_range_arclight, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: barrier, cost: 100}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.extended_range, mustang.elite, steel_ball.elite, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.extended_range, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6142023222873921932, 18133640987971104422, 2672517808391116945, 9655209348490318574]
   reactor_core: 2810
@@ -343,7 +351,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system, secondary_heavy_armor, secondary_heavy_armor]
   next_index: {unit: 16, contraption: 0}
-  officers: [secondary_equipment_expert, elite_mustang]
+  perks: [secondary_equipment_expert]
+  variants:
+    mustang: [elite]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -190}, exp: 95/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 49/750}
@@ -370,7 +380,7 @@ red:
   unlocked_units: [fang, crawler, sledgehammer, sabertooth, phantom_ray, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [advanced_missile_device, sabertooth_specialist]
+  perks: [advanced_missile_device, sabertooth_specialist]
   techs:
     phantom_ray: [stealth_cloak]
     vortex: [machine_learning]
@@ -417,14 +427,16 @@ red:
 kind: state
 round: 5
 random_state: [6029814122404825425, 12978148934454300210, 5368674304759434964, 1378032599832289291]
-reinforce_pool:
-  removed: [advanced_missile_device, extended_range_marksman, elite_mustang, elite_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, extended_range_arclight, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.extended_range, mustang.elite, steel_ball.elite, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.extended_range, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3126987208388076996, 10055916996528992187, 3811278574109540637, 2272364852384827286]
   reactor_core: 2810
@@ -433,7 +445,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight, secondary_fire_control_system, secondary_heavy_armor, secondary_heavy_armor]
   next_index: {unit: 18, contraption: 0}
-  officers: [secondary_equipment_expert, elite_mustang]
+  perks: [secondary_equipment_expert]
+  variants:
+    mustang: [elite]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -190}, exp: 132/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 93/750}
@@ -462,7 +476,7 @@ red:
   unlocked_units: [fang, crawler, sledgehammer, sabertooth, phantom_ray, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [advanced_missile_device, advanced_defensive_tactics, sabertooth_specialist]
+  perks: [advanced_missile_device, advanced_defensive_tactics, sabertooth_specialist]
   techs:
     crawler: [mechanical_rage]
     phantom_ray: [stealth_cloak]
@@ -522,14 +536,16 @@ red:
 kind: state
 round: 6
 random_state: [3780047766799323128, 10462582033196348509, 12331019978278728800, 3476499415319283629]
-reinforce_pool:
-  removed: [advanced_missile_device, extended_range_marksman, elite_mustang, elite_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, extended_range_arclight, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.extended_range, mustang.elite, steel_ball.elite, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.extended_range, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [13790460478729620969, 10668148858000657250, 9940713485673702617, 17079253427258539218]
   reactor_core: 1640
@@ -541,7 +557,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 21, contraption: 0}
-  officers: [secondary_equipment_expert, elite_mustang]
+  perks: [secondary_equipment_expert]
+  variants:
+    mustang: [elite]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -190}, exp: 177/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 165/750}
@@ -575,7 +593,7 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 17, contraption: 0}
-  officers: [advanced_missile_device, advanced_defensive_tactics, sabertooth_specialist]
+  perks: [advanced_missile_device, advanced_defensive_tactics, sabertooth_specialist]
   techs:
     crawler: [mechanical_rage]
     phantom_ray: [stealth_cloak]
@@ -636,15 +654,17 @@ red:
 kind: state
 round: 7
 random_state: [3320072334675038140, 20804370791805883, 8711751519935820431, 5301136294481283644]
-reinforce_pool:
-  removed: [advanced_missile_device, extended_range_marksman, extended_range_vulcan, elite_mustang, elite_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, extended_range_arclight, improved_wraith, extended_range_phantom_ray, strike_hound]
-  added: [mass_produced_wraith]
-reinforce_offers:
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.extended_range, vulcan.extended_range, mustang.elite, steel_ball.elite, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.extended_range, wraith.improved, phantom_ray.extended_range, hound.strike]
+      added: [wraith.mass_produced]
+    offers:
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14296919872376830553, 11716655800496972370, 17811565819067246896, 1078065795919754640]
   reactor_core: 340
@@ -656,7 +676,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 25, contraption: 0}
-  officers: [secondary_equipment_expert, elite_mustang]
+  perks: [secondary_equipment_expert]
+  variants:
+    mustang: [elite]
   techs:
     scorpion: [siege_mode]
   units:
@@ -696,7 +718,7 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 21, contraption: 0}
-  officers: [advanced_missile_device, advanced_defensive_tactics, sabertooth_specialist]
+  perks: [advanced_missile_device, advanced_defensive_tactics, sabertooth_specialist]
   techs:
     vulcan: [range_enhancement]
     crawler: [mechanical_rage]

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -173,14 +173,16 @@ red:
 kind: state
 round: 2
 random_state: [13496923299731050645, 11708828816383031857, 16816313952002520106, 10167919311519385247]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, improved_sledgehammer, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, sledgehammer.improved, tarantula.improved]
+    offers:
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3028007917063665416, 17236359706762960254, 16414190817899499430, 10842428900738254497]
   reactor_core: 3620
@@ -189,7 +191,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -120}, exp: 39/450}
   - {name: crawler, index: 1, value: 100, position: {x: -35, y: -140}, exp: 48/450}
@@ -206,7 +208,7 @@ red:
   unlocked_units: [marksman, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -140, y: -135}, exp: 78/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 157/450, rotated: true}
@@ -221,7 +223,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: assault_raiden}
+- {type: choose_reinforce_item, index: 0, name: raiden.assault}
 - {type: buy_unit, name: tarantula}
 - {type: upgrade_technology, unit: tarantula, tech: field_maintenance}
 - {type: move_unit, index: 6, position: {x: -175, y: -55}}
@@ -238,14 +240,16 @@ red:
 kind: state
 round: 3
 random_state: [15843275982464658316, 1912036225385039655, 2550569709462240516, 7386336374670241240]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, improved_sledgehammer, improved_tarantula, assault_raiden, electromagnetic_impact]
-reinforce_offers:
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, sledgehammer.improved, tarantula.improved, raiden.assault, electromagnetic_impact]
+    offers:
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3028007917063665416, 17236359706762960254, 16414190817899499430, 10842428900738254497]
   reactor_core: 3620
@@ -254,7 +258,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist, assault_raiden]
+  perks: [cost_control_specialist]
+  variants:
+    raiden: [assault]
   techs:
     tarantula: [field_maintenance]
   units:
@@ -276,7 +282,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -314,14 +320,16 @@ red:
 kind: state
 round: 4
 random_state: [8424520675711063889, 16952110925224558602, 3620531952041071768, 17170569622372707750]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, improved_sledgehammer, improved_tarantula, assault_raiden, electromagnetic_impact]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
-- {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, sledgehammer.improved, tarantula.improved, raiden.assault, electromagnetic_impact]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [3028007917063665416, 17236359706762960254, 16414190817899499430, 10842428900738254497]
   reactor_core: 3620
@@ -330,7 +338,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [cost_control_specialist, assault_raiden]
+  perks: [cost_control_specialist]
+  variants:
+    raiden: [assault]
   techs:
     tarantula: [field_maintenance]
   units:
@@ -354,7 +364,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 9, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_heavy_armor]
+  perks: [quick_supply_specialist, mass_produced_heavy_armor]
   techs:
     sledgehammer: [mechanical_rage, armor_piercing_bullets]
   units:
@@ -401,14 +411,16 @@ red:
 kind: state
 round: 5
 random_state: [6655284710539520393, 3915546919943054704, 16050088076976030136, 7012748555712203518]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, improved_sledgehammer, improved_tarantula, assault_raiden, electromagnetic_impact]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: nullifier_armor, cost: 300}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, sledgehammer.improved, tarantula.improved, raiden.assault, electromagnetic_impact]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: nullifier_armor, cost: 300}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3028007917063665416, 17236359706762960254, 16414190817899499430, 10842428900738254497]
   reactor_core: 3620
@@ -417,7 +429,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 1}
-  officers: [cost_control_specialist, assault_raiden]
+  perks: [cost_control_specialist]
+  variants:
+    raiden: [assault]
   techs:
     tarantula: [field_maintenance]
     raiden: [range_enhancement]
@@ -446,7 +460,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   next_index: {unit: 13, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_heavy_armor]
+  perks: [quick_supply_specialist, mass_produced_heavy_armor]
   techs:
     mustang: [aerial_specialization]
     sledgehammer: [mechanical_rage, armor_piercing_bullets]
@@ -488,14 +502,16 @@ red:
 kind: state
 round: 6
 random_state: [16837268082071693969, 8755463764131760571, 6316439554181416385, 3905836672218927686]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, improved_sledgehammer, improved_tarantula, assault_raiden, electromagnetic_impact]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, sledgehammer.improved, tarantula.improved, raiden.assault, electromagnetic_impact]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3028007917063665416, 17236359706762960254, 16414190817899499430, 10842428900738254497]
   reactor_core: 3620
@@ -504,7 +520,9 @@ blue:
   blueprints: [defense_enhancement, attack_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 1}
-  officers: [cost_control_specialist, assault_raiden]
+  perks: [cost_control_specialist]
+  variants:
+    raiden: [assault]
   techs:
     tarantula: [field_maintenance]
     raiden: [range_enhancement, fork]
@@ -533,7 +551,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_heavy_armor]
+  perks: [quick_supply_specialist, mass_produced_heavy_armor]
   techs:
     mustang: [aerial_specialization, armor_piercing_bullets]
     sledgehammer: [mechanical_rage, armor_piercing_bullets]

@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [17246440001112302036, 16891090395689201493, 10280951409243098103, 10449045206542198806]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_sledgehammer, extended_range_arclight, elite_phoenix]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: assault_fang, cost: 0}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, sledgehammer.extended_range, arclight.extended_range, phoenix.elite]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10997433348766096577, 17087464488688439047, 5863137203436213906, 7189746878702026640]
   reactor_core: 4000
@@ -190,7 +192,7 @@ blue:
   unlocked_units: [marksman, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fire_badger: [field_maintenance]
   units:
@@ -210,7 +212,7 @@ red:
   unlocked_units: [sledgehammer, arclight, phoenix]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -120, y: -170}}
   - {name: arclight, index: 1, value: 100, position: {x: 80, y: -170}, exp: 98/750}
@@ -225,7 +227,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: elite_steel_ball}
+- {type: choose_reinforce_item, index: 2, name: steel_ball.elite}
 - {type: unlock_unit, name: mustang}
 - {type: buy_unit, name: mustang}
 - {type: buy_unit, name: crawler}
@@ -235,7 +237,7 @@ blue:
 - {type: move_unit, index: 7, position: {x: -165, y: -280}}
 - {type: move_unit, index: 8, position: {x: 325, y: 300}, rotated: true}
 red:
-- {type: choose_reinforce_item, index: 1, name: assault_fang}
+- {type: choose_reinforce_item, index: 1, name: fang.assault}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: buy_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [9315864780360292066, 11882258680740394485, 10016103061027809344, 4504241156375727496]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_steel_ball, assault_fang, extended_range_sledgehammer, extended_range_arclight, elite_phoenix]
-reinforce_offers:
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: fang_2x_lv2, unit: fang, level: 2, squads: 2, cost: 0}
-- {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.elite, fang.assault, sledgehammer.extended_range, arclight.extended_range, phoenix.elite]
+    offers:
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: fang_2x_lv2, unit: fang, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [10997433348766096577, 17087464488688439047, 5863137203436213906, 7189746878702026640]
   reactor_core: 4000
@@ -263,7 +267,9 @@ blue:
   unlocked_units: [marksman, mustang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [supply_specialist, elite_steel_ball]
+  perks: [supply_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     fire_badger: [field_maintenance]
   units:
@@ -286,7 +292,9 @@ red:
   unlocked_units: [mustang, sledgehammer, arclight, phoenix]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 1}
-  officers: [aerial_specialist, assault_fang]
+  perks: [aerial_specialist]
+  variants:
+    fang: [assault]
   techs:
     phoenix: [quantum_reassembly]
   units:
@@ -329,14 +337,16 @@ red:
 kind: state
 round: 4
 random_state: [597695438680459730, 3193181731134799896, 17027748701695101067, 3079573826402821810]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, elite_steel_ball, assault_fang, extended_range_sledgehammer, extended_range_arclight, elite_phoenix]
-reinforce_offers:
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: elite_stormcaller, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, steel_ball.elite, fang.assault, sledgehammer.extended_range, arclight.extended_range, phoenix.elite]
+    offers:
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: stormcaller.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10997433348766096577, 17087464488688439047, 5863137203436213906, 7189746878702026640]
   reactor_core: 3644
@@ -344,7 +354,9 @@ blue:
   unlocked_units: [marksman, mustang, fang, crawler, fire_badger, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 1}
-  officers: [supply_specialist, elite_steel_ball]
+  perks: [supply_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     marksman: [range_enhancement]
     fire_badger: [field_maintenance]
@@ -372,7 +384,9 @@ red:
   unlocked_units: [wasp, mustang, steel_ball, sledgehammer, arclight, phoenix]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [aerial_specialist, assault_fang]
+  perks: [aerial_specialist]
+  variants:
+    fang: [assault]
   techs:
     sledgehammer: [mechanical_rage]
     phoenix: [quantum_reassembly]
@@ -411,14 +425,16 @@ red:
 kind: state
 round: 5
 random_state: [13230352530304725043, 7157326110832521185, 14814008861098684365, 11617806948850632226]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, elite_steel_ball, assault_fang, extended_range_sledgehammer, extended_range_arclight, elite_phoenix, lightning_storm]
-reinforce_offers:
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 150}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, steel_ball.elite, fang.assault, sledgehammer.extended_range, arclight.extended_range, phoenix.elite, lightning_storm]
+    offers:
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 150}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [10997433348766096577, 17087464488688439047, 5863137203436213906, 7189746878702026640]
   reactor_core: 3644
@@ -428,7 +444,9 @@ blue:
   battle_skills:
   - {index: 0, name: lightning_storm, cooldown: 0}
   next_index: {unit: 14, contraption: 3}
-  officers: [supply_specialist, elite_steel_ball]
+  perks: [supply_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     marksman: [range_enhancement]
     fire_badger: [field_maintenance]
@@ -460,7 +478,9 @@ red:
   battle_skills:
   - {index: 0, name: lightning_storm, cooldown: 0}
   next_index: {unit: 10, contraption: 2}
-  officers: [aerial_specialist, assault_fang]
+  perks: [aerial_specialist]
+  variants:
+    fang: [assault]
   techs:
     sledgehammer: [mechanical_rage]
     phoenix: [quantum_reassembly, range_enhancement]
@@ -512,14 +532,16 @@ red:
 kind: state
 round: 6
 random_state: [17462360814354084094, 1458025653772728416, 15062467071736349930, 5387016334749168515]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, fortified_mustang, elite_steel_ball, assault_fang, extended_range_sledgehammer, extended_range_arclight, elite_phoenix, elite_tarantula, lightning_storm]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, mustang.fortified, steel_ball.elite, fang.assault, sledgehammer.extended_range, arclight.extended_range, phoenix.elite, tarantula.elite, lightning_storm]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10997433348766096577, 17087464488688439047, 5863137203436213906, 7189746878702026640]
   reactor_core: 2004
@@ -529,7 +551,9 @@ blue:
   battle_skills:
   - {index: 0, name: lightning_storm, cooldown: 0}
   next_index: {unit: 18, contraption: 4}
-  officers: [supply_specialist, elite_steel_ball]
+  perks: [supply_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     marksman: [range_enhancement]
     fire_badger: [field_maintenance]
@@ -568,7 +592,9 @@ red:
   - {index: 0, name: lightning_storm, cooldown: 4}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 2}
-  officers: [aerial_specialist, assault_fang]
+  perks: [aerial_specialist]
+  variants:
+    fang: [assault]
   techs:
     sledgehammer: [mechanical_rage]
     phoenix: [energy_shield, quantum_reassembly, range_enhancement]
@@ -617,14 +643,16 @@ red:
 kind: state
 round: 7
 random_state: [17484854788262546688, 12315668509654741836, 7817700509420164935, 4525200117723844556]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, fortified_mustang, elite_steel_ball, assault_fang, extended_range_sledgehammer, extended_range_arclight, elite_phoenix, extended_range_sabertooth, elite_tarantula, lightning_storm]
-reinforce_offers:
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, mustang.fortified, steel_ball.elite, fang.assault, sledgehammer.extended_range, arclight.extended_range, phoenix.elite, sabertooth.extended_range, tarantula.elite, lightning_storm]
+    offers:
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10997433348766096577, 17087464488688439047, 5863137203436213906, 7189746878702026640]
   reactor_core: 1904
@@ -634,7 +662,9 @@ blue:
   battle_skills:
   - {index: 0, name: lightning_storm, cooldown: 4}
   next_index: {unit: 21, contraption: 4}
-  officers: [supply_specialist, elite_steel_ball]
+  perks: [supply_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     marksman: [range_enhancement]
     fire_badger: [field_maintenance]
@@ -676,7 +706,9 @@ red:
   - {index: 0, name: lightning_storm, cooldown: 3}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 3}
-  officers: [aerial_specialist, assault_fang]
+  perks: [aerial_specialist]
+  variants:
+    fang: [assault]
   techs:
     sledgehammer: [mechanical_rage]
     phoenix: [energy_shield, quantum_reassembly, range_enhancement, launcher_overload]
@@ -738,14 +770,16 @@ red:
 kind: state
 round: 8
 random_state: [10191350840868843489, 16340252450186516228, 4847139107644368701, 3781244931167649926]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, fortified_mustang, elite_steel_ball, assault_fang, extended_range_sledgehammer, extended_range_arclight, elite_phoenix, extended_range_sabertooth, elite_tarantula, lightning_storm]
-reinforce_offers:
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, mustang.fortified, steel_ball.elite, fang.assault, sledgehammer.extended_range, arclight.extended_range, phoenix.elite, sabertooth.extended_range, tarantula.elite, lightning_storm]
+    offers:
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10997433348766096577, 17087464488688439047, 5863137203436213906, 7189746878702026640]
   reactor_core: 629
@@ -755,7 +789,9 @@ blue:
   battle_skills:
   - {index: 0, name: lightning_storm, cooldown: 3}
   next_index: {unit: 24, contraption: 4}
-  officers: [supply_specialist, elite_steel_ball]
+  perks: [supply_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     marksman: [aerial_specialization, range_enhancement]
     fire_badger: [field_maintenance]
@@ -800,7 +836,9 @@ red:
   - {index: 0, name: lightning_storm, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 3}
-  officers: [super_supply_enhancement, aerial_specialist, assault_fang]
+  perks: [super_supply_enhancement, aerial_specialist]
+  variants:
+    fang: [assault]
   techs:
     sledgehammer: [mechanical_rage]
     phoenix: [energy_shield, quantum_reassembly, range_enhancement, launcher_overload]

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, mustang, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [14936808797583164197, 11595578646928645886, 10166637435659219064, 163653544577098042]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, sabertooth.improved, hound.strike]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6322037387123273391, 14759359527153404786, 7662399114653459546, 11134016529054710558]
   reactor_core: 4700
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, mustang, crawler, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 120, y: -190}, exp: 244/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 377/750}
@@ -208,7 +210,7 @@ red:
   unlocked_units: [crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -170}, exp: 70/750}
   - {name: hound, index: 1, value: 100, position: {x: -280, y: -170}, exp: 43/750}
@@ -234,7 +236,7 @@ blue:
 - {type: move_unit, index: 10, position: {x: -280, y: -220}}
 - {type: unlock_unit, name: sledgehammer}
 red:
-- {type: choose_reinforce_item, index: 3, name: improved_void_eye}
+- {type: choose_reinforce_item, index: 3, name: void_eye.improved}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 4}}
 - {type: buy_unit, name: hound}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [8820371724990077589, 15789960947679942920, 10989059318361086680, 8372289452318661374]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, improved_sabertooth, strike_hound, improved_void_eye, redeployment]
-reinforce_offers:
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, sabertooth.improved, hound.strike, void_eye.improved, redeployment]
+    offers:
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [6322037387123273391, 14759359527153404786, 7662399114653459546, 11134016529054710558]
   reactor_core: 4700
@@ -266,7 +270,7 @@ blue:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 120, y: -190}, exp: 407/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 591/750}
@@ -291,7 +295,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [fortified_specialist, improved_void_eye]
+  perks: [fortified_specialist]
+  variants:
+    void_eye: [improved]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -170}, exp: 256/750}
   - {name: hound, index: 1, value: 100, position: {x: -280, y: -170}, exp: 353/750}
@@ -336,14 +342,16 @@ red:
 kind: state
 round: 4
 random_state: [4948917675621436242, 18387616879209653669, 14283362445834802960, 2386347760120215270]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, elite_phoenix, improved_sabertooth, strike_hound, improved_void_eye, redeployment]
-reinforce_offers:
-- {type: equipment, name: barrier, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, phoenix.elite, sabertooth.improved, hound.strike, void_eye.improved, redeployment]
+    offers:
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6322037387123273391, 14759359527153404786, 7662399114653459546, 11134016529054710558]
   reactor_core: 4700
@@ -355,7 +363,7 @@ blue:
   - {index: 0, name: redeployment, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     hound: [incendiary_bomb]
   units:
@@ -385,7 +393,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [fortified_specialist, improved_void_eye]
+  perks: [fortified_specialist]
+  variants:
+    void_eye: [improved]
   techs:
     hound: [range_enhancement]
   units:
@@ -430,14 +440,16 @@ red:
 kind: state
 round: 5
 random_state: [9096766870081941699, 62668514212199412, 2983529166367794521, 14309647684178355851]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, elite_phoenix, improved_sabertooth, mass_produced_sandworm, strike_hound, improved_void_eye, redeployment]
-reinforce_offers:
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, phoenix.elite, sabertooth.improved, sandworm.mass_produced, hound.strike, void_eye.improved, redeployment]
+    offers:
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6322037387123273391, 14759359527153404786, 7662399114653459546, 11134016529054710558]
   reactor_core: 4700
@@ -449,7 +461,7 @@ blue:
   - {index: 0, name: redeployment, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     hound: [incendiary_bomb]
   units:
@@ -481,7 +493,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [fortified_specialist, improved_void_eye]
+  perks: [fortified_specialist]
+  variants:
+    void_eye: [improved]
   techs:
     typhoon: [range_enhancement]
     hound: [range_enhancement]
@@ -535,14 +549,16 @@ red:
 kind: state
 round: 6
 random_state: [11802639358805082171, 6202872411745066806, 10298156206251283224, 4559621860258356081]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, elite_phoenix, improved_sabertooth, mass_produced_sandworm, strike_hound, improved_void_eye, redeployment]
-reinforce_offers:
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
-- {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, phoenix.elite, sabertooth.improved, sandworm.mass_produced, hound.strike, void_eye.improved, redeployment]
+    offers:
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [6322037387123273391, 14759359527153404786, 7662399114653459546, 11134016529054710558]
   reactor_core: 4700
@@ -555,7 +571,7 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     sandworm: [replicate]
     hound: [incendiary_bomb]
@@ -590,7 +606,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [mass_production_fire_control_system, fortified_specialist, improved_void_eye]
+  perks: [mass_production_fire_control_system, fortified_specialist]
+  variants:
+    void_eye: [improved]
   techs:
     typhoon: [range_enhancement]
     hound: [armor_enhancement, range_enhancement]

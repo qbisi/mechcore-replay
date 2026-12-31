@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [8265600200544340548, 7053220639539619069, 10733732673370445789, 9839485015652949338]
-reinforce_pool:
-  removed: [elite_fang, subsidized_crawler, extended_range_sledgehammer, smart_arclight, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, crawler.subsidized, sledgehammer.extended_range, arclight.smart, void_eye.improved]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4034884403583419049, 1573808136281257719, 17392396150473211619, 8376308950745810618]
   reactor_core: 4000
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [fang, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -90, y: -35}, exp: 119/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -140, y: -225}, exp: 174/600, rotated: true}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [crawler, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -180, y: -105}, exp: 156/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -135, y: -190}}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: assault_raiden}
+- {type: choose_reinforce_item, index: 3, name: raiden.assault}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -253,14 +255,16 @@ red:
 kind: state
 round: 3
 random_state: [15910783716539649912, 304496120403335569, 6059375168689321521, 3795769232824746432]
-reinforce_pool:
-  removed: [elite_fang, subsidized_crawler, extended_range_sledgehammer, smart_arclight, assault_raiden, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: elite_phoenix, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, crawler.subsidized, sledgehammer.extended_range, arclight.smart, raiden.assault, void_eye.improved]
+    offers:
+    - {type: variant, name: phoenix.elite, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4034884403583419049, 1573808136281257719, 17392396150473211619, 8376308950745810618]
   reactor_core: 4000
@@ -268,7 +272,9 @@ blue:
   unlocked_units: [fang, crawler, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [supply_specialist, assault_raiden]
+  perks: [supply_specialist]
+  variants:
+    raiden: [assault]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -90, y: -35}, exp: 556/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -140, y: -225}, exp: 307/600, rotated: true}
@@ -291,7 +297,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -180, y: -105}, exp: 185/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -135, y: -190}, exp: 23/450}
@@ -338,14 +344,16 @@ red:
 kind: state
 round: 4
 random_state: [2720132377750068505, 12226995413681404976, 10653234577940670616, 11166990692390541803]
-reinforce_pool:
-  removed: [elite_fang, subsidized_crawler, extended_range_sledgehammer, smart_arclight, assault_raiden, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, crawler.subsidized, sledgehammer.extended_range, arclight.smart, raiden.assault, void_eye.improved]
+    offers:
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [4034884403583419049, 1573808136281257719, 17392396150473211619, 8376308950745810618]
   reactor_core: 3567
@@ -354,7 +362,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 1}
-  officers: [supply_specialist, assault_raiden]
+  perks: [supply_specialist]
+  variants:
+    raiden: [assault]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -90, y: -35}, exp: 570/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -140, y: -225}, exp: 307/600, rotated: true}
@@ -380,7 +390,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -432,15 +442,17 @@ red:
 kind: state
 round: 5
 random_state: [4780345348700920704, 1373949964149574095, 12934444046899224680, 2008447069990574324]
-reinforce_pool:
-  removed: [elite_mustang, elite_fang, subsidized_crawler, extended_range_sledgehammer, smart_arclight, assault_raiden, improved_void_eye]
-  added: [subsidized_mustang]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.elite, crawler.subsidized, sledgehammer.extended_range, arclight.smart, raiden.assault, void_eye.improved]
+      added: [mustang.subsidized]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4034884403583419049, 1573808136281257719, 17392396150473211619, 8376308950745810618]
   reactor_core: 2456
@@ -451,7 +463,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [supply_specialist, assault_raiden]
+  perks: [supply_specialist]
+  variants:
+    raiden: [assault]
   techs:
     arclight: [shockwave]
   units:
@@ -481,7 +495,7 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 17, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -539,15 +553,17 @@ red:
 kind: state
 round: 6
 random_state: [1732788046672739800, 8124645909922905418, 12771337185016045171, 9469830514395393876]
-reinforce_pool:
-  removed: [elite_mustang, elite_fang, subsidized_crawler, extended_range_sledgehammer, smart_arclight, assault_raiden, improved_void_eye, orbital_bombardment]
-  added: [subsidized_mustang]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.elite, crawler.subsidized, sledgehammer.extended_range, arclight.smart, raiden.assault, void_eye.improved, orbital_bombardment]
+      added: [mustang.subsidized]
+    offers:
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [4034884403583419049, 1573808136281257719, 17392396150473211619, 8376308950745810618]
   reactor_core: 2456
@@ -560,7 +576,9 @@ blue:
   - {index: 1, name: orbital_bombardment, cooldown: 4}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 19, contraption: 2}
-  officers: [supply_specialist, assault_raiden]
+  perks: [supply_specialist]
+  variants:
+    raiden: [assault]
   techs:
     arclight: [shockwave]
   units:
@@ -594,7 +612,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     fire_badger: [range_enhancement, scorching_fire]
   units:
@@ -659,15 +677,17 @@ red:
 kind: state
 round: 7
 random_state: [12589105144406293634, 9729055355649626833, 14515706459565861380, 8558737738955546015]
-reinforce_pool:
-  removed: [elite_mustang, elite_fang, subsidized_crawler, extended_range_sledgehammer, smart_arclight, assault_raiden, improved_void_eye, orbital_bombardment]
-  added: [subsidized_mustang]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.elite, crawler.subsidized, sledgehammer.extended_range, arclight.smart, raiden.assault, void_eye.improved, orbital_bombardment]
+      added: [mustang.subsidized]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4034884403583419049, 1573808136281257719, 17392396150473211619, 8376308950745810618]
   reactor_core: 1034
@@ -680,7 +700,9 @@ blue:
   - {index: 1, name: orbital_bombardment, cooldown: 3}
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 22, contraption: 2}
-  officers: [supply_specialist, assault_raiden]
+  perks: [supply_specialist]
+  variants:
+    raiden: [assault]
   techs:
     sledgehammer: [damage_sharing, field_maintenance]
     arclight: [shockwave]
@@ -717,7 +739,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     fire_badger: [range_enhancement, scorching_fire]
   units:

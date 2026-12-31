@@ -120,7 +120,7 @@ blue:
   unlocked_units: [crawler, sabertooth, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [15635967666559844152, 13154490773837984306, 15771887311742375513, 4702531392949560732]
-reinforce_pool:
-  removed: [elite_crawler, elite_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.elite, tarantula.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12876533702583491824, 11671173796552864445, 7297139478857734837, 3330972695078993736]
   reactor_core: 3567
@@ -193,7 +195,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 0, y: -285}, exp: 55/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 100, y: -225}, exp: 73/450, rotated: true}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [crawler, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -160, y: -105}, exp: 43/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -285}, exp: 186/450, rotated: true}
@@ -225,7 +227,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: mass_produced_melting_point}
+- {type: choose_reinforce_item, index: 2, name: melting_point.mass_produced}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 4}}
 - {type: unlock_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
@@ -250,14 +252,16 @@ red:
 kind: state
 round: 3
 random_state: [15537708681910148698, 16302313841611183322, 7327084053041690941, 6434945595937854997]
-reinforce_pool:
-  removed: [mass_produced_melting_point, assault_fang, elite_crawler, extended_range_sabertooth, elite_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_fortress, cost: 0}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.mass_produced, fang.assault, crawler.elite, sabertooth.extended_range, tarantula.elite, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: fortress.improved, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12876533702583491824, 11671173796552864445, 7297139478857734837, 3330972695078993736]
   reactor_core: 3167
@@ -268,7 +272,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [sabertooth_specialist, mass_produced_melting_point]
+  perks: [sabertooth_specialist]
+  variants:
+    melting_point: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 0, y: -285}, exp: 110/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 100, y: -225}, exp: 119/450, rotated: true}
@@ -290,7 +296,7 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 10, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -160, y: -105}, exp: 248/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -285}, exp: 450/450, rotated: true}
@@ -337,14 +343,16 @@ red:
 kind: state
 round: 4
 random_state: [10869693153522326393, 9600865505463829163, 1181907033607949461, 9852897725347149474]
-reinforce_pool:
-  removed: [mass_produced_melting_point, assault_fang, elite_crawler, extended_range_sabertooth, elite_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.mass_produced, fang.assault, crawler.elite, sabertooth.extended_range, tarantula.elite, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [12876533702583491824, 11671173796552864445, 7297139478857734837, 3330972695078993736]
   reactor_core: 2696
@@ -356,7 +364,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [sabertooth_specialist, mass_produced_melting_point]
+  perks: [sabertooth_specialist]
+  variants:
+    melting_point: [mass_produced]
   techs:
     sabertooth: [field_entrenchment]
   units:
@@ -382,7 +392,7 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 13, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -437,14 +447,16 @@ red:
 kind: state
 round: 5
 random_state: [17614872437857236908, 3857307421904369804, 13926201751845772390, 4174620111261816026]
-reinforce_pool:
-  removed: [mass_produced_melting_point, mass_produced_wasp, assault_fang, elite_crawler, assault_stormcaller, extended_range_sabertooth, elite_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.mass_produced, wasp.mass_produced, fang.assault, crawler.elite, stormcaller.assault, sabertooth.extended_range, tarantula.elite, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12876533702583491824, 11671173796552864445, 7297139478857734837, 3330972695078993736]
   reactor_core: 1676
@@ -456,7 +468,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [sabertooth_specialist, mass_produced_melting_point]
+  perks: [sabertooth_specialist]
+  variants:
+    melting_point: [mass_produced]
   techs:
     stormcaller: [high_explosive_ammo]
     sabertooth: [field_entrenchment]
@@ -488,7 +502,7 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     fire_badger: [range_enhancement]
     void_eye: [suppression_shots]
@@ -549,14 +563,16 @@ red:
 kind: state
 round: 6
 random_state: [1956690892185171390, 15988858079498096252, 14717863456776951320, 10180542704855014945]
-reinforce_pool:
-  removed: [mass_produced_melting_point, mass_produced_wasp, assault_fang, elite_crawler, assault_stormcaller, extended_range_sabertooth, elite_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.mass_produced, wasp.mass_produced, fang.assault, crawler.elite, stormcaller.assault, sabertooth.extended_range, tarantula.elite, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [12876533702583491824, 11671173796552864445, 7297139478857734837, 3330972695078993736]
   reactor_core: 1676
@@ -568,7 +584,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 22, contraption: 2}
-  officers: [sabertooth_specialist, mass_produced_melting_point]
+  perks: [sabertooth_specialist]
+  variants:
+    melting_point: [mass_produced]
   techs:
     mustang: [range_enhancement]
     stormcaller: [high_explosive_ammo]
@@ -604,7 +622,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 2}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 19, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     fire_badger: [range_enhancement]
     void_eye: [range_enhancement, suppression_shots]
@@ -664,14 +682,16 @@ red:
 kind: state
 round: 7
 random_state: [9988897056441332839, 15459641922737441383, 15378446204449016409, 15511187475692912750]
-reinforce_pool:
-  removed: [mass_produced_melting_point, mass_produced_wasp, fortified_mustang, assault_fang, elite_crawler, assault_stormcaller, mass_produced_wraith, extended_range_sabertooth, elite_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.mass_produced, wasp.mass_produced, mustang.fortified, fang.assault, crawler.elite, stormcaller.assault, wraith.mass_produced, sabertooth.extended_range, tarantula.elite, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12876533702583491824, 11671173796552864445, 7297139478857734837, 3330972695078993736]
   reactor_core: 1676
@@ -683,7 +703,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 1}
   next_index: {unit: 25, contraption: 2}
-  officers: [sabertooth_specialist, mass_produced_melting_point]
+  perks: [sabertooth_specialist]
+  variants:
+    melting_point: [mass_produced]
   techs:
     mustang: [range_enhancement]
     stormcaller: [high_explosive_ammo]
@@ -724,7 +746,7 @@ red:
   - {index: 1, name: missile_strike, cooldown: 1}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     fire_badger: [range_enhancement, counter_fire]
     tarantula: [spider_mine]

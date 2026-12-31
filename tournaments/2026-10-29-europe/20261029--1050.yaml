@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [12599795597146596108, 1366026773602089446, 13593874620027213331, 14016525795106848181]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, assault_fang, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_arclight, cost: 50}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, fang.assault, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: variant, name: arclight.extended_range, cost: 50}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18097288153268138630, 15030849272377139562, 7785913799077154100, 847443507547556057]
   reactor_core: 3733
@@ -195,7 +197,7 @@ blue:
   unlocked_units: [marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -10, y: -35}, exp: 9/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 9/600, rotated: true}
@@ -217,7 +219,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 130, y: -70}, exp: 329/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 210, y: -70}, exp: 216/650}
@@ -232,7 +234,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: subsidized_stormcaller}
+- {type: choose_reinforce_item, index: 2, name: stormcaller.subsidized}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
@@ -253,14 +255,16 @@ red:
 kind: state
 round: 3
 random_state: [2972017009535986441, 881006984198758898, 13907038648367689742, 15336354273224118795]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, assault_fang, subsidized_stormcaller, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
-- {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, fang.assault, stormcaller.subsidized, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [18097288153268138630, 15030849272377139562, 7785913799077154100, 847443507547556057]
   reactor_core: 2948
@@ -268,7 +272,9 @@ blue:
   unlocked_units: [marksman, fang, stormcaller, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist, subsidized_stormcaller]
+  perks: [giant_specialist]
+  variants:
+    stormcaller: [subsidized]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -10, y: -35}, exp: 54/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 12/600, rotated: true}
@@ -292,7 +298,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 2}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -338,14 +344,16 @@ red:
 kind: state
 round: 4
 random_state: [15182680283264568639, 8539747882461627323, 14250525900784901153, 1682070215603474628]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, elite_mustang, assault_fang, subsidized_crawler, subsidized_stormcaller, extended_range_sabertooth, mass_produced_farseer, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, mustang.elite, fang.assault, crawler.subsidized, stormcaller.subsidized, sabertooth.extended_range, farseer.mass_produced, void_eye.improved]
+    offers:
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18097288153268138630, 15030849272377139562, 7785913799077154100, 847443507547556057]
   reactor_core: 2948
@@ -357,7 +365,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 12, contraption: 0}
-  officers: [giant_specialist, subsidized_stormcaller]
+  perks: [giant_specialist]
+  variants:
+    stormcaller: [subsidized]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -10, y: -35}, exp: 78/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 254/600, rotated: true}
@@ -383,7 +393,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 3}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     farseer: [missile_interceptor]
     void_eye: [suppression_shots]
@@ -437,14 +447,16 @@ red:
 kind: state
 round: 5
 random_state: [16287000026807004183, 3016978802978972340, 14817509183349373959, 15756700830181696269]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, elite_mustang, assault_fang, subsidized_crawler, subsidized_stormcaller, extended_range_sabertooth, mass_produced_farseer, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, mustang.elite, fang.assault, crawler.subsidized, stormcaller.subsidized, sabertooth.extended_range, farseer.mass_produced, void_eye.improved]
+    offers:
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18097288153268138630, 15030849272377139562, 7785913799077154100, 847443507547556057]
   reactor_core: 2384
@@ -457,7 +469,9 @@ blue:
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   - {index: 2, name: vulcans_descent, cooldown: 3}
   next_index: {unit: 15, contraption: 1}
-  officers: [giant_specialist, subsidized_stormcaller]
+  perks: [giant_specialist]
+  variants:
+    stormcaller: [subsidized]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -10, y: -35}, exp: 82/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 368/600, rotated: true}
@@ -487,7 +501,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 14, contraption: 3}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     farseer: [missile_interceptor]
     void_eye: [suppression_shots]
@@ -548,14 +562,16 @@ red:
 kind: state
 round: 6
 random_state: [1022858186339862319, 3162337785134505239, 2673071099032989423, 15291783217196879386]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, elite_mustang, assault_fang, subsidized_crawler, subsidized_stormcaller, extended_range_sabertooth, mass_produced_farseer, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, mustang.elite, fang.assault, crawler.subsidized, stormcaller.subsidized, sabertooth.extended_range, farseer.mass_produced, void_eye.improved]
+    offers:
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [18097288153268138630, 15030849272377139562, 7785913799077154100, 847443507547556057]
   reactor_core: 2384
@@ -569,7 +585,9 @@ blue:
   - {index: 2, name: vulcans_descent, cooldown: 2}
   - {index: 3, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 18, contraption: 2}
-  officers: [giant_specialist, subsidized_stormcaller]
+  perks: [giant_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     vulcan: [range_enhancement]
     stormcaller: [heavy_missile]
@@ -604,7 +622,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 15, contraption: 3}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     farseer: [missile_interceptor]
     void_eye: [suppression_shots]
@@ -659,14 +677,16 @@ red:
 kind: state
 round: 7
 random_state: [12631329303211922351, 3259763934562237582, 5423843889594410861, 7960348646415392407]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, elite_mustang, assault_fang, subsidized_crawler, subsidized_stormcaller, extended_range_sabertooth, improved_sandworm, mass_produced_farseer, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, mustang.elite, fang.assault, crawler.subsidized, stormcaller.subsidized, sabertooth.extended_range, sandworm.improved, farseer.mass_produced, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18097288153268138630, 15030849272377139562, 7785913799077154100, 847443507547556057]
   reactor_core: 1736
@@ -680,7 +700,9 @@ blue:
   - {index: 2, name: vulcans_descent, cooldown: 1}
   - {index: 3, name: electromagnetic_impact, cooldown: 1}
   next_index: {unit: 22, contraption: 2}
-  officers: [giant_specialist, subsidized_stormcaller]
+  perks: [giant_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     vulcan: [range_enhancement]
     stormcaller: [heavy_missile]
@@ -717,7 +739,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 18, contraption: 4}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     sandworm: [burrow_maintenance, replicate]
     farseer: [missile_interceptor]
@@ -785,14 +807,16 @@ red:
 kind: state
 round: 8
 random_state: [4580851516923506820, 12546325877536108518, 14251461561530333145, 2530000179525255194]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, elite_mustang, assault_fang, subsidized_crawler, subsidized_stormcaller, extended_range_sabertooth, improved_sandworm, mass_produced_farseer, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, mustang.elite, fang.assault, crawler.subsidized, stormcaller.subsidized, sabertooth.extended_range, sandworm.improved, farseer.mass_produced, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18097288153268138630, 15030849272377139562, 7785913799077154100, 847443507547556057]
   reactor_core: 1736
@@ -807,7 +831,9 @@ blue:
   - {index: 3, name: electromagnetic_impact, cooldown: 0}
   - {index: 4, name: rhino_assault, cooldown: 3}
   next_index: {unit: 25, contraption: 4}
-  officers: [giant_specialist, subsidized_stormcaller]
+  perks: [giant_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     vulcan: [range_enhancement]
     stormcaller: [heavy_missile]
@@ -847,7 +873,7 @@ red:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 20, contraption: 6}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     mustang: [range_enhancement]
     sandworm: [burrow_maintenance, replicate]

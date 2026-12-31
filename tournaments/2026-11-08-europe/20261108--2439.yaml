@@ -122,7 +122,7 @@ blue:
   unlocked_units: [arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -140,7 +140,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -183,14 +183,16 @@ red:
 kind: state
 round: 2
 random_state: [877963669971149193, 5523396530823413655, 5506216836342065265, 10687565147978791073]
-reinforce_pool:
-  removed: [subsidized_crawler, mass_produced_sledgehammer, fortified_arclight, mass_produced_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: fortified_overlord, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, sledgehammer.mass_produced, arclight.fortified, sabertooth.mass_produced]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: overlord.fortified, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10758301104182518783, 5824196543494603076, 16135297085757172759, 17949684246802721708]
   reactor_core: 4700
@@ -201,7 +203,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -50, y: -160}, exp: 217/750}
   - {name: arclight, index: 1, value: 100, position: {x: -240, y: -160}, exp: 189/750}
@@ -223,7 +225,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 40, y: -80}, exp: 156/750}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -70}, exp: 116/750}
@@ -258,14 +260,16 @@ red:
 kind: state
 round: 3
 random_state: [10611508234719156486, 10672105586324440934, 38582112284394701, 7228111210903617090]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_crawler, mass_produced_sledgehammer, fortified_arclight, improved_phoenix, mass_produced_sabertooth, redeployment]
-reinforce_offers:
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, crawler.subsidized, sledgehammer.mass_produced, arclight.fortified, phoenix.improved, sabertooth.mass_produced, redeployment]
+    offers:
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10758301104182518783, 5824196543494603076, 16135297085757172759, 17949684246802721708]
   reactor_core: 4600
@@ -277,7 +281,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 9, contraption: 1}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -50, y: -160}, exp: 443/750}
   - {name: arclight, index: 1, value: 100, position: {x: -240, y: -160}, exp: 363/750}
@@ -302,7 +306,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 40, y: -80}, exp: 744/750, equipments: [secondary_fire_control_system]}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -70}, exp: 316/750}
@@ -333,7 +337,7 @@ blue:
 - {type: move_unit, index: 11, position: {x: -140, y: -255}, rotated: true}
 - {type: release_contraption, name: missile, position: {x: -55, y: -20}}
 red:
-- {type: choose_reinforce_item, index: 0, name: extended_range_stormcaller}
+- {type: choose_reinforce_item, index: 0, name: stormcaller.extended_range}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
 - {type: buy_unit, name: crawler}
@@ -348,14 +352,16 @@ red:
 kind: state
 round: 4
 random_state: [2577973835817956738, 6983996250593776722, 5156270766091770343, 8129729493833160907]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_crawler, extended_range_stormcaller, mass_produced_sledgehammer, fortified_arclight, improved_phoenix, mass_produced_sabertooth, redeployment]
-reinforce_offers:
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, crawler.subsidized, stormcaller.extended_range, sledgehammer.mass_produced, arclight.fortified, phoenix.improved, sabertooth.mass_produced, redeployment]
+    offers:
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [10758301104182518783, 5824196543494603076, 16135297085757172759, 17949684246802721708]
   reactor_core: 4600
@@ -367,7 +373,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 12, contraption: 2}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -50, y: -160}, exp: 617/750}
   - {name: arclight, index: 1, value: 100, position: {x: -240, y: -160}, exp: 653/750}
@@ -393,7 +399,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 40, y: -80}, exp: 744/750, equipments: [secondary_fire_control_system]}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -70}, exp: 531/750}
@@ -445,14 +453,16 @@ red:
 kind: state
 round: 5
 random_state: [16335410859083624896, 11357085405699962276, 13545240679540688489, 4647214637724691283]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, subsidized_crawler, extended_range_stormcaller, mass_produced_sledgehammer, fortified_arclight, improved_phoenix, improved_wraith, mass_produced_sabertooth, redeployment]
-reinforce_offers:
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, crawler.subsidized, stormcaller.extended_range, sledgehammer.mass_produced, arclight.fortified, phoenix.improved, wraith.improved, sabertooth.mass_produced, redeployment]
+    offers:
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10758301104182518783, 5824196543494603076, 16135297085757172759, 17949684246802721708]
   reactor_core: 3320
@@ -464,7 +474,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 15, contraption: 3}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     wraith: [range_enhancement]
   units:
@@ -494,7 +504,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 15, contraption: 1}
-  officers: [secondary_equipment_expert, extended_range_stormcaller]
+  perks: [secondary_equipment_expert]
+  variants:
+    stormcaller: [extended_range]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 40, y: -80}, exp: 750/750, equipments: [secondary_fire_control_system]}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -70}, exp: 750/750}
@@ -545,14 +557,16 @@ red:
 kind: state
 round: 6
 random_state: [18157130865086807014, 12543360261376186997, 15944460879123645827, 5680561071525483074]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_marksman, elite_mustang, subsidized_crawler, extended_range_stormcaller, mass_produced_sledgehammer, fortified_arclight, improved_phoenix, improved_wraith, mass_produced_sabertooth, redeployment]
-reinforce_offers:
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.extended_range, mustang.elite, crawler.subsidized, stormcaller.extended_range, sledgehammer.mass_produced, arclight.fortified, phoenix.improved, wraith.improved, sabertooth.mass_produced, redeployment]
+    offers:
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [10758301104182518783, 5824196543494603076, 16135297085757172759, 17949684246802721708]
   reactor_core: 3320
@@ -564,7 +578,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 17, contraption: 5}
-  officers: [advanced_power_system, elite_specialist]
+  perks: [advanced_power_system, elite_specialist]
   techs:
     rhino: [whirlwind]
     wraith: [range_enhancement]
@@ -597,7 +611,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 17, contraption: 1}
-  officers: [secondary_equipment_expert, advanced_power_system, extended_range_stormcaller]
+  perks: [secondary_equipment_expert, advanced_power_system]
+  variants:
+    stormcaller: [extended_range]
   techs:
     arclight: [range_enhancement]
   units:
@@ -656,14 +672,16 @@ red:
 kind: state
 round: 7
 random_state: [13020383499848309953, 11836874476910309274, 7463961867071464731, 8244613979465857415]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_fortress, extended_range_marksman, elite_mustang, subsidized_crawler, extended_range_stormcaller, mass_produced_sledgehammer, fortified_arclight, improved_phoenix, improved_wraith, mass_produced_sabertooth, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, fortress.extended_range, marksman.extended_range, mustang.elite, crawler.subsidized, stormcaller.extended_range, sledgehammer.mass_produced, arclight.fortified, phoenix.improved, wraith.improved, sabertooth.mass_produced, redeployment]
+    offers:
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10758301104182518783, 5824196543494603076, 16135297085757172759, 17949684246802721708]
   reactor_core: 2149
@@ -675,7 +693,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 20, contraption: 7}
-  officers: [advanced_power_system, elite_specialist]
+  perks: [advanced_power_system, elite_specialist]
   techs:
     fortress: [anti_air_barrage]
     rhino: [whirlwind]
@@ -712,7 +730,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 22, contraption: 4}
-  officers: [secondary_equipment_expert, advanced_power_system, extended_range_stormcaller]
+  perks: [secondary_equipment_expert, advanced_power_system]
+  variants:
+    stormcaller: [extended_range]
   techs:
     wasp: [ground_specialization]
     arclight: [range_enhancement]

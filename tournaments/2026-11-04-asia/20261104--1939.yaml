@@ -122,7 +122,7 @@ blue:
   unlocked_units: [arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -179,14 +179,16 @@ red:
 kind: state
 round: 2
 random_state: [16308659866192697454, 16857280103132696737, 18247503059354687860, 3912518640979551701]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_mustang, elite_crawler, smart_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: assault_fang, cost: 0}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.subsidized, crawler.elite, arclight.smart, sabertooth.improved]
+    offers:
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10210452703723212006, 15307938566890109502, 11712671138134264153, 7081631795770595322]
   reactor_core: 3900
@@ -194,7 +196,7 @@ blue:
   unlocked_units: [arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 200, y: -170}, exp: 27/750}
   - {name: arclight, index: 1, value: 100, position: {x: -200, y: -170}, exp: 509/750}
@@ -216,7 +218,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 135, y: -300}}
   - {name: crawler, index: 1, value: 100, position: {x: 135, y: -190}}
@@ -231,7 +233,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: extended_range_war_factory}
+- {type: choose_reinforce_item, index: 0, name: war_factory.extended_range}
 - {type: unlock_unit, name: sledgehammer}
 - {type: buy_unit, name: sledgehammer}
 - {type: buy_unit, name: sledgehammer}
@@ -250,14 +252,16 @@ red:
 kind: state
 round: 3
 random_state: [2532813602958470035, 14685026316308550624, 16953784519090324512, 17345907866471262328]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_mustang, elite_crawler, smart_arclight, extended_range_war_factory, improved_sabertooth]
-reinforce_offers:
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
-- {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
-- {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.subsidized, crawler.elite, arclight.smart, war_factory.extended_range, sabertooth.improved]
+    offers:
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [10210452703723212006, 15307938566890109502, 11712671138134264153, 7081631795770595322]
   reactor_core: 3900
@@ -265,7 +269,9 @@ blue:
   unlocked_units: [sledgehammer, arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [typhoon_specialist, extended_range_war_factory]
+  perks: [typhoon_specialist]
+  variants:
+    war_factory: [extended_range]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 200, y: -170}, exp: 65/750}
   - {name: arclight, index: 1, value: 100, position: {x: -200, y: -170}, exp: 750/750}
@@ -289,7 +295,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 135, y: -300}, exp: 16/450}
   - {name: crawler, index: 1, value: 100, position: {x: 135, y: -190}}
@@ -331,14 +337,16 @@ red:
 kind: state
 round: 4
 random_state: [9875050109527247800, 3255886156621563609, 12272116241964945871, 5587204637360551329]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_mustang, elite_crawler, elite_sledgehammer, elite_hacker, smart_arclight, extended_range_war_factory, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: equipment, name: barrier, cost: 100}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.subsidized, crawler.elite, sledgehammer.elite, hacker.elite, arclight.smart, war_factory.extended_range, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10210452703723212006, 15307938566890109502, 11712671138134264153, 7081631795770595322]
   reactor_core: 3900
@@ -346,7 +354,9 @@ blue:
   unlocked_units: [fang, sledgehammer, arclight, sabertooth, typhoon, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [typhoon_specialist, extended_range_war_factory]
+  perks: [typhoon_specialist]
+  variants:
+    war_factory: [extended_range]
   techs:
     arclight: [range_enhancement]
   units:
@@ -376,7 +386,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     hacker: [range_enhancement]
   units:
@@ -424,14 +434,16 @@ red:
 kind: state
 round: 5
 random_state: [3672577004643113356, 11597141242069259296, 13692185884685925163, 14190062725990888123]
-reinforce_pool:
-  removed: [advanced_power_system, smart_marksman, subsidized_mustang, elite_crawler, elite_sledgehammer, elite_hacker, smart_arclight, extended_range_war_factory, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.smart, mustang.subsidized, crawler.elite, sledgehammer.elite, hacker.elite, arclight.smart, war_factory.extended_range, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10210452703723212006, 15307938566890109502, 11712671138134264153, 7081631795770595322]
   reactor_core: 3323
@@ -439,7 +451,9 @@ blue:
   unlocked_units: [fang, crawler, sledgehammer, arclight, sabertooth, typhoon, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [advanced_power_system, typhoon_specialist, extended_range_war_factory]
+  perks: [advanced_power_system, typhoon_specialist]
+  variants:
+    war_factory: [extended_range]
   techs:
     arclight: [range_enhancement]
     void_eye: [range_enhancement]
@@ -474,7 +488,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobilize_battleship, cooldown: 3}
   next_index: {unit: 14, contraption: 1}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     hacker: [range_enhancement]
   units:
@@ -498,7 +512,7 @@ red:
 kind: action
 round: 5
 blue:
-- {type: choose_reinforce_item, index: 2, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 2, name: scorpion.assault}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 8}}
 - {type: buy_unit, name: sabertooth}
@@ -530,14 +544,16 @@ red:
 kind: state
 round: 6
 random_state: [16892454763640953036, 11634625077085941950, 1272480522135851, 5534363861072607520]
-reinforce_pool:
-  removed: [advanced_power_system, smart_marksman, subsidized_mustang, elite_crawler, elite_sledgehammer, elite_hacker, smart_arclight, extended_range_war_factory, assault_scorpion, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.smart, mustang.subsidized, crawler.elite, sledgehammer.elite, hacker.elite, arclight.smart, war_factory.extended_range, scorpion.assault, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10210452703723212006, 15307938566890109502, 11712671138134264153, 7081631795770595322]
   reactor_core: 1933
@@ -548,7 +564,10 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [advanced_power_system, typhoon_specialist, extended_range_war_factory, assault_scorpion]
+  perks: [advanced_power_system, typhoon_specialist]
+  variants:
+    war_factory: [extended_range]
+    scorpion: [assault]
   techs:
     arclight: [range_enhancement]
     sabertooth: [range_enhancement]
@@ -586,7 +605,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobilize_battleship, cooldown: 2}
   next_index: {unit: 17, contraption: 2}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     mustang: [range_enhancement]
     hacker: [range_enhancement]
@@ -650,14 +669,16 @@ red:
 kind: state
 round: 7
 random_state: [10604665404467112757, 3776133475508711612, 9146847973283788192, 18396275585030231247]
-reinforce_pool:
-  removed: [advanced_power_system, smart_marksman, subsidized_mustang, elite_crawler, elite_sledgehammer, elite_hacker, smart_arclight, extended_range_war_factory, assault_scorpion, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
-- {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 100}
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.smart, mustang.subsidized, crawler.elite, sledgehammer.elite, hacker.elite, arclight.smart, war_factory.extended_range, scorpion.assault, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [10210452703723212006, 15307938566890109502, 11712671138134264153, 7081631795770595322]
   reactor_core: 1602
@@ -668,7 +689,10 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 0}
-  officers: [advanced_power_system, typhoon_specialist, extended_range_war_factory, assault_scorpion]
+  perks: [advanced_power_system, typhoon_specialist]
+  variants:
+    war_factory: [extended_range]
+    scorpion: [assault]
   techs:
     arclight: [range_enhancement]
     sabertooth: [range_enhancement]
@@ -710,7 +734,7 @@ red:
   - {index: 1, name: mobilize_battleship, cooldown: 1}
   - {index: 2, name: intensive_training, cooldown: 1}
   next_index: {unit: 20, contraption: 2}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     mustang: [range_enhancement]
     hacker: [barrier, range_enhancement]

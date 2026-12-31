@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -141,7 +141,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -179,14 +179,16 @@ red:
 kind: state
 round: 2
 random_state: [12040219617551227662, 1502297544019030305, 1331455168676430638, 12097436996207575437]
-reinforce_pool:
-  removed: [elite_fang, improved_sledgehammer, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: smart_arclight, cost: 0}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, sledgehammer.improved, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: arclight.smart, cost: 0}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [485214466140152290, 15048628980386013264, 8007994699477883796, 5738947190222474498]
   reactor_core: 5100
@@ -194,7 +196,7 @@ blue:
   unlocked_units: [fang, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 5, y: -130}, exp: 98/600}
   - {name: fang, index: 1, value: 100, position: {x: 115, y: -130}, exp: 72/600}
@@ -215,7 +217,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 6, contraption: 1}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -55, y: -80}, exp: 2/600}
   - {name: fang, index: 1, value: 100, position: {x: 85, y: -80}, exp: 23/600}
@@ -230,7 +232,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: smart_arclight}
+- {type: choose_reinforce_item, index: 1, name: arclight.smart}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 3}}
 - {type: unlock_unit, name: arclight}
@@ -257,14 +259,16 @@ red:
 kind: state
 round: 3
 random_state: [17612181481481993996, 18414721571271344482, 4385588068105369063, 8340435156651546218]
-reinforce_pool:
-  removed: [elite_fang, improved_sledgehammer, smart_arclight, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
-- {type: unit, name: marksman_2x_lv2, unit: marksman, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, sledgehammer.improved, arclight.smart, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: marksman_2x_lv2, unit: marksman, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [485214466140152290, 15048628980386013264, 8007994699477883796, 5738947190222474498]
   reactor_core: 5100
@@ -275,7 +279,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [elite_specialist, smart_arclight]
+  perks: [elite_specialist]
+  variants:
+    arclight: [smart]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 5, y: -130}, exp: 253/600}
   - {name: fang, index: 1, value: 100, position: {x: 115, y: -130}, exp: 275/600}
@@ -298,7 +304,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 9, contraption: 1}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -55, y: -80}, exp: 2/600}
   - {name: fang, index: 1, value: 100, position: {x: 85, y: -80}, exp: 23/600}
@@ -342,14 +348,16 @@ red:
 kind: state
 round: 4
 random_state: [9347849386451245355, 5784793369534271649, 10638113538310447489, 14120002284151698249]
-reinforce_pool:
-  removed: [mass_produced_wasp, elite_fang, elite_crawler, improved_sledgehammer, smart_arclight, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, fang.elite, crawler.elite, sledgehammer.improved, arclight.smart, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [485214466140152290, 15048628980386013264, 8007994699477883796, 5738947190222474498]
   reactor_core: 4913
@@ -360,7 +368,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [elite_specialist, smart_arclight]
+  perks: [elite_specialist]
+  variants:
+    arclight: [smart]
   techs:
     arclight: [charged_shot]
   units:
@@ -389,7 +399,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 13, contraption: 1}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -436,14 +446,16 @@ red:
 kind: state
 round: 5
 random_state: [3542479141923366654, 10265330184644743791, 18342779356707839523, 1674085823967158938]
-reinforce_pool:
-  removed: [mass_produced_wasp, elite_fang, elite_crawler, improved_sledgehammer, smart_arclight, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: subsidized_mustang, cost: 100}
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, fang.elite, crawler.elite, sledgehammer.improved, arclight.smart, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: mustang.subsidized, cost: 100}
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [485214466140152290, 15048628980386013264, 8007994699477883796, 5738947190222474498]
   reactor_core: 4607
@@ -454,7 +466,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [advanced_defensive_tactics, elite_specialist, smart_arclight]
+  perks: [advanced_defensive_tactics, elite_specialist]
+  variants:
+    arclight: [smart]
   techs:
     arclight: [charged_shot]
   units:
@@ -485,7 +499,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 2}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     wasp: [energy_shield]
     crawler: [mechanical_rage]
@@ -511,7 +525,7 @@ red:
 kind: action
 round: 5
 blue:
-- {type: choose_reinforce_item, index: 2, name: subsidized_mustang}
+- {type: choose_reinforce_item, index: 2, name: mustang.subsidized}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 11}}
 - {type: unlock_unit, name: mustang}
@@ -541,14 +555,16 @@ red:
 kind: state
 round: 6
 random_state: [1333232395206828446, 7090354381841869202, 731420172303333105, 13715700469391382748]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, elite_fang, elite_crawler, improved_sledgehammer, smart_arclight, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_rhino, cost: 0}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, fang.elite, crawler.elite, sledgehammer.improved, arclight.smart, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: rhino.mass_produced, cost: 0}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [485214466140152290, 15048628980386013264, 8007994699477883796, 5738947190222474498]
   reactor_core: 4607
@@ -559,7 +575,10 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [advanced_defensive_tactics, elite_specialist, subsidized_mustang, smart_arclight]
+  perks: [advanced_defensive_tactics, elite_specialist]
+  variants:
+    mustang: [subsidized]
+    arclight: [smart]
   techs:
     arclight: [charged_shot]
   units:
@@ -593,7 +612,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 16, contraption: 2}
-  officers: [training_specialist, supply_enhancement]
+  perks: [training_specialist, supply_enhancement]
   techs:
     wasp: [energy_shield]
     crawler: [mechanical_rage]
@@ -659,14 +678,16 @@ red:
 kind: state
 round: 7
 random_state: [11687951830993426362, 13682636909134065440, 9668648573762261689, 95660958949679363]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, elite_fang, elite_crawler, improved_sledgehammer, smart_arclight, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 50}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
-- {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, fang.elite, crawler.elite, sledgehammer.improved, arclight.smart, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [485214466140152290, 15048628980386013264, 8007994699477883796, 5738947190222474498]
   reactor_core: 4607
@@ -677,7 +698,10 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [mass_produced_laser_sight, advanced_defensive_tactics, elite_specialist, subsidized_mustang, smart_arclight]
+  perks: [mass_produced_laser_sight, advanced_defensive_tactics, elite_specialist]
+  variants:
+    mustang: [subsidized]
+    arclight: [smart]
   techs:
     arclight: [charged_shot]
   units:
@@ -713,7 +737,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 18, contraption: 2}
-  officers: [training_specialist, mass_produced_laser_sight, supply_enhancement]
+  perks: [training_specialist, mass_produced_laser_sight, supply_enhancement]
   techs:
     wasp: [energy_shield]
     crawler: [mechanical_rage]
@@ -777,15 +801,17 @@ red:
 kind: state
 round: 8
 random_state: [9473052500445329959, 13892793927062370493, 12328342126232060405, 11521721352362241854]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, smart_arclight, improved_sabertooth, improved_void_eye]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.smart, sabertooth.improved, void_eye.improved]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [485214466140152290, 15048628980386013264, 8007994699477883796, 5738947190222474498]
   reactor_core: 4607
@@ -796,7 +822,10 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 27, contraption: 0}
-  officers: [mass_produced_laser_sight, advanced_defensive_tactics, elite_specialist, subsidized_mustang, smart_arclight]
+  perks: [mass_produced_laser_sight, advanced_defensive_tactics, elite_specialist]
+  variants:
+    mustang: [subsidized]
+    arclight: [smart]
   techs:
     mustang: [high_explosive_ammo]
     arclight: [range_enhancement, charged_shot]
@@ -836,7 +865,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 20, contraption: 2}
-  officers: [training_specialist, mass_produced_laser_sight, supply_enhancement]
+  perks: [training_specialist, mass_produced_laser_sight, supply_enhancement]
   techs:
     wasp: [energy_shield, elite_marksman]
     crawler: [mechanical_rage]
@@ -901,15 +930,17 @@ red:
 kind: state
 round: 9
 random_state: [11930740064329766259, 4999552925020292755, 9140232286136838574, 12205320962870814587]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, smart_arclight, improved_sabertooth, improved_void_eye]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.smart, sabertooth.improved, void_eye.improved]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [485214466140152290, 15048628980386013264, 8007994699477883796, 5738947190222474498]
   reactor_core: 4607
@@ -921,7 +952,10 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: rhino_assault, cooldown: 3}
   next_index: {unit: 29, contraption: 0}
-  officers: [mass_produced_laser_sight, advanced_defensive_tactics, elite_specialist, subsidized_mustang, smart_arclight]
+  perks: [mass_produced_laser_sight, advanced_defensive_tactics, elite_specialist]
+  variants:
+    mustang: [subsidized]
+    arclight: [smart]
   techs:
     mustang: [high_explosive_ammo, range_enhancement]
     arclight: [range_enhancement, charged_shot]
@@ -963,7 +997,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 22, contraption: 2}
-  officers: [training_specialist, mass_produced_laser_sight, supply_enhancement]
+  perks: [training_specialist, mass_produced_laser_sight, supply_enhancement]
   techs:
     wasp: [energy_shield, range_enhancement, elite_marksman]
     crawler: [mechanical_rage]
@@ -1039,15 +1073,17 @@ red:
 kind: state
 round: 10
 random_state: [18081964177485036698, 6624166957858434431, 1391923577212112431, 10968035161003245587]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, smart_arclight, improved_sabertooth, improved_void_eye]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv4, unit: typhoon, level: 4, squads: 1, cost: 150}
-- {type: unit, name: centurion_3x_lv1, unit: centurion, level: 1, squads: 3, cost: 150}
-- {type: unit, name: fortress_2x_lv1, unit: fortress, level: 1, squads: 2, cost: 150}
-- {type: unit, name: scorpion_3x_lv1, unit: scorpion, level: 1, squads: 3, cost: 150}
-- {type: supply, name: refund_600, cost: -600}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.smart, sabertooth.improved, void_eye.improved]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: unit, name: typhoon_1x_lv4, unit: typhoon, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: centurion_3x_lv1, unit: centurion, level: 1, squads: 3, cost: 150}
+    - {type: unit, name: fortress_2x_lv1, unit: fortress, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: scorpion_3x_lv1, unit: scorpion, level: 1, squads: 3, cost: 150}
+    - {type: supply, name: refund_600, cost: -600}
 blue:
   random_state: [485214466140152290, 15048628980386013264, 8007994699477883796, 5738947190222474498]
   reactor_core: 2931
@@ -1060,7 +1096,10 @@ blue:
   - {index: 1, name: rhino_assault, cooldown: 2}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 31, contraption: 0}
-  officers: [mass_produced_laser_sight, advanced_defensive_tactics, efficient_light_manufacturing, elite_specialist, subsidized_mustang, smart_arclight]
+  perks: [mass_produced_laser_sight, advanced_defensive_tactics, efficient_light_manufacturing, elite_specialist]
+  variants:
+    mustang: [subsidized]
+    arclight: [smart]
   techs:
     mustang: [high_explosive_ammo, range_enhancement]
     arclight: [range_enhancement, charged_shot]
@@ -1105,7 +1144,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 25, contraption: 2}
-  officers: [training_specialist, mass_produced_laser_sight, supply_enhancement]
+  perks: [training_specialist, mass_produced_laser_sight, supply_enhancement]
   techs:
     wasp: [energy_shield, ground_specialization, range_enhancement, elite_marksman]
     crawler: [mechanical_rage]
@@ -1185,15 +1224,17 @@ red:
 kind: state
 round: 11
 random_state: [13032357172248277539, 9927893360592620591, 15776732052559125087, 13452295339383228856]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, smart_arclight, improved_sabertooth, improved_void_eye]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: mass_produced_scorpion, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, mustang.subsidized, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.smart, sabertooth.improved, void_eye.improved]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: variant, name: scorpion.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [485214466140152290, 15048628980386013264, 8007994699477883796, 5738947190222474498]
   reactor_core: 78
@@ -1206,7 +1247,10 @@ blue:
   - {index: 1, name: rhino_assault, cooldown: 1}
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 34, contraption: 2}
-  officers: [mass_produced_laser_sight, advanced_defensive_tactics, efficient_light_manufacturing, elite_specialist, subsidized_mustang, smart_arclight]
+  perks: [mass_produced_laser_sight, advanced_defensive_tactics, efficient_light_manufacturing, elite_specialist]
+  variants:
+    mustang: [subsidized]
+    arclight: [smart]
   techs:
     mustang: [high_explosive_ammo, range_enhancement]
     arclight: [range_enhancement, charged_shot]
@@ -1254,7 +1298,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 31, contraption: 2}
-  officers: [training_specialist, mass_produced_laser_sight, supply_enhancement]
+  perks: [training_specialist, mass_produced_laser_sight, supply_enhancement]
   techs:
     wasp: [energy_shield, ground_specialization, range_enhancement, elite_marksman]
     crawler: [mechanical_rage]
@@ -1301,7 +1345,7 @@ red:
 kind: action
 round: 11
 blue:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_overlord}
+- {type: choose_reinforce_item, index: 0, name: overlord.mass_produced}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 30}}
 - {type: unlock_unit, name: overlord}

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [12324684132409845056, 13044706092049426871, 1008095242741487501, 11148355241624066592]
-reinforce_pool:
-  removed: [smart_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, smart_arclight, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: officer, name: elite_stormcaller, cost: 0}
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.smart, void_eye.improved]
+    offers:
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: variant, name: stormcaller.elite, cost: 0}
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12585129283258190760, 4161236863208215913, 11698127680103898103, 14413004898403835781]
   reactor_core: 5000
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [sledgehammer, arclight, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -50, y: -170}, exp: 210/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 10, y: -170}, exp: 357/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [marksman, steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 195, y: -60}}
   - {name: fang, index: 1, value: 100, position: {x: -145, y: -80}, exp: 35/600}
@@ -230,7 +232,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 40, y: -170}}
 - {type: active_blueprint, name: attack_enhancement}
 red:
-- {type: choose_reinforce_item, index: 2, name: improved_wraith}
+- {type: choose_reinforce_item, index: 2, name: wraith.improved}
 - {type: buy_unit, name: marksman}
 - {type: unlock_unit, name: sledgehammer}
 - {type: buy_unit, name: sledgehammer}
@@ -241,14 +243,16 @@ red:
 kind: state
 round: 3
 random_state: [7448841891713132787, 18324168087321105757, 6072085857367776858, 3934141530756996999]
-reinforce_pool:
-  removed: [mining_outpost, smart_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, smart_arclight, improved_wraith, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: elite_tarantula, cost: 0}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.smart, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.smart, wraith.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: tarantula.elite, cost: 0}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12585129283258190760, 4161236863208215913, 11698127680103898103, 14413004898403835781]
   reactor_core: 4760
@@ -259,7 +263,7 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [missile_specialist, mining_outpost]
+  perks: [missile_specialist, mining_outpost]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -50, y: -170}, exp: 535/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 10, y: -170}, exp: 650/650}
@@ -280,7 +284,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [fortified_specialist, improved_wraith]
+  perks: [fortified_specialist]
+  variants:
+    wraith: [improved]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 195, y: -60}, exp: 20/600}
   - {name: fang, index: 1, value: 100, position: {x: -145, y: -80}, exp: 344/600}
@@ -297,7 +303,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 2, name: elite_tarantula}
+- {type: choose_reinforce_item, index: 2, name: tarantula.elite}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -323,14 +329,16 @@ red:
 kind: state
 round: 4
 random_state: [1266023963164892756, 5535350120234020148, 2049231516951047120, 4161304182606664775]
-reinforce_pool:
-  removed: [mining_outpost, smart_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, smart_arclight, improved_wraith, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.smart, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.smart, wraith.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [12585129283258190760, 4161236863208215913, 11698127680103898103, 14413004898403835781]
   reactor_core: 4092
@@ -341,7 +349,9 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 11, contraption: 0}
-  officers: [missile_specialist, mining_outpost, elite_tarantula]
+  perks: [missile_specialist, mining_outpost]
+  variants:
+    tarantula: [elite]
   techs:
     sledgehammer: [armor_piercing_bullets]
     void_eye: [suppression_shots]
@@ -368,7 +378,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [deployment_module]
   next_index: {unit: 11, contraption: 3}
-  officers: [fortified_specialist, improved_wraith]
+  perks: [fortified_specialist]
+  variants:
+    wraith: [improved]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 195, y: -60}, exp: 275/600}
   - {name: fang, index: 1, value: 100, position: {x: -145, y: -80}, exp: 458/600}
@@ -413,14 +425,16 @@ red:
 kind: state
 round: 5
 random_state: [9356625134060387083, 15797005857170767592, 18392822367619775634, 1078331730450986659]
-reinforce_pool:
-  removed: [mining_outpost, smart_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, smart_arclight, improved_wraith, improved_scorpion, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.smart, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.smart, wraith.improved, scorpion.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12585129283258190760, 4161236863208215913, 11698127680103898103, 14413004898403835781]
   reactor_core: 2948
@@ -431,7 +445,9 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   next_index: {unit: 13, contraption: 1}
-  officers: [missile_specialist, mining_outpost, elite_tarantula]
+  perks: [missile_specialist, mining_outpost]
+  variants:
+    tarantula: [elite]
   techs:
     sledgehammer: [armor_piercing_bullets]
     void_eye: [suppression_shots]
@@ -461,7 +477,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [deployment_module]
   next_index: {unit: 14, contraption: 4}
-  officers: [fortified_specialist, improved_wraith]
+  perks: [fortified_specialist]
+  variants:
+    wraith: [improved]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 195, y: -60}, exp: 600/600}
   - {name: fang, index: 1, value: 100, position: {x: -145, y: -80}, exp: 566/600}
@@ -509,14 +527,16 @@ red:
 kind: state
 round: 6
 random_state: [5820829888221503223, 17672355721564370389, 15536137990385172133, 4519816971929094035]
-reinforce_pool:
-  removed: [mining_outpost, smart_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, smart_arclight, improved_wraith, improved_scorpion, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.smart, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.smart, wraith.improved, scorpion.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12585129283258190760, 4161236863208215913, 11698127680103898103, 14413004898403835781]
   reactor_core: 1758
@@ -527,7 +547,9 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 15, contraption: 1}
-  officers: [missile_specialist, mining_outpost, elite_tarantula]
+  perks: [missile_specialist, mining_outpost]
+  variants:
+    tarantula: [elite]
   techs:
     sledgehammer: [armor_piercing_bullets]
     void_eye: [range_enhancement, suppression_shots]
@@ -559,7 +581,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [deployment_module]
   next_index: {unit: 16, contraption: 4}
-  officers: [fortified_specialist, improved_wraith]
+  perks: [fortified_specialist]
+  variants:
+    wraith: [improved]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -618,14 +642,16 @@ red:
 kind: state
 round: 7
 random_state: [6548326143174441027, 16185303651681267154, 6783685046757517525, 16834071639675153041]
-reinforce_pool:
-  removed: [mining_outpost, smart_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, smart_arclight, improved_wraith, improved_scorpion, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 50}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.smart, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.smart, wraith.improved, scorpion.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [12585129283258190760, 4161236863208215913, 11698127680103898103, 14413004898403835781]
   reactor_core: 808
@@ -636,7 +662,9 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 17, contraption: 2}
-  officers: [missile_specialist, mining_outpost, elite_tarantula]
+  perks: [missile_specialist, mining_outpost]
+  variants:
+    tarantula: [elite]
   techs:
     sledgehammer: [armor_piercing_bullets]
     arclight: [range_enhancement]
@@ -671,7 +699,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [deployment_module]
   next_index: {unit: 18, contraption: 7}
-  officers: [fortified_specialist, improved_wraith]
+  perks: [fortified_specialist]
+  variants:
+    wraith: [improved]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -740,14 +770,16 @@ red:
 kind: state
 round: 8
 random_state: [2828836441376208286, 17756304614096136172, 8203230618200757471, 8897346418106032935]
-reinforce_pool:
-  removed: [mining_outpost, smart_marksman, improved_wasp, improved_steel_ball, elite_fang, extended_range_sledgehammer, smart_arclight, improved_wraith, improved_scorpion, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.smart, wasp.improved, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.smart, wraith.improved, scorpion.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12585129283258190760, 4161236863208215913, 11698127680103898103, 14413004898403835781]
   reactor_core: 808
@@ -758,7 +790,9 @@ blue:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   next_index: {unit: 21, contraption: 2}
-  officers: [missile_specialist, mining_outpost, elite_tarantula]
+  perks: [missile_specialist, mining_outpost]
+  variants:
+    tarantula: [elite]
   techs:
     wasp: [ground_specialization]
     sledgehammer: [armor_piercing_bullets]
@@ -798,7 +832,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [deployment_module]
   next_index: {unit: 23, contraption: 10}
-  officers: [fortified_specialist, improved_wraith]
+  perks: [fortified_specialist]
+  variants:
+    wraith: [improved]
   techs:
     wasp: [electromagnetic_shot]
     scorpion: [doubleshot, range_enhancement]
@@ -864,14 +900,16 @@ red:
 kind: state
 round: 9
 random_state: [7990814547760262149, 10478554658525800052, 758086470409157410, 1412168245524181703]
-reinforce_pool:
-  removed: [mining_outpost, smart_marksman, improved_wasp, improved_steel_ball, elite_fang, extended_range_sledgehammer, smart_arclight, improved_wraith, improved_scorpion, elite_tarantula, improved_void_eye, acid_blast]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 100}
-- {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 150}
-- {type: unit, name: phoenix_1x_lv5, unit: phoenix, level: 5, squads: 1, cost: 100}
-- {type: unit, name: tarantula_2x_lv3, unit: tarantula, level: 3, squads: 2, cost: 250}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, marksman.smart, wasp.improved, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.smart, wraith.improved, scorpion.improved, tarantula.elite, void_eye.improved, acid_blast]
+    offers:
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 150}
+    - {type: unit, name: phoenix_1x_lv5, unit: phoenix, level: 5, squads: 1, cost: 100}
+    - {type: unit, name: tarantula_2x_lv3, unit: tarantula, level: 3, squads: 2, cost: 250}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [12585129283258190760, 4161236863208215913, 11698127680103898103, 14413004898403835781]
   reactor_core: 808
@@ -883,7 +921,9 @@ blue:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   - {index: 1, name: acid_blast, cooldown: 3}
   next_index: {unit: 23, contraption: 4}
-  officers: [missile_specialist, mining_outpost, elite_tarantula]
+  perks: [missile_specialist, mining_outpost]
+  variants:
+    tarantula: [elite]
   techs:
     wasp: [ground_specialization]
     crawler: [mechanical_rage]
@@ -926,7 +966,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [deployment_module]
   next_index: {unit: 25, contraption: 12}
-  officers: [efficient_tech_research, fortified_specialist, improved_wraith]
+  perks: [efficient_tech_research, fortified_specialist]
+  variants:
+    wraith: [improved]
   techs:
     marksman: [range_enhancement]
     wasp: [electromagnetic_shot]

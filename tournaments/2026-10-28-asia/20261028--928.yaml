@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -179,12 +179,14 @@ red:
 kind: state
 round: 2
 random_state: [6101622125526407908, 5099473146966321258, 645880034194838436, 17354709048290895782]
-reinforce_offers:
-- {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
-- {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10052984342195216737, 17276530413231987656, 14105472136824094403, 9786499621278152109]
   reactor_core: 4468
@@ -195,7 +197,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -100}, exp: 16/750}
   - {name: vortex, index: 1, value: 100, position: {x: -40, y: -100}, exp: 21/750}
@@ -213,7 +215,7 @@ red:
   unlocked_units: [fang, crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -300}, exp: 432/450}
   - {name: crawler, index: 1, value: 100, position: {x: 175, y: -300}, exp: 50/450}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [10553713894086570269, 5448292972637422917, 2018958591248899297, 720157674139249569]
-reinforce_pool:
-  removed: [elite_marksman, mass_produced_rhino, fortified_mustang, elite_fang, subsidized_crawler, mass_produced_sabertooth]
-reinforce_offers:
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.mass_produced, mustang.fortified, fang.elite, crawler.subsidized, sabertooth.mass_produced]
+    offers:
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10052984342195216737, 17276530413231987656, 14105472136824094403, 9786499621278152109]
   reactor_core: 4468
@@ -267,7 +271,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     rhino: [mechanical_rage]
   units:
@@ -292,7 +296,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -300}, exp: 450/450}
   - {name: crawler, index: 1, value: 100, position: {x: 175, y: -300}, exp: 105/450}
@@ -310,7 +314,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 0, name: subsidized_stormcaller}
+- {type: choose_reinforce_item, index: 0, name: stormcaller.subsidized}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 2}}
 - {type: unlock_unit, name: sabertooth}
 - {type: buy_unit, name: sabertooth}
@@ -330,14 +334,16 @@ red:
 kind: state
 round: 4
 random_state: [2695372938435281389, 154155123021748882, 14312573467143047180, 6638502116547678701]
-reinforce_pool:
-  removed: [elite_marksman, mass_produced_rhino, fortified_mustang, elite_fang, subsidized_crawler, subsidized_stormcaller, mass_produced_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.mass_produced, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.subsidized, sabertooth.mass_produced]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10052984342195216737, 17276530413231987656, 14105472136824094403, 9786499621278152109]
   reactor_core: 3634
@@ -348,7 +354,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [cost_control_specialist, subsidized_stormcaller]
+  perks: [cost_control_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     rhino: [mechanical_rage]
     mustang: [high_explosive_ammo]
@@ -377,7 +385,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 11, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -300}, exp: 450/450}
   - {name: crawler, index: 1, value: 100, position: {x: 175, y: -300}, exp: 105/450}
@@ -417,14 +425,16 @@ red:
 kind: state
 round: 5
 random_state: [10160800196560323673, 2419275073609367732, 15519499960384149649, 16675566995682089110]
-reinforce_pool:
-  removed: [elite_marksman, mass_produced_rhino, fortified_mustang, elite_fang, subsidized_crawler, subsidized_stormcaller, mass_produced_scorpion, mass_produced_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.mass_produced, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.subsidized, scorpion.mass_produced, sabertooth.mass_produced]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10052984342195216737, 17276530413231987656, 14105472136824094403, 9786499621278152109]
   reactor_core: 2782
@@ -436,7 +446,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 12, contraption: 0}
-  officers: [cost_control_specialist, subsidized_stormcaller]
+  perks: [cost_control_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     rhino: [mechanical_rage]
     mustang: [high_explosive_ammo]
@@ -466,7 +478,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     mountain: [extended_range_ammo]
   units:
@@ -512,14 +524,16 @@ red:
 kind: state
 round: 6
 random_state: [13335758994359673449, 17053007230249800167, 1432431579272418095, 10999594121843150789]
-reinforce_pool:
-  removed: [elite_marksman, mass_produced_rhino, fortified_mustang, elite_fang, subsidized_crawler, subsidized_stormcaller, mass_produced_scorpion, mass_produced_sabertooth]
-reinforce_offers:
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.mass_produced, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.subsidized, scorpion.mass_produced, sabertooth.mass_produced]
+    offers:
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10052984342195216737, 17276530413231987656, 14105472136824094403, 9786499621278152109]
   reactor_core: 1262
@@ -532,7 +546,9 @@ blue:
   - {index: 1, name: electromagnetic_impact, cooldown: 1}
   - {index: 2, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 14, contraption: 1}
-  officers: [cost_control_specialist, subsidized_stormcaller]
+  perks: [cost_control_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     rhino: [mechanical_rage]
     mustang: [high_explosive_ammo]
@@ -564,7 +580,7 @@ red:
   - {index: 1, name: intensive_training, cooldown: 1}
   - {index: 2, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     mountain: [extended_range_ammo]
   units:

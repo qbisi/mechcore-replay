@@ -123,7 +123,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -140,7 +140,7 @@ red:
   unlocked_units: [crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -182,14 +182,16 @@ red:
 kind: state
 round: 2
 random_state: [15085856830334963404, 14823581509617975652, 16021882888592903430, 16715330508521043174]
-reinforce_pool:
-  removed: [elite_crawler, elite_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: mass_produced_phoenix, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.elite, arclight.elite, sabertooth.improved]
+    offers:
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: phoenix.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6552802658469675892, 12791951898190270960, 9952053115014457137, 15763971786590649162]
   reactor_core: 4200
@@ -198,7 +200,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -120, y: -160}, exp: 107/750}
   - {name: arclight, index: 1, value: 100, position: {x: -210, y: -160}, exp: 137/750}
@@ -220,7 +222,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 90, y: -105}, exp: 7/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 180, y: -105}, exp: 24/450, rotated: true}
@@ -235,7 +237,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: mass_produced_phoenix}
+- {type: choose_reinforce_item, index: 3, name: phoenix.mass_produced}
 - {type: unlock_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
 - {type: buy_unit, name: crawler}
@@ -246,7 +248,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 275, y: -20}}
 - {type: move_unit, index: 9, position: {x: 280, y: -40}}
 red:
-- {type: choose_reinforce_item, index: 1, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 1, name: scorpion.assault}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 0}}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: crawler}
@@ -260,14 +262,16 @@ red:
 kind: state
 round: 3
 random_state: [5666118530019328185, 3565819612604810246, 16567540956050896652, 6039294456900066568]
-reinforce_pool:
-  removed: [elite_crawler, elite_arclight, mass_produced_phoenix, assault_scorpion, improved_sabertooth]
-reinforce_offers:
-- {type: unit, name: sledgehammer_1x_lv3, unit: sledgehammer, level: 3, squads: 1, cost: 150}
-- {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
-- {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
-- {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.elite, arclight.elite, phoenix.mass_produced, scorpion.assault, sabertooth.improved]
+    offers:
+    - {type: unit, name: sledgehammer_1x_lv3, unit: sledgehammer, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [3581206021916469710, 7019656764892149173, 10959764639863514181, 384861403721593552]
   reactor_core: 4200
@@ -276,7 +280,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor]
   next_index: {unit: 10, contraption: 0}
-  officers: [secondary_equipment_expert, mass_produced_phoenix]
+  perks: [secondary_equipment_expert]
+  variants:
+    phoenix: [mass_produced]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -120, y: -160}, exp: 351/750}
   - {name: arclight, index: 1, value: 100, position: {x: -210, y: -160}, exp: 357/750}
@@ -301,7 +307,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [quick_supply_specialist, assault_scorpion]
+  perks: [quick_supply_specialist]
+  variants:
+    scorpion: [assault]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 90, y: -105}, exp: 41/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 180, y: -105}, exp: 50/450, rotated: true}
@@ -342,15 +350,17 @@ red:
 kind: state
 round: 4
 random_state: [15350187300452539507, 11296134320883737428, 4602541546399027197, 17037229442074083783]
-reinforce_pool:
-  removed: [elite_mustang, elite_crawler, elite_arclight, mass_produced_phoenix, mass_produced_wraith, assault_scorpion, improved_sabertooth, strike_hound]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, crawler.elite, arclight.elite, phoenix.mass_produced, wraith.mass_produced, scorpion.assault, sabertooth.improved, hound.strike]
+      added: [mustang.fortified]
+    offers:
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6165258761437392555, 14465786967254759486, 67414462403677579, 11595832839399625344]
   reactor_core: 3950
@@ -359,7 +369,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor]
   next_index: {unit: 13, contraption: 0}
-  officers: [secondary_equipment_expert, mass_produced_phoenix]
+  perks: [secondary_equipment_expert]
+  variants:
+    phoenix: [mass_produced]
   techs:
     arclight: [range_enhancement]
   units:
@@ -389,7 +401,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 1}
-  officers: [quick_supply_specialist, assault_scorpion]
+  perks: [quick_supply_specialist]
+  variants:
+    scorpion: [assault]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 90, y: -105}, exp: 52/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 180, y: -105}, exp: 96/450, rotated: true}
@@ -439,15 +453,17 @@ red:
 kind: state
 round: 5
 random_state: [922004284269807197, 16873168151174134459, 10509444825451412137, 10693860349613683925]
-reinforce_pool:
-  removed: [advanced_power_system, elite_mustang, elite_crawler, elite_arclight, mass_produced_phoenix, mass_produced_wraith, assault_scorpion, improved_sabertooth, strike_hound]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
-- {type: unit, name: farseer_1x_lv2, unit: farseer, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, mustang.elite, crawler.elite, arclight.elite, phoenix.mass_produced, wraith.mass_produced, scorpion.assault, sabertooth.improved, hound.strike]
+      added: [mustang.fortified]
+    offers:
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: farseer_1x_lv2, unit: farseer, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [4441400463151039509, 11358126293266553630, 14723938812872925984, 1537923221477893905]
   reactor_core: 3950
@@ -459,7 +475,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -209, y: -143}}]}
   next_index: {unit: 16, contraption: 0}
-  officers: [secondary_equipment_expert, mass_produced_phoenix]
+  perks: [secondary_equipment_expert]
+  variants:
+    phoenix: [mass_produced]
   techs:
     arclight: [range_enhancement]
   units:
@@ -492,7 +510,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 1}
-  officers: [quick_supply_specialist, advanced_power_system, assault_scorpion]
+  perks: [quick_supply_specialist, advanced_power_system]
+  variants:
+    scorpion: [assault]
   techs:
     wraith: [range_enhancement]
   units:
@@ -551,15 +571,17 @@ red:
 kind: state
 round: 6
 random_state: [3128297922848911064, 8652204767476698298, 14003191905612859562, 18417793385641307147]
-reinforce_pool:
-  removed: [advanced_power_system, elite_wasp, elite_mustang, elite_crawler, elite_arclight, mass_produced_phoenix, mass_produced_wraith, assault_scorpion, improved_sabertooth, improved_tarantula, strike_hound]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: equipment, name: barrier, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.elite, mustang.elite, crawler.elite, arclight.elite, phoenix.mass_produced, wraith.mass_produced, scorpion.assault, sabertooth.improved, tarantula.improved, hound.strike]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13066315373411923994, 7806670863554739243, 12009365438078330677, 16105418857846752133]
   reactor_core: 3950
@@ -572,7 +594,9 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 2}
-  officers: [secondary_equipment_expert, mass_produced_phoenix]
+  perks: [secondary_equipment_expert]
+  variants:
+    phoenix: [mass_produced]
   techs:
     mustang: [range_enhancement]
     arclight: [range_enhancement]
@@ -609,7 +633,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 2}
-  officers: [quick_supply_specialist, advanced_power_system, assault_scorpion]
+  perks: [quick_supply_specialist, advanced_power_system]
+  variants:
+    scorpion: [assault]
   techs:
     wraith: [range_enhancement]
   units:
@@ -671,15 +697,17 @@ red:
 kind: state
 round: 7
 random_state: [17371811851978987226, 4737111222655288556, 13608305126984813811, 4920867850309368677]
-reinforce_pool:
-  removed: [advanced_power_system, elite_wasp, elite_mustang, elite_crawler, elite_arclight, mass_produced_phoenix, mass_produced_wraith, assault_scorpion, improved_sabertooth, improved_tarantula, strike_hound]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: equipment, name: barrier, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.elite, mustang.elite, crawler.elite, arclight.elite, phoenix.mass_produced, wraith.mass_produced, scorpion.assault, sabertooth.improved, tarantula.improved, hound.strike]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [469443419865237428, 9199705528851243780, 12136883798363365167, 16714501415381950728]
   reactor_core: 3950
@@ -693,7 +721,9 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: underground_threat, cooldown: 3}
   next_index: {unit: 21, contraption: 6}
-  officers: [secondary_equipment_expert, mass_produced_phoenix]
+  perks: [secondary_equipment_expert]
+  variants:
+    phoenix: [mass_produced]
   techs:
     mustang: [range_enhancement]
     arclight: [range_enhancement]
@@ -735,7 +765,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 23, contraption: 3}
-  officers: [quick_supply_specialist, advanced_power_system, assault_scorpion]
+  perks: [quick_supply_specialist, advanced_power_system]
+  variants:
+    scorpion: [assault]
   techs:
     wraith: [range_enhancement, floating_artillery_array]
     scorpion: [doubleshot]

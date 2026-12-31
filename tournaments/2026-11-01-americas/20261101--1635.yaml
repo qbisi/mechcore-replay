@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -171,14 +171,16 @@ red:
 kind: state
 round: 2
 random_state: [263040013920867587, 6489343915968944594, 2895172474929236068, 9995750748189589965]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_mustang, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: assault_fang, cost: 0}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.elite, void_eye.improved]
+    offers:
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2857480956386155970, 17852446009681600483, 15468187020539596703, 15388509064004450221]
   reactor_core: 4352
@@ -186,7 +188,7 @@ blue:
   unlocked_units: [marksman, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 190, y: -170}, exp: 68/650}
   - {name: marksman, index: 1, value: 100, position: {x: -200, y: -90}, exp: 332/650}
@@ -204,7 +206,7 @@ red:
   unlocked_units: [marksman, mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 1}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -219,14 +221,14 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: assault_fang}
+- {type: choose_reinforce_item, index: 1, name: fang.assault}
 - {type: unlock_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: move_unit, index: 7, position: {x: 220, y: -155}, rotated: true}
 - {type: move_unit, index: 8, position: {x: -200, y: -55}, rotated: true}
 red:
-- {type: choose_reinforce_item, index: 3, name: fortified_hacker}
+- {type: choose_reinforce_item, index: 3, name: hacker.fortified}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: buy_unit, name: wasp}
@@ -236,14 +238,16 @@ red:
 kind: state
 round: 3
 random_state: [16444972359940613925, 8733077611554123328, 432476193261208137, 8476675351081618148]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_mustang, assault_fang, fortified_hacker, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.elite, fang.assault, hacker.fortified, void_eye.improved]
+    offers:
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2857480956386155970, 17852446009681600483, 15468187020539596703, 15388509064004450221]
   reactor_core: 3868
@@ -251,7 +255,9 @@ blue:
   unlocked_units: [marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist, assault_fang]
+  perks: [cost_control_specialist]
+  variants:
+    fang: [assault]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 190, y: -170}, exp: 195/650}
   - {name: marksman, index: 1, value: 100, position: {x: -200, y: -90}, exp: 615/650}
@@ -271,7 +277,9 @@ red:
   unlocked_units: [marksman, wasp, mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 1}
-  officers: [aerial_specialist, fortified_hacker]
+  perks: [aerial_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -297,7 +305,7 @@ blue:
 - {type: move_unit, index: 10, position: {x: -230, y: -65}, rotated: true}
 - {type: release_commander_skill, index: 0, name: shield_airdrop, target: {area: [{x: 179, y: -177}]}}
 red:
-- {type: choose_reinforce_item, index: 0, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 0, name: phantom_ray.extended_range}
 - {type: unlock_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
@@ -311,14 +319,16 @@ red:
 kind: state
 round: 4
 random_state: [5666235787288569812, 17314219386682446710, 13245075036366181580, 3553016573514627105]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_mustang, assault_fang, fortified_hacker, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.elite, fang.assault, hacker.fortified, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [2857480956386155970, 17852446009681600483, 15468187020539596703, 15388509064004450221]
   reactor_core: 3452
@@ -328,7 +338,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 11, contraption: 0}
-  officers: [cost_control_specialist, assault_fang]
+  perks: [cost_control_specialist]
+  variants:
+    fang: [assault]
   techs:
     marksman: [range_enhancement]
     fire_badger: [counter_fire]
@@ -353,7 +365,10 @@ red:
   unlocked_units: [marksman, wasp, mustang, phantom_ray, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 2}
-  officers: [aerial_specialist, fortified_hacker, extended_range_phantom_ray]
+  perks: [aerial_specialist]
+  variants:
+    hacker: [fortified]
+    phantom_ray: [extended_range]
   techs:
     wasp: [jump_drive]
     void_eye: [suppression_shots]
@@ -398,14 +413,16 @@ red:
 kind: state
 round: 5
 random_state: [5515867962760308660, 10820551810149715551, 14435639235913848997, 396199904230700106]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_mustang, assault_fang, fortified_hacker, mass_produced_sandworm, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.elite, fang.assault, hacker.fortified, sandworm.mass_produced, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2857480956386155970, 17852446009681600483, 15468187020539596703, 15388509064004450221]
   reactor_core: 3452
@@ -415,7 +432,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 15, contraption: 0}
-  officers: [cost_control_specialist, assault_fang]
+  perks: [cost_control_specialist]
+  variants:
+    fang: [assault]
   techs:
     marksman: [range_enhancement]
     fang: [mechanical_rage]
@@ -446,7 +465,10 @@ red:
   unlocked_units: [marksman, wasp, mustang, fang, sandworm, phantom_ray, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 2}
-  officers: [aerial_specialist, fortified_hacker, extended_range_phantom_ray]
+  perks: [aerial_specialist]
+  variants:
+    hacker: [fortified]
+    phantom_ray: [extended_range]
   techs:
     wasp: [jump_drive]
     fang: [grenade_launcher, ignite]
@@ -503,14 +525,16 @@ red:
 kind: state
 round: 6
 random_state: [12926439556458574636, 15661083318971339744, 3418554264533420650, 17141950270506616389]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_mustang, assault_fang, fortified_hacker, mass_produced_sandworm, extended_range_phantom_ray, improved_void_eye, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.elite, fang.assault, hacker.fortified, sandworm.mass_produced, phantom_ray.extended_range, void_eye.improved, redeployment]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2857480956386155970, 17852446009681600483, 15468187020539596703, 15388509064004450221]
   reactor_core: 2596
@@ -520,7 +544,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [advanced_offensive_tactics, cost_control_specialist, assault_fang]
+  perks: [advanced_offensive_tactics, cost_control_specialist]
+  variants:
+    fang: [assault]
   techs:
     marksman: [range_enhancement]
     fang: [range_enhancement, mechanical_rage]
@@ -555,7 +581,10 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 14, contraption: 2}
-  officers: [aerial_specialist, fortified_hacker, extended_range_phantom_ray]
+  perks: [aerial_specialist]
+  variants:
+    hacker: [fortified]
+    phantom_ray: [extended_range]
   techs:
     wasp: [jump_drive]
     fang: [grenade_launcher, ignite]
@@ -607,14 +636,16 @@ red:
 kind: state
 round: 7
 random_state: [15876706334006385181, 17757468511104689190, 3809285982293898067, 7595958627181522354]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_mustang, assault_fang, fortified_hacker, mass_produced_sandworm, extended_range_phantom_ray, improved_void_eye, redeployment]
-reinforce_offers:
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 0}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.elite, fang.assault, hacker.fortified, sandworm.mass_produced, phantom_ray.extended_range, void_eye.improved, redeployment]
+    offers:
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 0}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [2857480956386155970, 17852446009681600483, 15468187020539596703, 15388509064004450221]
   reactor_core: 2596
@@ -624,7 +655,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 19, contraption: 0}
-  officers: [advanced_defensive_tactics, advanced_offensive_tactics, cost_control_specialist, assault_fang]
+  perks: [advanced_defensive_tactics, advanced_offensive_tactics, cost_control_specialist]
+  variants:
+    fang: [assault]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     fang: [range_enhancement, mechanical_rage]
@@ -661,7 +694,10 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 16, contraption: 2}
-  officers: [aerial_specialist, fortified_hacker, extended_range_phantom_ray]
+  perks: [aerial_specialist]
+  variants:
+    hacker: [fortified]
+    phantom_ray: [extended_range]
   techs:
     wasp: [jump_drive]
     fang: [grenade_launcher, ignite]
@@ -727,14 +763,16 @@ red:
 kind: state
 round: 8
 random_state: [1328005253371256282, 7912571357663002826, 4194990488886411747, 17262920884556615652]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_mustang, assault_fang, fortified_hacker, mass_produced_sandworm, extended_range_phantom_ray, improved_void_eye, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.elite, fang.assault, hacker.fortified, sandworm.mass_produced, phantom_ray.extended_range, void_eye.improved, redeployment]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2857480956386155970, 17852446009681600483, 15468187020539596703, 15388509064004450221]
   reactor_core: 2063
@@ -746,7 +784,9 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [advanced_defensive_tactics, advanced_offensive_tactics, cost_control_specialist, assault_fang]
+  perks: [advanced_defensive_tactics, advanced_offensive_tactics, cost_control_specialist]
+  variants:
+    fang: [assault]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     fang: [range_enhancement, mechanical_rage]
@@ -787,7 +827,10 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 21, contraption: 2}
-  officers: [aerial_specialist, fortified_hacker, extended_range_phantom_ray]
+  perks: [aerial_specialist]
+  variants:
+    hacker: [fortified]
+    phantom_ray: [extended_range]
   techs:
     wasp: [jump_drive]
     fang: [grenade_launcher, ignite]
@@ -859,14 +902,16 @@ red:
 kind: state
 round: 9
 random_state: [10214892944423688780, 5477249229935046575, 4114422130990064835, 7853074837135643416]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_mustang, assault_fang, fortified_hacker, mass_produced_sandworm, extended_range_phantom_ray, improved_void_eye, redeployment]
-reinforce_offers:
-- {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 150}
-- {type: unit, name: tarantula_2x_lv3, unit: tarantula, level: 3, squads: 2, cost: 250}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 0}
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.elite, fang.assault, hacker.fortified, sandworm.mass_produced, phantom_ray.extended_range, void_eye.improved, redeployment]
+    offers:
+    - {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 150}
+    - {type: unit, name: tarantula_2x_lv3, unit: tarantula, level: 3, squads: 2, cost: 250}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [2857480956386155970, 17852446009681600483, 15468187020539596703, 15388509064004450221]
   reactor_core: 2063
@@ -878,7 +923,9 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 1}
-  officers: [advanced_defensive_tactics, advanced_defensive_tactics, advanced_offensive_tactics, cost_control_specialist, assault_fang]
+  perks: [advanced_defensive_tactics, advanced_defensive_tactics, advanced_offensive_tactics, cost_control_specialist]
+  variants:
+    fang: [assault]
   techs:
     marksman: [electromagnetic_shot, range_enhancement, elite_marksman]
     fang: [range_enhancement, mechanical_rage]
@@ -923,7 +970,10 @@ red:
   - {index: 0, name: redeployment, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 24, contraption: 2}
-  officers: [aerial_specialist, fortified_hacker, extended_range_phantom_ray]
+  perks: [aerial_specialist]
+  variants:
+    hacker: [fortified]
+    phantom_ray: [extended_range]
   techs:
     wasp: [jump_drive, aerial_specialization]
     fang: [grenade_launcher, ignite]

@@ -132,3 +132,17 @@ corpus anonymizer. All other header metadata (build, Elo labels, technology
 loadouts), states, actions, and final results were retained byte-identical, and
 documents remain canonical under `mechcore format`. The standard append-only
 rule continues to govern ordinary publication.
+
+A subsequent one-time migration updated all 3,119 tournament matches (2,562
+`2.0.0.5.2340` and 557 `2.2.0.0.2409`) to the `perks`/`variants` and
+`mode_state.reinforce` match schema: moving 20,405 `reinforce_pool` blocks and
+21,579 `reinforce_offers` blocks under `mode_state.reinforce`, splitting 49,396
+side `officers` lists into `perks` (49,396 blocks) and unit-keyed `variants`
+(5,372 blocks), splitting 25,756 `type: officer` offer entries into `type: perk`
+(10,555) and `type: variant` (15,201), and renaming legacy flat specialist slugs
+to `<unit>.<variant>` across `mode_state.reinforce.pool` (146,627 entries),
+`mode_state.reinforce.offers`, and `choose_reinforce_item` actions (1,312
+entries). All headers (`build`, Elo labels, technology loadouts), opening
+decisions, non-reinforcement state fields, and final results were retained
+unchanged, and all 3,119 documents match canonical `mechcore format`. The
+standard append-only rule continues to govern ordinary publication.

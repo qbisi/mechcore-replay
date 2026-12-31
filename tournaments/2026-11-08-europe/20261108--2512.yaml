@@ -122,7 +122,7 @@ blue:
   unlocked_units: [crawler, sledgehammer, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sabertooth, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -180,12 +180,14 @@ red:
 kind: state
 round: 2
 random_state: [1563272279278765602, 7447185146991148051, 7492760184234807739, 2847723844935462200]
-reinforce_offers:
-- {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
-- {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5060902839495947682, 9299408629202391287, 6443713457123460268, 5516406669989649073]
   reactor_core: 4000
@@ -196,7 +198,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -120, y: -225}, exp: 80/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 120, y: -225}, exp: 31/450, rotated: true}
@@ -214,7 +216,7 @@ red:
   unlocked_units: [crawler, sabertooth, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -190}, exp: 96/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 144/750}
@@ -259,15 +261,17 @@ red:
 kind: state
 round: 3
 random_state: [12769965161869016409, 17437847188552854892, 3294326772698686691, 4692756592799057563]
-reinforce_pool:
-  removed: [subsidized_crawler, extended_range_stormcaller, improved_sledgehammer, improved_sabertooth, strike_hound]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, stormcaller.extended_range, sledgehammer.improved, sabertooth.improved, hound.strike]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5060902839495947682, 9299408629202391287, 6443713457123460268, 5516406669989649073]
   reactor_core: 4000
@@ -278,7 +282,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -120, y: -225}, exp: 127/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 120, y: -225}, exp: 89/450, rotated: true}
@@ -303,7 +307,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -190}, exp: 211/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 329/750}
@@ -350,15 +354,17 @@ red:
 kind: state
 round: 4
 random_state: [15562060161792767377, 17571119204633850967, 15775177339546529797, 9293407215854445161]
-reinforce_pool:
-  removed: [subsidized_crawler, extended_range_stormcaller, improved_sledgehammer, improved_sabertooth, strike_hound]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, stormcaller.extended_range, sledgehammer.improved, sabertooth.improved, hound.strike]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5060902839495947682, 9299408629202391287, 6443713457123460268, 5516406669989649073]
   reactor_core: 4000
@@ -371,7 +377,7 @@ blue:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 14, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     hound: [range_enhancement]
   units:
@@ -399,7 +405,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -190}, exp: 257/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 363/750}
@@ -456,15 +462,17 @@ red:
 kind: state
 round: 5
 random_state: [6079037693429851600, 9988339818819502021, 3827531571603315519, 12248039102335175803]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, extended_range_stormcaller, improved_sledgehammer, improved_sabertooth, strike_hound, orbital_bombardment]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, stormcaller.extended_range, sledgehammer.improved, sabertooth.improved, hound.strike, orbital_bombardment]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5060902839495947682, 9299408629202391287, 6443713457123460268, 5516406669989649073]
   reactor_core: 4000
@@ -478,7 +486,7 @@ blue:
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   - {index: 3, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 17, contraption: 1}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     hound: [range_enhancement]
   units:
@@ -509,7 +517,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 18, contraption: 1}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     sabertooth: [missile_interceptor]
   units:
@@ -567,15 +575,17 @@ red:
 kind: state
 round: 6
 random_state: [16684287159580191098, 7976604365905658780, 8918978871585407583, 10406043871712395353]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, extended_range_stormcaller, improved_sledgehammer, improved_sabertooth, strike_hound, orbital_bombardment]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, stormcaller.extended_range, sledgehammer.improved, sabertooth.improved, hound.strike, orbital_bombardment]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [5060902839495947682, 9299408629202391287, 6443713457123460268, 5516406669989649073]
   reactor_core: 3558
@@ -589,7 +599,7 @@ blue:
   - {index: 2, name: sticky_oil_bomb, cooldown: 1}
   - {index: 3, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 19, contraption: 1}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     hound: [armor_enhancement, range_enhancement]
     centurion: [range_enhancement]
@@ -622,7 +632,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 21, contraption: 1}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     sabertooth: [missile_interceptor, field_maintenance]
   units:
@@ -688,15 +698,17 @@ red:
 kind: state
 round: 7
 random_state: [2630018397406381352, 4852806256395454319, 10062409611453038648, 7548877976606210982]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, extended_range_stormcaller, improved_sledgehammer, elite_hacker, improved_sabertooth, strike_hound, orbital_bombardment]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, stormcaller.extended_range, sledgehammer.improved, hacker.elite, sabertooth.improved, hound.strike, orbital_bombardment]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5060902839495947682, 9299408629202391287, 6443713457123460268, 5516406669989649073]
   reactor_core: 3558
@@ -710,7 +722,7 @@ blue:
   - {index: 2, name: sticky_oil_bomb, cooldown: 0}
   - {index: 3, name: orbital_bombardment, cooldown: 2}
   next_index: {unit: 23, contraption: 1}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     hacker: [electromagnetic_interference, range_enhancement]
     hound: [armor_enhancement, range_enhancement]
@@ -747,7 +759,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 2}
   next_index: {unit: 25, contraption: 1}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     mustang: [range_enhancement]
     sabertooth: [missile_interceptor, field_maintenance, secondary_armament]

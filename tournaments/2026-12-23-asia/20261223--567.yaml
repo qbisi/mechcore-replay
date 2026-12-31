@@ -120,7 +120,7 @@ blue:
   unlocked_units: [mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [7958909689756802398, 16334208138565544693, 2475144441349162514, 6953518090998997831]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, assault_fang, elite_crawler, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: improved_steel_ball, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, fang.assault, crawler.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: variant, name: steel_ball.improved, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15443005088162616778, 2970710558291592462, 14554847166332060538, 7559881079153687015]
   reactor_core: 4650
@@ -194,7 +196,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 290, y: -285}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -290, y: -285}, exp: 15/450, rotated: true}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 60, y: -135}, exp: 96/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 3/600, rotated: true}
@@ -235,7 +237,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 160, y: -175}, rotated: true}
 - {type: move_unit, index: 9, position: {x: -20, y: -125}, rotated: true}
 red:
-- {type: choose_reinforce_item, index: 1, name: improved_steel_ball}
+- {type: choose_reinforce_item, index: 1, name: steel_ball.improved}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 3}}
 - {type: unlock_unit, name: steel_ball}
@@ -247,14 +249,16 @@ red:
 kind: state
 round: 3
 random_state: [11426031618376321285, 1785819266738810745, 15986798892075115758, 15706047445648260463]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, improved_steel_ball, assault_fang, elite_crawler, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: equipment, name: barrier, cost: 100}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.improved, fang.assault, crawler.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15443005088162616778, 2970710558291592462, 14554847166332060538, 7559881079153687015]
   reactor_core: 3902
@@ -265,7 +269,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 290, y: -285}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -290, y: -285}, exp: 93/450, rotated: true}
@@ -288,7 +292,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [missile_specialist, improved_steel_ball]
+  perks: [missile_specialist]
+  variants:
+    steel_ball: [improved]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 60, y: -135}, exp: 304/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 63/600, rotated: true}
@@ -327,14 +333,16 @@ red:
 kind: state
 round: 4
 random_state: [8800840821038647068, 357376600469152950, 17961884243777852716, 5402087061135800579]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, improved_steel_ball, assault_fang, elite_crawler, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.improved, fang.assault, crawler.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [15443005088162616778, 2970710558291592462, 14554847166332060538, 7559881079153687015]
   reactor_core: 3902
@@ -345,7 +353,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 290, y: -285}, exp: 30/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -290, y: -285}, exp: 161/450, rotated: true}
@@ -371,7 +379,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 11, contraption: 0}
-  officers: [missile_specialist, efficient_giant_manufacturing, improved_steel_ball]
+  perks: [missile_specialist, efficient_giant_manufacturing]
+  variants:
+    steel_ball: [improved]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -414,14 +424,16 @@ red:
 kind: state
 round: 5
 random_state: [11724449877473246934, 242474766522502146, 1703852116823657991, 16780003074731507449]
-reinforce_pool:
-  removed: [elite_marksman, elite_wasp, fortified_mustang, improved_steel_ball, assault_fang, elite_crawler, subsidized_arclight, extended_range_war_factory, assault_scorpion, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.elite, mustang.fortified, steel_ball.improved, fang.assault, crawler.elite, arclight.subsidized, war_factory.extended_range, scorpion.assault, sabertooth.improved]
+    offers:
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15443005088162616778, 2970710558291592462, 14554847166332060538, 7559881079153687015]
   reactor_core: 3902
@@ -432,7 +444,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     mustang: [range_enhancement]
     fang: [range_enhancement]
@@ -465,7 +477,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: heavy_missile_strike, cooldown: 1}
   next_index: {unit: 14, contraption: 0}
-  officers: [missile_specialist, efficient_giant_manufacturing, improved_steel_ball]
+  perks: [missile_specialist, efficient_giant_manufacturing]
+  variants:
+    steel_ball: [improved]
   techs:
     steel_ball: [kinetic_charge]
   units:

@@ -122,7 +122,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -138,7 +138,7 @@ red:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [15186304797574138140, 17825505226759714081, 5094501984455474754, 6730348208401349130]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_steel_ball, elite_fang, elite_crawler, fortified_arclight]
-reinforce_offers:
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.elite, fang.elite, crawler.elite, arclight.fortified]
+    offers:
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11262397334592301740, 1487435644386154365, 10731236041976853947, 15066051489588099618]
   reactor_core: 5016
@@ -195,7 +197,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -270, y: -285}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 0, y: -195}, exp: 48/450, rotated: true}
@@ -213,7 +215,7 @@ red:
   unlocked_units: [steel_ball, fang, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -205, y: -90}, exp: 51/600}
   - {name: fang, index: 1, value: 100, position: {x: -95, y: -90}, exp: 70/600}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 1, name: scorpion.assault}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: unlock_unit, name: fang}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [11835207487599648284, 12570094707627025525, 2327952868920812176, 1238486171026299852]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_steel_ball, elite_fang, elite_crawler, fortified_arclight, assault_scorpion]
-reinforce_offers:
-- {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
-- {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.elite, fang.elite, crawler.elite, arclight.fortified, scorpion.assault]
+    offers:
+    - {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [11262397334592301740, 1487435644386154365, 10731236041976853947, 15066051489588099618]
   reactor_core: 4662
@@ -263,7 +267,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist, assault_scorpion]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -270, y: -285}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 0, y: -195}, exp: 123/450, rotated: true}
@@ -284,7 +290,7 @@ red:
   unlocked_units: [steel_ball, fang, stormcaller, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -205, y: -90}, exp: 192/600}
   - {name: fang, index: 1, value: 100, position: {x: -95, y: -90}, exp: 113/600}
@@ -330,14 +336,16 @@ red:
 kind: state
 round: 4
 random_state: [10874150948953386614, 324363308564676925, 17767973109802511433, 10808225222108195767]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, fortified_arclight, assault_scorpion]
-reinforce_offers:
-- {type: equipment, name: nullifier_armor, cost: 300}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.fortified, scorpion.assault]
+    offers:
+    - {type: equipment, name: nullifier_armor, cost: 300}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11262397334592301740, 1487435644386154365, 10731236041976853947, 15066051489588099618]
   reactor_core: 3786
@@ -349,7 +357,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [training_specialist, assault_scorpion]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     mustang: [missile_interceptor]
   units:
@@ -377,7 +387,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -398,7 +408,7 @@ red:
 kind: action
 round: 4
 blue:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_farseer}
+- {type: choose_reinforce_item, index: 1, name: farseer.mass_produced}
 - {type: release_commander_skill, index: 1, name: field_recovery, target: {construction: 0}}
 - {type: buy_unit, name: scorpion}
 - {type: buy_unit, name: fang}
@@ -420,14 +430,16 @@ red:
 kind: state
 round: 5
 random_state: [12610231241198639922, 2098403861802461019, 13180418569561261657, 18184664338767064293]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, fortified_arclight, assault_scorpion, mass_produced_farseer]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: elite_tarantula, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.fortified, scorpion.assault, farseer.mass_produced]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: variant, name: tarantula.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11262397334592301740, 1487435644386154365, 10731236041976853947, 15066051489588099618]
   reactor_core: 3186
@@ -439,7 +451,10 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 1}
-  officers: [training_specialist, assault_scorpion, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
+    farseer: [mass_produced]
   techs:
     mustang: [missile_interceptor]
     scorpion: [range_enhancement]
@@ -468,7 +483,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [efficient_tech_research, elite_specialist]
+  perks: [efficient_tech_research, elite_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -522,14 +537,16 @@ red:
 kind: state
 round: 6
 random_state: [8921904041941171621, 13026383058106349262, 4422680590292235740, 4479782594480938761]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, fortified_arclight, assault_scorpion, mass_produced_farseer]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.fortified, scorpion.assault, farseer.mass_produced]
+    offers:
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [11262397334592301740, 1487435644386154365, 10731236041976853947, 15066051489588099618]
   reactor_core: 3186
@@ -541,7 +558,10 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 1}
-  officers: [training_specialist, assault_scorpion, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
+    farseer: [mass_produced]
   techs:
     mustang: [missile_interceptor]
     fang: [range_enhancement]
@@ -573,7 +593,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [advanced_defensive_tactics, efficient_tech_research, elite_specialist]
+  perks: [advanced_defensive_tactics, efficient_tech_research, elite_specialist]
   techs:
     marksman: [range_enhancement]
     arclight: [range_enhancement]
@@ -630,14 +650,16 @@ red:
 kind: state
 round: 7
 random_state: [15583474097660528462, 17603940600652916770, 12872808924780065970, 7688595434193817679]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, fortified_arclight, assault_scorpion, mass_produced_farseer]
-reinforce_offers:
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.fortified, scorpion.assault, farseer.mass_produced]
+    offers:
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11262397334592301740, 1487435644386154365, 10731236041976853947, 15066051489588099618]
   reactor_core: 2486
@@ -649,7 +671,10 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 1}
-  officers: [training_specialist, assault_scorpion, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
+    farseer: [mass_produced]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]
@@ -685,7 +710,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [advanced_defensive_tactics, efficient_tech_research, elite_specialist]
+  perks: [advanced_defensive_tactics, efficient_tech_research, elite_specialist]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     arclight: [range_enhancement]
@@ -747,14 +772,16 @@ red:
 kind: state
 round: 8
 random_state: [8101595891610322766, 2834021430165442951, 13078458806230318537, 902424120823652329]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, fortified_arclight, assault_scorpion, mass_produced_farseer]
-reinforce_offers:
-- {type: equipment, name: nullifier_armor, cost: 300}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.fortified, scorpion.assault, farseer.mass_produced]
+    offers:
+    - {type: equipment, name: nullifier_armor, cost: 300}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11262397334592301740, 1487435644386154365, 10731236041976853947, 15066051489588099618]
   reactor_core: 2486
@@ -766,7 +793,10 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 1}
-  officers: [training_specialist, assault_scorpion, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
+    farseer: [mass_produced]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     mustang: [missile_interceptor]
@@ -803,7 +833,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 0}
-  officers: [advanced_defensive_tactics, efficient_tech_research, elite_specialist]
+  perks: [advanced_defensive_tactics, efficient_tech_research, elite_specialist]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     fang: [portable_shield]
@@ -859,14 +889,16 @@ red:
 kind: state
 round: 9
 random_state: [16002641693446592769, 12948002662802384827, 1268447953648182806, 14300934615746355704]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, fortified_arclight, assault_scorpion, mass_produced_farseer]
-reinforce_offers:
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.fortified, scorpion.assault, farseer.mass_produced]
+    offers:
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11262397334592301740, 1487435644386154365, 10731236041976853947, 15066051489588099618]
   reactor_core: 2486
@@ -878,7 +910,10 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 1}
-  officers: [training_specialist, assault_scorpion, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
+    farseer: [mass_produced]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     mustang: [missile_interceptor]
@@ -917,7 +952,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 0}
-  officers: [advanced_defensive_tactics, efficient_tech_research, efficient_light_manufacturing, elite_specialist]
+  perks: [advanced_defensive_tactics, efficient_tech_research, efficient_light_manufacturing, elite_specialist]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     steel_ball: [range_enhancement, kinetic_charge]
@@ -997,14 +1032,16 @@ red:
 kind: state
 round: 10
 random_state: [6107482347468145553, 13218011082925387495, 7298883948833472844, 18155281041182857041]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_steel_ball, elite_fang, elite_crawler, improved_sledgehammer, fortified_arclight, assault_scorpion, mass_produced_farseer]
-reinforce_offers:
-- {type: unit, name: rhino_3x_lv2, unit: rhino, level: 2, squads: 3, cost: 300}
-- {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 0}
-- {type: unit, name: centurion_3x_lv1, unit: centurion, level: 1, squads: 3, cost: 150}
-- {type: unit, name: wasp_2x_lv3, unit: wasp, level: 3, squads: 2, cost: 250}
-- {type: supply, name: refund_600, cost: -600}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.elite, fang.elite, crawler.elite, sledgehammer.improved, arclight.fortified, scorpion.assault, farseer.mass_produced]
+    offers:
+    - {type: unit, name: rhino_3x_lv2, unit: rhino, level: 2, squads: 3, cost: 300}
+    - {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 0}
+    - {type: unit, name: centurion_3x_lv1, unit: centurion, level: 1, squads: 3, cost: 150}
+    - {type: unit, name: wasp_2x_lv3, unit: wasp, level: 3, squads: 2, cost: 250}
+    - {type: supply, name: refund_600, cost: -600}
 blue:
   random_state: [11262397334592301740, 1487435644386154365, 10731236041976853947, 15066051489588099618]
   reactor_core: 1236
@@ -1016,7 +1053,10 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 29, contraption: 3}
-  officers: [training_specialist, assault_scorpion, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
+    farseer: [mass_produced]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     mustang: [missile_interceptor]
@@ -1058,7 +1098,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 27, contraption: 0}
-  officers: [advanced_defensive_tactics, efficient_tech_research, efficient_light_manufacturing, elite_specialist]
+  perks: [advanced_defensive_tactics, efficient_tech_research, efficient_light_manufacturing, elite_specialist]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     steel_ball: [armor_enhancement, range_enhancement, kinetic_charge]

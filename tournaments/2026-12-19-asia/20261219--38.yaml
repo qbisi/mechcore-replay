@@ -121,7 +121,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 5, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -137,7 +137,7 @@ red:
   unlocked_units: [crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [15611182865990185387, 4565292234738825032, 2150107755118688983, 14893018065092382399]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, subsidized_crawler, mass_produced_sledgehammer, smart_arclight]
-reinforce_offers:
-- {type: officer, name: mass_produced_scorpion, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.subsidized, sledgehammer.mass_produced, arclight.smart]
+    offers:
+    - {type: variant, name: scorpion.mass_produced, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8125467995265778912, 9745738178221917811, 1745197556545367547, 14658406905676710577]
   reactor_core: 4312
@@ -192,7 +194,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core]
   next_index: {unit: 7, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -180, y: -225}, exp: 136/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 210, y: -115}, exp: 41/600, rotated: true}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [crawler, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 5, y: -300}, exp: 81/450}
   - {name: crawler, index: 1, value: 100, position: {x: -240, y: -285}, rotated: true}
@@ -225,7 +227,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_scorpion}
+- {type: choose_reinforce_item, index: 0, name: scorpion.mass_produced}
 - {type: unlock_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
 - {type: buy_unit, name: fang}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [10821552959201707209, 1723404739887818966, 7183743084458204057, 13338561390505714332]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, subsidized_crawler, mass_produced_sledgehammer, smart_arclight, mass_produced_scorpion]
-reinforce_offers:
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.subsidized, sledgehammer.mass_produced, arclight.smart, scorpion.mass_produced]
+    offers:
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4364472105098559522, 17277084453909966696, 14592379930814540059, 16183766119516652643]
   reactor_core: 4196
@@ -265,7 +269,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 9, contraption: 0}
-  officers: [basic_equipment_specialist, mass_produced_scorpion]
+  perks: [basic_equipment_specialist]
+  variants:
+    scorpion: [mass_produced]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -180, y: -225}, exp: 296/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 210, y: -115}, exp: 63/600, rotated: true}
@@ -288,7 +294,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 5, y: -300}, exp: 157/450}
   - {name: crawler, index: 1, value: 100, position: {x: -240, y: -285}, exp: 33/450, rotated: true}
@@ -335,14 +341,16 @@ red:
 kind: state
 round: 4
 random_state: [7578932475623331982, 14949055581991175829, 12908974956522145292, 10860616837989934774]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, subsidized_crawler, mass_produced_sledgehammer, smart_arclight, mass_produced_scorpion]
-reinforce_offers:
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.subsidized, sledgehammer.mass_produced, arclight.smart, scorpion.mass_produced]
+    offers:
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [3732772771305925417, 1862164499843712593, 16688245712029034809, 2117080964338937998]
   reactor_core: 3618
@@ -351,7 +359,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_heavy_armor]
   next_index: {unit: 12, contraption: 0}
-  officers: [basic_equipment_specialist, mass_produced_scorpion]
+  perks: [basic_equipment_specialist]
+  variants:
+    scorpion: [mass_produced]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -180, y: -225}, exp: 374/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 210, y: -115}, exp: 124/600, rotated: true}
@@ -377,7 +387,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -425,14 +435,16 @@ red:
 kind: state
 round: 5
 random_state: [8199067117716475456, 5243979091470576749, 6868250976604829101, 12085174517110121579]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, subsidized_crawler, mass_produced_sledgehammer, smart_arclight, mass_produced_scorpion, elite_tarantula]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.subsidized, sledgehammer.mass_produced, arclight.smart, scorpion.mass_produced, tarantula.elite]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3997969802728463862, 14808480710953436225, 12478308047577383440, 16058675834854740437]
   reactor_core: 2622
@@ -441,7 +453,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core]
   next_index: {unit: 14, contraption: 0}
-  officers: [basic_equipment_specialist, mass_produced_scorpion]
+  perks: [basic_equipment_specialist]
+  variants:
+    scorpion: [mass_produced]
   techs:
     scorpion: [range_enhancement]
     fire_badger: [counter_fire]
@@ -472,7 +486,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -509,7 +523,7 @@ blue:
 - {type: move_unit, index: 16, position: {x: -170, y: -130}}
 - {type: active_blueprint, name: attack_enhancement}
 red:
-- {type: choose_reinforce_item, index: 3, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 3, name: phantom_ray.extended_range}
 - {type: unlock_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
@@ -526,14 +540,16 @@ red:
 kind: state
 round: 6
 random_state: [15894479039839743178, 1340962071127407608, 16661470862832575211, 6549984182045949991]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, subsidized_crawler, mass_produced_sledgehammer, smart_arclight, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.subsidized, sledgehammer.mass_produced, arclight.smart, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [2603659425255147618, 6328179711461252007, 1093970506310475750, 194361130897192326]
   reactor_core: 2622
@@ -543,7 +559,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_laser_sight]
   next_index: {unit: 17, contraption: 0}
-  officers: [basic_equipment_specialist, mass_produced_scorpion]
+  perks: [basic_equipment_specialist]
+  variants:
+    scorpion: [mass_produced]
   techs:
     scorpion: [range_enhancement]
     fire_badger: [counter_fire]
@@ -578,7 +596,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [elite_specialist, extended_range_phantom_ray]
+  perks: [elite_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     arclight: [range_enhancement]
     phantom_ray: [ground_targeting]
@@ -636,14 +656,16 @@ red:
 kind: state
 round: 7
 random_state: [14273617723037399632, 14052586221591026579, 11277471583280098242, 10533353627885907152]
-reinforce_pool:
-  removed: [smart_marksman, assault_vulcan, assault_fang, subsidized_crawler, mass_produced_sledgehammer, smart_arclight, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, assault_raiden]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: barrier, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.assault, fang.assault, crawler.subsidized, sledgehammer.mass_produced, arclight.smart, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, raiden.assault]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8161289930280019523, 8997818194311171107, 4673151898814224260, 14827022791818087079]
   reactor_core: 843
@@ -653,7 +675,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_heavy_armor]
   next_index: {unit: 20, contraption: 1}
-  officers: [basic_equipment_specialist, mass_produced_scorpion]
+  perks: [basic_equipment_specialist]
+  variants:
+    scorpion: [mass_produced]
   techs:
     vulcan: [range_enhancement]
     scorpion: [range_enhancement]
@@ -692,7 +716,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 0}
-  officers: [elite_specialist, extended_range_phantom_ray]
+  perks: [elite_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     arclight: [range_enhancement]
     phantom_ray: [ground_targeting, range_enhancement]
@@ -757,14 +783,16 @@ red:
 kind: state
 round: 8
 random_state: [3400273467877000459, 12718253257829702343, 10946041149785046115, 14881096387584860367]
-reinforce_pool:
-  removed: [smart_marksman, assault_vulcan, assault_fang, subsidized_crawler, mass_produced_sledgehammer, smart_arclight, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, assault_raiden]
-reinforce_offers:
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: equipment_expansion, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.assault, fang.assault, crawler.subsidized, sledgehammer.mass_produced, arclight.smart, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, raiden.assault]
+    offers:
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: perk, name: equipment_expansion, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13859890139869143239, 5568222575792061924, 7380192501423256007, 15623152185761249264]
   reactor_core: 642
@@ -774,7 +802,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core]
   next_index: {unit: 22, contraption: 2}
-  officers: [basic_equipment_specialist, advanced_targeting_system, mass_produced_scorpion]
+  perks: [basic_equipment_specialist, advanced_targeting_system]
+  variants:
+    scorpion: [mass_produced]
   techs:
     marksman: [aerial_specialization]
     vulcan: [range_enhancement]
@@ -817,7 +847,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 27, contraption: 0}
-  officers: [advanced_targeting_system, elite_specialist, extended_range_phantom_ray]
+  perks: [advanced_targeting_system, elite_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     arclight: [range_enhancement]
     phantom_ray: [ground_targeting, range_enhancement]

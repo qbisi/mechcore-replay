@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [typhoon, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -182,14 +182,16 @@ red:
 kind: state
 round: 2
 random_state: [2663640163592782623, 5706548303900586023, 16718497545810068063, 1039187543160332670]
-reinforce_pool:
-  removed: [elite_steel_ball, smart_arclight, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: mass_produced_phoenix, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, arclight.smart, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: phoenix.mass_produced, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5812066693102122405, 344049555570403982, 9611569541683034149, 17751064458667549503]
   reactor_core: 4502
@@ -200,7 +202,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     arclight: [charged_shot]
   units:
@@ -223,7 +225,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -190, y: -170}}
   - {name: void_eye, index: 1, value: 100, position: {x: -90, y: -170}, exp: 212/650}
@@ -238,7 +240,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: subsidized_stormcaller}
+- {type: choose_reinforce_item, index: 3, name: stormcaller.subsidized}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 3}}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: arclight}
@@ -258,14 +260,16 @@ red:
 kind: state
 round: 3
 random_state: [16272507821087978362, 17566686697386463849, 5137570113237213491, 491053468437403116]
-reinforce_pool:
-  removed: [elite_steel_ball, subsidized_stormcaller, smart_arclight, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
-- {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, stormcaller.subsidized, arclight.smart, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [5812066693102122405, 344049555570403982, 9611569541683034149, 17751064458667549503]
   reactor_core: 3803
@@ -276,7 +280,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist, subsidized_stormcaller]
+  perks: [cost_control_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     arclight: [charged_shot]
   units:
@@ -301,7 +307,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -104, y: -94}}]}
   next_index: {unit: 9, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     void_eye: [aerial_mode]
   units:
@@ -345,14 +351,16 @@ red:
 kind: state
 round: 4
 random_state: [3533239793187109132, 8912385760512344428, 12049322890585463454, 4381720426365021128]
-reinforce_pool:
-  removed: [elite_steel_ball, subsidized_stormcaller, extended_range_sledgehammer, smart_arclight, elite_tarantula, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, stormcaller.subsidized, sledgehammer.extended_range, arclight.smart, tarantula.elite, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5812066693102122405, 344049555570403982, 9611569541683034149, 17751064458667549503]
   reactor_core: 3005
@@ -363,7 +371,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [cost_control_specialist, subsidized_stormcaller]
+  perks: [cost_control_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     arclight: [range_enhancement, charged_shot]
   units:
@@ -391,7 +401,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 1, standing: [{position: {x: -104, y: -94}}]}
   next_index: {unit: 14, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     void_eye: [aerial_mode]
   units:
@@ -439,14 +449,16 @@ red:
 kind: state
 round: 5
 random_state: [1742190246620399882, 10097721431883537857, 5583372897392423367, 11563421282661638283]
-reinforce_pool:
-  removed: [elite_steel_ball, subsidized_stormcaller, extended_range_sledgehammer, smart_arclight, elite_tarantula, extended_range_phantom_ray, improved_void_eye, orbital_bombardment]
-reinforce_offers:
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, stormcaller.subsidized, sledgehammer.extended_range, arclight.smart, tarantula.elite, phantom_ray.extended_range, void_eye.improved, orbital_bombardment]
+    offers:
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5812066693102122405, 344049555570403982, 9611569541683034149, 17751064458667549503]
   reactor_core: 2142
@@ -459,7 +471,9 @@ blue:
   - {index: 1, name: orbital_bombardment, cooldown: 4}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [cost_control_specialist, subsidized_stormcaller]
+  perks: [cost_control_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     arclight: [range_enhancement, charged_shot]
     fire_badger: [scorching_charge]
@@ -490,7 +504,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     void_eye: [aerial_mode, range_enhancement]
   units:
@@ -546,14 +560,16 @@ red:
 kind: state
 round: 6
 random_state: [4523832177142696615, 15660046683599091286, 13938523544872790120, 17912351341181039848]
-reinforce_pool:
-  removed: [elite_steel_ball, subsidized_stormcaller, extended_range_sledgehammer, smart_arclight, elite_tarantula, extended_range_phantom_ray, improved_void_eye, orbital_bombardment]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, stormcaller.subsidized, sledgehammer.extended_range, arclight.smart, tarantula.elite, phantom_ray.extended_range, void_eye.improved, orbital_bombardment]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5812066693102122405, 344049555570403982, 9611569541683034149, 17751064458667549503]
   reactor_core: 729
@@ -566,7 +582,9 @@ blue:
   - {index: 1, name: orbital_bombardment, cooldown: 3}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 17, contraption: 2}
-  officers: [efficient_tech_research, cost_control_specialist, subsidized_stormcaller]
+  perks: [efficient_tech_research, cost_control_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     arclight: [range_enhancement, charged_shot]
     fire_badger: [scorching_charge]
@@ -599,7 +617,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 2, standing: [{position: {x: 81, y: -120}}]}
   next_index: {unit: 18, contraption: 2}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     tarantula: [spider_mine]
     phantom_ray: [stealth_cloak]
@@ -656,14 +674,16 @@ red:
 kind: state
 round: 7
 random_state: [13620439177705134346, 548120247321875833, 7343526114919133855, 15206054489010382937]
-reinforce_pool:
-  removed: [elite_steel_ball, subsidized_stormcaller, extended_range_sledgehammer, smart_arclight, elite_tarantula, extended_range_phantom_ray, improved_void_eye, electromagnetic_blast, orbital_bombardment]
-reinforce_offers:
-- {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 100}
-- {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 150}
-- {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
-- {type: unit, name: vulcan_1x_lv2, unit: vulcan, level: 2, squads: 1, cost: 200}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, stormcaller.subsidized, sledgehammer.extended_range, arclight.smart, tarantula.elite, phantom_ray.extended_range, void_eye.improved, electromagnetic_blast, orbital_bombardment]
+    offers:
+    - {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 150}
+    - {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: vulcan_1x_lv2, unit: vulcan, level: 2, squads: 1, cost: 200}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [5812066693102122405, 344049555570403982, 9611569541683034149, 17751064458667549503]
   reactor_core: 179
@@ -677,7 +697,9 @@ blue:
   - {index: 2, name: mobile_beacon, cooldown: 0}
   - {index: 3, name: electromagnetic_blast, cooldown: 4}
   next_index: {unit: 19, contraption: 3}
-  officers: [efficient_tech_research, cost_control_specialist, subsidized_stormcaller]
+  perks: [efficient_tech_research, cost_control_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     arclight: [range_enhancement, charged_shot]
     fire_badger: [scorching_charge]
@@ -713,7 +735,7 @@ red:
   - {index: 1, name: shield_airdrop, cooldown: 1}
   - {index: 2, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 21, contraption: 2}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     stormcaller: [range_enhancement]
     tarantula: [spider_mine]

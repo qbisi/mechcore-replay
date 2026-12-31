@@ -122,7 +122,7 @@ blue:
   unlocked_units: [sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [13369657005538368193, 12919745773943861683, 4185020140397181238, 14631960554310209757]
-reinforce_pool:
-  removed: [elite_fang, subsidized_crawler, extended_range_sledgehammer, improved_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: smart_marksman, cost: 0}
-- {type: officer, name: fortified_overlord, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, crawler.subsidized, sledgehammer.extended_range, sabertooth.improved]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: marksman.smart, cost: 0}
+    - {type: variant, name: overlord.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3270843583090605776, 11408100514155652317, 16466394317890816254, 183373488403633545]
   reactor_core: 4500
@@ -190,7 +192,7 @@ blue:
   unlocked_units: [crawler, sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 160, y: -70}, exp: 24/750}
   - {name: vortex, index: 1, value: 100, position: {x: 50, y: -70}, exp: 24/750}
@@ -209,7 +211,7 @@ red:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -290, y: -55}, exp: 222/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -200, y: -55}, exp: 52/600, rotated: true}
@@ -235,7 +237,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 15, y: -70}}
 - {type: move_unit, index: 9, position: {x: 110, y: -35}, rotated: true}
 red:
-- {type: choose_reinforce_item, index: 3, name: fortified_overlord}
+- {type: choose_reinforce_item, index: 3, name: overlord.fortified}
 - {type: unlock_unit, name: mustang}
 - {type: buy_unit, name: mustang}
 - {type: buy_unit, name: mustang}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [18119164027779289740, 7809453385294570070, 16946297675146863466, 10834776848799210653]
-reinforce_pool:
-  removed: [elite_fang, subsidized_crawler, fortified_overlord, extended_range_sledgehammer, improved_sabertooth, redeployment]
-reinforce_offers:
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
-- {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, crawler.subsidized, overlord.fortified, sledgehammer.extended_range, sabertooth.improved, redeployment]
+    offers:
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [3270843583090605776, 11408100514155652317, 16466394317890816254, 183373488403633545]
   reactor_core: 4500
@@ -262,7 +266,7 @@ blue:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     sledgehammer: [armor_piercing_bullets]
   units:
@@ -286,7 +290,9 @@ red:
   unlocked_units: [mustang, fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [sabertooth_specialist, fortified_overlord]
+  perks: [sabertooth_specialist]
+  variants:
+    overlord: [fortified]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -290, y: -55}, exp: 434/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -200, y: -55}, exp: 91/600, rotated: true}
@@ -330,14 +336,16 @@ red:
 kind: state
 round: 4
 random_state: [17391843733015381895, 16486370857924846546, 7781452108530099395, 2407827822352229482]
-reinforce_pool:
-  removed: [fortified_mustang, elite_fang, subsidized_crawler, fortified_overlord, extended_range_sledgehammer, improved_sabertooth, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.elite, crawler.subsidized, overlord.fortified, sledgehammer.extended_range, sabertooth.improved, redeployment]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3270843583090605776, 11408100514155652317, 16466394317890816254, 183373488403633545]
   reactor_core: 4008
@@ -347,7 +355,7 @@ blue:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     sledgehammer: [mechanical_rage, armor_piercing_bullets]
   units:
@@ -375,7 +383,9 @@ red:
   unlocked_units: [mustang, fang, wraith, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [sabertooth_specialist, fortified_overlord]
+  perks: [sabertooth_specialist]
+  variants:
+    overlord: [fortified]
   techs:
     sabertooth: [range_enhancement]
   units:
@@ -419,14 +429,16 @@ red:
 kind: state
 round: 5
 random_state: [15914214779509992125, 10114233958301203232, 4191218880203441490, 8524772681248680218]
-reinforce_pool:
-  removed: [fortified_mustang, elite_fang, subsidized_crawler, fortified_overlord, extended_range_sledgehammer, improved_sabertooth, redeployment]
-reinforce_offers:
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 150}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.elite, crawler.subsidized, overlord.fortified, sledgehammer.extended_range, sabertooth.improved, redeployment]
+    offers:
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [3270843583090605776, 11408100514155652317, 16466394317890816254, 183373488403633545]
   reactor_core: 4008
@@ -436,7 +448,7 @@ blue:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [super_supply_enhancement, cost_control_specialist]
+  perks: [super_supply_enhancement, cost_control_specialist]
   techs:
     sledgehammer: [mechanical_rage, armor_piercing_bullets]
   units:
@@ -466,7 +478,9 @@ red:
   unlocked_units: [mustang, fang, wraith, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [super_supply_enhancement, sabertooth_specialist, fortified_overlord]
+  perks: [super_supply_enhancement, sabertooth_specialist]
+  variants:
+    overlord: [fortified]
   techs:
     sabertooth: [range_enhancement]
   units:
@@ -521,14 +535,16 @@ red:
 kind: state
 round: 6
 random_state: [8708194454293907729, 6400453139354044539, 13640221017837140570, 18335122475459270044]
-reinforce_pool:
-  removed: [fortified_mustang, elite_fang, subsidized_crawler, fortified_overlord, extended_range_sledgehammer, mass_produced_wraith, improved_sabertooth, improved_tarantula, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: fortified_arclight, cost: 100}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.elite, crawler.subsidized, overlord.fortified, sledgehammer.extended_range, wraith.mass_produced, sabertooth.improved, tarantula.improved, redeployment]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: variant, name: arclight.fortified, cost: 100}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3270843583090605776, 11408100514155652317, 16466394317890816254, 183373488403633545]
   reactor_core: 4008
@@ -540,7 +556,7 @@ blue:
   - {index: 0, name: redeployment, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 2}
-  officers: [super_supply_enhancement, cost_control_specialist]
+  perks: [super_supply_enhancement, cost_control_specialist]
   techs:
     sledgehammer: [mechanical_rage, armor_piercing_bullets]
     wraith: [range_enhancement]
@@ -577,7 +593,9 @@ red:
   unlocked_units: [mustang, fang, overlord, wraith, sabertooth, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [super_supply_enhancement, sabertooth_specialist, fortified_overlord]
+  perks: [super_supply_enhancement, sabertooth_specialist]
+  variants:
+    overlord: [fortified]
   techs:
     sabertooth: [range_enhancement]
   units:
@@ -632,14 +650,16 @@ red:
 kind: state
 round: 7
 random_state: [18220625512958554922, 10613624129684778055, 12218364702937073173, 17451404518978588172]
-reinforce_pool:
-  removed: [improved_melting_point, fortified_mustang, elite_fang, subsidized_crawler, fortified_overlord, extended_range_sledgehammer, mass_produced_wraith, improved_sabertooth, improved_tarantula, electromagnetic_blast, redeployment]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.improved, mustang.fortified, fang.elite, crawler.subsidized, overlord.fortified, sledgehammer.extended_range, wraith.mass_produced, sabertooth.improved, tarantula.improved, electromagnetic_blast, redeployment]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3270843583090605776, 11408100514155652317, 16466394317890816254, 183373488403633545]
   reactor_core: 4008
@@ -652,7 +672,7 @@ blue:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: electromagnetic_blast, cooldown: 4}
   next_index: {unit: 23, contraption: 3}
-  officers: [super_supply_enhancement, cost_control_specialist]
+  perks: [super_supply_enhancement, cost_control_specialist]
   techs:
     melting_point: [range_enhancement]
     sledgehammer: [mechanical_rage, armor_piercing_bullets]
@@ -695,7 +715,9 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_blast, cooldown: 4}
   next_index: {unit: 18, contraption: 0}
-  officers: [super_supply_enhancement, sabertooth_specialist, fortified_overlord]
+  perks: [super_supply_enhancement, sabertooth_specialist]
+  variants:
+    overlord: [fortified]
   techs:
     overlord: [field_maintenance]
     sabertooth: [range_enhancement]

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [crawler, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [mustang, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [11474846451611559404, 13502041983651313081, 924128464047185261, 11862404037869062966]
-reinforce_pool:
-  removed: [subsidized_mustang, assault_fang, subsidized_crawler, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, fang.assault, crawler.subsidized, tarantula.elite, hound.strike]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14297250227447337095, 2268102704590356625, 3146810751079487336, 9308622354871845901]
   reactor_core: 3229
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [fang, crawler, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 105, y: -170}}
   - {name: crawler, index: 1, value: 100, position: {x: 5, y: -170}}
@@ -210,7 +212,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     hound: [chamber_compression]
   units:
@@ -235,7 +237,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 105, y: -190}}
 - {type: release_contraption, name: missile, position: {x: -5, y: -11}}
 red:
-- {type: choose_reinforce_item, index: 3, name: improved_void_eye}
+- {type: choose_reinforce_item, index: 3, name: void_eye.improved}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: buy_unit, name: hound}
 - {type: buy_unit, name: hound}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [6936786932012041502, 17420970427011639410, 4199915544541058114, 16947777119428740643]
-reinforce_pool:
-  removed: [subsidized_mustang, assault_fang, subsidized_crawler, elite_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, fang.assault, crawler.subsidized, tarantula.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14297250227447337095, 2268102704590356625, 3146810751079487336, 9308622354871845901]
   reactor_core: 2905
@@ -261,7 +265,7 @@ blue:
   unlocked_units: [mustang, fang, crawler, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 1}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 105, y: -170}, exp: 35/450}
   - {name: crawler, index: 1, value: 100, position: {x: 5, y: -170}, exp: 35/450}
@@ -282,7 +286,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [quick_supply_specialist, improved_void_eye]
+  perks: [quick_supply_specialist]
+  variants:
+    void_eye: [improved]
   techs:
     hound: [chamber_compression]
   units:
@@ -322,14 +328,16 @@ red:
 kind: state
 round: 4
 random_state: [11138350414132626741, 12494396321121252246, 13121780218843799253, 17674183934744224300]
-reinforce_pool:
-  removed: [subsidized_mustang, assault_fang, subsidized_crawler, elite_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, fang.assault, crawler.subsidized, tarantula.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [14297250227447337095, 2268102704590356625, 3146810751079487336, 9308622354871845901]
   reactor_core: 2471
@@ -339,7 +347,7 @@ blue:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 3}
   next_index: {unit: 12, contraption: 4}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 105, y: -170}, exp: 134/450}
   - {name: crawler, index: 1, value: 100, position: {x: 5, y: -170}, exp: 166/450}
@@ -365,7 +373,9 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 3}
   next_index: {unit: 11, contraption: 0}
-  officers: [quick_supply_specialist, improved_void_eye]
+  perks: [quick_supply_specialist]
+  variants:
+    void_eye: [improved]
   techs:
     hound: [chamber_compression]
   units:
@@ -412,14 +422,16 @@ red:
 kind: state
 round: 5
 random_state: [3551698277829117283, 15557626842405994946, 7199950009539064827, 273743161243141169]
-reinforce_pool:
-  removed: [elite_wasp, subsidized_mustang, assault_fang, subsidized_crawler, elite_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.subsidized, fang.assault, crawler.subsidized, tarantula.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14297250227447337095, 2268102704590356625, 3146810751079487336, 9308622354871845901]
   reactor_core: 2471
@@ -430,7 +442,7 @@ blue:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 2}
   next_index: {unit: 16, contraption: 4}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     mustang: [missile_interceptor]
   units:
@@ -462,7 +474,9 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 2}
   next_index: {unit: 15, contraption: 0}
-  officers: [quick_supply_specialist, improved_void_eye]
+  perks: [quick_supply_specialist]
+  variants:
+    void_eye: [improved]
   techs:
     mustang: [missile_interceptor]
     hound: [chamber_compression]
@@ -508,14 +522,16 @@ red:
 kind: state
 round: 6
 random_state: [14208075999714244099, 11849220516210531238, 1759940158809504901, 7276740792044900116]
-reinforce_pool:
-  removed: [elite_wasp, subsidized_mustang, assault_fang, subsidized_crawler, elite_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 150}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.subsidized, fang.assault, crawler.subsidized, tarantula.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 150}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [14297250227447337095, 2268102704590356625, 3146810751079487336, 9308622354871845901]
   reactor_core: 1935
@@ -526,7 +542,7 @@ blue:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 1}
   next_index: {unit: 18, contraption: 5}
-  officers: [efficient_tech_research, typhoon_specialist]
+  perks: [efficient_tech_research, typhoon_specialist]
   techs:
     mustang: [missile_interceptor, range_enhancement]
   units:
@@ -560,7 +576,9 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 1}
   next_index: {unit: 17, contraption: 0}
-  officers: [quick_supply_specialist, efficient_tech_research, improved_void_eye]
+  perks: [quick_supply_specialist, efficient_tech_research]
+  variants:
+    void_eye: [improved]
   techs:
     mustang: [missile_interceptor]
     hound: [range_enhancement, chamber_compression]

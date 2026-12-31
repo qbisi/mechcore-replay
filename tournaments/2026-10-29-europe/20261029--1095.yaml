@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [4164238013991904854, 16000943857820715997, 7480477284683955142, 11571858888939273184]
-reinforce_pool:
-  removed: [subsidized_steel_ball, elite_fang, elite_sledgehammer, subsidized_arclight, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: extended_range_phoenix, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, fang.elite, sledgehammer.elite, arclight.subsidized, void_eye.improved]
+    offers:
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: phoenix.extended_range, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9754977504172235095, 3163873960739264774, 16868607334575302880, 14846393355781882681]
   reactor_core: 4603
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [steel_ball, fang, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 100, y: -170}}
   - {name: arclight, index: 1, value: 100, position: {x: -100, y: -170}, exp: 30/750}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [sledgehammer, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 1}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -226,7 +228,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: improved_sandworm}
+- {type: choose_reinforce_item, index: 0, name: sandworm.improved}
 - {type: upgrade_technology, unit: fang, tech: range_enhancement}
 - {type: active_blueprint, name: attack_enhancement}
 red:
@@ -242,14 +244,16 @@ red:
 kind: state
 round: 3
 random_state: [4441856456675208218, 10588552379731414415, 10254812841751271466, 7459227107188226630]
-reinforce_pool:
-  removed: [subsidized_steel_ball, elite_fang, elite_sledgehammer, subsidized_arclight, improved_sandworm, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
-- {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
-- {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
-- {type: unit, name: sabertooth_2x_lv1, unit: sabertooth, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, fang.elite, sledgehammer.elite, arclight.subsidized, sandworm.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: sabertooth_2x_lv1, unit: sabertooth, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [9754977504172235095, 3163873960739264774, 16868607334575302880, 14846393355781882681]
   reactor_core: 3722
@@ -258,7 +262,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist, improved_sandworm]
+  perks: [elite_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     fang: [range_enhancement]
   units:
@@ -282,7 +288,7 @@ red:
   - {index: 0, name: rhino_assault, cooldown: 3}
   - {index: 1, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 7, contraption: 2}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -324,14 +330,16 @@ red:
 kind: state
 round: 4
 random_state: [5630798037129270368, 5402427166303761826, 9132557643900251991, 11167867191457108888]
-reinforce_pool:
-  removed: [improved_wasp, subsidized_steel_ball, elite_fang, elite_sledgehammer, subsidized_arclight, improved_sandworm, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, steel_ball.subsidized, fang.elite, sledgehammer.elite, arclight.subsidized, sandworm.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9754977504172235095, 3163873960739264774, 16868607334575302880, 14846393355781882681]
   reactor_core: 3722
@@ -340,7 +348,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [elite_specialist, improved_sandworm]
+  perks: [elite_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     fang: [range_enhancement]
   units:
@@ -367,7 +377,7 @@ red:
   - {index: 0, name: rhino_assault, cooldown: 2}
   - {index: 1, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 11, contraption: 3}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -411,14 +421,16 @@ red:
 kind: state
 round: 5
 random_state: [16164965067364819788, 5864787969580122586, 9089166314555290559, 15901580278259460707]
-reinforce_pool:
-  removed: [improved_wasp, subsidized_steel_ball, elite_fang, elite_sledgehammer, subsidized_arclight, improved_sandworm, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, steel_ball.subsidized, fang.elite, sledgehammer.elite, arclight.subsidized, sandworm.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [9754977504172235095, 3163873960739264774, 16868607334575302880, 14846393355781882681]
   reactor_core: 3305
@@ -427,7 +439,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 2}
-  officers: [advanced_targeting_system, elite_specialist, improved_sandworm]
+  perks: [advanced_targeting_system, elite_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     fang: [range_enhancement]
   units:
@@ -456,7 +470,7 @@ red:
   - {index: 0, name: rhino_assault, cooldown: 1}
   - {index: 1, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 12, contraption: 3}
-  officers: [missile_specialist, advanced_targeting_system]
+  perks: [missile_specialist, advanced_targeting_system]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -499,14 +513,16 @@ red:
 kind: state
 round: 6
 random_state: [8990269413797067295, 16238660000692010918, 3927904796994237208, 6635506678596219267]
-reinforce_pool:
-  removed: [improved_wasp, subsidized_steel_ball, elite_fang, elite_sledgehammer, subsidized_arclight, improved_sandworm, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, steel_ball.subsidized, fang.elite, sledgehammer.elite, arclight.subsidized, sandworm.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9754977504172235095, 3163873960739264774, 16868607334575302880, 14846393355781882681]
   reactor_core: 2204
@@ -515,7 +531,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 4}
-  officers: [advanced_targeting_system, elite_specialist, improved_sandworm]
+  perks: [advanced_targeting_system, elite_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     fang: [portable_shield, range_enhancement]
   units:
@@ -544,7 +562,7 @@ red:
   - {index: 0, name: rhino_assault, cooldown: 0}
   - {index: 1, name: heavy_missile_strike, cooldown: 1}
   next_index: {unit: 15, contraption: 4}
-  officers: [missile_specialist, advanced_targeting_system]
+  perks: [missile_specialist, advanced_targeting_system]
   techs:
     void_eye: [suppression_shots]
     centurion: [range_enhancement]
@@ -604,14 +622,16 @@ red:
 kind: state
 round: 7
 random_state: [8267241169289889319, 9604550956859726236, 5039183277693374478, 2952512794346836950]
-reinforce_pool:
-  removed: [smart_marksman, improved_wasp, subsidized_steel_ball, elite_fang, elite_sledgehammer, subsidized_arclight, improved_sandworm, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.improved, steel_ball.subsidized, fang.elite, sledgehammer.elite, arclight.subsidized, sandworm.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9754977504172235095, 3163873960739264774, 16868607334575302880, 14846393355781882681]
   reactor_core: 830
@@ -620,7 +640,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 4}
-  officers: [advanced_targeting_system, elite_specialist, improved_sandworm]
+  perks: [advanced_targeting_system, elite_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     marksman: [elite_marksman]
     fang: [portable_shield, range_enhancement]
@@ -655,7 +677,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 0}
   - {index: 2, name: missile_strike, cooldown: 2}
   next_index: {unit: 17, contraption: 5}
-  officers: [missile_specialist, advanced_targeting_system]
+  perks: [missile_specialist, advanced_targeting_system]
   techs:
     void_eye: [suppression_shots]
     centurion: [range_enhancement]
@@ -714,14 +736,16 @@ red:
 kind: state
 round: 8
 random_state: [5585135397009868358, 8432105285946735087, 10705248429368350970, 12948128952429509063]
-reinforce_pool:
-  removed: [smart_marksman, improved_wasp, subsidized_steel_ball, elite_fang, elite_sledgehammer, subsidized_arclight, improved_sandworm, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.improved, steel_ball.subsidized, fang.elite, sledgehammer.elite, arclight.subsidized, sandworm.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9754977504172235095, 3163873960739264774, 16868607334575302880, 14846393355781882681]
   reactor_core: 830
@@ -730,7 +754,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 7}
-  officers: [advanced_targeting_system, advanced_targeting_system, elite_specialist, improved_sandworm]
+  perks: [advanced_targeting_system, advanced_targeting_system, elite_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     marksman: [range_enhancement, elite_marksman]
     fang: [portable_shield, range_enhancement]
@@ -767,7 +793,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 2}
   - {index: 2, name: missile_strike, cooldown: 1}
   next_index: {unit: 19, contraption: 7}
-  officers: [missile_specialist, advanced_targeting_system, advanced_targeting_system]
+  perks: [missile_specialist, advanced_targeting_system, advanced_targeting_system]
   techs:
     void_eye: [suppression_shots]
     centurion: [range_enhancement]

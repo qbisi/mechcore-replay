@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sledgehammer, arclight, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [12225828199614600738, 17999190737813863933, 12492894649111038749, 15531566928508993683]
-reinforce_pool:
-  removed: [assault_fang, elite_crawler, extended_range_sledgehammer, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, crawler.elite, sledgehammer.extended_range, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1255042264942656980, 3299915702903007089, 17015279873901080378, 14243418203022370828]
   reactor_core: 3800
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [crawler, sledgehammer, arclight, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 160, y: -170}, exp: 159/750}
   - {name: arclight, index: 1, value: 100, position: {x: -160, y: -170}, exp: 231/750}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [fang, sabertooth, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -35}, exp: 68/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -230, y: -35}, exp: 46/600, rotated: true}
@@ -222,7 +224,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: elite_hacker}
+- {type: choose_reinforce_item, index: 0, name: hacker.elite}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 3}}
 - {type: unlock_unit, name: fang}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [131382700921564633, 18222868205050977519, 10981846067380165733, 8457738701685731975]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, elite_crawler, extended_range_sledgehammer, elite_hacker, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.elite, sledgehammer.extended_range, hacker.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1255042264942656980, 3299915702903007089, 17015279873901080378, 14243418203022370828]
   reactor_core: 3404
@@ -266,7 +270,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [fire_badger_specialist, elite_hacker]
+  perks: [fire_badger_specialist]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [charged_shot]
   units:
@@ -289,7 +295,7 @@ red:
   unlocked_units: [mustang, fang, sabertooth, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -35}, exp: 136/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -230, y: -35}, exp: 111/600, rotated: true}
@@ -337,14 +343,16 @@ red:
 kind: state
 round: 4
 random_state: [16832642636949184116, 6137265222757947155, 7824711677306518061, 4888018082543615667]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, elite_crawler, extended_range_sledgehammer, elite_hacker, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.elite, sledgehammer.extended_range, hacker.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [1255042264942656980, 3299915702903007089, 17015279873901080378, 14243418203022370828]
   reactor_core: 3404
@@ -357,7 +365,9 @@ blue:
   - {index: 1, name: intensive_training, cooldown: 1}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 14, contraption: 0}
-  officers: [fire_badger_specialist, elite_hacker]
+  perks: [fire_badger_specialist]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [charged_shot]
   units:
@@ -385,7 +395,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -35}, exp: 136/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -230, y: -35}, exp: 192/600, rotated: true}
@@ -435,14 +445,16 @@ red:
 kind: state
 round: 5
 random_state: [10093813471512208610, 9880369545416350084, 14527766753519863872, 6849635739097025575]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, assault_fang, elite_crawler, extended_range_sledgehammer, elite_hacker, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, fang.assault, crawler.elite, sledgehammer.extended_range, hacker.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1255042264942656980, 3299915702903007089, 17015279873901080378, 14243418203022370828]
   reactor_core: 3404
@@ -455,7 +467,9 @@ blue:
   - {index: 1, name: intensive_training, cooldown: 0}
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 18, contraption: 0}
-  officers: [fire_badger_specialist, elite_hacker]
+  perks: [fire_badger_specialist]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [range_enhancement, charged_shot]
   units:
@@ -488,7 +502,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -35}, exp: 136/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -230, y: -35}, exp: 356/600, rotated: true}
@@ -551,14 +565,16 @@ red:
 kind: state
 round: 6
 random_state: [17105137823639259864, 2366987706855954379, 8003324794170150961, 6729241857082077873]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, assault_fang, elite_crawler, extended_range_sledgehammer, elite_hacker, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: equipment, name: haste_module, cost: 0}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, fang.assault, crawler.elite, sledgehammer.extended_range, hacker.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1255042264942656980, 3299915702903007089, 17015279873901080378, 14243418203022370828]
   reactor_core: 3404
@@ -571,7 +587,9 @@ blue:
   - {index: 1, name: intensive_training, cooldown: 1}
   - {index: 2, name: sticky_oil_bomb, cooldown: 1}
   next_index: {unit: 21, contraption: 2}
-  officers: [mass_produced_heavy_armor, fire_badger_specialist, elite_hacker]
+  perks: [mass_produced_heavy_armor, fire_badger_specialist]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [range_enhancement, charged_shot]
   units:
@@ -611,7 +629,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [mass_produced_heavy_armor, speed_specialist]
+  perks: [mass_produced_heavy_armor, speed_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -35}, exp: 136/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -230, y: -35}, exp: 534/600, rotated: true}
@@ -674,14 +692,16 @@ red:
 kind: state
 round: 7
 random_state: [5318133152950825630, 7596355333336963231, 4212410700274860676, 13424409918149819348]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, assault_fang, elite_crawler, extended_range_sledgehammer, elite_hacker, subsidized_arclight, improved_sabertooth, incendiary_bomb]
-reinforce_offers:
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, fang.assault, crawler.elite, sledgehammer.extended_range, hacker.elite, arclight.subsidized, sabertooth.improved, incendiary_bomb]
+    offers:
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [1255042264942656980, 3299915702903007089, 17015279873901080378, 14243418203022370828]
   reactor_core: 3404
@@ -695,7 +715,9 @@ blue:
   - {index: 2, name: sticky_oil_bomb, cooldown: 0}
   - {index: 3, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 24, contraption: 2}
-  officers: [mass_produced_heavy_armor, fire_badger_specialist, elite_hacker]
+  perks: [mass_produced_heavy_armor, fire_badger_specialist]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [shockwave, range_enhancement, charged_shot]
   units:
@@ -737,7 +759,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [mass_produced_heavy_armor, speed_specialist]
+  perks: [mass_produced_heavy_armor, speed_specialist]
   techs:
     vulcan: [range_enhancement]
     sabertooth: [range_enhancement]
@@ -809,15 +831,17 @@ red:
 kind: state
 round: 8
 random_state: [13121731678425122908, 14427841661576483489, 16899612557632378158, 10446393494478355858]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, assault_fang, elite_crawler, extended_range_sledgehammer, elite_hacker, subsidized_arclight, elite_phoenix, improved_sabertooth, extended_range_phantom_ray, incendiary_bomb]
-  added: [extended_range_phoenix]
-reinforce_offers:
-- {type: equipment, name: nullifier_armor, cost: 300}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, fang.assault, crawler.elite, sledgehammer.extended_range, hacker.elite, arclight.subsidized, phoenix.elite, sabertooth.improved, phantom_ray.extended_range, incendiary_bomb]
+      added: [phoenix.extended_range]
+    offers:
+    - {type: equipment, name: nullifier_armor, cost: 300}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1255042264942656980, 3299915702903007089, 17015279873901080378, 14243418203022370828]
   reactor_core: 2201
@@ -831,7 +855,9 @@ blue:
   - {index: 2, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 272, y: -19}, {x: 168, y: 0}]}]}
   - {index: 3, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 28, contraption: 2}
-  officers: [mass_produced_heavy_armor, fire_badger_specialist, elite_hacker]
+  perks: [mass_produced_heavy_armor, fire_badger_specialist]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [shockwave, range_enhancement, charged_shot]
   units:
@@ -873,7 +899,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 25, contraption: 0}
-  officers: [mass_produced_heavy_armor, speed_specialist]
+  perks: [mass_produced_heavy_armor, speed_specialist]
   techs:
     vulcan: [range_enhancement]
     sabertooth: [range_enhancement]
@@ -948,15 +974,17 @@ red:
 kind: state
 round: 9
 random_state: [3639313227068088745, 18370136029658183616, 14255550701950730579, 10448068360862443838]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, assault_fang, elite_crawler, extended_range_sledgehammer, elite_hacker, subsidized_arclight, elite_phoenix, improved_sabertooth, extended_range_phantom_ray, incendiary_bomb]
-  added: [extended_range_phoenix]
-reinforce_offers:
-- {type: unit, name: typhoon_3x_lv1, unit: typhoon, level: 1, squads: 3, cost: 250}
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 50}
-- {type: unit, name: scorpion_3x_lv1, unit: scorpion, level: 1, squads: 3, cost: 250}
-- {type: unit, name: stormcaller_2x_lv3, unit: stormcaller, level: 3, squads: 2, cost: 200}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, fang.assault, crawler.elite, sledgehammer.extended_range, hacker.elite, arclight.subsidized, phoenix.elite, sabertooth.improved, phantom_ray.extended_range, incendiary_bomb]
+      added: [phoenix.extended_range]
+    offers:
+    - {type: unit, name: typhoon_3x_lv1, unit: typhoon, level: 1, squads: 3, cost: 250}
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: scorpion_3x_lv1, unit: scorpion, level: 1, squads: 3, cost: 250}
+    - {type: unit, name: stormcaller_2x_lv3, unit: stormcaller, level: 3, squads: 2, cost: 200}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [1255042264942656980, 3299915702903007089, 17015279873901080378, 14243418203022370828]
   reactor_core: 2201
@@ -971,7 +999,9 @@ blue:
   - {index: 3, name: incendiary_bomb, cooldown: 1}
   - {index: 4, name: smoke_bomb, cooldown: 3}
   next_index: {unit: 30, contraption: 5}
-  officers: [mass_produced_heavy_armor, fire_badger_specialist, elite_hacker]
+  perks: [mass_produced_heavy_armor, fire_badger_specialist]
+  variants:
+    hacker: [elite]
   techs:
     hacker: [range_enhancement]
     arclight: [shockwave, range_enhancement, charged_shot]
@@ -1016,7 +1046,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 27, contraption: 0}
-  officers: [mass_produced_heavy_armor, speed_specialist]
+  perks: [mass_produced_heavy_armor, speed_specialist]
   techs:
     vulcan: [range_enhancement]
     sabertooth: [range_enhancement]
@@ -1100,15 +1130,17 @@ red:
 kind: state
 round: 10
 random_state: [11228361342323459116, 12611317027357178125, 339788737159928065, 6212440750420499473]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, assault_fang, elite_crawler, extended_range_sledgehammer, elite_hacker, subsidized_arclight, elite_phoenix, improved_sabertooth, extended_range_phantom_ray, fortified_farseer, incendiary_bomb]
-  added: [extended_range_phoenix]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, fang.assault, crawler.elite, sledgehammer.extended_range, hacker.elite, arclight.subsidized, phoenix.elite, sabertooth.improved, phantom_ray.extended_range, farseer.fortified, incendiary_bomb]
+      added: [phoenix.extended_range]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1255042264942656980, 3299915702903007089, 17015279873901080378, 14243418203022370828]
   reactor_core: 167
@@ -1123,7 +1155,9 @@ blue:
   - {index: 3, name: incendiary_bomb, cooldown: 0}
   - {index: 4, name: smoke_bomb, cooldown: 2}
   next_index: {unit: 34, contraption: 9}
-  officers: [mass_produced_heavy_armor, fire_badger_specialist, elite_hacker]
+  perks: [mass_produced_heavy_armor, fire_badger_specialist]
+  variants:
+    hacker: [elite]
   techs:
     hacker: [enhanced_control, range_enhancement]
     arclight: [shockwave, range_enhancement, charged_shot]
@@ -1172,7 +1206,7 @@ red:
   - {index: 2, name: mobile_beacon, cooldown: 0}
   - {index: 3, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 30, contraption: 0}
-  officers: [mass_produced_heavy_armor, speed_specialist]
+  perks: [mass_produced_heavy_armor, speed_specialist]
   techs:
     vulcan: [range_enhancement]
     sabertooth: [range_enhancement]

@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -141,7 +141,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -182,12 +182,14 @@ red:
 kind: state
 round: 2
 random_state: [6920697876851990450, 14404762015200899460, 1908713658518212632, 8424813838251316841]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
-- {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16232835414274711199, 9702376684654067465, 12009694201528746432, 1514456748555905990]
   reactor_core: 4800
@@ -195,7 +197,7 @@ blue:
   unlocked_units: [fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -155}, exp: 109/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 120, y: -155}, exp: 30/600, rotated: true}
@@ -216,7 +218,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 75, y: -90}, exp: 6/600}
   - {name: fang, index: 1, value: 100, position: {x: -105, y: -120}, exp: 75/600}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [15926670930135367267, 4867645433232253104, 6645107652231195179, 435986149997134600]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_wasp, assault_fang, assault_stormcaller, extended_range_sabertooth, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.improved, fang.assault, stormcaller.assault, sabertooth.extended_range, tarantula.improved]
+    offers:
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16232835414274711199, 9702376684654067465, 12009694201528746432, 1514456748555905990]
   reactor_core: 4800
@@ -265,7 +269,7 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -155}, exp: 414/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 120, y: -155}, exp: 48/600, rotated: true}
@@ -288,7 +292,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     tarantula: [spider_mine]
   units:
@@ -317,7 +321,7 @@ blue:
 - {type: release_contraption, name: shield, position: {x: -64, y: -132}}
 - {type: release_contraption, name: shield, position: {x: 95, y: -126}}
 red:
-- {type: choose_reinforce_item, index: 2, name: strike_hound}
+- {type: choose_reinforce_item, index: 2, name: hound.strike}
 - {type: unlock_unit, name: hound}
 - {type: buy_unit, name: hound}
 - {type: buy_unit, name: hound}
@@ -331,14 +335,16 @@ red:
 kind: state
 round: 4
 random_state: [8373399237770249866, 3063228001341638365, 7338915196930691055, 3588694532186025746]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_wasp, assault_fang, assault_stormcaller, fortified_arclight, extended_range_sabertooth, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.improved, fang.assault, stormcaller.assault, arclight.fortified, sabertooth.extended_range, tarantula.improved, hound.strike]
+    offers:
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16232835414274711199, 9702376684654067465, 12009694201528746432, 1514456748555905990]
   reactor_core: 4800
@@ -347,7 +353,7 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 2}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -155}, exp: 600/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 120, y: -155}, exp: 144/600, rotated: true}
@@ -375,7 +381,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [training_specialist, strike_hound]
+  perks: [training_specialist]
+  variants:
+    hound: [strike]
   techs:
     tarantula: [spider_mine]
     hound: [chamber_compression]
@@ -424,14 +432,16 @@ red:
 kind: state
 round: 5
 random_state: [10957724418641612597, 620179604080946779, 10970066023533078325, 6494261807829592790]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_wasp, assault_fang, assault_stormcaller, fortified_arclight, extended_range_sabertooth, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.improved, fang.assault, stormcaller.assault, arclight.fortified, sabertooth.extended_range, tarantula.improved, hound.strike]
+    offers:
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16232835414274711199, 9702376684654067465, 12009694201528746432, 1514456748555905990]
   reactor_core: 4800
@@ -440,7 +450,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 3}
-  officers: [mass_production_fire_control_system, fortified_specialist]
+  perks: [mass_production_fire_control_system, fortified_specialist]
   techs:
     stormcaller: [range_enhancement]
   units:
@@ -470,7 +480,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 14, contraption: 1}
-  officers: [training_specialist, advanced_defensive_tactics, strike_hound]
+  perks: [training_specialist, advanced_defensive_tactics]
+  variants:
+    hound: [strike]
   techs:
     tarantula: [spider_mine]
     hound: [chamber_compression]
@@ -522,14 +534,16 @@ red:
 kind: state
 round: 6
 random_state: [13916989734837368993, 7211633761130408917, 12602343113167416149, 6101743993721065860]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_wasp, assault_fang, assault_stormcaller, fortified_arclight, extended_range_sabertooth, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.improved, fang.assault, stormcaller.assault, arclight.fortified, sabertooth.extended_range, tarantula.improved, hound.strike]
+    offers:
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [16232835414274711199, 9702376684654067465, 12009694201528746432, 1514456748555905990]
   reactor_core: 4800
@@ -538,7 +552,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 4}
-  officers: [mass_production_fire_control_system, fortified_specialist]
+  perks: [mass_production_fire_control_system, fortified_specialist]
   techs:
     stormcaller: [range_enhancement]
     arclight: [range_enhancement]
@@ -571,7 +585,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [training_specialist, advanced_defensive_tactics, strike_hound]
+  perks: [training_specialist, advanced_defensive_tactics]
+  variants:
+    hound: [strike]
   techs:
     hacker: [range_enhancement]
     tarantula: [spider_mine]

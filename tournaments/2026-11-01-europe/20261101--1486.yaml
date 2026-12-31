@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [marksman, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [11822044310117494335, 13124594598311295667, 2782449189376806040, 6617367206950348376]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, subsidized_crawler, improved_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, crawler.subsidized, sledgehammer.improved, hound.strike]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7469526081161949661, 16748050264767661046, 4471508282913375657, 15507453571364782284]
   reactor_core: 4400
@@ -196,7 +198,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: hound, index: 1, value: 100, position: {x: -190, y: -20}, exp: 119/750}
   - {name: hound, index: 2, value: 100, position: {x: 190, y: -20}, exp: 503/750}
@@ -214,7 +216,7 @@ red:
   unlocked_units: [marksman, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -205, y: -60}, exp: 5/450}
   - {name: crawler, index: 1, value: 100, position: {x: -75, y: -90}, exp: 27/450}
@@ -241,7 +243,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 310, y: 285}}
 - {type: unlock_unit, name: arclight}
 red:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_fortress}
+- {type: choose_reinforce_item, index: 1, name: fortress.mass_produced}
 - {type: buy_unit, name: crawler}
 - {type: upgrade_technology, unit: crawler, tech: replicate}
 - {type: move_unit, index: 7, position: {x: -230, y: -110}}
@@ -250,14 +252,16 @@ red:
 kind: state
 round: 3
 random_state: [9914356259314015463, 13415043278825844708, 6894616196982826795, 3084913192405932633]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, improved_steel_ball, subsidized_crawler, improved_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: improved_scorpion, cost: 0}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, steel_ball.improved, crawler.subsidized, sledgehammer.improved, hound.strike]
+    offers:
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: scorpion.improved, cost: 0}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7469526081161949661, 16748050264767661046, 4471508282913375657, 15507453571364782284]
   reactor_core: 4400
@@ -268,7 +272,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -290,7 +294,9 @@ red:
   unlocked_units: [marksman, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [marksman_specialist, mass_produced_fortress]
+  perks: [marksman_specialist]
+  variants:
+    fortress: [mass_produced]
   techs:
     crawler: [replicate]
   units:
@@ -310,7 +316,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 1, name: improved_scorpion}
+- {type: choose_reinforce_item, index: 1, name: scorpion.improved}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 1}}
 - {type: active_energy_tower_skill, name: elite_recruitment}
 - {type: buy_unit, name: arclight}
@@ -324,7 +330,7 @@ blue:
 - {type: upgrade_unit, index: 6}
 - {type: unlock_unit, name: mustang}
 red:
-- {type: choose_reinforce_item, index: 0, name: elite_rhino}
+- {type: choose_reinforce_item, index: 0, name: rhino.elite}
 - {type: active_energy_tower_skill, name: elite_recruitment}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -338,14 +344,16 @@ red:
 kind: state
 round: 4
 random_state: [8738080961217543842, 13295204551648648914, 17040445581913024169, 6887615683683507714]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, elite_rhino, improved_steel_ball, subsidized_crawler, improved_sledgehammer, improved_scorpion, strike_hound]
-reinforce_offers:
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, rhino.elite, steel_ball.improved, crawler.subsidized, sledgehammer.improved, scorpion.improved, hound.strike]
+    offers:
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [7469526081161949661, 16748050264767661046, 4471508282913375657, 15507453571364782284]
   reactor_core: 4400
@@ -356,7 +364,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [sabertooth_specialist, improved_scorpion]
+  perks: [sabertooth_specialist]
+  variants:
+    scorpion: [improved]
   techs:
     crawler: [mechanical_rage]
     arclight: [armor_enhancement]
@@ -379,7 +389,10 @@ red:
   unlocked_units: [marksman, rhino, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 2}
-  officers: [marksman_specialist, mass_produced_fortress, elite_rhino]
+  perks: [marksman_specialist]
+  variants:
+    fortress: [mass_produced]
+    rhino: [elite]
   techs:
     crawler: [replicate]
   units:
@@ -428,14 +441,16 @@ red:
 kind: state
 round: 5
 random_state: [10198955567182084340, 3616267864061594365, 12835195960260396390, 238156737773444436]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, elite_rhino, improved_steel_ball, subsidized_crawler, improved_sledgehammer, smart_arclight, improved_scorpion, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, rhino.elite, steel_ball.improved, crawler.subsidized, sledgehammer.improved, arclight.smart, scorpion.improved, sabertooth.improved, hound.strike]
+    offers:
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7469526081161949661, 16748050264767661046, 4471508282913375657, 15507453571364782284]
   reactor_core: 4000
@@ -446,7 +461,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [sabertooth_specialist, improved_scorpion]
+  perks: [sabertooth_specialist]
+  variants:
+    scorpion: [improved]
   techs:
     crawler: [acidic_explosion, mechanical_rage]
     arclight: [armor_enhancement]
@@ -472,7 +489,10 @@ red:
   unlocked_units: [marksman, rhino, crawler, sledgehammer, phoenix]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 2}
-  officers: [marksman_specialist, mass_produced_fortress, elite_rhino]
+  perks: [marksman_specialist]
+  variants:
+    fortress: [mass_produced]
+    rhino: [elite]
   techs:
     crawler: [replicate]
   units:
@@ -516,14 +536,16 @@ red:
 kind: state
 round: 6
 random_state: [2951552603229631354, 8247464986085555686, 2955397768416874113, 2695284540659980383]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, elite_rhino, improved_steel_ball, subsidized_crawler, improved_sledgehammer, smart_arclight, improved_scorpion, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, rhino.elite, steel_ball.improved, crawler.subsidized, sledgehammer.improved, arclight.smart, scorpion.improved, sabertooth.improved, hound.strike]
+    offers:
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [7469526081161949661, 16748050264767661046, 4471508282913375657, 15507453571364782284]
   reactor_core: 4000
@@ -534,7 +556,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [advanced_targeting_system, sabertooth_specialist, improved_scorpion]
+  perks: [advanced_targeting_system, sabertooth_specialist]
+  variants:
+    scorpion: [improved]
   techs:
     crawler: [acidic_explosion, mechanical_rage]
     arclight: [armor_enhancement]
@@ -562,7 +586,10 @@ red:
   unlocked_units: [marksman, rhino, crawler, sledgehammer, phoenix]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 2}
-  officers: [advanced_targeting_system, marksman_specialist, mass_produced_fortress, elite_rhino]
+  perks: [advanced_targeting_system, marksman_specialist]
+  variants:
+    fortress: [mass_produced]
+    rhino: [elite]
   techs:
     rhino: [field_maintenance, combat_evolvement]
     crawler: [replicate]
@@ -621,14 +648,16 @@ red:
 kind: state
 round: 7
 random_state: [12094848111083037855, 3025609672818103299, 16803062010008841010, 2508698725658305010]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, elite_rhino, elite_wasp, improved_steel_ball, subsidized_crawler, improved_sledgehammer, elite_hacker, smart_arclight, improved_scorpion, improved_sabertooth, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, rhino.elite, wasp.elite, steel_ball.improved, crawler.subsidized, sledgehammer.improved, hacker.elite, arclight.smart, scorpion.improved, sabertooth.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7469526081161949661, 16748050264767661046, 4471508282913375657, 15507453571364782284]
   reactor_core: 4000
@@ -639,7 +668,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [advanced_targeting_system, sabertooth_specialist, improved_scorpion]
+  perks: [advanced_targeting_system, sabertooth_specialist]
+  variants:
+    scorpion: [improved]
   techs:
     marksman: [elite_marksman]
     wasp: [jump_drive, electromagnetic_shot]
@@ -671,7 +702,10 @@ red:
   unlocked_units: [marksman, rhino, crawler, sledgehammer, hacker, phoenix, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 2}
-  officers: [advanced_targeting_system, marksman_specialist, mass_produced_fortress, elite_rhino]
+  perks: [advanced_targeting_system, marksman_specialist]
+  variants:
+    fortress: [mass_produced]
+    rhino: [elite]
   techs:
     rhino: [field_maintenance, combat_evolvement]
     crawler: [replicate]
@@ -735,14 +769,16 @@ red:
 kind: state
 round: 8
 random_state: [15189517182993772565, 3000559315588573974, 14673685463800932539, 14685621057040564089]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, elite_rhino, elite_wasp, improved_steel_ball, subsidized_crawler, improved_sledgehammer, elite_hacker, smart_arclight, improved_scorpion, improved_sabertooth, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 100}
-- {type: unit, name: fire_badger_3x_lv1, unit: fire_badger, level: 1, squads: 3, cost: 0}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, rhino.elite, wasp.elite, steel_ball.improved, crawler.subsidized, sledgehammer.improved, hacker.elite, arclight.smart, scorpion.improved, sabertooth.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: fire_badger_3x_lv1, unit: fire_badger, level: 1, squads: 3, cost: 0}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [7469526081161949661, 16748050264767661046, 4471508282913375657, 15507453571364782284]
   reactor_core: 2888
@@ -753,7 +789,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 0}
-  officers: [advanced_defensive_tactics, advanced_targeting_system, sabertooth_specialist, improved_scorpion]
+  perks: [advanced_defensive_tactics, advanced_targeting_system, sabertooth_specialist]
+  variants:
+    scorpion: [improved]
   techs:
     marksman: [elite_marksman]
     wasp: [jump_drive, electromagnetic_shot]
@@ -789,7 +827,10 @@ red:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 22, contraption: 2}
-  officers: [advanced_targeting_system, marksman_specialist, mass_produced_fortress, elite_rhino]
+  perks: [advanced_targeting_system, marksman_specialist]
+  variants:
+    fortress: [mass_produced]
+    rhino: [elite]
   techs:
     rhino: [field_maintenance, combat_evolvement]
     wasp: [electromagnetic_shot, aerial_specialization]
@@ -863,15 +904,17 @@ red:
 kind: state
 round: 9
 random_state: [12987304338011481738, 13838158110202038767, 5021942670841492725, 7958289578708013042]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, elite_rhino, elite_wasp, improved_steel_ball, subsidized_crawler, improved_overlord, improved_sledgehammer, elite_hacker, smart_arclight, extended_range_phoenix, improved_scorpion, improved_sabertooth, mass_produced_farseer, strike_hound, improved_void_eye]
-  added: [fortified_overlord]
-reinforce_offers:
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, rhino.elite, wasp.elite, steel_ball.improved, crawler.subsidized, overlord.improved, sledgehammer.improved, hacker.elite, arclight.smart, phoenix.extended_range, scorpion.improved, sabertooth.improved, farseer.mass_produced, hound.strike, void_eye.improved]
+      added: [overlord.fortified]
+    offers:
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7469526081161949661, 16748050264767661046, 4471508282913375657, 15507453571364782284]
   reactor_core: 2038
@@ -882,7 +925,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 0}
-  officers: [advanced_defensive_tactics, advanced_targeting_system, sabertooth_specialist, improved_scorpion]
+  perks: [advanced_defensive_tactics, advanced_targeting_system, sabertooth_specialist]
+  variants:
+    scorpion: [improved]
   techs:
     marksman: [elite_marksman]
     wasp: [jump_drive, electromagnetic_shot]
@@ -923,7 +968,10 @@ red:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 25, contraption: 2}
-  officers: [advanced_targeting_system, marksman_specialist, mass_produced_fortress, elite_rhino]
+  perks: [advanced_targeting_system, marksman_specialist]
+  variants:
+    fortress: [mass_produced]
+    rhino: [elite]
   techs:
     rhino: [field_maintenance, combat_evolvement]
     wasp: [electromagnetic_shot, aerial_specialization]

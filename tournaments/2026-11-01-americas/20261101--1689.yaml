@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,12 +178,14 @@ red:
 kind: state
 round: 2
 random_state: [8342819789446137294, 104190644132626256, 10717032526830406094, 1038171435349882643]
-reinforce_offers:
-- {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
-- {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10628460048075101264, 10045914079244118911, 9070750276316324586, 14270636008984473155]
   reactor_core: 5100
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [fang, arclight, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -115}, exp: 64/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -115}, exp: 181/600, rotated: true}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [mustang, crawler, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 0, y: -285}, exp: 28/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 100, y: -255}, exp: 12/450, rotated: true}
@@ -247,15 +249,17 @@ red:
 kind: state
 round: 3
 random_state: [5384621745888385774, 4170944852759472188, 5152202084303352509, 297800008556954770]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_fang, subsidized_crawler, subsidized_arclight, improved_tarantula]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, fang.elite, crawler.subsidized, arclight.subsidized, tarantula.improved]
+      added: [marksman.subsidized]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10628460048075101264, 10045914079244118911, 9070750276316324586, 14270636008984473155]
   reactor_core: 5100
@@ -263,7 +267,7 @@ blue:
   unlocked_units: [marksman, fang, arclight, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -115}, exp: 138/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -115}, exp: 318/600, rotated: true}
@@ -286,7 +290,7 @@ red:
   unlocked_units: [marksman, mustang, crawler, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 1}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -333,14 +337,16 @@ red:
 kind: state
 round: 4
 random_state: [15491220387668093806, 1472849215658025583, 12150860454593030110, 3489591181645826512]
-reinforce_pool:
-  removed: [quick_teleport, elite_marksman, fortified_mustang, elite_fang, subsidized_crawler, subsidized_arclight, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, marksman.elite, mustang.fortified, fang.elite, crawler.subsidized, arclight.subsidized, tarantula.improved]
+    offers:
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10628460048075101264, 10045914079244118911, 9070750276316324586, 14270636008984473155]
   reactor_core: 5100
@@ -349,7 +355,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -376,7 +382,7 @@ red:
   unlocked_units: [marksman, wasp, mustang, crawler, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 2}
-  officers: [quick_teleport, aerial_specialist]
+  perks: [quick_teleport, aerial_specialist]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -427,14 +433,16 @@ red:
 kind: state
 round: 5
 random_state: [5159158991658802224, 7418774850392949287, 6441079300213927055, 12389837078971814662]
-reinforce_pool:
-  removed: [quick_teleport, elite_marksman, fortified_mustang, elite_fang, subsidized_crawler, subsidized_arclight, improved_tarantula]
-reinforce_offers:
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, marksman.elite, mustang.fortified, fang.elite, crawler.subsidized, arclight.subsidized, tarantula.improved]
+    offers:
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [10628460048075101264, 10045914079244118911, 9070750276316324586, 14270636008984473155]
   reactor_core: 5100
@@ -443,7 +451,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     fang: [portable_shield]
     arclight: [range_enhancement]
@@ -473,7 +481,7 @@ red:
   unlocked_units: [marksman, wasp, mustang, crawler, scorpion, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 4}
-  officers: [quick_teleport, aerial_specialist]
+  perks: [quick_teleport, aerial_specialist]
   techs:
     crawler: [mechanical_rage]
     scorpion: [convergent_fire]
@@ -529,14 +537,16 @@ red:
 kind: state
 round: 6
 random_state: [10713648522157093125, 953793980734529927, 12014017113988277599, 10060889721312869147]
-reinforce_pool:
-  removed: [quick_teleport, elite_marksman, fortified_mustang, elite_fang, subsidized_crawler, extended_range_stormcaller, subsidized_arclight, mass_produced_scorpion, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: extended_range_sabertooth, cost: 0}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, marksman.elite, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.extended_range, arclight.subsidized, scorpion.mass_produced, tarantula.improved]
+    offers:
+    - {type: variant, name: sabertooth.extended_range, cost: 0}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10628460048075101264, 10045914079244118911, 9070750276316324586, 14270636008984473155]
   reactor_core: 5100
@@ -545,7 +555,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     marksman: [electromagnetic_shot]
     fang: [portable_shield]
@@ -582,7 +592,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 4}
-  officers: [quick_teleport, aerial_specialist]
+  perks: [quick_teleport, aerial_specialist]
   techs:
     marksman: [range_enhancement]
     crawler: [mechanical_rage]
@@ -651,14 +661,16 @@ red:
 kind: state
 round: 7
 random_state: [2103202936811044788, 8374816688952729218, 5549928042190388541, 16211261697537296679]
-reinforce_pool:
-  removed: [quick_teleport, elite_marksman, fortified_mustang, elite_fang, subsidized_crawler, extended_range_stormcaller, subsidized_arclight, mass_produced_scorpion, improved_tarantula]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, marksman.elite, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.extended_range, arclight.subsidized, scorpion.mass_produced, tarantula.improved]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10628460048075101264, 10045914079244118911, 9070750276316324586, 14270636008984473155]
   reactor_core: 4900
@@ -669,7 +681,7 @@ blue:
   battle_skills:
   - {index: 0, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     fang: [portable_shield]
@@ -708,7 +720,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 6}
-  officers: [quick_teleport, aerial_specialist]
+  perks: [quick_teleport, aerial_specialist]
   techs:
     marksman: [range_enhancement]
     crawler: [mechanical_rage]
@@ -772,14 +784,16 @@ red:
 kind: state
 round: 8
 random_state: [3285383460734730267, 5736921983157810454, 13634265841707317473, 8342225065795646881]
-reinforce_pool:
-  removed: [quick_teleport, elite_marksman, fortified_mustang, elite_fang, subsidized_crawler, extended_range_stormcaller, subsidized_arclight, mass_produced_scorpion, improved_tarantula, orbital_bombardment]
-reinforce_offers:
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, marksman.elite, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.extended_range, arclight.subsidized, scorpion.mass_produced, tarantula.improved, orbital_bombardment]
+    offers:
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10628460048075101264, 10045914079244118911, 9070750276316324586, 14270636008984473155]
   reactor_core: 4400
@@ -791,7 +805,7 @@ blue:
   - {index: 0, name: mobile_beacon, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 22, contraption: 2}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     mustang: [missile_interceptor]
@@ -837,7 +851,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 23, contraption: 9}
-  officers: [quick_teleport, aerial_specialist]
+  perks: [quick_teleport, aerial_specialist]
   techs:
     marksman: [range_enhancement]
     crawler: [mechanical_rage]
@@ -908,14 +922,16 @@ red:
 kind: state
 round: 9
 random_state: [4137294598191773708, 15051431170884489233, 7222896766773944086, 3149400674824305915]
-reinforce_pool:
-  removed: [quick_teleport, elite_marksman, fortified_mustang, elite_fang, subsidized_crawler, extended_range_stormcaller, subsidized_arclight, mass_produced_scorpion, improved_tarantula, orbital_bombardment, acid_blast]
-reinforce_offers:
-- {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 100}
-- {type: unit, name: raiden_2x_lv1, unit: raiden, level: 1, squads: 2, cost: 250}
-- {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 50}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 0}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, marksman.elite, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.extended_range, arclight.subsidized, scorpion.mass_produced, tarantula.improved, orbital_bombardment, acid_blast]
+    offers:
+    - {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 100}
+    - {type: unit, name: raiden_2x_lv1, unit: raiden, level: 1, squads: 2, cost: 250}
+    - {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 50}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 0}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [10628460048075101264, 10045914079244118911, 9070750276316324586, 14270636008984473155]
   reactor_core: 4400
@@ -927,7 +943,7 @@ blue:
   - {index: 0, name: mobile_beacon, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 24, contraption: 2}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     mustang: [missile_interceptor, range_enhancement]
@@ -977,7 +993,7 @@ red:
   - {index: 1, name: orbital_bombardment, cooldown: 3}
   - {index: 2, name: acid_blast, cooldown: 3}
   next_index: {unit: 25, contraption: 12}
-  officers: [quick_teleport, aerial_specialist]
+  perks: [quick_teleport, aerial_specialist]
   techs:
     marksman: [range_enhancement]
     crawler: [mechanical_rage]

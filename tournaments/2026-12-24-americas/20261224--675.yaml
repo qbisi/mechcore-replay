@@ -120,7 +120,7 @@ blue:
   unlocked_units: [mustang, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -171,12 +171,14 @@ red:
 kind: state
 round: 2
 random_state: [1036572943788173983, 17817552699056410565, 11363234016134961573, 5481210598956731172]
-reinforce_offers:
-- {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
-- {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
-- {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4906449934702971391, 8676627859030302483, 10094972061576685671, 8774536767936791008]
   reactor_core: 5300
@@ -184,7 +186,7 @@ blue:
   unlocked_units: [mustang, phoenix, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -90}, exp: 222/750}
   - {name: vortex, index: 1, value: 100, position: {x: -70, y: -90}, exp: 420/750}
@@ -202,7 +204,7 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -110, y: -150}, exp: 243/650}
   - {name: marksman, index: 1, value: 100, position: {x: -170, y: -150}, exp: 459/650}
@@ -232,14 +234,16 @@ red:
 kind: state
 round: 3
 random_state: [8466543246982900973, 11820827264261617649, 1509323084729538707, 13041749125096813130]
-reinforce_pool:
-  removed: [elite_marksman, elite_wasp, subsidized_mustang, improved_sledgehammer, improved_phoenix]
-reinforce_offers:
-- {type: officer, name: extended_range_arclight, cost: 50}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.elite, mustang.subsidized, sledgehammer.improved, phoenix.improved]
+    offers:
+    - {type: variant, name: arclight.extended_range, cost: 50}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4906449934702971391, 8676627859030302483, 10094972061576685671, 8774536767936791008]
   reactor_core: 5300
@@ -247,7 +251,7 @@ blue:
   unlocked_units: [wasp, mustang, overlord, phoenix, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 1}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     wasp: [range_enhancement]
   units:
@@ -268,7 +272,7 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 1}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
   units:
@@ -295,7 +299,7 @@ blue:
 - {type: active_blueprint, name: attack_enhancement}
 - {type: unlock_unit, name: raiden}
 red:
-- {type: choose_reinforce_item, index: 0, name: extended_range_arclight}
+- {type: choose_reinforce_item, index: 0, name: arclight.extended_range}
 - {type: unlock_unit, name: arclight}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: fang}
@@ -308,14 +312,16 @@ red:
 kind: state
 round: 4
 random_state: [8078032506246834377, 11947074422979827347, 8690069858521290970, 5835734405227336915]
-reinforce_pool:
-  removed: [elite_marksman, elite_wasp, subsidized_mustang, elite_fang, mass_produced_overlord, improved_sledgehammer, extended_range_arclight, improved_phoenix, dominion_core]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.elite, mustang.subsidized, fang.elite, overlord.mass_produced, sledgehammer.improved, arclight.extended_range, phoenix.improved, dominion_core]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4906449934702971391, 8676627859030302483, 10094972061576685671, 8774536767936791008]
   reactor_core: 5300
@@ -324,7 +330,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 1}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     wasp: [range_enhancement]
     overlord: [field_maintenance]
@@ -347,7 +353,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 3}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     marksman: [range_enhancement]
     arclight: [range_enhancement]
@@ -370,7 +378,7 @@ red:
 kind: action
 round: 4
 blue:
-- {type: choose_reinforce_item, index: 2, name: mass_produced_wraith}
+- {type: choose_reinforce_item, index: 2, name: wraith.mass_produced}
 - {type: unlock_unit, name: wraith}
 - {type: buy_unit, name: wraith}
 - {type: move_unit, index: 8, position: {x: 345, y: 295}}
@@ -388,14 +396,16 @@ red:
 kind: state
 round: 5
 random_state: [12281605597260783036, 8846287721407933135, 16927439562517861712, 12243929826892079726]
-reinforce_pool:
-  removed: [elite_marksman, elite_wasp, subsidized_mustang, elite_fang, mass_produced_overlord, improved_sledgehammer, extended_range_arclight, improved_phoenix, mass_produced_wraith, orbital_bombardment, dominion_core]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 150}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.elite, mustang.subsidized, fang.elite, overlord.mass_produced, sledgehammer.improved, arclight.extended_range, phoenix.improved, wraith.mass_produced, orbital_bombardment, dominion_core]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 150}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [4906449934702971391, 8676627859030302483, 10094972061576685671, 8774536767936791008]
   reactor_core: 5300
@@ -404,7 +414,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 1}
-  officers: [aerial_specialist, mass_produced_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     wasp: [range_enhancement]
     overlord: [field_maintenance]
@@ -430,7 +442,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 12, contraption: 4}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     marksman: [range_enhancement]
     arclight: [anti_aircraft_ammunition, range_enhancement]
@@ -476,14 +490,16 @@ red:
 kind: state
 round: 6
 random_state: [10780494588366374279, 9955346790624077914, 4826985024988303622, 2552536722001025064]
-reinforce_pool:
-  removed: [elite_marksman, elite_wasp, subsidized_mustang, elite_fang, mass_produced_overlord, improved_sledgehammer, extended_range_arclight, improved_phoenix, mass_produced_wraith, orbital_bombardment, dominion_core]
-reinforce_offers:
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: officer, name: mass_produced_fire_control_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.elite, mustang.subsidized, fang.elite, overlord.mass_produced, sledgehammer.improved, arclight.extended_range, phoenix.improved, wraith.mass_produced, orbital_bombardment, dominion_core]
+    offers:
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: perk, name: mass_produced_fire_control_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4906449934702971391, 8676627859030302483, 10094972061576685671, 8774536767936791008]
   reactor_core: 5300
@@ -492,7 +508,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 1}
-  officers: [aerial_specialist, mass_produced_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     wasp: [range_enhancement]
     overlord: [field_maintenance, photon_emission]
@@ -520,7 +538,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 16, contraption: 5}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     marksman: [range_enhancement]
     arclight: [anti_aircraft_ammunition, range_enhancement]
@@ -560,7 +580,7 @@ blue:
 - {type: upgrade_unit, index: 7}
 - {type: upgrade_unit, index: 9}
 red:
-- {type: choose_reinforce_item, index: 2, name: extended_range_fortress}
+- {type: choose_reinforce_item, index: 2, name: fortress.extended_range}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: marksman}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -583,14 +603,16 @@ red:
 kind: state
 round: 7
 random_state: [13261754306927300801, 10977262629930180794, 12292009021489131393, 876372684221311669]
-reinforce_pool:
-  removed: [extended_range_fortress, elite_marksman, elite_wasp, subsidized_mustang, elite_fang, mass_produced_overlord, improved_sledgehammer, extended_range_arclight, improved_phoenix, mass_produced_wraith, orbital_bombardment, dominion_core]
-reinforce_offers:
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.elite, wasp.elite, mustang.subsidized, fang.elite, overlord.mass_produced, sledgehammer.improved, arclight.extended_range, phoenix.improved, wraith.mass_produced, orbital_bombardment, dominion_core]
+    offers:
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4906449934702971391, 8676627859030302483, 10094972061576685671, 8774536767936791008]
   reactor_core: 5300
@@ -599,7 +621,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 1}
-  officers: [mass_produced_fire_control_system, aerial_specialist, mass_produced_wraith]
+  perks: [mass_produced_fire_control_system, aerial_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     wasp: [range_enhancement]
     overlord: [field_maintenance, photon_emission]
@@ -628,7 +652,10 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 2}
   next_index: {unit: 19, contraption: 9}
-  officers: [cost_control_specialist, extended_range_fortress, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    fortress: [extended_range]
+    arclight: [extended_range]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield]

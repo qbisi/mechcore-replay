@@ -124,7 +124,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -141,7 +141,7 @@ red:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [3230288086395558451, 4727930439390998247, 5450216211079066553, 6066325536665409978]
-reinforce_pool:
-  removed: [mass_produced_sledgehammer, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [sledgehammer.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11927595833887650836, 14261633881517501415, 9663627127556964292, 435890474684247744]
   reactor_core: 5088
@@ -192,7 +194,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 50, y: -110}, exp: 113/750}
   - {name: vortex, index: 1, value: 100, level: 2, position: {x: 130, y: -110}, exp: 542/1690}
@@ -209,7 +211,7 @@ red:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 10, y: -110}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 50, y: -110}, exp: 241/650}
@@ -228,7 +230,7 @@ blue:
 - {type: upgrade_technology, unit: tarantula, tech: range_enhancement}
 - {type: unlock_unit, name: typhoon}
 red:
-- {type: choose_reinforce_item, index: 3, name: mass_produced_sandworm}
+- {type: choose_reinforce_item, index: 3, name: sandworm.mass_produced}
 - {type: buy_unit, name: sledgehammer}
 - {type: move_unit, index: 6, position: {x: -115, y: -80}}
 - {type: unlock_unit, name: sandworm}
@@ -236,14 +238,16 @@ red:
 kind: state
 round: 3
 random_state: [13349811107210393539, 13422040429660053824, 11330932556118436011, 12633801737028527744]
-reinforce_pool:
-  removed: [mass_produced_sledgehammer, mass_produced_sandworm, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: mustang_2x_lv1, unit: mustang, level: 1, squads: 2, cost: 100}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
-- {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [sledgehammer.mass_produced, sandworm.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: mustang_2x_lv1, unit: mustang, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [11927595833887650836, 14261633881517501415, 9663627127556964292, 435890474684247744]
   reactor_core: 4690
@@ -254,7 +258,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -273,7 +277,9 @@ red:
   unlocked_units: [sledgehammer, sandworm, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist, mass_produced_sandworm]
+  perks: [fortified_specialist]
+  variants:
+    sandworm: [mass_produced]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 10, y: -110}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 50, y: -110}, exp: 557/650}
@@ -306,14 +312,16 @@ red:
 kind: state
 round: 4
 random_state: [11099512027176494214, 15303886287290239371, 16449621490517900157, 1646351392350931335]
-reinforce_pool:
-  removed: [mass_produced_fortress, mass_produced_sledgehammer, improved_wraith, mass_produced_sandworm, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, sledgehammer.mass_produced, wraith.improved, sandworm.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11927595833887650836, 14261633881517501415, 9663627127556964292, 435890474684247744]
   reactor_core: 4690
@@ -324,7 +332,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 7, contraption: 1}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -345,7 +353,9 @@ red:
   unlocked_units: [sledgehammer, scorpion, sandworm, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [fortified_specialist, mass_produced_sandworm]
+  perks: [fortified_specialist]
+  variants:
+    sandworm: [mass_produced]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 10, y: -110}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 50, y: -110}, exp: 557/650}
@@ -380,14 +390,16 @@ red:
 kind: state
 round: 5
 random_state: [8642266304963630964, 10053843818062360798, 12274567781753789133, 7773919295855388502]
-reinforce_pool:
-  removed: [mass_produced_fortress, mass_produced_sledgehammer, improved_wraith, assault_scorpion, mass_produced_sandworm, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, sledgehammer.mass_produced, wraith.improved, scorpion.assault, sandworm.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11927595833887650836, 14261633881517501415, 9663627127556964292, 435890474684247744]
   reactor_core: 3602
@@ -398,7 +410,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 8, contraption: 1}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     wraith: [degeneration_beam]
     tarantula: [range_enhancement]
@@ -421,7 +433,9 @@ red:
   unlocked_units: [sledgehammer, scorpion, sandworm, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [fortified_specialist, mass_produced_sandworm]
+  perks: [fortified_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     sandworm: [anti_aerial]
   units:
@@ -462,14 +476,16 @@ red:
 kind: state
 round: 6
 random_state: [4930519961210850871, 16665264041249111481, 8177422525417437943, 9993863997320181482]
-reinforce_pool:
-  removed: [mass_produced_fortress, mass_produced_sledgehammer, improved_wraith, assault_scorpion, mass_produced_sandworm, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: fortified_overlord, cost: 0}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, sledgehammer.mass_produced, wraith.improved, scorpion.assault, sandworm.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: variant, name: overlord.fortified, cost: 0}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11927595833887650836, 14261633881517501415, 9663627127556964292, 435890474684247744]
   reactor_core: 1675
@@ -481,7 +497,7 @@ blue:
   - {index: 1, name: shield_airdrop, cooldown: 0}
   - {index: 2, name: electromagnetic_impact, cooldown: 0}
   next_index: {unit: 8, contraption: 1}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     fortress: [barrier]
     wraith: [degeneration_beam]
@@ -508,7 +524,9 @@ red:
   battle_skills:
   - {index: 0, name: photon_emission, cooldown: 3}
   next_index: {unit: 13, contraption: 0}
-  officers: [fortified_specialist, mass_produced_sandworm]
+  perks: [fortified_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     sandworm: [anti_aerial, strike]
   units:

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [rhino, mustang, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [15080702905021827219, 3086939184364492946, 6432734455654252252, 363035293399940043]
-reinforce_pool:
-  removed: [fortified_mustang, elite_crawler, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: officer, name: extended_range_marksman, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, crawler.elite, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: variant, name: marksman.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13918401728854009290, 6495954689209937258, 17687884480673242692, 8633426280834111188]
   reactor_core: 4800
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, crawler, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -210, y: -80}}
   - {name: vortex, index: 1, value: 100, position: {x: -140, y: -80}, exp: 308/750}
@@ -208,7 +210,7 @@ red:
   unlocked_units: [rhino, mustang, void_eye, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 220, y: -70}, exp: 176/750}
   - {name: vortex, index: 1, value: 100, position: {x: 60, y: -70}, exp: 180/750}
@@ -223,7 +225,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: extended_range_marksman}
+- {type: choose_reinforce_item, index: 3, name: marksman.extended_range}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -247,14 +249,16 @@ red:
 kind: state
 round: 3
 random_state: [2659019894482910378, 2561973357766320962, 16982766276429926241, 18272804640109367885]
-reinforce_pool:
-  removed: [extended_range_marksman, fortified_mustang, elite_crawler, improved_tarantula, improved_void_eye, electromagnetic_impact]
-reinforce_offers:
-- {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
-- {type: unit, name: sledgehammer_1x_lv3, unit: sledgehammer, level: 3, squads: 1, cost: 150}
-- {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.fortified, crawler.elite, tarantula.improved, void_eye.improved, electromagnetic_impact]
+    offers:
+    - {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: sledgehammer_1x_lv3, unit: sledgehammer, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [13918401728854009290, 6495954689209937258, 17687884480673242692, 8633426280834111188]
   reactor_core: 4800
@@ -262,7 +266,9 @@ blue:
   unlocked_units: [marksman, crawler, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [marksman_specialist, extended_range_marksman]
+  perks: [marksman_specialist]
+  variants:
+    marksman: [extended_range]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -210, y: -80}, exp: 137/750}
   - {name: vortex, index: 1, value: 100, position: {x: -140, y: -80}, exp: 646/750}
@@ -286,7 +292,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 10, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 220, y: -70}, exp: 249/750}
   - {name: vortex, index: 1, value: 100, position: {x: 60, y: -70}, exp: 290/750}
@@ -330,14 +336,16 @@ red:
 kind: state
 round: 4
 random_state: [11296876362120308767, 14031308808891991423, 17667772583232155987, 4590180889867301861]
-reinforce_pool:
-  removed: [extended_range_marksman, fortified_mustang, elite_crawler, elite_phoenix, improved_tarantula, improved_void_eye, electromagnetic_impact]
-reinforce_offers:
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.fortified, crawler.elite, phoenix.elite, tarantula.improved, void_eye.improved, electromagnetic_impact]
+    offers:
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13918401728854009290, 6495954689209937258, 17687884480673242692, 8633426280834111188]
   reactor_core: 4800
@@ -345,7 +353,9 @@ blue:
   unlocked_units: [marksman, crawler, phoenix, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [marksman_specialist, extended_range_marksman]
+  perks: [marksman_specialist]
+  variants:
+    marksman: [extended_range]
   techs:
     crawler: [impact_drill]
   units:
@@ -377,7 +387,7 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 220, y: -70}, exp: 322/750}
   - {name: vortex, index: 1, value: 100, position: {x: 60, y: -70}, exp: 349/750}
@@ -401,7 +411,7 @@ red:
 kind: action
 round: 4
 blue:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_wasp}
+- {type: choose_reinforce_item, index: 0, name: wasp.mass_produced}
 - {type: unlock_unit, name: wasp}
 - {type: active_energy_tower_skill, name: elite_recruitment}
 - {type: buy_unit, name: wasp}
@@ -411,7 +421,7 @@ blue:
 - {type: move_unit, index: 16, position: {x: 190, y: -255}, rotated: true}
 - {type: release_contraption, name: missile, position: {x: 269, y: -231}}
 red:
-- {type: choose_reinforce_item, index: 2, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 2, name: scorpion.assault}
 - {type: unlock_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
@@ -423,15 +433,17 @@ red:
 kind: state
 round: 5
 random_state: [6456185134742744989, 9300037983918858046, 2380694915032433653, 18267846914815496546]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_rhino, mass_produced_wasp, fortified_mustang, elite_crawler, elite_phoenix, assault_scorpion, improved_tarantula, improved_void_eye, electromagnetic_impact]
-  added: [mass_produced_rhino]
-reinforce_offers:
-- {type: officer, name: equipment_expansion, cost: 0}
-- {type: officer, name: subsidized_steel_ball, cost: 100}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: assault_fang, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, rhino.elite, wasp.mass_produced, mustang.fortified, crawler.elite, phoenix.elite, scorpion.assault, tarantula.improved, void_eye.improved, electromagnetic_impact]
+      added: [rhino.mass_produced]
+    offers:
+    - {type: perk, name: equipment_expansion, cost: 0}
+    - {type: variant, name: steel_ball.subsidized, cost: 100}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13918401728854009290, 6495954689209937258, 17687884480673242692, 8633426280834111188]
   reactor_core: 4800
@@ -439,7 +451,10 @@ blue:
   unlocked_units: [marksman, wasp, crawler, phoenix, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 1}
-  officers: [marksman_specialist, extended_range_marksman, mass_produced_wasp]
+  perks: [marksman_specialist]
+  variants:
+    marksman: [extended_range]
+    wasp: [mass_produced]
   techs:
     wasp: [aerial_specialization]
     crawler: [impact_drill]
@@ -474,7 +489,9 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [rhino_specialist, assault_scorpion]
+  perks: [rhino_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     scorpion: [convergent_fire]
   units:
@@ -538,15 +555,17 @@ red:
 kind: state
 round: 6
 random_state: [16159237682411429610, 14016029514268302673, 16075715419256559160, 4474360570306024504]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_rhino, mass_produced_wasp, fortified_mustang, elite_crawler, elite_phoenix, assault_scorpion, improved_tarantula, improved_void_eye, electromagnetic_impact]
-  added: [mass_produced_rhino]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, rhino.elite, wasp.mass_produced, mustang.fortified, crawler.elite, phoenix.elite, scorpion.assault, tarantula.improved, void_eye.improved, electromagnetic_impact]
+      added: [rhino.mass_produced]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [13918401728854009290, 6495954689209937258, 17687884480673242692, 8633426280834111188]
   reactor_core: 4800
@@ -555,7 +574,10 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 2}
-  officers: [marksman_specialist, extended_range_marksman, mass_produced_wasp]
+  perks: [marksman_specialist]
+  variants:
+    marksman: [extended_range]
+    wasp: [mass_produced]
   techs:
     wasp: [aerial_specialization]
     crawler: [impact_drill, replicate]
@@ -594,7 +616,9 @@ red:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 1}
-  officers: [rhino_specialist, assault_scorpion]
+  perks: [rhino_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     rhino: [whirlwind]
     mustang: [range_enhancement]
@@ -661,15 +685,17 @@ red:
 kind: state
 round: 7
 random_state: [12137090836807808217, 12314298361138527583, 1413428633275315985, 11701243912496337490]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_rhino, mass_produced_wasp, fortified_mustang, elite_crawler, elite_phoenix, improved_wraith, assault_scorpion, improved_tarantula, improved_void_eye, electromagnetic_impact]
-  added: [mass_produced_rhino]
-reinforce_offers:
-- {type: officer, name: mass_produced_sledgehammer, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: equipment, name: regeneration_barrier, cost: 350}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, rhino.elite, wasp.mass_produced, mustang.fortified, crawler.elite, phoenix.elite, wraith.improved, scorpion.assault, tarantula.improved, void_eye.improved, electromagnetic_impact]
+      added: [rhino.mass_produced]
+    offers:
+    - {type: variant, name: sledgehammer.mass_produced, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: equipment, name: regeneration_barrier, cost: 350}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13918401728854009290, 6495954689209937258, 17687884480673242692, 8633426280834111188]
   reactor_core: 3597
@@ -678,7 +704,10 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 23, contraption: 2}
-  officers: [marksman_specialist, extended_range_marksman, mass_produced_wasp]
+  perks: [marksman_specialist]
+  variants:
+    marksman: [extended_range]
+    wasp: [mass_produced]
   techs:
     wasp: [aerial_specialization]
     crawler: [impact_drill, replicate]
@@ -722,7 +751,9 @@ red:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 2}
-  officers: [rhino_specialist, assault_scorpion]
+  perks: [rhino_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     rhino: [whirlwind]
     mustang: [culling_rounds, range_enhancement]
@@ -789,15 +820,17 @@ red:
 kind: state
 round: 8
 random_state: [13456883589056219696, 16212600741978113159, 10799559055615973873, 2792619223050581110]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, elite_rhino, mass_produced_wasp, fortified_mustang, elite_crawler, elite_phoenix, improved_wraith, assault_scorpion, improved_tarantula, improved_void_eye, electromagnetic_impact]
-  added: [mass_produced_rhino]
-reinforce_offers:
-- {type: officer, name: fortified_overlord, cost: 0}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, rhino.elite, wasp.mass_produced, mustang.fortified, crawler.elite, phoenix.elite, wraith.improved, scorpion.assault, tarantula.improved, void_eye.improved, electromagnetic_impact]
+      added: [rhino.mass_produced]
+    offers:
+    - {type: variant, name: overlord.fortified, cost: 0}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13918401728854009290, 6495954689209937258, 17687884480673242692, 8633426280834111188]
   reactor_core: 2041
@@ -806,7 +839,10 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 25, contraption: 3}
-  officers: [marksman_specialist, extended_range_marksman, mass_produced_wasp]
+  perks: [marksman_specialist]
+  variants:
+    marksman: [extended_range]
+    wasp: [mass_produced]
   techs:
     vulcan: [scorching_fire]
     wasp: [aerial_specialization]
@@ -853,7 +889,9 @@ red:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 3}
-  officers: [rhino_specialist, assault_scorpion]
+  perks: [rhino_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     rhino: [whirlwind]
     mustang: [culling_rounds, range_enhancement]

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -173,14 +173,16 @@ red:
 kind: state
 round: 2
 random_state: [10757150710278183958, 4222617418671348463, 9979825321695153153, 7333198360022007912]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_crawler, extended_range_sledgehammer, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: improved_scorpion, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, crawler.subsidized, sledgehammer.extended_range, sabertooth.improved, hound.strike]
+    offers:
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: scorpion.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16623457951931985152, 12628915218730622070, 1166455996461705915, 9673988602866688195]
   reactor_core: 3800
@@ -188,7 +190,7 @@ blue:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -210, y: -230}, exp: 97/750}
   - {name: hound, index: 1, value: 100, position: {x: -90, y: -230}, exp: 141/750}
@@ -206,7 +208,7 @@ red:
   unlocked_units: [marksman, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 140, y: -70}, exp: 330/650}
   - {name: marksman, index: 1, value: 100, position: {x: 170, y: -70}, exp: 554/650}
@@ -221,7 +223,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: improved_melting_point}
+- {type: choose_reinforce_item, index: 0, name: melting_point.improved}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -244,14 +246,16 @@ red:
 kind: state
 round: 3
 random_state: [4860800297039735400, 17449957416242550522, 16606508998199248894, 9746219046376069053]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_melting_point, subsidized_crawler, extended_range_sledgehammer, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, melting_point.improved, crawler.subsidized, sledgehammer.extended_range, sabertooth.improved, hound.strike]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16623457951931985152, 12628915218730622070, 1166455996461705915, 9673988602866688195]
   reactor_core: 3800
@@ -259,7 +263,9 @@ blue:
   unlocked_units: [crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist, improved_melting_point]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [improved]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -210, y: -230}, exp: 376/750}
   - {name: hound, index: 1, value: 100, position: {x: -90, y: -230}, exp: 301/750}
@@ -280,7 +286,7 @@ red:
   unlocked_units: [marksman, crawler, sledgehammer, phoenix]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 140, y: -70}, exp: 610/650}
   - {name: marksman, index: 1, value: 100, position: {x: 170, y: -70}, exp: 624/650}
@@ -323,14 +329,16 @@ red:
 kind: state
 round: 4
 random_state: [13997223908091637857, 13036372119863829216, 669560245761273625, 6767365905690007238]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_melting_point, subsidized_crawler, extended_range_sledgehammer, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, melting_point.improved, crawler.subsidized, sledgehammer.extended_range, sabertooth.improved, hound.strike]
+    offers:
+    - {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [16623457951931985152, 12628915218730622070, 1166455996461705915, 9673988602866688195]
   reactor_core: 3700
@@ -339,7 +347,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [improved_firepower_control_system]
   next_index: {unit: 13, contraption: 0}
-  officers: [giant_specialist, improved_melting_point]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     crawler: [replicate]
   units:
@@ -366,7 +376,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [improved_firepower_control_system]
   next_index: {unit: 13, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     crawler: [replicate]
   units:
@@ -416,14 +426,16 @@ red:
 kind: state
 round: 5
 random_state: [16554054641069455627, 15320686623053976208, 3776809712365966035, 7514823016868567711]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, improved_melting_point, subsidized_crawler, extended_range_sledgehammer, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_fire_control_system, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, melting_point.improved, crawler.subsidized, sledgehammer.extended_range, sabertooth.improved, hound.strike]
+    offers:
+    - {type: perk, name: mass_produced_fire_control_system, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16623457951931985152, 12628915218730622070, 1166455996461705915, 9673988602866688195]
   reactor_core: 2436
@@ -431,7 +443,9 @@ blue:
   unlocked_units: [vulcan, crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [giant_specialist, improved_melting_point]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     vulcan: [range_enhancement]
     crawler: [replicate]
@@ -461,7 +475,7 @@ red:
   unlocked_units: [marksman, mustang, crawler, sledgehammer, arclight, phoenix, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     crawler: [replicate]
     sledgehammer: [range_enhancement]
@@ -515,15 +529,17 @@ red:
 kind: state
 round: 6
 random_state: [8677048637010824914, 11365318913451758052, 8628930238358369397, 10719928236159838927]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, improved_melting_point, subsidized_crawler, elite_stormcaller, extended_range_sledgehammer, improved_sabertooth, strike_hound, electromagnetic_impact]
-  added: [extended_range_stormcaller]
-reinforce_offers:
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, melting_point.improved, crawler.subsidized, stormcaller.elite, sledgehammer.extended_range, sabertooth.improved, hound.strike, electromagnetic_impact]
+      added: [stormcaller.extended_range]
+    offers:
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16623457951931985152, 12628915218730622070, 1166455996461705915, 9673988602866688195]
   reactor_core: 661
@@ -532,7 +548,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system, basic_fire_control_system, basic_fire_control_system]
   next_index: {unit: 18, contraption: 0}
-  officers: [mass_produced_fire_control_system, giant_specialist, improved_melting_point]
+  perks: [mass_produced_fire_control_system, giant_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     vulcan: [range_enhancement, scorching_fire]
     crawler: [replicate]
@@ -566,7 +584,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 18, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     marksman: [electromagnetic_shot]
     crawler: [replicate]

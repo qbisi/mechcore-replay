@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sledgehammer, arclight, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -182,12 +182,14 @@ red:
 kind: state
 round: 2
 random_state: [14385132074361762902, 11032994698920735204, 893110030396554427, 3550875428473315652]
-reinforce_offers:
-- {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
-- {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
-- {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
-- {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5933142506691669464, 17208866669107862864, 8846807442568862597, 1856470545057518841]
   reactor_core: 4000
@@ -198,7 +200,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 10, y: -170}, exp: 160/650}
   - {name: marksman, index: 1, value: 100, position: {x: -120, y: -170}, exp: 554/650}
@@ -219,7 +221,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 20, y: -140}, exp: 134/750}
   - {name: arclight, index: 1, value: 100, position: {x: -180, y: -130}, exp: 59/750}
@@ -255,15 +257,17 @@ red:
 kind: state
 round: 3
 random_state: [13382649274590394199, 7546707677030994419, 16479284494256357896, 14855673046201489989]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, elite_crawler, elite_sledgehammer, elite_arclight]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.elite, sledgehammer.elite, arclight.elite]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5933142506691669464, 17208866669107862864, 8846807442568862597, 1856470545057518841]
   reactor_core: 4000
@@ -274,7 +278,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 10, y: -170}, exp: 320/650}
   - {name: marksman, index: 1, value: 100, position: {x: -120, y: -170}, exp: 650/650}
@@ -299,7 +303,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     fire_badger: [scorching_charge]
   units:
@@ -346,15 +350,17 @@ red:
 kind: state
 round: 4
 random_state: [3201439210453587353, 4415119203824293179, 17985339532300751731, 14111385417178485135]
-reinforce_pool:
-  removed: [smart_marksman, elite_rhino, assault_fang, elite_crawler, elite_sledgehammer, elite_arclight, extended_range_phantom_ray, acid_blast]
-  added: [berserk_rhino, mass_produced_sledgehammer]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, rhino.elite, fang.assault, crawler.elite, sledgehammer.elite, arclight.elite, phantom_ray.extended_range, acid_blast]
+      added: [rhino.berserk, sledgehammer.mass_produced]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5933142506691669464, 17208866669107862864, 8846807442568862597, 1856470545057518841]
   reactor_core: 4000
@@ -365,7 +371,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 10, y: -170}, exp: 420/650}
   - {name: marksman, index: 1, value: 100, level: 2, position: {x: -120, y: -170}, exp: 1195/1465}
@@ -393,7 +399,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: acid_blast, cooldown: 3}
   next_index: {unit: 13, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     fire_badger: [scorching_charge]
   units:
@@ -442,15 +448,17 @@ red:
 kind: state
 round: 5
 random_state: [3697293047705972662, 5708033166874211537, 10827055015473666994, 5160077951295559768]
-reinforce_pool:
-  removed: [smart_marksman, elite_rhino, improved_wasp, assault_fang, elite_crawler, elite_sledgehammer, elite_arclight, extended_range_phantom_ray, acid_blast]
-  added: [berserk_rhino, mass_produced_sledgehammer]
-reinforce_offers:
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: equipment, name: barrier, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, rhino.elite, wasp.improved, fang.assault, crawler.elite, sledgehammer.elite, arclight.elite, phantom_ray.extended_range, acid_blast]
+      added: [rhino.berserk, sledgehammer.mass_produced]
+    offers:
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5933142506691669464, 17208866669107862864, 8846807442568862597, 1856470545057518841]
   reactor_core: 4000
@@ -461,7 +469,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     marksman: [doubleshot]
   units:
@@ -494,7 +502,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: acid_blast, cooldown: 2}
   next_index: {unit: 16, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     wasp: [range_enhancement]
     fire_badger: [scorching_charge]
@@ -549,15 +557,17 @@ red:
 kind: state
 round: 6
 random_state: [14197799970223829681, 3977143068712484358, 5701370251003407365, 15522540734502103024]
-reinforce_pool:
-  removed: [smart_marksman, elite_rhino, improved_wasp, assault_fang, elite_crawler, elite_sledgehammer, elite_arclight, extended_range_phantom_ray, acid_blast]
-  added: [berserk_rhino, mass_produced_sledgehammer]
-reinforce_offers:
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, rhino.elite, wasp.improved, fang.assault, crawler.elite, sledgehammer.elite, arclight.elite, phantom_ray.extended_range, acid_blast]
+      added: [rhino.berserk, sledgehammer.mass_produced]
+    offers:
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [5933142506691669464, 17208866669107862864, 8846807442568862597, 1856470545057518841]
   reactor_core: 3084
@@ -568,7 +578,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     marksman: [doubleshot]
   units:
@@ -603,7 +613,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: acid_blast, cooldown: 1}
   next_index: {unit: 19, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     wasp: [ground_specialization, range_enhancement]
     fire_badger: [scorching_charge]
@@ -664,15 +674,17 @@ red:
 kind: state
 round: 7
 random_state: [4219788007624573769, 3757593705764408057, 8264282124193752772, 8847883488019206416]
-reinforce_pool:
-  removed: [smart_marksman, elite_rhino, improved_wasp, assault_fang, elite_crawler, elite_sledgehammer, elite_arclight, extended_range_phantom_ray, mass_produced_farseer, acid_blast]
-  added: [berserk_rhino, mass_produced_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, rhino.elite, wasp.improved, fang.assault, crawler.elite, sledgehammer.elite, arclight.elite, phantom_ray.extended_range, farseer.mass_produced, acid_blast]
+      added: [rhino.berserk, sledgehammer.mass_produced]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5933142506691669464, 17208866669107862864, 8846807442568862597, 1856470545057518841]
   reactor_core: 2039
@@ -683,7 +695,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     marksman: [doubleshot]
     fang: [portable_shield]
@@ -725,7 +737,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: acid_blast, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     wasp: [energy_shield, ground_specialization, range_enhancement]
     fire_badger: [scorching_charge]
@@ -789,15 +801,17 @@ red:
 kind: state
 round: 8
 random_state: [5047815018927300232, 3404017501008799284, 16284116447618343366, 354538399954751047]
-reinforce_pool:
-  removed: [advanced_shield_device, smart_marksman, elite_rhino, improved_wasp, assault_fang, elite_crawler, elite_sledgehammer, elite_arclight, extended_range_phantom_ray, mass_produced_farseer, acid_blast]
-  added: [berserk_rhino, mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.smart, rhino.elite, wasp.improved, fang.assault, crawler.elite, sledgehammer.elite, arclight.elite, phantom_ray.extended_range, farseer.mass_produced, acid_blast]
+      added: [rhino.berserk, sledgehammer.mass_produced]
+    offers:
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5933142506691669464, 17208866669107862864, 8846807442568862597, 1856470545057518841]
   reactor_core: 1059
@@ -808,7 +822,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 25, contraption: 2}
-  officers: [supply_specialist, advanced_shield_device]
+  perks: [supply_specialist, advanced_shield_device]
   techs:
     marksman: [doubleshot]
     fang: [portable_shield, range_enhancement]
@@ -852,7 +866,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: acid_blast, cooldown: 3}
   next_index: {unit: 25, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     wasp: [energy_shield, ground_specialization, range_enhancement]
     fire_badger: [scorching_charge]
@@ -924,15 +938,17 @@ red:
 kind: state
 round: 9
 random_state: [539642440473291027, 6223131494596192184, 9716283816371034875, 12747510799555621794]
-reinforce_pool:
-  removed: [advanced_shield_device, smart_marksman, elite_rhino, improved_wasp, assault_fang, elite_crawler, elite_sledgehammer, elite_arclight, extended_range_phantom_ray, mass_produced_farseer, acid_blast]
-  added: [berserk_rhino, mass_produced_sledgehammer]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 100}
-- {type: unit, name: typhoon_3x_lv1, unit: typhoon, level: 1, squads: 3, cost: 250}
-- {type: unit, name: hound_3x_lv3, unit: hound, level: 3, squads: 3, cost: 250}
-- {type: unit, name: sandworm_1x_lv2, unit: sandworm, level: 2, squads: 1, cost: 200}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.smart, rhino.elite, wasp.improved, fang.assault, crawler.elite, sledgehammer.elite, arclight.elite, phantom_ray.extended_range, farseer.mass_produced, acid_blast]
+      added: [rhino.berserk, sledgehammer.mass_produced]
+    offers:
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_3x_lv1, unit: typhoon, level: 1, squads: 3, cost: 250}
+    - {type: unit, name: hound_3x_lv3, unit: hound, level: 3, squads: 3, cost: 250}
+    - {type: unit, name: sandworm_1x_lv2, unit: sandworm, level: 2, squads: 1, cost: 200}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [5933142506691669464, 17208866669107862864, 8846807442568862597, 1856470545057518841]
   reactor_core: 131
@@ -943,7 +959,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 28, contraption: 5}
-  officers: [supply_specialist, advanced_shield_device]
+  perks: [supply_specialist, advanced_shield_device]
   techs:
     fortress: [anti_air_barrage]
     marksman: [doubleshot]
@@ -990,7 +1006,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: acid_blast, cooldown: 2}
   next_index: {unit: 27, contraption: 0}
-  officers: [advanced_defensive_tactics, fire_badger_specialist]
+  perks: [advanced_defensive_tactics, fire_badger_specialist]
   techs:
     wasp: [energy_shield, ground_specialization, range_enhancement]
     fire_badger: [scorching_charge]

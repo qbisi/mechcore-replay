@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -138,7 +138,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -172,14 +172,16 @@ red:
 kind: state
 round: 2
 random_state: [8310368737511940738, 14956110903105593755, 6256527726250456302, 14513006069400355266]
-reinforce_pool:
-  removed: [improved_melting_point, elite_crawler, improved_sledgehammer, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: smart_arclight, cost: 0}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.improved, crawler.elite, sledgehammer.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: arclight.smart, cost: 0}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4049965412556793455, 2286140574478590617, 15686566388093093306, 6148458009605559055]
   reactor_core: 4800
@@ -187,7 +189,7 @@ blue:
   unlocked_units: [melting_point, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 90, y: -120}, exp: 272/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 150, y: -120}, exp: 85/650}
@@ -206,7 +208,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -275, y: -20}}
   - {name: crawler, index: 1, value: 100, position: {x: -5, y: -120}}
@@ -223,7 +225,7 @@ blue:
 - {type: release_contraption, name: missile, position: {x: -173, y: -129}}
 - {type: unlock_unit, name: vulcan}
 red:
-- {type: choose_reinforce_item, index: 2, name: smart_arclight}
+- {type: choose_reinforce_item, index: 2, name: arclight.smart}
 - {type: buy_unit, name: crawler}
 - {type: move_unit, index: 5, position: {x: -310, y: 285}}
 - {type: upgrade_unit, index: 3}
@@ -232,14 +234,16 @@ red:
 kind: state
 round: 3
 random_state: [6062764948588194683, 17052346656473377122, 4537688571326121556, 90870549336418704]
-reinforce_pool:
-  removed: [mining_outpost, improved_melting_point, elite_crawler, improved_sledgehammer, smart_arclight, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, melting_point.improved, crawler.elite, sledgehammer.improved, arclight.smart, void_eye.improved]
+    offers:
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4049965412556793455, 2286140574478590617, 15686566388093093306, 6148458009605559055]
   reactor_core: 4800
@@ -247,7 +251,7 @@ blue:
   unlocked_units: [vulcan, melting_point, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 1}
-  officers: [mining_outpost, giant_specialist]
+  perks: [mining_outpost, giant_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 90, y: -120}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 150, y: -120}, exp: 243/650}
@@ -266,7 +270,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 6, contraption: 0}
-  officers: [training_specialist, smart_arclight]
+  perks: [training_specialist]
+  variants:
+    arclight: [smart]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -275, y: -20}}
   - {name: crawler, index: 1, value: 100, position: {x: -5, y: -120}}
@@ -288,7 +294,7 @@ blue:
 - {type: release_contraption, name: missile, position: {x: -152, y: -164}}
 - {type: unlock_unit, name: marksman}
 red:
-- {type: choose_reinforce_item, index: 2, name: improved_war_factory}
+- {type: choose_reinforce_item, index: 2, name: war_factory.improved}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: buy_unit, name: wasp}
@@ -300,14 +306,16 @@ red:
 kind: state
 round: 4
 random_state: [1652065901899599250, 13769165939978794051, 5859075412545976012, 8424640448942439568]
-reinforce_pool:
-  removed: [mining_outpost, improved_melting_point, elite_crawler, improved_sledgehammer, smart_arclight, improved_war_factory, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, melting_point.improved, crawler.elite, sledgehammer.improved, arclight.smart, war_factory.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [4049965412556793455, 2286140574478590617, 15686566388093093306, 6148458009605559055]
   reactor_core: 4562
@@ -315,7 +323,7 @@ blue:
   unlocked_units: [marksman, vulcan, melting_point, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 2}
-  officers: [mining_outpost, giant_specialist]
+  perks: [mining_outpost, giant_specialist]
   techs:
     melting_point: [energy_absorption]
   units:
@@ -337,7 +345,10 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 8, contraption: 0}
-  officers: [training_specialist, smart_arclight, improved_war_factory]
+  perks: [training_specialist]
+  variants:
+    arclight: [smart]
+    war_factory: [improved]
   techs:
     wasp: [ground_specialization]
   units:
@@ -374,14 +385,16 @@ red:
 kind: state
 round: 5
 random_state: [17468046775330571233, 4322597555632864399, 15611602064023949290, 223194449339378529]
-reinforce_pool:
-  removed: [mining_outpost, improved_fortress, extended_range_vulcan, improved_melting_point, elite_wasp, elite_crawler, improved_sledgehammer, smart_arclight, improved_phoenix, improved_war_factory, assault_raiden, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, fortress.improved, vulcan.extended_range, melting_point.improved, wasp.elite, crawler.elite, sledgehammer.improved, arclight.smart, phoenix.improved, war_factory.improved, raiden.assault, void_eye.improved]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4049965412556793455, 2286140574478590617, 15686566388093093306, 6148458009605559055]
   reactor_core: 4562
@@ -389,7 +402,7 @@ blue:
   unlocked_units: [fortress, marksman, vulcan, melting_point, sledgehammer, raiden, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 2}
-  officers: [mining_outpost, giant_specialist]
+  perks: [mining_outpost, giant_specialist]
   techs:
     fortress: [anti_air_barrage]
     melting_point: [energy_absorption]
@@ -414,7 +427,10 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [training_specialist, smart_arclight, improved_war_factory]
+  perks: [training_specialist]
+  variants:
+    arclight: [smart]
+    war_factory: [improved]
   techs:
     wasp: [ground_specialization]
     crawler: [acidic_explosion]
@@ -457,14 +473,16 @@ red:
 kind: state
 round: 6
 random_state: [7205720707906167146, 13851506833681672978, 11190966827057888586, 11470204213936890062]
-reinforce_pool:
-  removed: [mining_outpost, improved_fortress, extended_range_vulcan, improved_melting_point, elite_wasp, elite_crawler, improved_sledgehammer, smart_arclight, improved_phoenix, improved_war_factory, assault_raiden, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: unit, name: marksman_2x_lv4, unit: marksman, level: 4, squads: 2, cost: 150}
-- {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 50}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mining_outpost, fortress.improved, vulcan.extended_range, melting_point.improved, wasp.elite, crawler.elite, sledgehammer.improved, arclight.smart, phoenix.improved, war_factory.improved, raiden.assault, void_eye.improved]
+    offers:
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: marksman_2x_lv4, unit: marksman, level: 4, squads: 2, cost: 150}
+    - {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 50}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [4049965412556793455, 2286140574478590617, 15686566388093093306, 6148458009605559055]
   reactor_core: 4562
@@ -472,7 +490,7 @@ blue:
   unlocked_units: [fortress, marksman, vulcan, melting_point, sledgehammer, fire_badger, raiden, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 3}
-  officers: [mining_outpost, giant_specialist]
+  perks: [mining_outpost, giant_specialist]
   techs:
     fortress: [anti_air_barrage]
     melting_point: [energy_absorption, range_enhancement]
@@ -498,7 +516,10 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 0}
-  officers: [training_specialist, smart_arclight, improved_war_factory]
+  perks: [training_specialist]
+  variants:
+    arclight: [smart]
+    war_factory: [improved]
   techs:
     fortress: [range_enhancement]
     wasp: [ground_specialization]

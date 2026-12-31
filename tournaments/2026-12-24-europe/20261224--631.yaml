@@ -120,7 +120,7 @@ blue:
   unlocked_units: [crawler, sledgehammer, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -173,14 +173,16 @@ red:
 kind: state
 round: 2
 random_state: [18444158044540545734, 13011593303551997470, 1319359869513534070, 3366171782132335952]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_crawler, extended_range_sledgehammer]
-reinforce_offers:
-- {type: officer, name: improved_sabertooth, cost: 0}
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, crawler.elite, sledgehammer.extended_range]
+    offers:
+    - {type: variant, name: sabertooth.improved, cost: 0}
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14155200145708003911, 10506498151237238955, 8946970106795707291, 2156488043491563417]
   reactor_core: 3900
@@ -188,7 +190,7 @@ blue:
   unlocked_units: [marksman, crawler, sledgehammer, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -205}, exp: 287/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 160, y: -135}, exp: 184/450, rotated: true}
@@ -206,7 +208,7 @@ red:
   unlocked_units: [crawler, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -160}, exp: 58/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -160}, exp: 105/750}
@@ -221,7 +223,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 3, name: phantom_ray.extended_range}
 - {type: unlock_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -242,14 +244,16 @@ red:
 kind: state
 round: 3
 random_state: [14629299531137373411, 375083081424165025, 12767353433369174870, 945111000366169037]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, elite_crawler, extended_range_sledgehammer, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, crawler.elite, sledgehammer.extended_range, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14155200145708003911, 10506498151237238955, 8946970106795707291, 2156488043491563417]
   reactor_core: 3349
@@ -257,7 +261,9 @@ blue:
   unlocked_units: [marksman, fang, crawler, sledgehammer, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [typhoon_specialist, extended_range_phantom_ray]
+  perks: [typhoon_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -205}, exp: 375/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 160, y: -135}, exp: 192/450, rotated: true}
@@ -278,7 +284,7 @@ red:
   unlocked_units: [crawler, fire_badger, typhoon, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -160}, exp: 246/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -160}, exp: 583/750}
@@ -319,14 +325,16 @@ red:
 kind: state
 round: 4
 random_state: [1062335906395132031, 16190704532114127663, 3785915026317648641, 13726092785755862004]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, elite_crawler, extended_range_sledgehammer, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, crawler.elite, sledgehammer.extended_range, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [14155200145708003911, 10506498151237238955, 8946970106795707291, 2156488043491563417]
   reactor_core: 2757
@@ -336,7 +344,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 13, contraption: 0}
-  officers: [typhoon_specialist, extended_range_phantom_ray]
+  perks: [typhoon_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -205}, exp: 420/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 160, y: -135}, exp: 251/450, rotated: true}
@@ -362,7 +372,7 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 3}
   next_index: {unit: 12, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     typhoon: [field_entrenchment]
   units:
@@ -414,15 +424,17 @@ red:
 kind: state
 round: 5
 random_state: [14006669501772003651, 699626184079848052, 2091432787516528886, 3099080032568714515]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, elite_crawler, extended_range_sledgehammer, improved_scorpion, extended_range_phantom_ray, improved_void_eye]
-  added: [mass_produced_scorpion]
-reinforce_offers:
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, crawler.elite, sledgehammer.extended_range, scorpion.improved, phantom_ray.extended_range, void_eye.improved]
+      added: [scorpion.mass_produced]
+    offers:
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14155200145708003911, 10506498151237238955, 8946970106795707291, 2156488043491563417]
   reactor_core: 2757
@@ -432,7 +444,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 17, contraption: 2}
-  officers: [typhoon_specialist, extended_range_phantom_ray]
+  perks: [typhoon_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     centurion: [melee_mode]
   units:
@@ -464,7 +478,7 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 2}
   next_index: {unit: 16, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     typhoon: [field_entrenchment, range_enhancement]
   units:
@@ -514,15 +528,17 @@ red:
 kind: state
 round: 6
 random_state: [13293361162552122429, 6807863187898540331, 4484277213626097938, 13177484807749589146]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, elite_crawler, extended_range_sledgehammer, improved_scorpion, extended_range_phantom_ray, improved_void_eye]
-  added: [mass_produced_scorpion]
-reinforce_offers:
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, crawler.elite, sledgehammer.extended_range, scorpion.improved, phantom_ray.extended_range, void_eye.improved]
+      added: [scorpion.mass_produced]
+    offers:
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [14155200145708003911, 10506498151237238955, 8946970106795707291, 2156488043491563417]
   reactor_core: 2757
@@ -532,7 +548,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 18, contraption: 4}
-  officers: [supply_enhancement, typhoon_specialist, extended_range_phantom_ray]
+  perks: [supply_enhancement, typhoon_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     scorpion: [range_enhancement]
     centurion: [melee_mode]
@@ -568,7 +586,7 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 1}
   next_index: {unit: 18, contraption: 2}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     stormcaller: [electromagnetic_explosion]
     typhoon: [field_entrenchment, range_enhancement]

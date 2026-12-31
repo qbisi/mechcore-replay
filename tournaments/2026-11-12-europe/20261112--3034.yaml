@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [marksman, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [13381934676033159492, 8486224193778508267, 679632698726294329, 5961125465576961873]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, subsidized_crawler, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_scorpion, cost: 0}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, crawler.subsidized, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: scorpion.mass_produced, cost: 0}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11395048084636005041, 14819867471191270378, 8170176162911934500, 1907293533623713766]
   reactor_core: 4400
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [marksman, mustang, crawler, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -140, y: -265}, exp: 35/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -205}, exp: 103/450, rotated: true}
@@ -213,7 +215,7 @@ red:
   unlocked_units: [marksman, crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 0, y: -170}, exp: 312/650}
   - {name: marksman, index: 1, value: 100, position: {x: 70, y: -170}, exp: 186/650, rotated: true}
@@ -229,7 +231,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_wraith}
+- {type: choose_reinforce_item, index: 1, name: wraith.mass_produced}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: unlock_unit, name: fang}
@@ -253,14 +255,16 @@ red:
 kind: state
 round: 3
 random_state: [14912655627152441260, 2459257729955582537, 1241350116875351116, 16373343731957890140]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, subsidized_crawler, mass_produced_wraith, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, crawler.subsidized, wraith.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11395048084636005041, 14819867471191270378, 8170176162911934500, 1907293533623713766]
   reactor_core: 4400
@@ -268,7 +272,9 @@ blue:
   unlocked_units: [marksman, mustang, fang, crawler, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [marksman_specialist, mass_produced_wraith]
+  perks: [marksman_specialist]
+  variants:
+    wraith: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -140, y: -265}, exp: 97/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -205}, exp: 178/450, rotated: true}
@@ -291,7 +297,7 @@ red:
   unlocked_units: [marksman, fang, crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 0, y: -170}, exp: 456/650}
   - {name: marksman, index: 1, value: 100, position: {x: 70, y: -170}, exp: 301/650, rotated: true}
@@ -333,14 +339,16 @@ red:
 kind: state
 round: 4
 random_state: [6853073879846242872, 3063675209959540132, 4586900964980204840, 37583894113693723]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, subsidized_crawler, mass_produced_wraith, improved_tarantula, improved_void_eye, orbital_bombardment]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, crawler.subsidized, wraith.mass_produced, tarantula.improved, void_eye.improved, orbital_bombardment]
+    offers:
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [11395048084636005041, 14819867471191270378, 8170176162911934500, 1907293533623713766]
   reactor_core: 4400
@@ -350,7 +358,9 @@ blue:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 13, contraption: 0}
-  officers: [marksman_specialist, mass_produced_wraith]
+  perks: [marksman_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     marksman: [range_enhancement]
   units:
@@ -377,7 +387,7 @@ red:
   unlocked_units: [marksman, mustang, fang, crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 0, y: -170}, exp: 456/650}
   - {name: marksman, index: 1, value: 100, position: {x: 70, y: -170}, exp: 309/650, rotated: true}
@@ -425,14 +435,16 @@ red:
 kind: state
 round: 5
 random_state: [12592276197613741621, 2436510152346772846, 5978362267188527226, 12508802650517581813]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, subsidized_crawler, elite_stormcaller, mass_produced_wraith, improved_tarantula, improved_void_eye, orbital_bombardment]
-reinforce_offers:
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, crawler.subsidized, stormcaller.elite, wraith.mass_produced, tarantula.improved, void_eye.improved, orbital_bombardment]
+    offers:
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11395048084636005041, 14819867471191270378, 8170176162911934500, 1907293533623713766]
   reactor_core: 4400
@@ -442,7 +454,9 @@ blue:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 16, contraption: 0}
-  officers: [marksman_specialist, mass_produced_wraith]
+  perks: [marksman_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     marksman: [range_enhancement]
   units:
@@ -472,7 +486,7 @@ red:
   unlocked_units: [marksman, mustang, fang, crawler, stormcaller, tarantula, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -535,14 +549,16 @@ red:
 kind: state
 round: 6
 random_state: [1491027916071034570, 12312864294900539178, 6497830412384644706, 3815998083594790357]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, subsidized_crawler, elite_stormcaller, mass_produced_wraith, improved_tarantula, improved_void_eye, orbital_bombardment, orbital_javelin]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, crawler.subsidized, stormcaller.elite, wraith.mass_produced, tarantula.improved, void_eye.improved, orbital_bombardment, orbital_javelin]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11395048084636005041, 14819867471191270378, 8170176162911934500, 1907293533623713766]
   reactor_core: 4400
@@ -555,7 +571,9 @@ blue:
   - {index: 1, name: orbital_javelin, cooldown: 3}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [marksman_specialist, mass_produced_wraith]
+  perks: [marksman_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     marksman: [range_enhancement]
   units:
@@ -589,7 +607,7 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 0}
-  officers: [mass_produced_laser_sight, speed_specialist]
+  perks: [mass_produced_laser_sight, speed_specialist]
   techs:
     tarantula: [field_maintenance, range_enhancement]
   units:
@@ -651,14 +669,16 @@ red:
 kind: state
 round: 7
 random_state: [12300087204446427839, 289299513716061251, 11903040209242130623, 10783126744351162150]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, subsidized_crawler, elite_stormcaller, mass_produced_wraith, improved_tarantula, improved_void_eye, incendiary_bomb, orbital_bombardment, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 0}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, crawler.subsidized, stormcaller.elite, wraith.mass_produced, tarantula.improved, void_eye.improved, incendiary_bomb, orbital_bombardment, orbital_javelin]
+    offers:
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 0}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [11395048084636005041, 14819867471191270378, 8170176162911934500, 1907293533623713766]
   reactor_core: 4400
@@ -672,7 +692,9 @@ blue:
   - {index: 2, name: mobile_beacon, cooldown: 0}
   - {index: 3, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 22, contraption: 2}
-  officers: [marksman_specialist, mass_produced_wraith]
+  perks: [marksman_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     marksman: [range_enhancement]
     wraith: [range_enhancement]
@@ -712,7 +734,7 @@ red:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 22, contraption: 2}
-  officers: [mass_produced_laser_sight, speed_specialist]
+  perks: [mass_produced_laser_sight, speed_specialist]
   techs:
     tarantula: [field_maintenance, range_enhancement]
   units:
@@ -789,14 +811,16 @@ red:
 kind: state
 round: 8
 random_state: [3404347778370751283, 3693479976424063480, 5565512762777633861, 5381578062866648847]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, subsidized_crawler, elite_stormcaller, mass_produced_wraith, improved_tarantula, improved_void_eye, incendiary_bomb, orbital_bombardment, orbital_javelin]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, crawler.subsidized, stormcaller.elite, wraith.mass_produced, tarantula.improved, void_eye.improved, incendiary_bomb, orbital_bombardment, orbital_javelin]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11395048084636005041, 14819867471191270378, 8170176162911934500, 1907293533623713766]
   reactor_core: 4300
@@ -810,7 +834,9 @@ blue:
   - {index: 2, name: mobile_beacon, cooldown: 0}
   - {index: 3, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 27, contraption: 3}
-  officers: [marksman_specialist, mass_produced_wraith]
+  perks: [marksman_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     marksman: [range_enhancement]
     wraith: [range_enhancement, floating_artillery_array]
@@ -856,7 +882,7 @@ red:
   - {index: 0, name: incendiary_bomb, cooldown: 2}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 63, y: 98}, {x: 167, y: 99}]}]}
   next_index: {unit: 27, contraption: 2}
-  officers: [mass_produced_laser_sight, speed_specialist]
+  perks: [mass_produced_laser_sight, speed_specialist]
   techs:
     phoenix: [range_enhancement]
     tarantula: [field_maintenance, range_enhancement]
@@ -895,7 +921,7 @@ red:
 kind: action
 round: 8
 blue:
-- {type: choose_reinforce_item, index: 3, name: improved_wasp}
+- {type: choose_reinforce_item, index: 3, name: wasp.improved}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: buy_unit, name: wasp}
@@ -935,14 +961,16 @@ red:
 kind: state
 round: 9
 random_state: [8099582898803524457, 8212639503953652927, 17600971226606129649, 3834262504777244916]
-reinforce_pool:
-  removed: [elite_marksman, improved_wasp, elite_mustang, subsidized_crawler, elite_stormcaller, extended_range_phoenix, mass_produced_wraith, improved_tarantula, improved_void_eye, incendiary_bomb, orbital_bombardment, orbital_javelin]
-reinforce_offers:
-- {type: officer, name: assault_melting_point, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.improved, mustang.elite, crawler.subsidized, stormcaller.elite, phoenix.extended_range, wraith.mass_produced, tarantula.improved, void_eye.improved, incendiary_bomb, orbital_bombardment, orbital_javelin]
+    offers:
+    - {type: variant, name: melting_point.assault, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11395048084636005041, 14819867471191270378, 8170176162911934500, 1907293533623713766]
   reactor_core: 3825
@@ -956,7 +984,10 @@ blue:
   - {index: 2, name: mobile_beacon, cooldown: 0}
   - {index: 3, name: incendiary_bomb, cooldown: 1}
   next_index: {unit: 30, contraption: 3}
-  officers: [marksman_specialist, improved_wasp, mass_produced_wraith]
+  perks: [marksman_specialist]
+  variants:
+    wasp: [improved]
+    wraith: [mass_produced]
   techs:
     marksman: [range_enhancement]
     wraith: [range_enhancement, floating_artillery_array]
@@ -1006,7 +1037,7 @@ red:
   - {index: 0, name: incendiary_bomb, cooldown: 1}
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 30, contraption: 7}
-  officers: [mass_produced_laser_sight, speed_specialist]
+  perks: [mass_produced_laser_sight, speed_specialist]
   techs:
     marksman: [electromagnetic_shot]
     phoenix: [quantum_reassembly, range_enhancement]

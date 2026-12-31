@@ -122,7 +122,7 @@ blue:
   unlocked_units: [sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [16280966283049358704, 562620417593164774, 8235345198547943394, 7103427418236897833]
-reinforce_pool:
-  removed: [subsidized_crawler, extended_range_sledgehammer, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, sledgehammer.extended_range, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008505493823188631, 2832296592473292967, 6387403235526200674, 2294208553453604798]
   reactor_core: 5100
@@ -195,7 +197,7 @@ blue:
   unlocked_units: [crawler, sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 1}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -216,7 +218,7 @@ red:
   unlocked_units: [crawler, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 80, y: -200}, exp: 124/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 210, y: -180}, exp: 92/650, rotated: true}
@@ -255,15 +257,17 @@ red:
 kind: state
 round: 3
 random_state: [18061729456269131138, 10287489208606776433, 1073554166996596736, 16578030952781083140]
-reinforce_pool:
-  removed: [elite_mustang, subsidized_crawler, extended_range_sledgehammer, mass_produced_sandworm, improved_void_eye]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, crawler.subsidized, sledgehammer.extended_range, sandworm.mass_produced, void_eye.improved]
+      added: [mustang.fortified]
+    offers:
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008505493823188631, 2832296592473292967, 6387403235526200674, 2294208553453604798]
   reactor_core: 5100
@@ -273,7 +277,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 9, contraption: 2}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -300,7 +304,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 80, y: -200}, exp: 480/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 210, y: -180}, exp: 315/1465, rotated: true}
@@ -337,15 +341,17 @@ red:
 kind: state
 round: 4
 random_state: [12456596658098174343, 3424338761874884561, 9602461245013492442, 3294728907722142561]
-reinforce_pool:
-  removed: [elite_mustang, subsidized_crawler, extended_range_sledgehammer, mass_produced_sandworm, improved_void_eye]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, crawler.subsidized, sledgehammer.extended_range, sandworm.mass_produced, void_eye.improved]
+      added: [mustang.fortified]
+    offers:
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [2008505493823188631, 2832296592473292967, 6387403235526200674, 2294208553453604798]
   reactor_core: 5100
@@ -356,7 +362,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 3}
   next_index: {unit: 11, contraption: 3}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     vortex: [machine_learning]
@@ -387,7 +393,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: underground_threat, cooldown: 3}
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     sandworm: [burrow_maintenance]
   units:
@@ -437,15 +443,17 @@ red:
 kind: state
 round: 5
 random_state: [5386605864184201324, 5926607806971053528, 4613106431848304214, 12730444814699025665]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, elite_rhino, elite_mustang, subsidized_crawler, extended_range_sledgehammer, mass_produced_sandworm, improved_void_eye]
-  added: [subsidized_marksman, fortified_mustang]
-reinforce_offers:
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: improved_sabertooth, cost: 0}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, rhino.elite, mustang.elite, crawler.subsidized, sledgehammer.extended_range, sandworm.mass_produced, void_eye.improved]
+      added: [marksman.subsidized, mustang.fortified]
+    offers:
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: variant, name: sabertooth.improved, cost: 0}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008505493823188631, 2832296592473292967, 6387403235526200674, 2294208553453604798]
   reactor_core: 4750
@@ -458,7 +466,7 @@ blue:
   - {index: 1, name: underground_threat, cooldown: 2}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 5}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     rhino: [final_blitz]
@@ -491,7 +499,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: underground_threat, cooldown: 2}
   next_index: {unit: 12, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     melting_point: [range_enhancement]
     sandworm: [burrow_maintenance]
@@ -546,15 +554,17 @@ red:
 kind: state
 round: 6
 random_state: [6342922681067683815, 3899110551124278078, 17744373122355306786, 11112223644231887471]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, elite_rhino, elite_mustang, subsidized_crawler, extended_range_sledgehammer, mass_produced_sandworm, improved_void_eye]
-  added: [subsidized_marksman, fortified_mustang]
-reinforce_offers:
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
-- {type: unit, name: sabertooth_1x_lv4, unit: sabertooth, level: 4, squads: 1, cost: 50}
-- {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 50}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, rhino.elite, mustang.elite, crawler.subsidized, sledgehammer.extended_range, sandworm.mass_produced, void_eye.improved]
+      added: [marksman.subsidized, mustang.fortified]
+    offers:
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: sabertooth_1x_lv4, unit: sabertooth, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 50}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [2008505493823188631, 2832296592473292967, 6387403235526200674, 2294208553453604798]
   reactor_core: 3178
@@ -568,7 +578,7 @@ blue:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 16, contraption: 7}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     rhino: [final_blitz]
@@ -607,7 +617,7 @@ red:
   - {index: 2, name: underground_threat, cooldown: 1}
   - {index: 3, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 13, contraption: 1}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     melting_point: [range_enhancement]
     sandworm: [burrow_maintenance]
@@ -664,15 +674,17 @@ red:
 kind: state
 round: 7
 random_state: [17370969135316001384, 7072286995710215076, 5432164980621531082, 5721665252319556029]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, elite_rhino, elite_mustang, subsidized_crawler, extended_range_sledgehammer, mass_produced_sandworm, improved_void_eye]
-  added: [subsidized_marksman, fortified_mustang]
-reinforce_offers:
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, rhino.elite, mustang.elite, crawler.subsidized, sledgehammer.extended_range, sandworm.mass_produced, void_eye.improved]
+      added: [marksman.subsidized, mustang.fortified]
+    offers:
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008505493823188631, 2832296592473292967, 6387403235526200674, 2294208553453604798]
   reactor_core: 2804
@@ -686,7 +698,7 @@ blue:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 21, contraption: 8}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     rhino: [final_blitz]
@@ -729,7 +741,7 @@ red:
   - {index: 2, name: underground_threat, cooldown: 0}
   - {index: 3, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 15, contraption: 2}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     melting_point: [range_enhancement]
     sandworm: [burrow_maintenance, replicate]
@@ -789,15 +801,17 @@ red:
 kind: state
 round: 8
 random_state: [508873059712019677, 913678622155057804, 2284395357662089239, 6252698663155074957]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, elite_rhino, elite_mustang, subsidized_crawler, extended_range_sledgehammer, mass_produced_sandworm, improved_void_eye]
-  added: [subsidized_marksman, fortified_mustang]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, rhino.elite, mustang.elite, crawler.subsidized, sledgehammer.extended_range, sandworm.mass_produced, void_eye.improved]
+      added: [marksman.subsidized, mustang.fortified]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008505493823188631, 2832296592473292967, 6387403235526200674, 2294208553453604798]
   reactor_core: 2430
@@ -811,7 +825,7 @@ blue:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: wasp_swarm, cooldown: 1}
   next_index: {unit: 24, contraption: 9}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     rhino: [final_blitz]
@@ -858,7 +872,7 @@ red:
   - {index: 2, name: underground_threat, cooldown: 3}
   - {index: 3, name: wasp_swarm, cooldown: 1}
   next_index: {unit: 17, contraption: 3}
-  officers: [giant_specialist, advanced_targeting_system]
+  perks: [giant_specialist, advanced_targeting_system]
   techs:
     melting_point: [energy_diffraction, range_enhancement]
     sandworm: [burrow_maintenance, replicate]
@@ -930,15 +944,17 @@ red:
 kind: state
 round: 9
 random_state: [5339878067866453807, 621158823217773367, 10926646030392733775, 4919417724382908100]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, elite_rhino, elite_mustang, subsidized_crawler, improved_overlord, extended_range_sledgehammer, mass_produced_sandworm, improved_void_eye]
-  added: [subsidized_marksman, fortified_mustang, mass_produced_overlord]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, rhino.elite, mustang.elite, crawler.subsidized, overlord.improved, sledgehammer.extended_range, sandworm.mass_produced, void_eye.improved]
+      added: [marksman.subsidized, mustang.fortified, overlord.mass_produced]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008505493823188631, 2832296592473292967, 6387403235526200674, 2294208553453604798]
   reactor_core: 2430
@@ -952,7 +968,7 @@ blue:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: wasp_swarm, cooldown: 0}
   next_index: {unit: 27, contraption: 11}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     rhino: [final_blitz]
@@ -1002,7 +1018,7 @@ red:
   - {index: 3, name: wasp_swarm, cooldown: 0}
   - {index: 4, name: vulcans_descent, cooldown: 3}
   next_index: {unit: 19, contraption: 3}
-  officers: [giant_specialist, advanced_targeting_system]
+  perks: [giant_specialist, advanced_targeting_system]
   techs:
     melting_point: [energy_diffraction, range_enhancement]
     fire_badger: [range_enhancement]

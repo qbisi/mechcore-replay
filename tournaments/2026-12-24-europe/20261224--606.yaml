@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sledgehammer, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [rhino, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [3486497196567275188, 734057380429665663, 2342026640664901068, 15071106085647140737]
-reinforce_pool:
-  removed: [subsidized_crawler, extended_range_sledgehammer, elite_arclight]
-reinforce_offers:
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, sledgehammer.extended_range, arclight.elite]
+    offers:
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5533031036100823843, 15643725040037579680, 8340762741522095699, 17071811666242886780]
   reactor_core: 4733
@@ -190,7 +192,7 @@ blue:
   unlocked_units: [sledgehammer, arclight, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -180}, exp: 49/750}
   - {name: vortex, index: 1, value: 100, position: {x: -120, y: -180}, exp: 80/750}
@@ -208,7 +210,7 @@ red:
   unlocked_units: [rhino, crawler, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -140, y: -205}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 9/450, rotated: true}
@@ -223,7 +225,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 0, name: phantom_ray.extended_range}
 - {type: buy_unit, name: arclight}
 - {type: unlock_unit, name: marksman}
 - {type: buy_unit, name: marksman}
@@ -244,14 +246,16 @@ red:
 kind: state
 round: 3
 random_state: [5377444365072021662, 7070402239816172984, 5974581707284088888, 11358093680417023705]
-reinforce_pool:
-  removed: [subsidized_crawler, extended_range_sledgehammer, elite_arclight, extended_range_phantom_ray, redeployment]
-reinforce_offers:
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: elite_phoenix, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, sledgehammer.extended_range, arclight.elite, phantom_ray.extended_range, redeployment]
+    offers:
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: variant, name: phoenix.elite, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5533031036100823843, 15643725040037579680, 8340762741522095699, 17071811666242886780]
   reactor_core: 4069
@@ -260,7 +264,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [fire_badger_specialist, extended_range_phantom_ray]
+  perks: [fire_badger_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -180}, exp: 118/750}
   - {name: vortex, index: 1, value: 100, position: {x: -120, y: -180}, exp: 142/750}
@@ -283,7 +289,7 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -140, y: -205}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 16/450, rotated: true}
@@ -308,7 +314,7 @@ blue:
 - {type: move_unit, index: 11, position: {x: 215, y: -190}}
 - {type: unlock_unit, name: mustang}
 red:
-- {type: choose_reinforce_item, index: 2, name: elite_phoenix}
+- {type: choose_reinforce_item, index: 2, name: phoenix.elite}
 - {type: unlock_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
@@ -320,14 +326,16 @@ red:
 kind: state
 round: 4
 random_state: [18196566081072065831, 4350239548311572591, 11904500868266223584, 13231612172276872650]
-reinforce_pool:
-  removed: [subsidized_crawler, extended_range_sledgehammer, elite_arclight, elite_phoenix, extended_range_phantom_ray, redeployment]
-reinforce_offers:
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, sledgehammer.extended_range, arclight.elite, phoenix.elite, phantom_ray.extended_range, redeployment]
+    offers:
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [5533031036100823843, 15643725040037579680, 8340762741522095699, 17071811666242886780]
   reactor_core: 3368
@@ -336,7 +344,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [fire_badger_specialist, extended_range_phantom_ray]
+  perks: [fire_badger_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -180}, exp: 134/750}
   - {name: vortex, index: 1, value: 100, position: {x: -120, y: -180}, exp: 178/750}
@@ -361,7 +371,9 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 1}
   next_index: {unit: 12, contraption: 0}
-  officers: [rhino_specialist, elite_phoenix]
+  perks: [rhino_specialist]
+  variants:
+    phoenix: [elite]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -140, y: -205}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 19/450, rotated: true}
@@ -409,14 +421,16 @@ red:
 kind: state
 round: 5
 random_state: [18248432916082399602, 12651775993615283554, 3153496479733880721, 17717165718573209023]
-reinforce_pool:
-  removed: [assault_melting_point, subsidized_crawler, extended_range_sledgehammer, elite_arclight, elite_phoenix, extended_range_phantom_ray, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.assault, crawler.subsidized, sledgehammer.extended_range, arclight.elite, phoenix.elite, phantom_ray.extended_range, redeployment]
+    offers:
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5533031036100823843, 15643725040037579680, 8340762741522095699, 17071811666242886780]
   reactor_core: 3068
@@ -425,7 +439,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [fire_badger_specialist, extended_range_phantom_ray]
+  perks: [fire_badger_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     fire_badger: [range_enhancement]
     phantom_ray: [range_enhancement]
@@ -458,7 +474,9 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [rhino_specialist, elite_phoenix]
+  perks: [rhino_specialist]
+  variants:
+    phoenix: [elite]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -140, y: -205}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 19/450, rotated: true}
@@ -515,14 +533,16 @@ red:
 kind: state
 round: 6
 random_state: [15627249727819228563, 14696975837007942397, 5775427908625837357, 4250938131970841906]
-reinforce_pool:
-  removed: [assault_melting_point, subsidized_mustang, subsidized_crawler, extended_range_sledgehammer, elite_arclight, elite_phoenix, extended_range_phantom_ray, orbital_javelin, redeployment]
-reinforce_offers:
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.assault, mustang.subsidized, crawler.subsidized, sledgehammer.extended_range, arclight.elite, phoenix.elite, phantom_ray.extended_range, orbital_javelin, redeployment]
+    offers:
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5533031036100823843, 15643725040037579680, 8340762741522095699, 17071811666242886780]
   reactor_core: 3068
@@ -533,7 +553,9 @@ blue:
   battle_skills:
   - {index: 0, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 18, contraption: 0}
-  officers: [fire_badger_specialist, extended_range_phantom_ray]
+  perks: [fire_badger_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     fire_badger: [range_enhancement]
     phantom_ray: [range_enhancement]
@@ -570,7 +592,9 @@ red:
   - {index: 1, name: orbital_javelin, cooldown: 3}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [rhino_specialist, elite_phoenix]
+  perks: [rhino_specialist]
+  variants:
+    phoenix: [elite]
   techs:
     mustang: [missile_interceptor]
     phoenix: [range_enhancement]
@@ -628,14 +652,16 @@ red:
 kind: state
 round: 7
 random_state: [9987462311723432938, 15960915759238311681, 2680494186987377193, 5390329413100565432]
-reinforce_pool:
-  removed: [assault_melting_point, subsidized_mustang, subsidized_crawler, extended_range_sledgehammer, elite_arclight, elite_phoenix, extended_range_phantom_ray, orbital_javelin, redeployment]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.assault, mustang.subsidized, crawler.subsidized, sledgehammer.extended_range, arclight.elite, phoenix.elite, phantom_ray.extended_range, orbital_javelin, redeployment]
+    offers:
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [5533031036100823843, 15643725040037579680, 8340762741522095699, 17071811666242886780]
   reactor_core: 2115
@@ -646,7 +672,9 @@ blue:
   battle_skills:
   - {index: 0, name: orbital_javelin, cooldown: 2}
   next_index: {unit: 21, contraption: 0}
-  officers: [advanced_targeting_system, fire_badger_specialist, extended_range_phantom_ray]
+  perks: [advanced_targeting_system, fire_badger_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     fire_badger: [range_enhancement]
     phantom_ray: [range_enhancement]
@@ -687,7 +715,9 @@ red:
   - {index: 1, name: orbital_javelin, cooldown: 2}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 0}
-  officers: [advanced_targeting_system, rhino_specialist, elite_phoenix]
+  perks: [advanced_targeting_system, rhino_specialist]
+  variants:
+    phoenix: [elite]
   techs:
     mustang: [missile_interceptor]
     phoenix: [range_enhancement]
@@ -748,14 +778,16 @@ red:
 kind: state
 round: 8
 random_state: [17526416754470917073, 16909466962312391255, 7827196692150738065, 3850785629219287737]
-reinforce_pool:
-  removed: [assault_melting_point, elite_wasp, subsidized_mustang, subsidized_crawler, improved_overlord, extended_range_sledgehammer, elite_arclight, elite_phoenix, extended_range_phantom_ray, orbital_javelin, redeployment]
-reinforce_offers:
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.assault, wasp.elite, mustang.subsidized, crawler.subsidized, overlord.improved, sledgehammer.extended_range, arclight.elite, phoenix.elite, phantom_ray.extended_range, orbital_javelin, redeployment]
+    offers:
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5533031036100823843, 15643725040037579680, 8340762741522095699, 17071811666242886780]
   reactor_core: 556
@@ -766,7 +798,9 @@ blue:
   battle_skills:
   - {index: 0, name: orbital_javelin, cooldown: 1}
   next_index: {unit: 25, contraption: 0}
-  officers: [advanced_targeting_system, fire_badger_specialist, extended_range_phantom_ray]
+  perks: [advanced_targeting_system, fire_badger_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     overlord: [mothership]
     fire_badger: [range_enhancement]
@@ -812,7 +846,9 @@ red:
   - {index: 1, name: orbital_javelin, cooldown: 1}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 27, contraption: 0}
-  officers: [advanced_targeting_system, rhino_specialist, elite_phoenix]
+  perks: [advanced_targeting_system, rhino_specialist]
+  variants:
+    phoenix: [elite]
   techs:
     wasp: [aerial_specialization]
     mustang: [missile_interceptor]

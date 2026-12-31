@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -177,14 +177,16 @@ red:
 kind: state
 round: 2
 random_state: [8734305349407752241, 17644822466521823832, 14458343982175786674, 4479909615371516124]
-reinforce_pool:
-  removed: [elite_steel_ball, elite_fang, subsidized_crawler, improved_tarantula]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, fang.elite, crawler.subsidized, tarantula.improved]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11966867339849294791, 852167433824548048, 7445098554801545398, 14759780630492855410]
   reactor_core: 4600
@@ -192,7 +194,7 @@ blue:
   unlocked_units: [fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -215, y: -120}, exp: 106/600}
   - {name: fang, index: 1, value: 100, position: {x: -75, y: -120}, exp: 392/600}
@@ -211,7 +213,7 @@ red:
   unlocked_units: [steel_ball, fang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -125, y: -130}, exp: 312/600}
   - {name: fang, index: 1, value: 100, position: {x: 205, y: -130}, exp: 233/600}
@@ -227,7 +229,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_sandworm}
+- {type: choose_reinforce_item, index: 1, name: sandworm.mass_produced}
 - {type: unlock_unit, name: sandworm}
 - {type: buy_unit, name: sandworm}
 - {type: buy_unit, name: fang}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [15910597023854630737, 1099905832364310887, 12021036612571615981, 13521151536876674865]
-reinforce_pool:
-  removed: [elite_steel_ball, elite_fang, subsidized_crawler, mass_produced_phoenix, mass_produced_sandworm, improved_tarantula]
-reinforce_offers:
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, fang.elite, crawler.subsidized, phoenix.mass_produced, sandworm.mass_produced, tarantula.improved]
+    offers:
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11966867339849294791, 852167433824548048, 7445098554801545398, 14759780630492855410]
   reactor_core: 4600
@@ -261,7 +265,9 @@ blue:
   unlocked_units: [fang, sandworm, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist, mass_produced_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [mass_produced]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -215, y: -120}, exp: 361/600}
   - {name: fang, index: 1, value: 100, position: {x: -75, y: -120}, exp: 600/600}
@@ -284,7 +290,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -125, y: -130}, exp: 600/600}
   - {name: fang, index: 1, value: 100, position: {x: 205, y: -130}, exp: 549/600}
@@ -320,14 +326,16 @@ red:
 kind: state
 round: 4
 random_state: [1427374201506692930, 14958923534285298482, 709617492634918972, 8869878482790285421]
-reinforce_pool:
-  removed: [elite_steel_ball, elite_fang, subsidized_crawler, mass_produced_phoenix, mass_produced_sandworm, improved_tarantula]
-reinforce_offers:
-- {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
-- {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, fang.elite, crawler.subsidized, phoenix.mass_produced, sandworm.mass_produced, tarantula.improved]
+    offers:
+    - {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [11966867339849294791, 852167433824548048, 7445098554801545398, 14759780630492855410]
   reactor_core: 4600
@@ -337,7 +345,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [giant_specialist, mass_produced_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [mass_produced]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -215, y: -120}, exp: 472/600}
   - {name: fang, index: 1, value: 100, level: 2, position: {x: -75, y: -120}, exp: 1352/1352}
@@ -363,7 +373,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -125, y: -130}, exp: 600/600}
   - {name: fang, index: 1, value: 100, position: {x: 205, y: -130}, exp: 600/600}
@@ -407,15 +417,17 @@ red:
 kind: state
 round: 5
 random_state: [13648240204817941708, 15124446094039529801, 15347756586022678027, 6606444752364573140]
-reinforce_pool:
-  removed: [extended_range_vulcan, improved_melting_point, elite_steel_ball, elite_fang, subsidized_crawler, mass_produced_phoenix, improved_sabertooth, mass_produced_sandworm, improved_tarantula]
-  added: [extended_range_sabertooth]
-reinforce_offers:
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, melting_point.improved, steel_ball.elite, fang.elite, crawler.subsidized, phoenix.mass_produced, sabertooth.improved, sandworm.mass_produced, tarantula.improved]
+      added: [sabertooth.extended_range]
+    offers:
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11966867339849294791, 852167433824548048, 7445098554801545398, 14759780630492855410]
   reactor_core: 3476
@@ -425,7 +437,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 14, contraption: 1}
-  officers: [giant_specialist, mass_produced_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     sandworm: [burrow_maintenance]
   units:
@@ -456,7 +470,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     vulcan: [range_enhancement]
   units:
@@ -504,15 +518,17 @@ red:
 kind: state
 round: 6
 random_state: [9416017652412209001, 6028738724620111672, 12669898850918220428, 9343050480869560684]
-reinforce_pool:
-  removed: [extended_range_vulcan, improved_melting_point, elite_steel_ball, elite_fang, subsidized_crawler, mass_produced_phoenix, improved_sabertooth, mass_produced_sandworm, improved_tarantula, incendiary_bomb]
-  added: [extended_range_sabertooth]
-reinforce_offers:
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
-- {type: unit, name: marksman_3x_lv2, unit: marksman, level: 2, squads: 3, cost: 50}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, melting_point.improved, steel_ball.elite, fang.elite, crawler.subsidized, phoenix.mass_produced, sabertooth.improved, sandworm.mass_produced, tarantula.improved, incendiary_bomb]
+      added: [sabertooth.extended_range]
+    offers:
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: marksman_3x_lv2, unit: marksman, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [11966867339849294791, 852167433824548048, 7445098554801545398, 14759780630492855410]
   reactor_core: 1476
@@ -523,7 +539,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 16, contraption: 1}
-  officers: [giant_specialist, mass_produced_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     sabertooth: [field_maintenance]
     sandworm: [burrow_maintenance, anti_aerial]
@@ -557,7 +575,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 15, contraption: 0}
-  officers: [mass_produced_laser_sight, cost_control_specialist]
+  perks: [mass_produced_laser_sight, cost_control_specialist]
   techs:
     vulcan: [range_enhancement]
   units:
@@ -612,15 +630,17 @@ red:
 kind: state
 round: 7
 random_state: [5201135722330152986, 11236148003419423648, 12139492095137903331, 10825350341101641313]
-reinforce_pool:
-  removed: [extended_range_vulcan, improved_melting_point, elite_steel_ball, elite_fang, subsidized_crawler, mass_produced_phoenix, improved_sabertooth, mass_produced_sandworm, improved_tarantula, mass_produced_farseer, incendiary_bomb]
-  added: [extended_range_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, melting_point.improved, steel_ball.elite, fang.elite, crawler.subsidized, phoenix.mass_produced, sabertooth.improved, sandworm.mass_produced, tarantula.improved, farseer.mass_produced, incendiary_bomb]
+      added: [sabertooth.extended_range]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11966867339849294791, 852167433824548048, 7445098554801545398, 14759780630492855410]
   reactor_core: 1476
@@ -632,7 +652,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 21, contraption: 2}
-  officers: [giant_specialist, mass_produced_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     melting_point: [range_enhancement]
     sabertooth: [field_maintenance]
@@ -672,7 +694,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [mass_produced_laser_sight, cost_control_specialist]
+  perks: [mass_produced_laser_sight, cost_control_specialist]
   techs:
     vulcan: [range_enhancement]
     farseer: [photon_emission]
@@ -733,15 +755,17 @@ red:
 kind: state
 round: 8
 random_state: [14627548644623111002, 13137293844349019004, 16110917923807958488, 1169739126566516750]
-reinforce_pool:
-  removed: [extended_range_vulcan, improved_melting_point, elite_steel_ball, elite_fang, subsidized_crawler, mass_produced_phoenix, improved_sabertooth, mass_produced_sandworm, improved_tarantula, mass_produced_farseer, incendiary_bomb, electromagnetic_blast]
-  added: [extended_range_sabertooth]
-reinforce_offers:
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: unit, name: arclight_3x_lv3, unit: arclight, level: 3, squads: 3, cost: 200}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, melting_point.improved, steel_ball.elite, fang.elite, crawler.subsidized, phoenix.mass_produced, sabertooth.improved, sandworm.mass_produced, tarantula.improved, farseer.mass_produced, incendiary_bomb, electromagnetic_blast]
+      added: [sabertooth.extended_range]
+    offers:
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: arclight_3x_lv3, unit: arclight, level: 3, squads: 3, cost: 200}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [11966867339849294791, 852167433824548048, 7445098554801545398, 14759780630492855410]
   reactor_core: 1476
@@ -753,7 +777,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 1}
   next_index: {unit: 23, contraption: 3}
-  officers: [giant_specialist, mass_produced_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     marksman: [range_enhancement]
     melting_point: [range_enhancement]
@@ -798,7 +824,7 @@ red:
   - {index: 1, name: intensive_training, cooldown: 1}
   - {index: 2, name: electromagnetic_blast, cooldown: 4}
   next_index: {unit: 20, contraption: 0}
-  officers: [mass_produced_laser_sight, cost_control_specialist]
+  perks: [mass_produced_laser_sight, cost_control_specialist]
   techs:
     vulcan: [range_enhancement]
     wasp: [energy_shield, ground_specialization]
@@ -865,15 +891,17 @@ red:
 kind: state
 round: 9
 random_state: [5050885698399705801, 7376902701547537078, 4203452267774276780, 13601998888654608683]
-reinforce_pool:
-  removed: [extended_range_vulcan, improved_melting_point, mass_produced_wasp, elite_steel_ball, elite_fang, subsidized_crawler, mass_produced_phoenix, improved_sabertooth, mass_produced_sandworm, improved_tarantula, mass_produced_farseer, incendiary_bomb, electromagnetic_blast]
-  added: [extended_range_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: elite_mustang, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, melting_point.improved, wasp.mass_produced, steel_ball.elite, fang.elite, crawler.subsidized, phoenix.mass_produced, sabertooth.improved, sandworm.mass_produced, tarantula.improved, farseer.mass_produced, incendiary_bomb, electromagnetic_blast]
+      added: [sabertooth.extended_range]
+    offers:
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: variant, name: mustang.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11966867339849294791, 852167433824548048, 7445098554801545398, 14759780630492855410]
   reactor_core: 1476
@@ -885,7 +913,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: incendiary_bomb, cooldown: 0}
   next_index: {unit: 27, contraption: 4}
-  officers: [giant_specialist, mass_produced_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     marksman: [range_enhancement]
     melting_point: [energy_absorption, armor_enhancement, range_enhancement]
@@ -934,7 +964,7 @@ red:
   - {index: 1, name: intensive_training, cooldown: 0}
   - {index: 2, name: electromagnetic_blast, cooldown: 3}
   next_index: {unit: 24, contraption: 0}
-  officers: [mass_produced_laser_sight, cost_control_specialist]
+  perks: [mass_produced_laser_sight, cost_control_specialist]
   techs:
     vulcan: [range_enhancement]
     melting_point: [energy_absorption]
@@ -1001,15 +1031,17 @@ red:
 kind: state
 round: 10
 random_state: [13371316275409946050, 3071297249098929247, 18075663349783370229, 16019296311010192567]
-reinforce_pool:
-  removed: [extended_range_vulcan, improved_melting_point, mass_produced_wasp, elite_steel_ball, elite_fang, subsidized_crawler, elite_hacker, mass_produced_phoenix, improved_sabertooth, mass_produced_sandworm, improved_tarantula, mass_produced_farseer, incendiary_bomb, electromagnetic_blast, orbital_bombardment, orbital_javelin]
-  added: [extended_range_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, melting_point.improved, wasp.mass_produced, steel_ball.elite, fang.elite, crawler.subsidized, hacker.elite, phoenix.mass_produced, sabertooth.improved, sandworm.mass_produced, tarantula.improved, farseer.mass_produced, incendiary_bomb, electromagnetic_blast, orbital_bombardment, orbital_javelin]
+      added: [sabertooth.extended_range]
+    offers:
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11966867339849294791, 852167433824548048, 7445098554801545398, 14759780630492855410]
   reactor_core: 1476
@@ -1022,7 +1054,9 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   - {index: 2, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 29, contraption: 4}
-  officers: [giant_specialist, mass_produced_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     marksman: [range_enhancement]
     melting_point: [energy_absorption, armor_enhancement, range_enhancement]
@@ -1074,7 +1108,7 @@ red:
   - {index: 2, name: electromagnetic_blast, cooldown: 2}
   - {index: 3, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 26, contraption: 0}
-  officers: [mass_produced_laser_sight, cost_control_specialist]
+  perks: [mass_produced_laser_sight, cost_control_specialist]
   techs:
     vulcan: [range_enhancement]
     melting_point: [energy_absorption]

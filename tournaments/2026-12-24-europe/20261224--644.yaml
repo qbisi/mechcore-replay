@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [crawler, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [12810067121932991410, 5463627626747834226, 3390107943949552878, 10176896268605262464]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_crawler, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, crawler.subsidized, tarantula.elite]
+    offers:
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [347349748477869007, 5058725628052724075, 993615175803242442, 13543357998763661119]
   reactor_core: 3968
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 120, y: -170}, exp: 44/650}
   - {name: marksman, index: 1, value: 100, position: {x: -160, y: -170}, exp: 37/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [marksman, crawler, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -145, y: -20}}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -205}, exp: 214/450, rotated: true}
@@ -228,7 +230,7 @@ blue:
 - {type: move_unit, index: 7, position: {x: 65, y: -165}}
 - {type: release_contraption, name: missile, position: {x: 22, y: -57}}
 red:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_farseer}
+- {type: choose_reinforce_item, index: 1, name: farseer.mass_produced}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -241,14 +243,16 @@ red:
 kind: state
 round: 3
 random_state: [6886243154891690350, 17488039384417432953, 18040846347550488377, 11035929310014762272]
-reinforce_pool:
-  removed: [advanced_shield_device, subsidized_marksman, subsidized_crawler, elite_tarantula, mass_produced_farseer]
-reinforce_offers:
-- {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
-- {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.subsidized, crawler.subsidized, tarantula.elite, farseer.mass_produced]
+    offers:
+    - {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [347349748477869007, 5058725628052724075, 993615175803242442, 13543357998763661119]
   reactor_core: 3968
@@ -256,7 +260,7 @@ blue:
   unlocked_units: [marksman, crawler, scorpion, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 1}
-  officers: [advanced_shield_device, giant_specialist]
+  perks: [advanced_shield_device, giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 120, y: -170}, exp: 544/650}
   - {name: marksman, index: 1, value: 100, position: {x: -160, y: -170}, exp: 134/650}
@@ -275,7 +279,9 @@ red:
   unlocked_units: [marksman, crawler, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [typhoon_specialist, mass_produced_farseer]
+  perks: [typhoon_specialist]
+  variants:
+    farseer: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -145, y: -20}}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -205}, exp: 450/450, rotated: true}
@@ -313,14 +319,16 @@ red:
 kind: state
 round: 4
 random_state: [7327784766312522710, 15469360509080082790, 17027315728126369679, 1625779913659840212]
-reinforce_pool:
-  removed: [advanced_shield_device, subsidized_marksman, subsidized_crawler, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, mass_produced_farseer, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.subsidized, crawler.subsidized, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, farseer.mass_produced, hound.strike]
+    offers:
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [347349748477869007, 5058725628052724075, 993615175803242442, 13543357998763661119]
   reactor_core: 3834
@@ -328,7 +336,7 @@ blue:
   unlocked_units: [marksman, crawler, scorpion, fire_badger, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 1}
-  officers: [advanced_shield_device, giant_specialist]
+  perks: [advanced_shield_device, giant_specialist]
   techs:
     scorpion: [field_maintenance]
   units:
@@ -352,7 +360,9 @@ red:
   unlocked_units: [marksman, crawler, typhoon, tarantula, phantom_ray, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [typhoon_specialist, mass_produced_farseer]
+  perks: [typhoon_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     hound: [incendiary_bomb]
   units:
@@ -401,14 +411,16 @@ red:
 kind: state
 round: 5
 random_state: [7915793172812899934, 7621239181546158116, 2489264590749111942, 15521989354350329305]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_fortress, subsidized_marksman, subsidized_crawler, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, mass_produced_farseer, strike_hound]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: equipment, name: regeneration_barrier, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, fortress.mass_produced, marksman.subsidized, crawler.subsidized, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, farseer.mass_produced, hound.strike]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: equipment, name: regeneration_barrier, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [347349748477869007, 5058725628052724075, 993615175803242442, 13543357998763661119]
   reactor_core: 2515
@@ -416,7 +428,7 @@ blue:
   unlocked_units: [fortress, marksman, crawler, scorpion, fire_badger, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 2}
-  officers: [advanced_shield_device, giant_specialist]
+  perks: [advanced_shield_device, giant_specialist]
   techs:
     fortress: [anti_air_barrage]
     scorpion: [field_maintenance]
@@ -445,7 +457,9 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 16, contraption: 1}
-  officers: [typhoon_specialist, mass_produced_farseer]
+  perks: [typhoon_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     marksman: [electromagnetic_shot]
     hound: [incendiary_bomb]
@@ -495,14 +509,16 @@ red:
 kind: state
 round: 6
 random_state: [15948421479455207346, 3720029765823028290, 15572644107299277850, 16348074694480162690]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_fortress, subsidized_marksman, mass_produced_melting_point, subsidized_crawler, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, mass_produced_farseer, strike_hound]
-reinforce_offers:
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, fortress.mass_produced, marksman.subsidized, melting_point.mass_produced, crawler.subsidized, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, farseer.mass_produced, hound.strike]
+    offers:
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [347349748477869007, 5058725628052724075, 993615175803242442, 13543357998763661119]
   reactor_core: 2515
@@ -510,7 +526,7 @@ blue:
   unlocked_units: [fortress, marksman, crawler, scorpion, fire_badger, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 3}
-  officers: [advanced_shield_device, giant_specialist]
+  perks: [advanced_shield_device, giant_specialist]
   techs:
     fortress: [anti_air_barrage]
     marksman: [electromagnetic_shot]
@@ -543,7 +559,9 @@ red:
   - {index: 0, name: underground_threat, cooldown: 2}
   - {index: 1, name: rhino_assault, cooldown: 3}
   next_index: {unit: 17, contraption: 1}
-  officers: [typhoon_specialist, mass_produced_farseer]
+  perks: [typhoon_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     marksman: [electromagnetic_shot]
     melting_point: [range_enhancement]
@@ -612,14 +630,16 @@ red:
 kind: state
 round: 7
 random_state: [14454610397253078082, 8373610282278734927, 12748297405595372038, 2220493653241480338]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_fortress, subsidized_marksman, mass_produced_melting_point, subsidized_crawler, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, mass_produced_farseer, strike_hound]
-reinforce_offers:
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, fortress.mass_produced, marksman.subsidized, melting_point.mass_produced, crawler.subsidized, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, farseer.mass_produced, hound.strike]
+    offers:
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [347349748477869007, 5058725628052724075, 993615175803242442, 13543357998763661119]
   reactor_core: 1223
@@ -627,7 +647,7 @@ blue:
   unlocked_units: [fortress, marksman, fang, crawler, scorpion, fire_badger, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 19, contraption: 6}
-  officers: [additional_deployment_slot, advanced_shield_device, giant_specialist]
+  perks: [additional_deployment_slot, advanced_shield_device, giant_specialist]
   techs:
     fortress: [anti_air_barrage]
     marksman: [electromagnetic_shot]
@@ -668,7 +688,9 @@ red:
   - {index: 2, name: missile_strike, cooldown: 2}
   - {index: 3, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -125, y: 266}, {x: -122, y: 161}]}]}
   next_index: {unit: 20, contraption: 2}
-  officers: [typhoon_specialist, mass_produced_farseer]
+  perks: [typhoon_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     marksman: [electromagnetic_shot]
     melting_point: [range_enhancement]
@@ -741,15 +763,17 @@ red:
 kind: state
 round: 8
 random_state: [14222290465990354291, 16139752312342846578, 4220055074712878695, 15034953819785342579]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_fortress, subsidized_marksman, mass_produced_melting_point, subsidized_crawler, improved_wraith, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, mass_produced_farseer, strike_hound]
-  added: [mass_produced_wraith]
-reinforce_offers:
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, fortress.mass_produced, marksman.subsidized, melting_point.mass_produced, crawler.subsidized, wraith.improved, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, farseer.mass_produced, hound.strike]
+      added: [wraith.mass_produced]
+    offers:
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [347349748477869007, 5058725628052724075, 993615175803242442, 13543357998763661119]
   reactor_core: 523
@@ -757,7 +781,7 @@ blue:
   unlocked_units: [fortress, marksman, fang, crawler, scorpion, fire_badger, phantom_ray, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 23, contraption: 8}
-  officers: [additional_deployment_slot, advanced_shield_device, giant_specialist]
+  perks: [additional_deployment_slot, advanced_shield_device, giant_specialist]
   techs:
     fortress: [anti_air_barrage, launcher_overload]
     marksman: [electromagnetic_shot]
@@ -802,7 +826,9 @@ red:
   - {index: 2, name: missile_strike, cooldown: 1}
   - {index: 3, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 25, contraption: 6}
-  officers: [typhoon_specialist, mass_produced_farseer]
+  perks: [typhoon_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     marksman: [electromagnetic_shot]
     melting_point: [range_enhancement]
@@ -871,15 +897,17 @@ red:
 kind: state
 round: 9
 random_state: [13301406857740662400, 3151047183734476781, 11757471879701125145, 14062991992716469471]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_fortress, subsidized_marksman, mass_produced_melting_point, subsidized_crawler, improved_wraith, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, mass_produced_farseer, strike_hound]
-  added: [mass_produced_wraith]
-reinforce_offers:
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: nuke, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, fortress.mass_produced, marksman.subsidized, melting_point.mass_produced, crawler.subsidized, wraith.improved, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, farseer.mass_produced, hound.strike]
+      added: [wraith.mass_produced]
+    offers:
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: nuke, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [347349748477869007, 5058725628052724075, 993615175803242442, 13543357998763661119]
   reactor_core: 523
@@ -887,7 +915,7 @@ blue:
   unlocked_units: [fortress, marksman, fang, crawler, scorpion, fire_badger, phantom_ray, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 23, contraption: 14}
-  officers: [additional_deployment_slot, advanced_shield_device, giant_specialist]
+  perks: [additional_deployment_slot, advanced_shield_device, giant_specialist]
   techs:
     fortress: [barrier, anti_air_barrage, launcher_overload]
     marksman: [electromagnetic_shot]
@@ -933,7 +961,9 @@ red:
   - {index: 3, name: sticky_oil_bomb, cooldown: 1}
   - {index: 4, name: field_recovery, cooldown: 0}
   next_index: {unit: 27, contraption: 10}
-  officers: [typhoon_specialist, mass_produced_farseer]
+  perks: [typhoon_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     marksman: [electromagnetic_shot]
     melting_point: [range_enhancement]
@@ -1010,15 +1040,17 @@ red:
 kind: state
 round: 10
 random_state: [12847840753051473755, 9603637839232104214, 11081490059893065109, 13053685269084047187]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_fortress, subsidized_marksman, mass_produced_melting_point, subsidized_crawler, improved_wraith, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, mass_produced_farseer, strike_hound, incendiary_bomb, electromagnetic_impact]
-  added: [mass_produced_wraith]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv3, unit: phoenix, level: 3, squads: 2, cost: 250}
-- {type: unit, name: sledgehammer_3x_lv2, unit: sledgehammer, level: 2, squads: 3, cost: 200}
-- {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 0}
-- {type: unit, name: raiden_1x_lv3, unit: raiden, level: 3, squads: 1, cost: 300}
-- {type: supply, name: refund_600, cost: -600}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, fortress.mass_produced, marksman.subsidized, melting_point.mass_produced, crawler.subsidized, wraith.improved, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, farseer.mass_produced, hound.strike, incendiary_bomb, electromagnetic_impact]
+      added: [wraith.mass_produced]
+    offers:
+    - {type: unit, name: phoenix_2x_lv3, unit: phoenix, level: 3, squads: 2, cost: 250}
+    - {type: unit, name: sledgehammer_3x_lv2, unit: sledgehammer, level: 2, squads: 3, cost: 200}
+    - {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 0}
+    - {type: unit, name: raiden_1x_lv3, unit: raiden, level: 3, squads: 1, cost: 300}
+    - {type: supply, name: refund_600, cost: -600}
 blue:
   random_state: [347349748477869007, 5058725628052724075, 993615175803242442, 13543357998763661119]
   reactor_core: 523
@@ -1028,7 +1060,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 24, contraption: 19}
-  officers: [additional_deployment_slot, advanced_shield_device, giant_specialist]
+  perks: [additional_deployment_slot, advanced_shield_device, giant_specialist]
   techs:
     fortress: [barrier, anti_air_barrage, launcher_overload]
     marksman: [electromagnetic_shot]
@@ -1077,7 +1109,9 @@ red:
   - {index: 4, name: field_recovery, cooldown: 0}
   - {index: 5, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 29, contraption: 13}
-  officers: [typhoon_specialist, mass_produced_farseer]
+  perks: [typhoon_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     marksman: [electromagnetic_shot]
     melting_point: [range_enhancement]

@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [13374497048470152374, 3997488045611212924, 2458128842513826833, 16302436985998439330]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_mustang, assault_fang, extended_range_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.elite, fang.assault, sledgehammer.extended_range]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8211724562048661834, 5224871623097772268, 14513610325318371171, 7843518151752738377]
   reactor_core: 4600
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [marksman, mustang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -100, y: -200}, exp: 400/650}
   - {name: marksman, index: 1, value: 100, position: {x: -10, y: -190}, exp: 213/650}
@@ -209,7 +211,7 @@ red:
   unlocked_units: [marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -5, y: -230}, exp: 127/600}
   - {name: fang, index: 1, value: 100, position: {x: -95, y: -230}, exp: 63/600}
@@ -232,7 +234,7 @@ blue:
 - {type: move_unit, index: 7, position: {x: 180, y: -170}}
 - {type: unlock_unit, name: fang}
 red:
-- {type: choose_reinforce_item, index: 1, name: subsidized_stormcaller}
+- {type: choose_reinforce_item, index: 1, name: stormcaller.subsidized}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [16735566021212957612, 17128912334475266451, 2225527483742397515, 9963771701944403970]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_mustang, assault_fang, subsidized_stormcaller, extended_range_sledgehammer, redeployment]
-reinforce_offers:
-- {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
-- {type: unit, name: sabertooth_2x_lv1, unit: sabertooth, level: 1, squads: 2, cost: 100}
-- {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.elite, fang.assault, stormcaller.subsidized, sledgehammer.extended_range, redeployment]
+    offers:
+    - {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: sabertooth_2x_lv1, unit: sabertooth, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [8211724562048661834, 5224871623097772268, 14513610325318371171, 7843518151752738377]
   reactor_core: 4600
@@ -262,7 +266,7 @@ blue:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -100, y: -200}, exp: 650/650}
   - {name: marksman, index: 1, value: 100, position: {x: -10, y: -190}, exp: 355/650}
@@ -282,7 +286,9 @@ red:
   unlocked_units: [marksman, fang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [aerial_specialist, subsidized_stormcaller]
+  perks: [aerial_specialist]
+  variants:
+    stormcaller: [subsidized]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -5, y: -230}, exp: 157/600}
   - {name: fang, index: 1, value: 100, position: {x: -95, y: -230}, exp: 93/600}
@@ -325,14 +331,16 @@ red:
 kind: state
 round: 4
 random_state: [897068756277767490, 7505650090492539775, 13888948650885389805, 1074991126898041183]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_mustang, assault_fang, subsidized_stormcaller, extended_range_sledgehammer, mass_produced_sabertooth, extended_range_phantom_ray, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.elite, fang.assault, stormcaller.subsidized, sledgehammer.extended_range, sabertooth.mass_produced, phantom_ray.extended_range, redeployment]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8211724562048661834, 5224871623097772268, 14513610325318371171, 7843518151752738377]
   reactor_core: 4600
@@ -342,7 +350,7 @@ blue:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -369,7 +377,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [aerial_specialist, subsidized_stormcaller]
+  perks: [aerial_specialist]
+  variants:
+    stormcaller: [subsidized]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -5, y: -230}, exp: 211/600}
   - {name: fang, index: 1, value: 100, position: {x: -95, y: -230}, exp: 172/600}
@@ -414,14 +424,16 @@ red:
 kind: state
 round: 5
 random_state: [17453469121867654140, 1630806117504661041, 5390792478809818424, 10032331765811669406]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_mustang, assault_fang, subsidized_stormcaller, extended_range_sledgehammer, mass_produced_sabertooth, extended_range_phantom_ray, redeployment]
-reinforce_offers:
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 200}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 150}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.elite, fang.assault, stormcaller.subsidized, sledgehammer.extended_range, sabertooth.mass_produced, phantom_ray.extended_range, redeployment]
+    offers:
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 200}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [8211724562048661834, 5224871623097772268, 14513610325318371171, 7843518151752738377]
   reactor_core: 4600
@@ -431,7 +443,7 @@ blue:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     mustang: [armor_piercing_bullets]
     sabertooth: [field_maintenance]
@@ -461,7 +473,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [aerial_specialist, efficient_light_manufacturing, subsidized_stormcaller]
+  perks: [aerial_specialist, efficient_light_manufacturing]
+  variants:
+    stormcaller: [subsidized]
   techs:
     phantom_ray: [range_enhancement]
   units:
@@ -508,14 +522,16 @@ red:
 kind: state
 round: 6
 random_state: [9335871689685805636, 7125319804200221610, 16395349147049615779, 9238834655757314937]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_mustang, assault_fang, fortified_overlord, subsidized_stormcaller, extended_range_sledgehammer, mass_produced_sabertooth, extended_range_phantom_ray, redeployment]
-reinforce_offers:
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.elite, fang.assault, overlord.fortified, stormcaller.subsidized, sledgehammer.extended_range, sabertooth.mass_produced, phantom_ray.extended_range, redeployment]
+    offers:
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8211724562048661834, 5224871623097772268, 14513610325318371171, 7843518151752738377]
   reactor_core: 4600
@@ -525,7 +541,7 @@ blue:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     mustang: [armor_piercing_bullets]
     overlord: [field_maintenance]
@@ -559,7 +575,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 0}
-  officers: [aerial_specialist, efficient_light_manufacturing, subsidized_stormcaller]
+  perks: [aerial_specialist, efficient_light_manufacturing]
+  variants:
+    stormcaller: [subsidized]
   techs:
     phantom_ray: [range_enhancement]
   units:

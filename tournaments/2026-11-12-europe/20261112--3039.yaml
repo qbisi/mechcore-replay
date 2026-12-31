@@ -122,7 +122,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -138,7 +138,7 @@ red:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -177,12 +177,14 @@ red:
 kind: state
 round: 2
 random_state: [2006261232459627566, 18386330580230533746, 10342335911780957575, 867385679256972556]
-reinforce_offers:
-- {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
-- {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5384213422717221675, 13822950268451557863, 8009134422361337453, 7194248740847941580]
   reactor_core: 4366
@@ -192,7 +194,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 120, y: -170}, exp: 117/750}
   - {name: arclight, index: 1, value: 100, position: {x: -120, y: -170}, exp: 62/750}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [marksman, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 25/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 36/450, rotated: true}
@@ -243,14 +245,16 @@ red:
 kind: state
 round: 3
 random_state: [15399481126299677548, 15134675474328969555, 17259992570484546851, 18220021506177494790]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_crawler, mass_produced_sledgehammer, fortified_arclight]
-reinforce_offers:
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, crawler.elite, sledgehammer.mass_produced, arclight.fortified]
+    offers:
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5384213422717221675, 13822950268451557863, 8009134422361337453, 7194248740847941580]
   reactor_core: 4366
@@ -260,7 +264,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 120, y: -170}, exp: 481/750}
   - {name: arclight, index: 1, value: 100, position: {x: -120, y: -170}, exp: 62/750}
@@ -281,7 +285,7 @@ red:
   unlocked_units: [marksman, wasp, fang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 77/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 77/450, rotated: true}
@@ -299,7 +303,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 0, name: elite_hacker}
+- {type: choose_reinforce_item, index: 0, name: hacker.elite}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: arclight}
 - {type: upgrade_technology, unit: arclight, tech: charged_shot}
@@ -324,14 +328,16 @@ red:
 kind: state
 round: 4
 random_state: [11518328646983839303, 10684355179048212071, 17086766193249133988, 16522312088100565607]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_crawler, mass_produced_sledgehammer, elite_hacker, fortified_arclight]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, crawler.elite, sledgehammer.mass_produced, hacker.elite, arclight.fortified]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5384213422717221675, 13822950268451557863, 8009134422361337453, 7194248740847941580]
   reactor_core: 3630
@@ -342,7 +348,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 0}
-  officers: [training_specialist, elite_hacker]
+  perks: [training_specialist]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [charged_shot]
   units:
@@ -369,7 +377,7 @@ red:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 12, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 77/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 128/450, rotated: true}
@@ -412,14 +420,16 @@ red:
 kind: state
 round: 5
 random_state: [4224338171567595570, 2767814924706732064, 4406721568285665610, 5659537782940417128]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_crawler, mass_produced_sledgehammer, elite_hacker, fortified_arclight]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, crawler.elite, sledgehammer.mass_produced, hacker.elite, arclight.fortified]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5384213422717221675, 13822950268451557863, 8009134422361337453, 7194248740847941580]
   reactor_core: 3479
@@ -430,7 +440,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist, advanced_targeting_system, elite_hacker]
+  perks: [training_specialist, advanced_targeting_system]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [charged_shot]
   units:
@@ -461,7 +473,7 @@ red:
   - {index: 0, name: wasp_swarm, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [advanced_targeting_system, elite_specialist]
+  perks: [advanced_targeting_system, elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 77/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 182/450, rotated: true}
@@ -510,14 +522,16 @@ red:
 kind: state
 round: 6
 random_state: [12381847511145473794, 18417243458058007275, 1047214384857349903, 9466095450941344862]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_fang, elite_crawler, mass_produced_sledgehammer, elite_hacker, fortified_arclight]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, fang.elite, crawler.elite, sledgehammer.mass_produced, hacker.elite, arclight.fortified]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5384213422717221675, 13822950268451557863, 8009134422361337453, 7194248740847941580]
   reactor_core: 3479
@@ -528,7 +542,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 16, contraption: 0}
-  officers: [training_specialist, efficient_tech_research, advanced_targeting_system, elite_hacker]
+  perks: [training_specialist, efficient_tech_research, advanced_targeting_system]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [range_enhancement, charged_shot]
   units:
@@ -561,7 +577,7 @@ red:
   - {index: 0, name: wasp_swarm, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [efficient_tech_research, advanced_targeting_system, elite_specialist]
+  perks: [efficient_tech_research, advanced_targeting_system, elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 77/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 237/450, rotated: true}
@@ -609,14 +625,16 @@ red:
 kind: state
 round: 7
 random_state: [14339171852267921100, 500265894925406517, 15363761600169147324, 742711790417142941]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, elite_fang, elite_crawler, mass_produced_sledgehammer, elite_hacker, fortified_arclight]
-reinforce_offers:
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 0}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, fang.elite, crawler.elite, sledgehammer.mass_produced, hacker.elite, arclight.fortified]
+    offers:
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 0}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [5384213422717221675, 13822950268451557863, 8009134422361337453, 7194248740847941580]
   reactor_core: 3479
@@ -627,7 +645,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [training_specialist, advanced_defensive_tactics, efficient_tech_research, advanced_targeting_system, elite_hacker]
+  perks: [training_specialist, advanced_defensive_tactics, efficient_tech_research, advanced_targeting_system]
+  variants:
+    hacker: [elite]
   techs:
     arclight: [range_enhancement, elite_marksman, charged_shot]
   units:
@@ -663,7 +683,7 @@ red:
   - {index: 0, name: wasp_swarm, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [efficient_tech_research, advanced_targeting_system, elite_specialist]
+  perks: [efficient_tech_research, advanced_targeting_system, elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 77/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 273/450, rotated: true}
@@ -731,15 +751,17 @@ red:
 kind: state
 round: 8
 random_state: [7541932806708342384, 7684758418182526497, 14311191116712143985, 497575913608889872]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, improved_wasp, elite_mustang, elite_fang, elite_crawler, mass_produced_sledgehammer, elite_hacker, fortified_arclight]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, wasp.improved, mustang.elite, fang.elite, crawler.elite, sledgehammer.mass_produced, hacker.elite, arclight.fortified]
+      added: [mustang.fortified]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5384213422717221675, 13822950268451557863, 8009134422361337453, 7194248740847941580]
   reactor_core: 2929
@@ -750,7 +772,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 23, contraption: 0}
-  officers: [training_specialist, advanced_defensive_tactics, efficient_tech_research, advanced_targeting_system, elite_hacker]
+  perks: [training_specialist, advanced_defensive_tactics, efficient_tech_research, advanced_targeting_system]
+  variants:
+    hacker: [elite]
   techs:
     fang: [range_enhancement]
     arclight: [range_enhancement, elite_marksman, charged_shot]
@@ -791,7 +815,7 @@ red:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [efficient_tech_research, advanced_targeting_system, elite_specialist]
+  perks: [efficient_tech_research, advanced_targeting_system, elite_specialist]
   techs:
     marksman: [elite_marksman]
     vulcan: [range_enhancement]
@@ -857,15 +881,17 @@ red:
 kind: state
 round: 9
 random_state: [8657878799231406177, 6345757154653174004, 2750610721836915541, 8655557161484040485]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, improved_wasp, elite_mustang, elite_fang, elite_crawler, mass_produced_sledgehammer, elite_hacker, fortified_arclight]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: unit, name: sabertooth_2x_lv3, unit: sabertooth, level: 3, squads: 2, cost: 300}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 0}
-- {type: unit, name: raiden_2x_lv1, unit: raiden, level: 1, squads: 2, cost: 250}
-- {type: unit, name: sandworm_2x_lv1, unit: sandworm, level: 1, squads: 2, cost: 250}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, wasp.improved, mustang.elite, fang.elite, crawler.elite, sledgehammer.mass_produced, hacker.elite, arclight.fortified]
+      added: [mustang.fortified]
+    offers:
+    - {type: unit, name: sabertooth_2x_lv3, unit: sabertooth, level: 3, squads: 2, cost: 300}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: raiden_2x_lv1, unit: raiden, level: 1, squads: 2, cost: 250}
+    - {type: unit, name: sandworm_2x_lv1, unit: sandworm, level: 1, squads: 2, cost: 250}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [5384213422717221675, 13822950268451557863, 8009134422361337453, 7194248740847941580]
   reactor_core: 865
@@ -877,7 +903,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 0}
-  officers: [training_specialist, advanced_defensive_tactics, advanced_defensive_tactics, efficient_tech_research, advanced_targeting_system, elite_hacker]
+  perks: [training_specialist, advanced_defensive_tactics, advanced_defensive_tactics, efficient_tech_research, advanced_targeting_system]
+  variants:
+    hacker: [elite]
   techs:
     fang: [range_enhancement, ignite]
     arclight: [range_enhancement, elite_marksman, charged_shot]
@@ -920,7 +948,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: vulcans_descent, cooldown: 3}
   next_index: {unit: 25, contraption: 1}
-  officers: [efficient_tech_research, advanced_targeting_system, elite_specialist]
+  perks: [efficient_tech_research, advanced_targeting_system, elite_specialist]
   techs:
     marksman: [elite_marksman]
     vulcan: [range_enhancement]
@@ -987,15 +1015,17 @@ red:
 kind: state
 round: 10
 random_state: [7296432305780906510, 7558725747933665894, 5376805570481823059, 15269937143977000534]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, improved_wasp, elite_mustang, elite_fang, elite_crawler, mass_produced_sledgehammer, elite_hacker, fortified_arclight, mass_produced_sandworm]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, wasp.improved, mustang.elite, fang.elite, crawler.elite, sledgehammer.mass_produced, hacker.elite, arclight.fortified, sandworm.mass_produced]
+      added: [mustang.fortified]
+    offers:
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5384213422717221675, 13822950268451557863, 8009134422361337453, 7194248740847941580]
   reactor_core: 211
@@ -1008,7 +1038,9 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 30, contraption: 0}
-  officers: [training_specialist, advanced_defensive_tactics, advanced_defensive_tactics, efficient_tech_research, advanced_targeting_system, elite_hacker]
+  perks: [training_specialist, advanced_defensive_tactics, advanced_defensive_tactics, efficient_tech_research, advanced_targeting_system]
+  variants:
+    hacker: [elite]
   techs:
     fang: [range_enhancement, ignite]
     arclight: [range_enhancement, elite_marksman, charged_shot]
@@ -1056,7 +1088,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: vulcans_descent, cooldown: 2}
   next_index: {unit: 29, contraption: 2}
-  officers: [efficient_tech_research, advanced_targeting_system, elite_specialist]
+  perks: [efficient_tech_research, advanced_targeting_system, elite_specialist]
   techs:
     marksman: [elite_marksman]
     vulcan: [range_enhancement]

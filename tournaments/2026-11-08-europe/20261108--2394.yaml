@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, sledgehammer, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [17868262857354001530, 10570081241432948796, 7082445843552487819, 2064588209773893216]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, elite_steel_ball, assault_fang, elite_crawler, elite_sledgehammer]
-reinforce_offers:
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.elite, fang.assault, crawler.elite, sledgehammer.elite]
+    offers:
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15091437423061596682, 17120216312978070234, 14492369130193327453, 11116731016330235771]
   reactor_core: 4294
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [marksman, fang, sledgehammer, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -210, y: -235}, exp: 262/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 180, y: -225}, exp: 170/600, rotated: true}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [mustang, steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -300}, exp: 49/450}
   - {name: crawler, index: 1, value: 100, position: {x: 135, y: -300}, exp: 50/450}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 1, name: scorpion.assault}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
@@ -247,14 +249,16 @@ red:
 kind: state
 round: 3
 random_state: [13312889570404521361, 5545452683850102068, 15723676305131864699, 15068019170599138048]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, elite_steel_ball, assault_fang, elite_crawler, elite_sledgehammer, assault_scorpion]
-reinforce_offers:
-- {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
-- {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.elite, fang.assault, crawler.elite, sledgehammer.elite, scorpion.assault]
+    offers:
+    - {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [15091437423061596682, 17120216312978070234, 14492369130193327453, 11116731016330235771]
   reactor_core: 4094
@@ -262,7 +266,9 @@ blue:
   unlocked_units: [marksman, fang, sledgehammer, scorpion, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [sabertooth_specialist, assault_scorpion]
+  perks: [sabertooth_specialist]
+  variants:
+    scorpion: [assault]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -210, y: -235}, exp: 474/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 180, y: -225}, exp: 453/600, rotated: true}
@@ -286,7 +292,7 @@ red:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 9, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -300}, exp: 132/450}
   - {name: crawler, index: 1, value: 100, position: {x: 135, y: -300}, exp: 83/450}
@@ -328,14 +334,16 @@ red:
 kind: state
 round: 4
 random_state: [9038477737153517956, 6140616487096600074, 8658328591756528272, 14239558005602256389]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, elite_steel_ball, assault_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, improved_phoenix, assault_scorpion, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.elite, fang.assault, crawler.elite, stormcaller.extended_range, sledgehammer.elite, phoenix.improved, scorpion.assault, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15091437423061596682, 17120216312978070234, 14492369130193327453, 11116731016330235771]
   reactor_core: 3660
@@ -343,7 +351,9 @@ blue:
   unlocked_units: [marksman, fang, crawler, sledgehammer, scorpion, sabertooth, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [sabertooth_specialist, assault_scorpion]
+  perks: [sabertooth_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     phantom_ray: [stealth_cloak]
   units:
@@ -373,7 +383,7 @@ red:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 12, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -300}, exp: 290/450}
   - {name: crawler, index: 1, value: 100, position: {x: 135, y: -300}, exp: 102/450}
@@ -421,14 +431,16 @@ red:
 kind: state
 round: 5
 random_state: [14097339592813155103, 7255466716362061193, 17697162588709488729, 16053477616553494830]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, elite_steel_ball, assault_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, improved_phoenix, assault_scorpion, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.elite, fang.assault, crawler.elite, stormcaller.extended_range, sledgehammer.elite, phoenix.improved, scorpion.assault, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [15091437423061596682, 17120216312978070234, 14492369130193327453, 11116731016330235771]
   reactor_core: 3660
@@ -438,7 +450,9 @@ blue:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 16, contraption: 1}
-  officers: [sabertooth_specialist, assault_scorpion]
+  perks: [sabertooth_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     phantom_ray: [stealth_cloak]
   units:
@@ -472,7 +486,7 @@ red:
   - {index: 0, name: wasp_swarm, cooldown: 1}
   - {index: 1, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 14, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -300}, exp: 394/450}
   - {name: crawler, index: 1, value: 100, position: {x: 135, y: -300}, exp: 160/450}
@@ -526,14 +540,16 @@ red:
 kind: state
 round: 6
 random_state: [5281457910353128610, 1844155014885834025, 218320081302048547, 11009807938419840155]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, elite_steel_ball, assault_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, improved_phoenix, assault_scorpion, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.elite, fang.assault, crawler.elite, stormcaller.extended_range, sledgehammer.elite, phoenix.improved, scorpion.assault, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15091437423061596682, 17120216312978070234, 14492369130193327453, 11116731016330235771]
   reactor_core: 3059
@@ -543,7 +559,9 @@ blue:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 20, contraption: 1}
-  officers: [sabertooth_specialist, assault_scorpion]
+  perks: [sabertooth_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     phantom_ray: [stealth_cloak]
   units:
@@ -581,7 +599,7 @@ red:
   - {index: 0, name: wasp_swarm, cooldown: 0}
   - {index: 1, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 18, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     fire_badger: [scorching_charge]
     phantom_ray: [sticky_oil_bomb]
@@ -637,14 +655,16 @@ red:
 kind: state
 round: 7
 random_state: [1049982506877167653, 11913896926899271463, 4371500720306469543, 13393247742013053340]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, elite_steel_ball, assault_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, improved_phoenix, assault_scorpion, extended_range_phantom_ray, nuke, lightning_storm]
-reinforce_offers:
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.elite, fang.assault, crawler.elite, stormcaller.extended_range, sledgehammer.elite, phoenix.improved, scorpion.assault, phantom_ray.extended_range, nuke, lightning_storm]
+    offers:
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15091437423061596682, 17120216312978070234, 14492369130193327453, 11116731016330235771]
   reactor_core: 1706
@@ -655,7 +675,9 @@ blue:
   - {index: 0, name: wasp_swarm, cooldown: 1}
   - {index: 1, name: nuke, cooldown: 0}
   next_index: {unit: 22, contraption: 2}
-  officers: [sabertooth_specialist, assault_scorpion]
+  perks: [sabertooth_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     mustang: [range_enhancement]
     phantom_ray: [stealth_cloak]
@@ -697,7 +719,7 @@ red:
   - {index: 1, name: wasp_swarm, cooldown: 1}
   - {index: 2, name: lightning_storm, cooldown: 0}
   next_index: {unit: 21, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     fire_badger: [scorching_charge]
     phantom_ray: [sticky_oil_bomb]
@@ -767,14 +789,16 @@ red:
 kind: state
 round: 8
 random_state: [5726369541179331014, 1679231677376372349, 533541161778244034, 14970044088332266097]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, elite_steel_ball, assault_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, improved_phoenix, assault_scorpion, extended_range_phantom_ray, nuke, lightning_storm]
-reinforce_offers:
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 0}
-- {type: unit, name: fortress_1x_lv2, unit: fortress, level: 2, squads: 1, cost: 250}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.elite, fang.assault, crawler.elite, stormcaller.extended_range, sledgehammer.elite, phoenix.improved, scorpion.assault, phantom_ray.extended_range, nuke, lightning_storm]
+    offers:
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 0}
+    - {type: unit, name: fortress_1x_lv2, unit: fortress, level: 2, squads: 1, cost: 250}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [15091437423061596682, 17120216312978070234, 14492369130193327453, 11116731016330235771]
   reactor_core: 118
@@ -785,7 +809,9 @@ blue:
   - {index: 0, name: wasp_swarm, cooldown: 0}
   - {index: 1, name: nuke, cooldown: 4}
   next_index: {unit: 24, contraption: 8}
-  officers: [advanced_offensive_tactics, sabertooth_specialist, assault_scorpion]
+  perks: [advanced_offensive_tactics, sabertooth_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     mustang: [range_enhancement]
     phantom_ray: [stealth_cloak]
@@ -832,7 +858,7 @@ red:
   - {index: 2, name: lightning_storm, cooldown: 4}
   - {index: 3, name: photon_emission, cooldown: 3}
   next_index: {unit: 24, contraption: 4}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     fire_badger: [scorching_charge]
     phantom_ray: [sticky_oil_bomb]

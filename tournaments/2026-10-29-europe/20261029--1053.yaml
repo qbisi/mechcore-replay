@@ -124,7 +124,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -141,7 +141,7 @@ red:
   unlocked_units: [mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -184,12 +184,14 @@ red:
 kind: state
 round: 2
 random_state: [16056275252470564064, 1464967749759754341, 677611002001856947, 18059587179911977894]
-reinforce_offers:
-- {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
-- {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8500899944074370556, 17272916315277568280, 9781274161378353742, 12164228573901219601]
   reactor_core: 5300
@@ -199,7 +201,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 50, y: -80}, exp: 119/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 140, y: -80}, exp: 149/1465}
@@ -221,7 +223,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -200}, exp: 15/450}
   - {name: crawler, index: 1, value: 100, position: {x: -10, y: -285}, exp: 53/450, rotated: true}
@@ -259,14 +261,16 @@ red:
 kind: state
 round: 3
 random_state: [1421299158714619160, 13434555308065257680, 12582669277161789605, 313927790740679274]
-reinforce_pool:
-  removed: [elite_mustang, elite_crawler, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, crawler.elite, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8500899944074370556, 17272916315277568280, 9781274161378353742, 12164228573901219601]
   reactor_core: 5300
@@ -276,7 +280,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 50, y: -80}, exp: 264/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 140, y: -80}, exp: 451/1465}
@@ -301,7 +305,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -200}, exp: 105/450}
   - {name: crawler, index: 1, value: 100, position: {x: -10, y: -285}, exp: 68/450, rotated: true}
@@ -344,15 +348,17 @@ red:
 kind: state
 round: 4
 random_state: [18134475745325512052, 8629363251959702876, 3231455364827927725, 11983735234510656066]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, elite_crawler, extended_range_sledgehammer, extended_range_phantom_ray, improved_void_eye]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, crawler.elite, sledgehammer.extended_range, phantom_ray.extended_range, void_eye.improved]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8500899944074370556, 17272916315277568280, 9781274161378353742, 12164228573901219601]
   reactor_core: 4435
@@ -363,7 +369,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 0}
-  officers: [training_specialist, mass_production_heavy_armor]
+  perks: [training_specialist, mass_production_heavy_armor]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 50, y: -80}, exp: 479/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 140, y: -80}, exp: 519/1465}
@@ -390,7 +396,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -200}, exp: 234/450}
   - {name: crawler, index: 1, value: 100, position: {x: -10, y: -285}, exp: 123/450, rotated: true}
@@ -439,15 +445,17 @@ red:
 kind: state
 round: 5
 random_state: [6409443917708135544, 11154080618341493050, 4128598437401109345, 6939639196005137953]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, elite_crawler, extended_range_sledgehammer, extended_range_phantom_ray, improved_void_eye]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, crawler.elite, sledgehammer.extended_range, phantom_ray.extended_range, void_eye.improved]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [8500899944074370556, 17272916315277568280, 9781274161378353742, 12164228573901219601]
   reactor_core: 4435
@@ -458,7 +466,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 2, standing: [{position: {x: 101, y: -37}}]}
   next_index: {unit: 15, contraption: 0}
-  officers: [training_specialist, mass_production_heavy_armor]
+  perks: [training_specialist, mass_production_heavy_armor]
   techs:
     tarantula: [armor_enhancement]
   units:
@@ -491,7 +499,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 15, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -200}, exp: 312/450}
   - {name: crawler, index: 1, value: 100, position: {x: -10, y: -285}, exp: 147/450, rotated: true}
@@ -541,15 +549,17 @@ red:
 kind: state
 round: 6
 random_state: [230224895246569949, 16601928010977733629, 14184179786343760980, 8412500918863611508]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, elite_crawler, extended_range_sledgehammer, improved_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: strike_hound, cost: 0}
-- {type: equipment, name: barrier, cost: 100}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, crawler.elite, sledgehammer.extended_range, tarantula.improved, phantom_ray.extended_range, void_eye.improved]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8500899944074370556, 17272916315277568280, 9781274161378353742, 12164228573901219601]
   reactor_core: 4435
@@ -560,7 +570,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 19, contraption: 0}
-  officers: [training_specialist, mass_production_heavy_armor]
+  perks: [training_specialist, mass_production_heavy_armor]
   techs:
     mustang: [range_enhancement]
     tarantula: [armor_enhancement]
@@ -599,7 +609,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 18, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -200}, exp: 339/450}
   - {name: crawler, index: 1, value: 100, position: {x: -10, y: -285}, exp: 147/450, rotated: true}
@@ -653,15 +663,17 @@ red:
 kind: state
 round: 7
 random_state: [10786502141953786787, 17110161486195025658, 4139109091085657213, 324897499145567924]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, elite_crawler, extended_range_sledgehammer, improved_tarantula, extended_range_phantom_ray, improved_void_eye, orbital_javelin]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: officer, name: improved_steel_ball, cost: 0}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, crawler.elite, sledgehammer.extended_range, tarantula.improved, phantom_ray.extended_range, void_eye.improved, orbital_javelin]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: variant, name: steel_ball.improved, cost: 0}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8500899944074370556, 17272916315277568280, 9781274161378353742, 12164228573901219601]
   reactor_core: 4435
@@ -673,7 +685,7 @@ blue:
   - {index: 1, name: shield_airdrop, cooldown: 0}
   - {index: 2, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 21, contraption: 0}
-  officers: [training_specialist, mass_production_heavy_armor]
+  perks: [training_specialist, mass_production_heavy_armor]
   techs:
     mustang: [range_enhancement]
     tarantula: [armor_enhancement]
@@ -715,7 +727,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     vulcan: [scorching_fire]
   units:
@@ -787,15 +799,17 @@ red:
 kind: state
 round: 8
 random_state: [9441065350929457964, 11923833813320870664, 2809544754921752174, 15476997565801782680]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_mustang, elite_crawler, extended_range_sledgehammer, extended_range_phoenix, improved_tarantula, extended_range_phantom_ray, improved_void_eye, orbital_javelin, acid_blast]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.elite, crawler.elite, sledgehammer.extended_range, phoenix.extended_range, tarantula.improved, phantom_ray.extended_range, void_eye.improved, orbital_javelin, acid_blast]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8500899944074370556, 17272916315277568280, 9781274161378353742, 12164228573901219601]
   reactor_core: 4435
@@ -808,7 +822,7 @@ blue:
   - {index: 2, name: orbital_javelin, cooldown: 2}
   - {index: 3, name: acid_blast, cooldown: 3}
   next_index: {unit: 24, contraption: 1}
-  officers: [training_specialist, mass_production_heavy_armor]
+  perks: [training_specialist, mass_production_heavy_armor]
   techs:
     mustang: [range_enhancement]
     phoenix: [electromagnetic_shot]
@@ -856,7 +870,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 23, contraption: 1}
-  officers: [additional_deployment_slot, giant_specialist]
+  perks: [additional_deployment_slot, giant_specialist]
   techs:
     marksman: [doubleshot]
     vulcan: [best_partner, scorching_fire]
@@ -928,15 +942,17 @@ red:
 kind: state
 round: 9
 random_state: [7611908554656059873, 7586914378911286218, 1547424326135596649, 6742999987271694861]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_vulcan, elite_mustang, elite_crawler, extended_range_sledgehammer, extended_range_phoenix, improved_tarantula, extended_range_phantom_ray, improved_void_eye, orbital_javelin, acid_blast]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: unit, name: steel_ball_2x_lv3, unit: steel_ball, level: 3, squads: 2, cost: 200}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 0}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 0}
-- {type: unit, name: hound_3x_lv3, unit: hound, level: 3, squads: 3, cost: 250}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, vulcan.extended_range, mustang.elite, crawler.elite, sledgehammer.extended_range, phoenix.extended_range, tarantula.improved, phantom_ray.extended_range, void_eye.improved, orbital_javelin, acid_blast]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: unit, name: steel_ball_2x_lv3, unit: steel_ball, level: 3, squads: 2, cost: 200}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: hound_3x_lv3, unit: hound, level: 3, squads: 3, cost: 250}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [8500899944074370556, 17272916315277568280, 9781274161378353742, 12164228573901219601]
   reactor_core: 2431
@@ -951,7 +967,7 @@ blue:
   - {index: 3, name: acid_blast, cooldown: 2}
   - {index: 4, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 2}
-  officers: [training_specialist, mass_production_heavy_armor, advanced_power_system]
+  perks: [training_specialist, mass_production_heavy_armor, advanced_power_system]
   techs:
     mustang: [range_enhancement]
     phoenix: [electromagnetic_shot, range_enhancement]
@@ -999,7 +1015,7 @@ red:
   - {index: 1, name: shield_airdrop, cooldown: 1}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 26, contraption: 4}
-  officers: [additional_deployment_slot, giant_specialist, advanced_targeting_system]
+  perks: [additional_deployment_slot, giant_specialist, advanced_targeting_system]
   techs:
     marksman: [doubleshot]
     vulcan: [best_partner, scorching_fire]

@@ -123,7 +123,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -140,7 +140,7 @@ red:
   unlocked_units: [marksman, sabertooth, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -179,14 +179,16 @@ red:
 kind: state
 round: 2
 random_state: [15888324985859990778, 14496818019543302570, 13701111741160087111, 9240225651605714208]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_steel_ball, elite_fang, elite_crawler, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.subsidized, fang.elite, crawler.elite, tarantula.improved]
+    offers:
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17017841096146232032, 18049746071057721389, 12147540591196694999, 8239560281397191317]
   reactor_core: 5200
@@ -195,7 +197,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 265, y: -90}, exp: 57/600}
   - {name: fang, index: 1, value: 100, position: {x: 70, y: -85}, exp: 64/600, rotated: true}
@@ -214,7 +216,7 @@ red:
   unlocked_units: [marksman, crawler, sabertooth, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -50, y: -170}, exp: 135/650}
   - {name: marksman, index: 1, value: 100, position: {x: 10, y: -170}, exp: 322/650}
@@ -230,12 +232,12 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_overlord}
+- {type: choose_reinforce_item, index: 0, name: overlord.mass_produced}
 - {type: buy_unit, name: fang}
 - {type: upgrade_technology, unit: fang, tech: range_enhancement}
 - {type: move_unit, index: 7, position: {x: 105, y: -110}}
 red:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_sabertooth}
+- {type: choose_reinforce_item, index: 1, name: sabertooth.mass_produced}
 - {type: buy_unit, name: sabertooth}
 - {type: unlock_unit, name: fire_badger}
 - {type: buy_unit, name: fire_badger}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [1860573783061964371, 15459814510105954427, 13281831719259105933, 17293352316990566502]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_steel_ball, elite_fang, elite_crawler, mass_produced_overlord, mass_produced_sabertooth, improved_tarantula]
-reinforce_offers:
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: sledgehammer_1x_lv3, unit: sledgehammer, level: 3, squads: 1, cost: 150}
-- {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.subsidized, fang.elite, crawler.elite, overlord.mass_produced, sabertooth.mass_produced, tarantula.improved]
+    offers:
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: sledgehammer_1x_lv3, unit: sledgehammer, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [7209942290673576024, 13745738082120377114, 7811556592979528503, 11625779674826672047]
   reactor_core: 5200
@@ -262,7 +266,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system, secondary_fire_control_system]
   next_index: {unit: 8, contraption: 0}
-  officers: [secondary_equipment_expert, mass_produced_overlord]
+  perks: [secondary_equipment_expert]
+  variants:
+    overlord: [mass_produced]
   techs:
     fang: [range_enhancement]
   units:
@@ -285,7 +291,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [sabertooth_specialist, mass_produced_sabertooth]
+  perks: [sabertooth_specialist]
+  variants:
+    sabertooth: [mass_produced]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -50, y: -170}, exp: 270/650}
   - {name: marksman, index: 1, value: 100, position: {x: 10, y: -170}, exp: 622/650}
@@ -332,14 +340,16 @@ red:
 kind: state
 round: 4
 random_state: [18040167072621512397, 12195527357252323299, 9109595347982736115, 6649244745364902481]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, subsidized_steel_ball, elite_fang, elite_crawler, mass_produced_overlord, improved_sledgehammer, mass_produced_sabertooth, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, steel_ball.subsidized, fang.elite, crawler.elite, overlord.mass_produced, sledgehammer.improved, sabertooth.mass_produced, tarantula.improved]
+    offers:
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8906825532917812461, 13160730805621080181, 6885077719403062127, 330631885512126571]
   reactor_core: 5200
@@ -349,7 +359,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 11, contraption: 0}
-  officers: [secondary_equipment_expert, mass_produced_overlord]
+  perks: [secondary_equipment_expert]
+  variants:
+    overlord: [mass_produced]
   techs:
     fang: [range_enhancement]
   units:
@@ -375,7 +387,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [sabertooth_specialist, mass_produced_sabertooth]
+  perks: [sabertooth_specialist]
+  variants:
+    sabertooth: [mass_produced]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -50, y: -170}, exp: 460/650}
   - {name: marksman, index: 1, value: 100, position: {x: 10, y: -170}, exp: 650/650}
@@ -420,14 +434,16 @@ red:
 kind: state
 round: 5
 random_state: [13904739260625518572, 5468674456144411664, 15489356623942513847, 1425705271072063534]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, subsidized_steel_ball, elite_fang, elite_crawler, mass_produced_overlord, improved_sledgehammer, mass_produced_sabertooth, improved_tarantula, electromagnetic_blast]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, steel_ball.subsidized, fang.elite, crawler.elite, overlord.mass_produced, sledgehammer.improved, sabertooth.mass_produced, tarantula.improved, electromagnetic_blast]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14531299206615399667, 10570966356497149943, 13400188283995156354, 9080336871415896921]
   reactor_core: 3671
@@ -437,7 +453,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 12, contraption: 0}
-  officers: [secondary_equipment_expert, mass_produced_overlord]
+  perks: [secondary_equipment_expert]
+  variants:
+    overlord: [mass_produced]
   techs:
     fang: [range_enhancement]
   units:
@@ -466,7 +484,9 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_blast, cooldown: 4}
   next_index: {unit: 17, contraption: 0}
-  officers: [sabertooth_specialist, mass_produced_sabertooth]
+  perks: [sabertooth_specialist]
+  variants:
+    sabertooth: [mass_produced]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -50, y: -170}, exp: 650/650}
   - {name: marksman, index: 1, value: 100, level: 2, position: {x: 10, y: -170}, exp: 659/1465}
@@ -516,14 +536,16 @@ red:
 kind: state
 round: 6
 random_state: [7263976098634374422, 7010418352034974734, 643273843169939996, 15759677738838137569]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, subsidized_mustang, subsidized_steel_ball, elite_fang, elite_crawler, mass_produced_overlord, improved_sledgehammer, mass_produced_sabertooth, improved_tarantula, electromagnetic_blast]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, mustang.subsidized, steel_ball.subsidized, fang.elite, crawler.elite, overlord.mass_produced, sledgehammer.improved, sabertooth.mass_produced, tarantula.improved, electromagnetic_blast]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2673378968258185309, 16351759325116906630, 5446862544045478769, 14886047779816493511]
   reactor_core: 3671
@@ -535,7 +557,9 @@ blue:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 3}
   next_index: {unit: 14, contraption: 0}
-  officers: [secondary_equipment_expert, mass_produced_overlord]
+  perks: [secondary_equipment_expert]
+  variants:
+    overlord: [mass_produced]
   techs:
     steel_ball: [kinetic_charge]
     fang: [range_enhancement]
@@ -567,7 +591,9 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_blast, cooldown: 3}
   next_index: {unit: 19, contraption: 0}
-  officers: [super_supply_enhancement, sabertooth_specialist, mass_produced_sabertooth]
+  perks: [super_supply_enhancement, sabertooth_specialist]
+  variants:
+    sabertooth: [mass_produced]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -625,14 +651,16 @@ red:
 kind: state
 round: 7
 random_state: [9617942586355744603, 1390922927041977840, 7246846739342578389, 3985031159415903880]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, subsidized_mustang, subsidized_steel_ball, elite_fang, elite_crawler, mass_produced_overlord, improved_sledgehammer, mass_produced_sabertooth, improved_tarantula, electromagnetic_blast]
-reinforce_offers:
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, mustang.subsidized, steel_ball.subsidized, fang.elite, crawler.elite, overlord.mass_produced, sledgehammer.improved, sabertooth.mass_produced, tarantula.improved, electromagnetic_blast]
+    offers:
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [675825745896269084, 10116204999621453738, 5944734111737158444, 5595763833529290854]
   reactor_core: 2043
@@ -644,7 +672,9 @@ blue:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 2}
   next_index: {unit: 15, contraption: 0}
-  officers: [secondary_equipment_expert, advanced_targeting_system, mass_produced_overlord]
+  perks: [secondary_equipment_expert, advanced_targeting_system]
+  variants:
+    overlord: [mass_produced]
   techs:
     steel_ball: [kinetic_charge]
     fang: [range_enhancement]
@@ -678,7 +708,9 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_blast, cooldown: 2}
   next_index: {unit: 21, contraption: 2}
-  officers: [super_supply_enhancement, advanced_targeting_system, sabertooth_specialist, mass_produced_sabertooth]
+  perks: [super_supply_enhancement, advanced_targeting_system, sabertooth_specialist]
+  variants:
+    sabertooth: [mass_produced]
   techs:
     mustang: [aerial_specialization]
     fire_badger: [range_enhancement]

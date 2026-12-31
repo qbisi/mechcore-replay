@@ -121,7 +121,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 5, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -137,7 +137,7 @@ red:
   unlocked_units: [tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [6836131636645171481, 10753535867074901579, 3913710261472020915, 3873498532340702688]
-reinforce_pool:
-  removed: [smart_marksman, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: equipment_expansion, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, tarantula.elite]
+    offers:
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: perk, name: equipment_expansion, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1255324814408382099, 10069884366477006692, 6174745703865048952, 2945771925394266820]
   reactor_core: 4200
@@ -192,7 +194,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_heavy_armor]
   next_index: {unit: 7, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -130, y: -140}, exp: 66/650}
   - {name: marksman, index: 1, value: 100, position: {x: -40, y: -140}, exp: 66/650}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [marksman, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -50, y: -120}, exp: 601/750}
   - {name: vortex, index: 1, value: 100, position: {x: 50, y: -120}, exp: 145/750}
@@ -225,7 +227,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: improved_wraith}
+- {type: choose_reinforce_item, index: 0, name: wraith.improved}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [10432866582869980101, 14648717955237609606, 2135497339738924961, 1937418876745180360]
-reinforce_pool:
-  removed: [smart_marksman, improved_wraith, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wraith.improved, tarantula.elite]
+    offers:
+    - {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [12841414877786798899, 14944561764361748111, 10389795518606584299, 15110725102786968685]
   reactor_core: 3500
@@ -265,7 +269,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_laser_sight, basic_heavy_armor]
   next_index: {unit: 10, contraption: 0}
-  officers: [basic_equipment_specialist, improved_wraith]
+  perks: [basic_equipment_specialist]
+  variants:
+    wraith: [improved]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -130, y: -140}, exp: 116/650}
   - {name: marksman, index: 1, value: 100, position: {x: -40, y: -140}, exp: 116/650}
@@ -286,7 +292,7 @@ red:
   unlocked_units: [marksman, scorpion, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -50, y: -120}, exp: 663/750}
   - {name: vortex, index: 1, value: 100, position: {x: 50, y: -120}, exp: 185/750}
@@ -325,14 +331,16 @@ red:
 kind: state
 round: 4
 random_state: [4034658389769150345, 11526824183531210041, 1629367601988025425, 8287375750705987889]
-reinforce_pool:
-  removed: [smart_marksman, improved_wraith, improved_scorpion, elite_tarantula]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: mass_produced_fire_control_system, cost: 100}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wraith.improved, scorpion.improved, tarantula.elite]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: perk, name: mass_produced_fire_control_system, cost: 100}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12458211241216621009, 17113562653515770967, 6730445354942485208, 7519960082281049939]
   reactor_core: 3500
@@ -341,7 +349,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 13, contraption: 0}
-  officers: [basic_equipment_specialist, improved_wraith]
+  perks: [basic_equipment_specialist]
+  variants:
+    wraith: [improved]
   techs:
     marksman: [range_enhancement]
     scorpion: [convergent_fire]
@@ -368,7 +378,7 @@ red:
   unlocked_units: [marksman, crawler, scorpion, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 1}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -418,14 +428,16 @@ red:
 kind: state
 round: 5
 random_state: [8518843495931748776, 634221630982406228, 3112988853026663641, 16062293086250479179]
-reinforce_pool:
-  removed: [smart_marksman, improved_wraith, improved_scorpion, elite_tarantula]
-reinforce_offers:
-- {type: equipment, name: vanguard_module, cost: 0}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wraith.improved, scorpion.improved, tarantula.elite]
+    offers:
+    - {type: equipment, name: vanguard_module, cost: 0}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3010551123933592277, 2088750991704459102, 15896727156531063561, 603641386174692393]
   reactor_core: 2100
@@ -434,7 +446,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_laser_sight]
   next_index: {unit: 15, contraption: 0}
-  officers: [super_supply_enhancement, basic_equipment_specialist, improved_wraith]
+  perks: [super_supply_enhancement, basic_equipment_specialist]
+  variants:
+    wraith: [improved]
   techs:
     marksman: [range_enhancement]
     scorpion: [convergent_fire]
@@ -463,7 +477,7 @@ red:
   unlocked_units: [marksman, mustang, crawler, scorpion, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 3}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     marksman: [range_enhancement]
     scorpion: [range_enhancement]
@@ -510,14 +524,16 @@ red:
 kind: state
 round: 6
 random_state: [6580008426780570717, 15021897529264484323, 434779216271444771, 16324317917141204675]
-reinforce_pool:
-  removed: [smart_marksman, improved_wraith, improved_scorpion, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: fang_3x_lv3, unit: fang, level: 3, squads: 3, cost: 100}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wraith.improved, scorpion.improved, tarantula.elite]
+    offers:
+    - {type: unit, name: fang_3x_lv3, unit: fang, level: 3, squads: 3, cost: 100}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [4421280404562395554, 16836600150513817218, 9417181577745273308, 1688536033536914892]
   reactor_core: 1300
@@ -527,7 +543,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core, basic_laser_sight]
   next_index: {unit: 17, contraption: 0}
-  officers: [super_supply_enhancement, basic_equipment_specialist, efficient_light_manufacturing, improved_wraith]
+  perks: [super_supply_enhancement, basic_equipment_specialist, efficient_light_manufacturing]
+  variants:
+    wraith: [improved]
   techs:
     marksman: [range_enhancement]
     scorpion: [convergent_fire]
@@ -561,7 +579,7 @@ red:
   battle_skills:
   - {index: 0, name: photon_emission, cooldown: 3}
   next_index: {unit: 15, contraption: 5}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     marksman: [range_enhancement, elite_marksman]
     scorpion: [range_enhancement]
@@ -625,14 +643,16 @@ red:
 kind: state
 round: 7
 random_state: [2160204293876346328, 3576262174499760965, 529612543711097623, 8182460158218017996]
-reinforce_pool:
-  removed: [smart_marksman, improved_wraith, improved_scorpion, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: nuke, cost: 200}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wraith.improved, scorpion.improved, tarantula.elite]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: nuke, cost: 200}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14092597935830622956, 6218513941268547324, 9415054908292223102, 318031372604559160]
   reactor_core: 1300
@@ -642,7 +662,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core]
   next_index: {unit: 23, contraption: 0}
-  officers: [super_supply_enhancement, basic_equipment_specialist, efficient_light_manufacturing, improved_wraith]
+  perks: [super_supply_enhancement, basic_equipment_specialist, efficient_light_manufacturing]
+  variants:
+    wraith: [improved]
   techs:
     marksman: [range_enhancement]
     scorpion: [range_enhancement, convergent_fire]
@@ -682,7 +704,7 @@ red:
   battle_skills:
   - {index: 0, name: photon_emission, cooldown: 2}
   next_index: {unit: 18, contraption: 5}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     marksman: [range_enhancement, elite_marksman]
     scorpion: [range_enhancement, convergent_fire]

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [15811404880727934295, 250325378849906554, 7840131421809805898, 15585128274320242861]
-reinforce_pool:
-  removed: [elite_fang, subsidized_crawler, fortified_arclight, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, crawler.subsidized, arclight.fortified, sabertooth.improved, hound.strike]
+    offers:
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17954723969146339151, 16504321010387104574, 14998327754044404820, 7620712780704284904]
   reactor_core: 3560
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -135}, exp: 22/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 127/600, rotated: true}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -90, y: -95}, exp: 107/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -35}, exp: 7/450, rotated: true}
@@ -222,7 +224,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: improved_wraith}
+- {type: choose_reinforce_item, index: 3, name: wraith.improved}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 4}}
 - {type: unlock_unit, name: wraith}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [12588573719813233716, 15326372095450957225, 12374292551216100482, 6668976541886150590]
-reinforce_pool:
-  removed: [elite_fang, subsidized_crawler, fortified_arclight, improved_wraith, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: mustang_2x_lv1, unit: mustang, level: 1, squads: 2, cost: 100}
-- {type: unit, name: marksman_2x_lv2, unit: marksman, level: 2, squads: 2, cost: 50}
-- {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, crawler.subsidized, arclight.fortified, wraith.improved, sabertooth.improved, hound.strike]
+    offers:
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: mustang_2x_lv1, unit: mustang, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: marksman_2x_lv2, unit: marksman, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [17954723969146339151, 16504321010387104574, 14998327754044404820, 7620712780704284904]
   reactor_core: 3560
@@ -263,7 +267,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [supply_specialist, improved_wraith]
+  perks: [supply_specialist]
+  variants:
+    wraith: [improved]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -135}, exp: 55/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 181/600, rotated: true}
@@ -282,7 +288,7 @@ red:
   unlocked_units: [fang, crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 10, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -90, y: -95}, exp: 172/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -35}, exp: 24/450, rotated: true}
@@ -326,14 +332,16 @@ red:
 kind: state
 round: 4
 random_state: [7115373524604446220, 7441545300866222524, 5020996318723681460, 15955213556559566415]
-reinforce_pool:
-  removed: [subsidized_marksman, fortified_mustang, elite_fang, subsidized_crawler, fortified_arclight, improved_wraith, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.fortified, fang.elite, crawler.subsidized, arclight.fortified, wraith.improved, sabertooth.improved, hound.strike]
+    offers:
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17954723969146339151, 16504321010387104574, 14998327754044404820, 7620712780704284904]
   reactor_core: 2720
@@ -344,7 +352,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [supply_specialist, improved_wraith]
+  perks: [supply_specialist]
+  variants:
+    wraith: [improved]
   techs:
     wraith: [range_enhancement]
   units:
@@ -368,7 +378,7 @@ red:
   unlocked_units: [marksman, fang, crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 15, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -90, y: -95}, exp: 240/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -35}, exp: 33/450, rotated: true}
@@ -422,14 +432,16 @@ red:
 kind: state
 round: 5
 random_state: [9798960909330635495, 5398719205684198134, 15080944629194901133, 12252704665440955262]
-reinforce_pool:
-  removed: [subsidized_marksman, fortified_mustang, elite_fang, subsidized_crawler, fortified_arclight, improved_wraith, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.fortified, fang.elite, crawler.subsidized, arclight.fortified, wraith.improved, sabertooth.improved, hound.strike]
+    offers:
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [17954723969146339151, 16504321010387104574, 14998327754044404820, 7620712780704284904]
   reactor_core: 1920
@@ -441,7 +453,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 104, y: 32}, {x: 208, y: 23}]}]}
   next_index: {unit: 16, contraption: 0}
-  officers: [supply_specialist, improved_wraith]
+  perks: [supply_specialist]
+  variants:
+    wraith: [improved]
   techs:
     wraith: [range_enhancement]
   units:
@@ -467,7 +481,7 @@ red:
   unlocked_units: [marksman, mustang, fang, crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 17, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     hound: [range_enhancement]
   units:
@@ -529,15 +543,17 @@ red:
 kind: state
 round: 6
 random_state: [14474633683462297698, 7676884612161360084, 3594512055055797806, 11213128028320592828]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_marksman, fortified_mustang, elite_fang, subsidized_crawler, elite_stormcaller, elite_sledgehammer, fortified_arclight, improved_wraith, improved_sabertooth, strike_hound]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.subsidized, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.elite, sledgehammer.elite, arclight.fortified, wraith.improved, sabertooth.improved, hound.strike]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17954723969146339151, 16504321010387104574, 14998327754044404820, 7620712780704284904]
   reactor_core: 1920
@@ -550,7 +566,9 @@ blue:
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 21, contraption: 0}
-  officers: [supply_specialist, improved_wraith]
+  perks: [supply_specialist]
+  variants:
+    wraith: [improved]
   techs:
     wraith: [range_enhancement]
   units:
@@ -582,7 +600,7 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 21, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     marksman: [aerial_specialization]
     hound: [range_enhancement]
@@ -652,15 +670,17 @@ red:
 kind: state
 round: 7
 random_state: [2450336527787814974, 9262746564643593956, 13087069584601639079, 16082658133247390974]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_marksman, fortified_mustang, elite_fang, subsidized_crawler, elite_stormcaller, elite_sledgehammer, fortified_arclight, improved_wraith, improved_sabertooth, strike_hound]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.subsidized, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.elite, sledgehammer.elite, arclight.fortified, wraith.improved, sabertooth.improved, hound.strike]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17954723969146339151, 16504321010387104574, 14998327754044404820, 7620712780704284904]
   reactor_core: 582
@@ -673,7 +693,9 @@ blue:
   - {index: 1, name: sticky_oil_bomb, cooldown: 1}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 24, contraption: 0}
-  officers: [supply_specialist, improved_wraith]
+  perks: [supply_specialist]
+  variants:
+    wraith: [improved]
   techs:
     stormcaller: [heavy_missile]
     wraith: [range_enhancement]
@@ -711,7 +733,7 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 24, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     marksman: [aerial_specialization]
     sabertooth: [missile_interceptor, field_maintenance]
@@ -785,15 +807,17 @@ red:
 kind: state
 round: 8
 random_state: [15524106494218908550, 4413497616115013274, 14746587501443161088, 17762189815905908337]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_marksman, fortified_mustang, elite_fang, subsidized_crawler, elite_stormcaller, elite_sledgehammer, fortified_arclight, improved_wraith, improved_sabertooth, strike_hound]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.subsidized, mustang.fortified, fang.elite, crawler.subsidized, stormcaller.elite, sledgehammer.elite, arclight.fortified, wraith.improved, sabertooth.improved, hound.strike]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17954723969146339151, 16504321010387104574, 14998327754044404820, 7620712780704284904]
   reactor_core: 582
@@ -807,7 +831,9 @@ blue:
   - {index: 2, name: mobile_beacon, cooldown: 0}
   - {index: 3, name: underground_threat, cooldown: 3}
   next_index: {unit: 27, contraption: 3}
-  officers: [supply_specialist, improved_wraith]
+  perks: [supply_specialist]
+  variants:
+    wraith: [improved]
   techs:
     stormcaller: [heavy_missile]
     wraith: [range_enhancement, degeneration_beam]
@@ -847,7 +873,7 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 2}
   next_index: {unit: 25, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     marksman: [aerial_specialization]
     sabertooth: [missile_interceptor, field_maintenance]

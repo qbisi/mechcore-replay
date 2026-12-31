@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, mustang, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [steel_ball, fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [7618344979332359210, 15084304093861834246, 715941314240818449, 3698834512043399540]
-reinforce_pool:
-  removed: [elite_mustang, elite_steel_ball, elite_fang, smart_arclight]
-reinforce_offers:
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: officer, name: mass_produced_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, steel_ball.elite, fang.elite, arclight.smart]
+    offers:
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: variant, name: rhino.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4331501379988461615, 14882094374695333903, 407713638487370817, 14901303860340607337]
   reactor_core: 4700
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, mustang, arclight, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 10, y: -120}, exp: 418/750}
   - {name: vortex, index: 1, value: 100, position: {x: -40, y: -120}, exp: 99/750}
@@ -208,7 +210,7 @@ red:
   unlocked_units: [steel_ball, fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 140, y: -135}, exp: 58/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 20, y: -185}, rotated: true}
@@ -223,7 +225,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 0, name: phantom_ray.extended_range}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [16749847285948418020, 16883945826949685547, 312516133060746080, 11141257930052088582]
-reinforce_pool:
-  removed: [elite_mustang, elite_steel_ball, elite_fang, smart_arclight, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
-- {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, steel_ball.elite, fang.elite, arclight.smart, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [4331501379988461615, 14882094374695333903, 407713638487370817, 14901303860340607337]
   reactor_core: 4700
@@ -261,7 +265,9 @@ blue:
   unlocked_units: [marksman, mustang, arclight, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [marksman_specialist, extended_range_phantom_ray]
+  perks: [marksman_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 10, y: -120}, exp: 750/750}
   - {name: vortex, index: 1, value: 100, position: {x: -40, y: -120}, exp: 162/750}
@@ -283,7 +289,7 @@ red:
   unlocked_units: [marksman, steel_ball, fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 140, y: -135}, exp: 122/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 20, y: -185}, rotated: true}
@@ -328,14 +334,16 @@ red:
 kind: state
 round: 4
 random_state: [4055716602268585885, 15699933192411003289, 3764675763334850289, 8143147771530239390]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_mustang, elite_steel_ball, elite_fang, smart_arclight, improved_scorpion, improved_sabertooth, extended_range_phantom_ray]
-reinforce_offers:
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.elite, steel_ball.elite, fang.elite, arclight.smart, scorpion.improved, sabertooth.improved, phantom_ray.extended_range]
+    offers:
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4331501379988461615, 14882094374695333903, 407713638487370817, 14901303860340607337]
   reactor_core: 3674
@@ -343,7 +351,9 @@ blue:
   unlocked_units: [marksman, mustang, crawler, arclight, scorpion, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [marksman_specialist, extended_range_phantom_ray]
+  perks: [marksman_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     marksman: [range_enhancement]
   units:
@@ -370,7 +380,7 @@ red:
   unlocked_units: [marksman, steel_ball, fang, crawler, arclight, scorpion, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     arclight: [charged_shot]
     scorpion: [siege_mode]
@@ -419,14 +429,16 @@ red:
 kind: state
 round: 5
 random_state: [14544171738016142307, 16975278148275089890, 8577532450652740786, 2787045281589762968]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_mustang, elite_steel_ball, elite_fang, smart_arclight, improved_scorpion, improved_sabertooth, extended_range_phantom_ray, electromagnetic_impact]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: equipment, name: regeneration_barrier, cost: 350}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.elite, steel_ball.elite, fang.elite, arclight.smart, scorpion.improved, sabertooth.improved, phantom_ray.extended_range, electromagnetic_impact]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: equipment, name: regeneration_barrier, cost: 350}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4331501379988461615, 14882094374695333903, 407713638487370817, 14901303860340607337]
   reactor_core: 3674
@@ -436,7 +448,9 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 16, contraption: 1}
-  officers: [marksman_specialist, extended_range_phantom_ray]
+  perks: [marksman_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     marksman: [range_enhancement]
     arclight: [range_enhancement]
@@ -467,7 +481,7 @@ red:
   unlocked_units: [marksman, mustang, steel_ball, fang, crawler, arclight, scorpion, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [charged_shot]
@@ -525,14 +539,16 @@ red:
 kind: state
 round: 6
 random_state: [1491850262840424868, 11345367433743302250, 3653427113337816453, 11852836578634748898]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_mustang, elite_steel_ball, elite_fang, smart_arclight, improved_scorpion, improved_sabertooth, extended_range_phantom_ray, electromagnetic_impact]
-reinforce_offers:
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.elite, steel_ball.elite, fang.elite, arclight.smart, scorpion.improved, sabertooth.improved, phantom_ray.extended_range, electromagnetic_impact]
+    offers:
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4331501379988461615, 14882094374695333903, 407713638487370817, 14901303860340607337]
   reactor_core: 3674
@@ -543,7 +559,9 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   next_index: {unit: 18, contraption: 1}
-  officers: [marksman_specialist, extended_range_phantom_ray]
+  perks: [marksman_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     marksman: [range_enhancement]
     arclight: [range_enhancement]
@@ -577,7 +595,7 @@ red:
   unlocked_units: [marksman, mustang, steel_ball, fang, crawler, arclight, scorpion, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 19, contraption: 2}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [charged_shot]
@@ -640,14 +658,16 @@ red:
 kind: state
 round: 7
 random_state: [14923226673834096047, 6709812246302959003, 13925294048249490982, 10822188521968092611]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_mustang, elite_steel_ball, elite_fang, smart_arclight, improved_scorpion, improved_sabertooth, extended_range_phantom_ray, electromagnetic_impact]
-reinforce_offers:
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.elite, steel_ball.elite, fang.elite, arclight.smart, scorpion.improved, sabertooth.improved, phantom_ray.extended_range, electromagnetic_impact]
+    offers:
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [4331501379988461615, 14882094374695333903, 407713638487370817, 14901303860340607337]
   reactor_core: 2116
@@ -658,7 +678,9 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   next_index: {unit: 21, contraption: 1}
-  officers: [super_supply_enhancement, marksman_specialist, extended_range_phantom_ray]
+  perks: [super_supply_enhancement, marksman_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]
@@ -696,7 +718,7 @@ red:
   unlocked_units: [marksman, mustang, steel_ball, fang, crawler, arclight, scorpion, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 22, contraption: 2}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     steel_ball: [kinetic_charge]
     fang: [portable_shield]
@@ -763,14 +785,16 @@ red:
 kind: state
 round: 8
 random_state: [10212036160957620481, 16781894458600782759, 10711065205394911465, 16833669122026479618]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_mustang, elite_steel_ball, elite_fang, smart_arclight, improved_scorpion, improved_sabertooth, extended_range_phantom_ray, mass_produced_farseer, electromagnetic_impact]
-reinforce_offers:
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.elite, steel_ball.elite, fang.elite, arclight.smart, scorpion.improved, sabertooth.improved, phantom_ray.extended_range, farseer.mass_produced, electromagnetic_impact]
+    offers:
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4331501379988461615, 14882094374695333903, 407713638487370817, 14901303860340607337]
   reactor_core: 2116
@@ -781,7 +805,9 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 25, contraption: 1}
-  officers: [super_supply_enhancement, marksman_specialist, extended_range_phantom_ray]
+  perks: [super_supply_enhancement, marksman_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]
@@ -824,7 +850,7 @@ red:
   unlocked_units: [marksman, mustang, steel_ball, fang, crawler, arclight, phoenix, scorpion, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 26, contraption: 2}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     steel_ball: [kinetic_charge]
     fang: [portable_shield]
@@ -903,14 +929,16 @@ red:
 kind: state
 round: 9
 random_state: [14741814971568724024, 18366068895577585892, 7932606953699536033, 4312199908448507597]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_mustang, elite_steel_ball, elite_fang, smart_arclight, improved_scorpion, improved_sabertooth, extended_range_phantom_ray, mass_produced_farseer, electromagnetic_impact]
-reinforce_offers:
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.elite, steel_ball.elite, fang.elite, arclight.smart, scorpion.improved, sabertooth.improved, phantom_ray.extended_range, farseer.mass_produced, electromagnetic_impact]
+    offers:
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4331501379988461615, 14882094374695333903, 407713638487370817, 14901303860340607337]
   reactor_core: 2116
@@ -921,7 +949,9 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   next_index: {unit: 28, contraption: 1}
-  officers: [super_supply_enhancement, marksman_specialist, extended_range_phantom_ray]
+  perks: [super_supply_enhancement, marksman_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     marksman: [range_enhancement, elite_marksman]
     mustang: [missile_interceptor]
@@ -968,7 +998,7 @@ red:
   unlocked_units: [marksman, mustang, steel_ball, fang, crawler, arclight, phoenix, scorpion, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 29, contraption: 3}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     steel_ball: [kinetic_charge]
     fang: [portable_shield]

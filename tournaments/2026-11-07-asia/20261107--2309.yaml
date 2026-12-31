@@ -123,7 +123,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -140,7 +140,7 @@ red:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -176,12 +176,14 @@ red:
 kind: state
 round: 2
 random_state: [17836728938226820019, 192096059971224643, 5690989736930953351, 5804923147726119703]
-reinforce_offers:
-- {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
-- {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
-- {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
-- {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14684813903668498665, 15085730087503194537, 8449001307243271394, 7564503089547150258]
   reactor_core: 4100
@@ -190,7 +192,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight, secondary_fire_control_system]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 100, y: -220}, exp: 120/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -220}, exp: 139/750}
@@ -209,7 +211,7 @@ red:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -140, y: -150}, exp: 241/650}
   - {name: marksman, index: 1, value: 100, position: {x: -120, y: -150}, exp: 277/650}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [15569302993884868259, 10548057123913499088, 1281592763695619697, 17147339824753338245]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_sledgehammer, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: officer, name: subsidized_mustang, cost: 100}
-- {type: officer, name: extended_range_arclight, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, sledgehammer.extended_range, tarantula.improved, hound.strike]
+    offers:
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: variant, name: mustang.subsidized, cost: 100}
+    - {type: variant, name: arclight.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8244741388007226098, 8057315817796660642, 3577713548974425099, 3261581621318230072]
   reactor_core: 4100
@@ -262,7 +266,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor]
   next_index: {unit: 11, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 100, y: -220}, exp: 421/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -220}, exp: 207/750}
@@ -285,7 +289,7 @@ red:
   unlocked_units: [marksman, sledgehammer, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     tarantula: [spider_mine]
   units:
@@ -304,7 +308,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 2, name: subsidized_mustang}
+- {type: choose_reinforce_item, index: 2, name: mustang.subsidized}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: upgrade_technology, unit: marksman, tech: quick_reload}
@@ -315,7 +319,7 @@ blue:
 - {type: upgrade_unit, index: 10}
 - {type: active_blueprint, name: attack_enhancement}
 red:
-- {type: choose_reinforce_item, index: 2, name: subsidized_mustang}
+- {type: choose_reinforce_item, index: 2, name: mustang.subsidized}
 - {type: unlock_unit, name: mustang}
 - {type: buy_unit, name: mustang}
 - {type: buy_unit, name: mustang}
@@ -327,14 +331,16 @@ red:
 kind: state
 round: 4
 random_state: [4954727662804367846, 4573933172976338074, 6548234861601137464, 16814584458455120341]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, extended_range_sledgehammer, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, sledgehammer.extended_range, tarantula.improved, hound.strike]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3528875576659801960, 3178684901947822939, 17283222003836043001, 5310667903767935055]
   reactor_core: 4100
@@ -344,7 +350,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor]
   next_index: {unit: 13, contraption: 0}
-  officers: [secondary_equipment_expert, subsidized_mustang]
+  perks: [secondary_equipment_expert]
+  variants:
+    mustang: [subsidized]
   techs:
     marksman: [quick_reload]
   units:
@@ -371,7 +379,9 @@ red:
   unlocked_units: [marksman, mustang, sledgehammer, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [aerial_specialist, subsidized_mustang]
+  perks: [aerial_specialist]
+  variants:
+    mustang: [subsidized]
   techs:
     sledgehammer: [field_maintenance]
     tarantula: [spider_mine]
@@ -417,14 +427,16 @@ red:
 kind: state
 round: 5
 random_state: [2570562632755721189, 1964921994152506370, 8988995193978763397, 1148759653126364910]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, extended_range_sledgehammer, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: extended_range_sabertooth, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, sledgehammer.extended_range, tarantula.improved, hound.strike]
+    offers:
+    - {type: variant, name: sabertooth.extended_range, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6149288030206385276, 17527928831518186186, 3820215264083003793, 1540948735686098603]
   reactor_core: 4100
@@ -434,7 +446,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 15, contraption: 0}
-  officers: [secondary_equipment_expert, efficient_tech_research, subsidized_mustang]
+  perks: [secondary_equipment_expert, efficient_tech_research]
+  variants:
+    mustang: [subsidized]
   techs:
     marksman: [range_enhancement, quick_reload]
   units:
@@ -463,7 +477,9 @@ red:
   unlocked_units: [marksman, mustang, sledgehammer, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [efficient_tech_research, aerial_specialist, subsidized_mustang]
+  perks: [efficient_tech_research, aerial_specialist]
+  variants:
+    mustang: [subsidized]
   techs:
     marksman: [range_enhancement]
     sledgehammer: [field_maintenance]
@@ -501,7 +517,7 @@ blue:
 - {type: upgrade_unit, index: 12}
 - {type: upgrade_unit, index: 13}
 red:
-- {type: choose_reinforce_item, index: 2, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 2, name: scorpion.assault}
 - {type: unlock_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
@@ -512,14 +528,16 @@ red:
 kind: state
 round: 6
 random_state: [5344042546242241796, 2785113387993469442, 1283311125334924614, 5656882937168416975]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, extended_range_sledgehammer, assault_scorpion, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, sledgehammer.extended_range, scorpion.assault, tarantula.improved, hound.strike]
+    offers:
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [12901566292981676061, 10623216429723946791, 908896550911350253, 327703718274942634]
   reactor_core: 4100
@@ -529,7 +547,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 17, contraption: 0}
-  officers: [secondary_equipment_expert, efficient_tech_research, subsidized_mustang]
+  perks: [secondary_equipment_expert, efficient_tech_research]
+  variants:
+    mustang: [subsidized]
   techs:
     marksman: [electromagnetic_shot, range_enhancement, quick_reload]
   units:
@@ -560,7 +580,10 @@ red:
   unlocked_units: [marksman, mustang, sledgehammer, scorpion, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [efficient_tech_research, aerial_specialist, subsidized_mustang, assault_scorpion]
+  perks: [efficient_tech_research, aerial_specialist]
+  variants:
+    mustang: [subsidized]
+    scorpion: [assault]
   techs:
     marksman: [range_enhancement]
     sledgehammer: [field_maintenance]
@@ -624,14 +647,16 @@ red:
 kind: state
 round: 7
 random_state: [5487253449071194333, 1931483643381295160, 94727374915224593, 451410155433252622]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, subsidized_steel_ball, extended_range_sledgehammer, assault_scorpion, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: officer, name: assault_fang, cost: 0}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.subsidized, sledgehammer.extended_range, scorpion.assault, tarantula.improved, hound.strike]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2660099009317908880, 3241362099015738071, 13945569130594397680, 662507416146449618]
   reactor_core: 4100
@@ -641,7 +666,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 22, contraption: 0}
-  officers: [secondary_equipment_expert, efficient_tech_research, subsidized_mustang]
+  perks: [secondary_equipment_expert, efficient_tech_research]
+  variants:
+    mustang: [subsidized]
   techs:
     marksman: [electromagnetic_shot, range_enhancement, quick_reload]
     steel_ball: [kinetic_charge]
@@ -678,7 +705,10 @@ red:
   unlocked_units: [marksman, mustang, crawler, sledgehammer, scorpion, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 0}
-  officers: [efficient_tech_research, aerial_specialist, subsidized_mustang, assault_scorpion]
+  perks: [efficient_tech_research, aerial_specialist]
+  variants:
+    mustang: [subsidized]
+    scorpion: [assault]
   techs:
     marksman: [range_enhancement, elite_marksman]
     sledgehammer: [field_maintenance]
@@ -736,14 +766,16 @@ red:
 kind: state
 round: 8
 random_state: [7631138588468436564, 7464442585631851410, 15907327635435639569, 844106373287492947]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, subsidized_steel_ball, extended_range_sledgehammer, assault_scorpion, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.subsidized, sledgehammer.extended_range, scorpion.assault, tarantula.improved, hound.strike]
+    offers:
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [81208483328083861, 14526832767901580983, 11974408088185101408, 18356853196752387720]
   reactor_core: 4100
@@ -753,7 +785,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 24, contraption: 0}
-  officers: [secondary_equipment_expert, advanced_defensive_tactics, efficient_tech_research, subsidized_mustang]
+  perks: [secondary_equipment_expert, advanced_defensive_tactics, efficient_tech_research]
+  variants:
+    mustang: [subsidized]
   techs:
     marksman: [electromagnetic_shot, range_enhancement, quick_reload]
     steel_ball: [mechanical_division, kinetic_charge]
@@ -793,7 +827,10 @@ red:
   unlocked_units: [marksman, mustang, crawler, sledgehammer, scorpion, tarantula, abyss]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 21, contraption: 0}
-  officers: [efficient_tech_research, aerial_specialist, efficient_giant_manufacturing, subsidized_mustang, assault_scorpion]
+  perks: [efficient_tech_research, aerial_specialist, efficient_giant_manufacturing]
+  variants:
+    mustang: [subsidized]
+    scorpion: [assault]
   techs:
     marksman: [range_enhancement, elite_marksman]
     sledgehammer: [field_maintenance]

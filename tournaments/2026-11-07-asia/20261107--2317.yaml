@@ -122,7 +122,7 @@ blue:
   unlocked_units: [rhino, mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [7718087194805192536, 6851942066515532646, 12782344935997862029, 18415937937646367148]
-reinforce_pool:
-  removed: [smart_marksman, fortified_mustang, elite_crawler, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.fortified, crawler.elite, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1682258780571134539, 4804353650937033389, 7602534949308356914, 6348701671934835254]
   reactor_core: 4700
@@ -195,7 +197,7 @@ blue:
   unlocked_units: [rhino, mustang, crawler, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -205}, exp: 18/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -205}, exp: 450/450, rotated: true}
@@ -217,7 +219,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 49/450, rotated: true}
@@ -232,7 +234,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 1, name: phantom_ray.extended_range}
 - {type: unlock_unit, name: arclight}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: arclight}
@@ -257,14 +259,16 @@ red:
 kind: state
 round: 3
 random_state: [13427162638283641566, 1759545905624181535, 2861697581073345223, 1285108073076891973]
-reinforce_pool:
-  removed: [smart_marksman, fortified_mustang, elite_crawler, elite_arclight, improved_tarantula, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.fortified, crawler.elite, arclight.elite, tarantula.improved, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1682258780571134539, 4804353650937033389, 7602534949308356914, 6348701671934835254]
   reactor_core: 4700
@@ -272,7 +276,9 @@ blue:
   unlocked_units: [rhino, mustang, crawler, arclight, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [rhino_specialist, extended_range_phantom_ray]
+  perks: [rhino_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -205}, exp: 62/450, rotated: true}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: -140, y: -205}, exp: 126/1014, rotated: true}
@@ -297,7 +303,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 72/450, rotated: true}
@@ -341,14 +347,16 @@ red:
 kind: state
 round: 4
 random_state: [11449050653030570136, 10624471794715745236, 9854881361070331364, 4173792165494497240]
-reinforce_pool:
-  removed: [smart_marksman, fortified_mustang, elite_crawler, elite_arclight, improved_tarantula, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.fortified, crawler.elite, arclight.elite, tarantula.improved, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [1682258780571134539, 4804353650937033389, 7602534949308356914, 6348701671934835254]
   reactor_core: 4700
@@ -358,7 +366,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 13, contraption: 2}
-  officers: [rhino_specialist, extended_range_phantom_ray]
+  perks: [rhino_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -205}, exp: 119/450, rotated: true}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: -140, y: -205}, exp: 202/1014, rotated: true}
@@ -390,7 +400,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 83/450, rotated: true}
@@ -437,14 +447,16 @@ red:
 kind: state
 round: 5
 random_state: [10049294516069755068, 17498933148655638339, 8191707442265919990, 5761652830496965408]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, assault_melting_point, fortified_mustang, elite_crawler, elite_arclight, mass_produced_sandworm, improved_tarantula, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, melting_point.assault, mustang.fortified, crawler.elite, arclight.elite, sandworm.mass_produced, tarantula.improved, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1682258780571134539, 4804353650937033389, 7602534949308356914, 6348701671934835254]
   reactor_core: 4700
@@ -455,7 +467,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 16, contraption: 2}
-  officers: [rhino_specialist, extended_range_phantom_ray]
+  perks: [rhino_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     void_eye: [range_enhancement]
   units:
@@ -492,7 +506,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 254/450, rotated: true}
@@ -539,14 +553,16 @@ red:
 kind: state
 round: 6
 random_state: [16994628694377951623, 2506696515276407861, 891615885208474059, 3154169908794663233]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, assault_melting_point, fortified_mustang, elite_crawler, elite_arclight, mass_produced_sandworm, improved_tarantula, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, melting_point.assault, mustang.fortified, crawler.elite, arclight.elite, sandworm.mass_produced, tarantula.improved, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [1682258780571134539, 4804353650937033389, 7602534949308356914, 6348701671934835254]
   reactor_core: 4700
@@ -557,7 +573,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 0}
   next_index: {unit: 19, contraption: 2}
-  officers: [additional_deployment_slot, rhino_specialist, extended_range_phantom_ray]
+  perks: [additional_deployment_slot, rhino_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     rhino: [whirlwind]
     sandworm: [replicate]
@@ -599,7 +617,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 19, contraption: 0}
-  officers: [additional_deployment_slot, fortified_specialist]
+  perks: [additional_deployment_slot, fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -230, y: -205}, exp: 273/450, rotated: true}
@@ -656,15 +674,17 @@ red:
 kind: state
 round: 7
 random_state: [15763095453207630715, 5225122921510900029, 3751408522763530792, 8834414054615796429]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, assault_melting_point, fortified_mustang, elite_crawler, elite_arclight, improved_wraith, mass_produced_sandworm, improved_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [mass_produced_wraith]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, melting_point.assault, mustang.fortified, crawler.elite, arclight.elite, wraith.improved, sandworm.mass_produced, tarantula.improved, phantom_ray.extended_range, void_eye.improved]
+      added: [wraith.mass_produced]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1682258780571134539, 4804353650937033389, 7602534949308356914, 6348701671934835254]
   reactor_core: 4700
@@ -675,7 +695,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 22, contraption: 3}
-  officers: [additional_deployment_slot, rhino_specialist, extended_range_phantom_ray]
+  perks: [additional_deployment_slot, rhino_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     rhino: [whirlwind]
     sandworm: [replicate]
@@ -720,7 +742,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 25, contraption: 0}
-  officers: [additional_deployment_slot, fortified_specialist]
+  perks: [additional_deployment_slot, fortified_specialist]
   techs:
     vulcan: [range_enhancement]
     melting_point: [range_enhancement]

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [mustang, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -138,7 +138,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [920529609705482013, 16610019068883006201, 15409281580014814581, 7618318618186203815]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, extended_range_sledgehammer, elite_arclight, extended_range_phoenix]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, sledgehammer.extended_range, arclight.elite, phoenix.extended_range]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13868815533377779940, 8002781765835207704, 2390200271092764987, 17908610212181441088]
   reactor_core: 4980
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [mustang, phoenix, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -30, y: -200}, exp: 460/750}
   - {name: vortex, index: 1, value: 100, position: {x: -80, y: -200}, exp: 60/750}
@@ -210,7 +212,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -70, y: -150}, exp: 136/750}
   - {name: arclight, index: 1, value: 100, position: {x: 70, y: -150}, exp: 169/750}
@@ -225,7 +227,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: improved_wasp}
+- {type: choose_reinforce_item, index: 2, name: wasp.improved}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [12898255661339950161, 17733859876289289556, 17336508363622267774, 12166151817908165597]
-reinforce_pool:
-  removed: [elite_marksman, improved_wasp, elite_mustang, extended_range_sledgehammer, elite_arclight, extended_range_phoenix]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: unit, name: fang_3x_lv1, unit: fang, level: 1, squads: 3, cost: 50}
-- {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.improved, mustang.elite, sledgehammer.extended_range, arclight.elite, phoenix.extended_range]
+    offers:
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: fang_3x_lv1, unit: fang, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [13868815533377779940, 8002781765835207704, 2390200271092764987, 17908610212181441088]
   reactor_core: 4620
@@ -261,7 +265,9 @@ blue:
   unlocked_units: [mustang, phoenix, scorpion, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [aerial_specialist, improved_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -30, y: -200}, exp: 750/750}
   - {name: vortex, index: 1, value: 100, position: {x: -80, y: -200}, exp: 140/750}
@@ -282,7 +288,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     sledgehammer: [armor_piercing_bullets]
   units:
@@ -328,14 +334,16 @@ red:
 kind: state
 round: 4
 random_state: [1289965685088480746, 9002380046720934492, 6915046503842938893, 17014017230143622147]
-reinforce_pool:
-  removed: [elite_marksman, improved_wasp, elite_mustang, elite_fang, extended_range_sledgehammer, elite_arclight, extended_range_phoenix, mass_produced_scorpion]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: officer, name: subsidized_steel_ball, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.improved, mustang.elite, fang.elite, sledgehammer.extended_range, arclight.elite, phoenix.extended_range, scorpion.mass_produced]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: variant, name: steel_ball.subsidized, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13868815533377779940, 8002781765835207704, 2390200271092764987, 17908610212181441088]
   reactor_core: 3508
@@ -343,7 +351,9 @@ blue:
   unlocked_units: [mustang, fang, phoenix, scorpion, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [aerial_specialist, improved_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: vortex, index: 0, value: 100, level: 2, position: {x: -30, y: -200}, exp: 460/1690}
   - {name: vortex, index: 1, value: 100, position: {x: -80, y: -200}, exp: 200/750}
@@ -368,7 +378,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 15, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     sledgehammer: [armor_piercing_bullets]
     arclight: [charged_shot]
@@ -418,14 +428,16 @@ red:
 kind: state
 round: 5
 random_state: [16814568399646915799, 15092103980488312817, 9549140887950620664, 6095299378488488417]
-reinforce_pool:
-  removed: [elite_marksman, improved_wasp, elite_mustang, elite_fang, extended_range_sledgehammer, elite_arclight, extended_range_phoenix, mass_produced_scorpion]
-reinforce_offers:
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.improved, mustang.elite, fang.elite, sledgehammer.extended_range, arclight.elite, phoenix.extended_range, scorpion.mass_produced]
+    offers:
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13868815533377779940, 8002781765835207704, 2390200271092764987, 17908610212181441088]
   reactor_core: 3508
@@ -435,7 +447,9 @@ blue:
   battle_skills:
   - {index: 0, name: mobile_beacon_card, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [aerial_specialist, improved_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [improved]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -464,7 +478,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     fang: [range_enhancement]
     sledgehammer: [armor_piercing_bullets]
@@ -520,14 +534,16 @@ red:
 kind: state
 round: 6
 random_state: [5272698833432993499, 14201006911270531373, 15585311734593356236, 8124291277455802906]
-reinforce_pool:
-  removed: [elite_marksman, improved_wasp, elite_mustang, elite_fang, extended_range_sledgehammer, elite_arclight, extended_range_phoenix, mass_produced_scorpion, incendiary_bomb]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.improved, mustang.elite, fang.elite, sledgehammer.extended_range, arclight.elite, phoenix.extended_range, scorpion.mass_produced, incendiary_bomb]
+    offers:
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [13868815533377779940, 8002781765835207704, 2390200271092764987, 17908610212181441088]
   reactor_core: 3508
@@ -538,7 +554,9 @@ blue:
   - {index: 0, name: mobile_beacon_card, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 16, contraption: 0}
-  officers: [aerial_specialist, improved_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [improved]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -570,7 +588,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 20, contraption: 0}
-  officers: [training_specialist, advanced_defensive_tactics]
+  perks: [training_specialist, advanced_defensive_tactics]
   techs:
     fang: [range_enhancement]
     sledgehammer: [armor_piercing_bullets]
@@ -630,14 +648,16 @@ red:
 kind: state
 round: 7
 random_state: [16592714347288385146, 10541994518216597054, 4123951539122268475, 12346378620669442204]
-reinforce_pool:
-  removed: [elite_marksman, improved_wasp, elite_mustang, elite_fang, mass_produced_overlord, extended_range_sledgehammer, elite_arclight, extended_range_phoenix, mass_produced_scorpion, assault_raiden, incendiary_bomb]
-reinforce_offers:
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.improved, mustang.elite, fang.elite, overlord.mass_produced, sledgehammer.extended_range, arclight.elite, phoenix.extended_range, scorpion.mass_produced, raiden.assault, incendiary_bomb]
+    offers:
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13868815533377779940, 8002781765835207704, 2390200271092764987, 17908610212181441088]
   reactor_core: 1954
@@ -648,7 +668,9 @@ blue:
   - {index: 0, name: mobile_beacon_card, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 20, contraption: 0}
-  officers: [aerial_specialist, improved_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [improved]
   techs:
     rhino: [combat_evolvement]
     overlord: [field_maintenance]
@@ -686,7 +708,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 24, contraption: 0}
-  officers: [training_specialist, advanced_defensive_tactics]
+  perks: [training_specialist, advanced_defensive_tactics]
   techs:
     fang: [range_enhancement]
     sledgehammer: [armor_piercing_bullets]
@@ -751,14 +773,16 @@ red:
 kind: state
 round: 8
 random_state: [7975390790084164589, 14385268478111968868, 2347715746984200929, 2730549386593466601]
-reinforce_pool:
-  removed: [elite_marksman, improved_wasp, elite_mustang, elite_fang, mass_produced_overlord, extended_range_sledgehammer, elite_arclight, extended_range_phoenix, mass_produced_scorpion, mass_produced_farseer, assault_raiden, incendiary_bomb]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.improved, mustang.elite, fang.elite, overlord.mass_produced, sledgehammer.extended_range, arclight.elite, phoenix.extended_range, scorpion.mass_produced, farseer.mass_produced, raiden.assault, incendiary_bomb]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13868815533377779940, 8002781765835207704, 2390200271092764987, 17908610212181441088]
   reactor_core: 204
@@ -770,7 +794,9 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 1}
   - {index: 2, name: vulcans_descent, cooldown: 3}
   next_index: {unit: 22, contraption: 0}
-  officers: [aerial_specialist, improved_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [improved]
   techs:
     rhino: [combat_evolvement]
     overlord: [field_maintenance]
@@ -811,7 +837,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 26, contraption: 0}
-  officers: [training_specialist, advanced_defensive_tactics]
+  perks: [training_specialist, advanced_defensive_tactics]
   techs:
     fang: [portable_shield, range_enhancement]
     sledgehammer: [armor_piercing_bullets]

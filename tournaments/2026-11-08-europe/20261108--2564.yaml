@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [rhino, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [15583364163183462376, 146956138201108093, 1913031324313392196, 13267707204750855478]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, mass_produced_sledgehammer, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: elite_mustang, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: improved_scorpion, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, sledgehammer.mass_produced, tarantula.elite]
+    offers:
+    - {type: variant, name: mustang.elite, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: scorpion.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6135569719779783453, 9592720970440542309, 10565423708574777205, 15765064279493514411]
   reactor_core: 3952
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     tarantula: [spider_mine]
   units:
@@ -208,7 +210,7 @@ red:
   unlocked_units: [marksman, rhino, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 270, y: -175}, exp: 25/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -270, y: -175}, rotated: true}
@@ -224,7 +226,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: elite_mustang}
+- {type: choose_reinforce_item, index: 0, name: mustang.elite}
 - {type: unlock_unit, name: mustang}
 - {type: buy_unit, name: mustang}
 - {type: move_unit, index: 5, position: {x: -150, y: -285}, rotated: true}
@@ -241,14 +243,16 @@ red:
 kind: state
 round: 3
 random_state: [13971656281604230998, 6228352820409961348, 3348426049603972481, 8781528574198588224]
-reinforce_pool:
-  removed: [smart_marksman, elite_mustang, assault_fang, mass_produced_sledgehammer, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: unit, name: fire_badger_1x_lv2, unit: fire_badger, level: 2, squads: 1, cost: 0}
-- {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
-- {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.elite, fang.assault, sledgehammer.mass_produced, tarantula.elite]
+    offers:
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: fire_badger_1x_lv2, unit: fire_badger, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [6135569719779783453, 9592720970440542309, 10565423708574777205, 15765064279493514411]
   reactor_core: 3244
@@ -256,7 +260,9 @@ blue:
   unlocked_units: [marksman, mustang, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [typhoon_specialist, elite_mustang]
+  perks: [typhoon_specialist]
+  variants:
+    mustang: [elite]
   techs:
     tarantula: [spider_mine]
   units:
@@ -278,7 +284,7 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 9, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 270, y: -175}, exp: 228/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -270, y: -175}, exp: 67/600, rotated: true}
@@ -321,14 +327,16 @@ red:
 kind: state
 round: 4
 random_state: [5746317943348112521, 3715642744720614367, 17057390748398377422, 4623740220766808868]
-reinforce_pool:
-  removed: [smart_marksman, elite_mustang, assault_fang, fortified_overlord, mass_produced_sledgehammer, mass_produced_phoenix, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.elite, fang.assault, overlord.fortified, sledgehammer.mass_produced, phoenix.mass_produced, tarantula.elite]
+    offers:
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6135569719779783453, 9592720970440542309, 10565423708574777205, 15765064279493514411]
   reactor_core: 2644
@@ -336,7 +344,9 @@ blue:
   unlocked_units: [marksman, mustang, fang, phoenix, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [typhoon_specialist, elite_mustang]
+  perks: [typhoon_specialist]
+  variants:
+    mustang: [elite]
   techs:
     tarantula: [spider_mine]
   units:
@@ -366,7 +376,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 270, y: -175}, exp: 252/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -270, y: -175}, exp: 89/600, rotated: true}
@@ -411,14 +421,16 @@ red:
 kind: state
 round: 5
 random_state: [816982109692485512, 9503924146736853012, 7561194301600186815, 1905321601995050753]
-reinforce_pool:
-  removed: [smart_marksman, elite_mustang, assault_fang, fortified_overlord, mass_produced_sledgehammer, mass_produced_phoenix, elite_tarantula]
-reinforce_offers:
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.elite, fang.assault, overlord.fortified, sledgehammer.mass_produced, phoenix.mass_produced, tarantula.elite]
+    offers:
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6135569719779783453, 9592720970440542309, 10565423708574777205, 15765064279493514411]
   reactor_core: 2644
@@ -426,7 +438,9 @@ blue:
   unlocked_units: [marksman, mustang, fang, stormcaller, phoenix, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [super_supply_enhancement, typhoon_specialist, elite_mustang]
+  perks: [super_supply_enhancement, typhoon_specialist]
+  variants:
+    mustang: [elite]
   techs:
     tarantula: [spider_mine]
   units:
@@ -459,7 +473,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [super_supply_enhancement, rhino_specialist]
+  perks: [super_supply_enhancement, rhino_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 270, y: -175}, exp: 389/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -270, y: -175}, exp: 112/600, rotated: true}
@@ -506,14 +520,16 @@ red:
 kind: state
 round: 6
 random_state: [16052390684674235611, 14973998461939787720, 3471101213311445459, 18135036250506210040]
-reinforce_pool:
-  removed: [smart_marksman, elite_mustang, assault_fang, fortified_overlord, mass_produced_sledgehammer, mass_produced_phoenix, elite_tarantula, orbital_bombardment]
-reinforce_offers:
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 150}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.elite, fang.assault, overlord.fortified, sledgehammer.mass_produced, phoenix.mass_produced, tarantula.elite, orbital_bombardment]
+    offers:
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 150}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [6135569719779783453, 9592720970440542309, 10565423708574777205, 15765064279493514411]
   reactor_core: 2644
@@ -523,7 +539,9 @@ blue:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 17, contraption: 0}
-  officers: [super_supply_enhancement, typhoon_specialist, elite_mustang]
+  perks: [super_supply_enhancement, typhoon_specialist]
+  variants:
+    mustang: [elite]
   techs:
     phoenix: [range_enhancement]
     tarantula: [spider_mine]
@@ -560,7 +578,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 16, contraption: 0}
-  officers: [super_supply_enhancement, rhino_specialist]
+  perks: [super_supply_enhancement, rhino_specialist]
   techs:
     overlord: [range_enhancement]
   units:
@@ -616,14 +634,16 @@ red:
 kind: state
 round: 7
 random_state: [1242372390295599836, 12594671764237068221, 12429093907272268640, 11897624933900450279]
-reinforce_pool:
-  removed: [smart_marksman, elite_mustang, assault_fang, fortified_overlord, mass_produced_sledgehammer, mass_produced_phoenix, elite_tarantula, orbital_bombardment]
-reinforce_offers:
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: officer, name: improved_scorpion, cost: 0}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.elite, fang.assault, overlord.fortified, sledgehammer.mass_produced, phoenix.mass_produced, tarantula.elite, orbital_bombardment]
+    offers:
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: variant, name: scorpion.improved, cost: 0}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6135569719779783453, 9592720970440542309, 10565423708574777205, 15765064279493514411]
   reactor_core: 1752
@@ -635,7 +655,9 @@ blue:
   - {index: 0, name: orbital_bombardment, cooldown: 3}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 0}
-  officers: [super_supply_enhancement, typhoon_specialist, elite_mustang]
+  perks: [super_supply_enhancement, typhoon_specialist]
+  variants:
+    mustang: [elite]
   techs:
     mustang: [range_enhancement]
     phoenix: [range_enhancement]
@@ -676,7 +698,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 20, contraption: 0}
-  officers: [super_supply_enhancement, rhino_specialist]
+  perks: [super_supply_enhancement, rhino_specialist]
   techs:
     overlord: [range_enhancement]
     sledgehammer: [range_enhancement]
@@ -734,14 +756,16 @@ red:
 kind: state
 round: 8
 random_state: [16201707326087254608, 12077244239107791923, 11731007291324970671, 19186949362448977]
-reinforce_pool:
-  removed: [smart_marksman, elite_mustang, assault_fang, fortified_overlord, mass_produced_sledgehammer, mass_produced_phoenix, elite_tarantula, orbital_bombardment]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.elite, fang.assault, overlord.fortified, sledgehammer.mass_produced, phoenix.mass_produced, tarantula.elite, orbital_bombardment]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6135569719779783453, 9592720970440542309, 10565423708574777205, 15765064279493514411]
   reactor_core: 952
@@ -753,7 +777,9 @@ blue:
   - {index: 0, name: orbital_bombardment, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [super_supply_enhancement, mass_production_fire_control_system, typhoon_specialist, elite_mustang]
+  perks: [super_supply_enhancement, mass_production_fire_control_system, typhoon_specialist]
+  variants:
+    mustang: [elite]
   techs:
     mustang: [range_enhancement]
     fang: [range_enhancement]
@@ -797,7 +823,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: orbital_bombardment, cooldown: 2}
   next_index: {unit: 23, contraption: 0}
-  officers: [super_supply_enhancement, rhino_specialist]
+  perks: [super_supply_enhancement, rhino_specialist]
   techs:
     overlord: [range_enhancement]
     sledgehammer: [range_enhancement]

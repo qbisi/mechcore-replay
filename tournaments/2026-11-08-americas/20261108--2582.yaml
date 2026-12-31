@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [4344204480360271218, 13086710802277498226, 15704143927394829514, 16183072277508427989]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1154826030974822199, 7505288211819867777, 10006486270212578791, 4999694689436285586]
   reactor_core: 4567
@@ -198,7 +200,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 110, y: -170}, exp: 264/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -170}, exp: 125/750}
@@ -216,7 +218,7 @@ red:
   unlocked_units: [crawler, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 260, y: -165}, exp: 405/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -135}, exp: 143/450, rotated: true}
@@ -232,7 +234,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: improved_tarantula}
+- {type: choose_reinforce_item, index: 3, name: tarantula.improved}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 4}}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -255,14 +257,16 @@ red:
 kind: state
 round: 3
 random_state: [7483095114862663784, 4620893158774071006, 2196738218570235891, 15808664765830634530]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: fang_3x_lv1, unit: fang, level: 1, squads: 3, cost: 50}
-- {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
-- {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: fang_3x_lv1, unit: fang, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [1154826030974822199, 7505288211819867777, 10006486270212578791, 4999694689436285586]
   reactor_core: 4567
@@ -273,7 +277,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [speed_specialist, improved_tarantula]
+  perks: [speed_specialist]
+  variants:
+    tarantula: [improved]
   techs:
     hound: [chamber_compression]
   units:
@@ -294,7 +300,7 @@ red:
   unlocked_units: [fang, crawler, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 260, y: -165}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -135}, exp: 183/450, rotated: true}
@@ -346,14 +352,16 @@ red:
 kind: state
 round: 4
 random_state: [3355644623850528772, 7153039565685735146, 11644115159468494822, 12637575410797308111]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, improved_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: extended_range_sabertooth, cost: 0}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, tarantula.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: variant, name: sabertooth.extended_range, cost: 0}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1154826030974822199, 7505288211819867777, 10006486270212578791, 4999694689436285586]
   reactor_core: 4567
@@ -364,7 +372,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [speed_specialist, improved_tarantula]
+  perks: [speed_specialist]
+  variants:
+    tarantula: [improved]
   techs:
     phantom_ray: [stealth_cloak]
     hound: [chamber_compression]
@@ -393,7 +403,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -446,14 +456,16 @@ red:
 kind: state
 round: 5
 random_state: [4365385154857068933, 1534674648846337499, 9517306111337393267, 17310142827550143197]
-reinforce_pool:
-  removed: [improved_melting_point, improved_steel_ball, subsidized_crawler, improved_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.improved, steel_ball.improved, crawler.subsidized, tarantula.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1154826030974822199, 7505288211819867777, 10006486270212578791, 4999694689436285586]
   reactor_core: 4567
@@ -464,7 +476,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [speed_specialist, improved_tarantula]
+  perks: [speed_specialist]
+  variants:
+    tarantula: [improved]
   techs:
     phantom_ray: [stealth_cloak]
     hound: [chamber_compression]
@@ -496,7 +510,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -559,14 +573,16 @@ red:
 kind: state
 round: 6
 random_state: [1224000237946819581, 1031228720515963787, 6860635343437302616, 5781980979856590013]
-reinforce_pool:
-  removed: [improved_melting_point, improved_steel_ball, subsidized_crawler, improved_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: mass_produced_scorpion, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.improved, steel_ball.improved, crawler.subsidized, tarantula.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: variant, name: scorpion.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1154826030974822199, 7505288211819867777, 10006486270212578791, 4999694689436285586]
   reactor_core: 4567
@@ -578,7 +594,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 1}
-  officers: [speed_specialist, improved_tarantula]
+  perks: [speed_specialist]
+  variants:
+    tarantula: [improved]
   techs:
     phantom_ray: [stealth_cloak]
     hound: [chamber_compression]
@@ -615,7 +633,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 1}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     melting_point: [energy_diffraction]
     fire_badger: [range_enhancement]
@@ -682,14 +700,16 @@ red:
 kind: state
 round: 7
 random_state: [5604878757960456349, 16192237629700979729, 13083768761189622135, 17741637819042092892]
-reinforce_pool:
-  removed: [improved_melting_point, improved_steel_ball, subsidized_crawler, improved_tarantula, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
-- {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [melting_point.improved, steel_ball.improved, crawler.subsidized, tarantula.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [1154826030974822199, 7505288211819867777, 10006486270212578791, 4999694689436285586]
   reactor_core: 4567
@@ -702,7 +722,9 @@ blue:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 23, contraption: 2}
-  officers: [speed_specialist, improved_tarantula]
+  perks: [speed_specialist]
+  variants:
+    tarantula: [improved]
   techs:
     tarantula: [high_explosive_ammo]
     phantom_ray: [stealth_cloak]
@@ -744,7 +766,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 23, contraption: 1}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     melting_point: [energy_diffraction, range_enhancement]
     fire_badger: [range_enhancement]

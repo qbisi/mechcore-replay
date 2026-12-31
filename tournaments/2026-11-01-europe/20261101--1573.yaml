@@ -120,7 +120,7 @@ blue:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -177,14 +177,16 @@ red:
 kind: state
 round: 2
 random_state: [14753990546274678506, 16447643857751013589, 17964648756301001258, 11845714239370767287]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_fang, elite_crawler, elite_tarantula]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.assault, crawler.elite, tarantula.elite]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13577976256176291711, 3611050579020231747, 10742163218991713769, 7407877242668331409]
   reactor_core: 4276
@@ -192,7 +194,7 @@ blue:
   unlocked_units: [crawler, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 160, y: -105}, exp: 18/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 10, y: -285}, rotated: true}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [marksman, fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -90, y: -75}, exp: 60/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 160, y: -165}, exp: 24/600, rotated: true}
@@ -226,7 +228,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: improved_overlord}
+- {type: choose_reinforce_item, index: 3, name: overlord.improved}
 - {type: buy_unit, name: fire_badger}
 - {type: unlock_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [12127141118800000231, 6985069512119615565, 15252386618635509610, 17625631782102769454]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_fang, elite_crawler, improved_overlord, elite_tarantula, redeployment]
-reinforce_offers:
-- {type: officer, name: smart_arclight, cost: 0}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.assault, crawler.elite, overlord.improved, tarantula.elite, redeployment]
+    offers:
+    - {type: variant, name: arclight.smart, cost: 0}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13577976256176291711, 3611050579020231747, 10742163218991713769, 7407877242668331409]
   reactor_core: 4064
@@ -260,7 +264,9 @@ blue:
   unlocked_units: [fang, crawler, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [fire_badger_specialist, improved_overlord]
+  perks: [fire_badger_specialist]
+  variants:
+    overlord: [improved]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 160, y: -105}, exp: 75/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 10, y: -285}, exp: 66/450, rotated: true}
@@ -283,7 +289,7 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -90, y: -75}, exp: 145/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 160, y: -165}, exp: 242/600, rotated: true}
@@ -330,14 +336,16 @@ red:
 kind: state
 round: 4
 random_state: [6494704741458523655, 15092291789904812293, 4410080751676498833, 6268586574716212065]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_fang, elite_crawler, improved_overlord, elite_tarantula, redeployment]
-reinforce_offers:
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.assault, crawler.elite, overlord.improved, tarantula.elite, redeployment]
+    offers:
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [13577976256176291711, 3611050579020231747, 10742163218991713769, 7407877242668331409]
   reactor_core: 4064
@@ -346,7 +354,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [fire_badger_specialist, improved_overlord]
+  perks: [fire_badger_specialist]
+  variants:
+    overlord: [improved]
   techs:
     fire_badger: [counter_fire]
   units:
@@ -373,7 +383,7 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -90, y: -75}, exp: 210/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 160, y: -165}, exp: 318/600, rotated: true}
@@ -419,15 +429,17 @@ red:
 kind: state
 round: 5
 random_state: [16795440596214655540, 10270505642086316444, 7971619605040996850, 16310798502096609466]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_mustang, assault_fang, elite_crawler, improved_overlord, elite_tarantula, redeployment]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.elite, fang.assault, crawler.elite, overlord.improved, tarantula.elite, redeployment]
+      added: [mustang.fortified]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13577976256176291711, 3611050579020231747, 10742163218991713769, 7407877242668331409]
   reactor_core: 4064
@@ -438,7 +450,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [fire_badger_specialist, improved_overlord]
+  perks: [fire_badger_specialist]
+  variants:
+    overlord: [improved]
   techs:
     fire_badger: [counter_fire]
   units:
@@ -469,7 +483,7 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -525,15 +539,17 @@ red:
 kind: state
 round: 6
 random_state: [4597984399017724185, 8915086848387125026, 1153175208131758290, 12987319530088010093]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_melting_point, elite_mustang, assault_fang, elite_crawler, improved_overlord, elite_tarantula, redeployment]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, melting_point.assault, mustang.elite, fang.assault, crawler.elite, overlord.improved, tarantula.elite, redeployment]
+      added: [mustang.fortified]
+    offers:
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13577976256176291711, 3611050579020231747, 10742163218991713769, 7407877242668331409]
   reactor_core: 4064
@@ -544,7 +560,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [fire_badger_specialist, improved_overlord]
+  perks: [fire_badger_specialist]
+  variants:
+    overlord: [improved]
   techs:
     overlord: [range_enhancement]
     fire_badger: [counter_fire]
@@ -578,7 +596,7 @@ red:
   - {index: 0, name: redeployment, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     tarantula: [range_enhancement, spider_mine]
   units:
@@ -630,15 +648,17 @@ red:
 kind: state
 round: 7
 random_state: [3236469726801647660, 9918181433738911183, 943770351433877662, 914820260502388297]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_melting_point, elite_mustang, assault_fang, elite_crawler, improved_overlord, elite_tarantula, redeployment]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 150}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
-- {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, melting_point.assault, mustang.elite, fang.assault, crawler.elite, overlord.improved, tarantula.elite, redeployment]
+      added: [mustang.fortified]
+    offers:
+    - {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 150}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [13577976256176291711, 3611050579020231747, 10742163218991713769, 7407877242668331409]
   reactor_core: 3614
@@ -649,7 +669,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 0}
-  officers: [advanced_targeting_system, fire_badger_specialist, improved_overlord]
+  perks: [advanced_targeting_system, fire_badger_specialist]
+  variants:
+    overlord: [improved]
   techs:
     overlord: [range_enhancement]
     fire_badger: [counter_fire]
@@ -685,7 +707,7 @@ red:
   - {index: 0, name: redeployment, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [quick_supply_specialist, advanced_targeting_system]
+  perks: [quick_supply_specialist, advanced_targeting_system]
   techs:
     melting_point: [range_enhancement]
     tarantula: [range_enhancement, spider_mine]
@@ -747,15 +769,17 @@ red:
 kind: state
 round: 8
 random_state: [14575967834904050781, 8114761309003946397, 6636089085996921701, 6871302648836945038]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_melting_point, elite_wasp, elite_mustang, assault_fang, elite_crawler, improved_overlord, improved_wraith, elite_tarantula, redeployment]
-  added: [mass_produced_wasp, fortified_mustang, mass_produced_wraith]
-reinforce_offers:
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: equipment, name: barrier, cost: 100}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, melting_point.assault, wasp.elite, mustang.elite, fang.assault, crawler.elite, overlord.improved, wraith.improved, tarantula.elite, redeployment]
+      added: [wasp.mass_produced, mustang.fortified, wraith.mass_produced]
+    offers:
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13577976256176291711, 3611050579020231747, 10742163218991713769, 7407877242668331409]
   reactor_core: 3614
@@ -766,7 +790,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 0}
-  officers: [advanced_targeting_system, fire_badger_specialist, improved_overlord]
+  perks: [advanced_targeting_system, fire_badger_specialist]
+  variants:
+    overlord: [improved]
   techs:
     overlord: [range_enhancement]
     fire_badger: [counter_fire]
@@ -806,7 +832,7 @@ red:
   - {index: 0, name: redeployment, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 1}
-  officers: [quick_supply_specialist, advanced_targeting_system]
+  perks: [quick_supply_specialist, advanced_targeting_system]
   techs:
     melting_point: [energy_absorption, range_enhancement]
     mustang: [missile_interceptor]

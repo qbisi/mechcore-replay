@@ -122,7 +122,7 @@ blue:
   unlocked_units: [crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [mustang, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [11765722387494109757, 1856479979274964091, 10022620287923990132, 15953985073864956074]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, elite_crawler, mass_produced_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.elite, sabertooth.mass_produced, hound.strike]
+    offers:
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7679048953991154262, 13628953133590375323, 1188485437684475218, 10012166799842345994]
   reactor_core: 3857
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [fang, crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -275, y: -20}}
   - {name: crawler, index: 1, value: 100, position: {x: -100, y: -285}, exp: 90/450, rotated: true}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [mustang, fang, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 40, y: -80}, exp: 163/750}
   - {name: hound, index: 1, value: 100, position: {x: 120, y: -80}, exp: 96/750}
@@ -225,12 +227,12 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: improved_sandworm}
+- {type: choose_reinforce_item, index: 2, name: sandworm.improved}
 - {type: buy_unit, name: sabertooth}
 - {type: upgrade_technology, unit: sabertooth, tech: field_maintenance}
 - {type: move_unit, index: 7, position: {x: -265, y: -105}}
 red:
-- {type: choose_reinforce_item, index: 0, name: elite_hacker}
+- {type: choose_reinforce_item, index: 0, name: hacker.elite}
 - {type: buy_unit, name: sabertooth}
 - {type: buy_unit, name: mustang}
 - {type: move_unit, index: 6, position: {x: 165, y: -85}}
@@ -239,14 +241,16 @@ red:
 kind: state
 round: 3
 random_state: [6901128553097681892, 13686610714369901536, 10339107555097692106, 5809208207032489709]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, elite_crawler, elite_hacker, mass_produced_sabertooth, improved_sandworm, strike_hound]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.elite, hacker.elite, sabertooth.mass_produced, sandworm.improved, hound.strike]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7679048953991154262, 13628953133590375323, 1188485437684475218, 10012166799842345994]
   reactor_core: 3100
@@ -254,7 +258,9 @@ blue:
   unlocked_units: [fang, crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [speed_specialist, improved_sandworm]
+  perks: [speed_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -276,7 +282,9 @@ red:
   unlocked_units: [mustang, fang, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [sabertooth_specialist, elite_hacker]
+  perks: [sabertooth_specialist]
+  variants:
+    hacker: [elite]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 40, y: -80}, exp: 230/750}
   - {name: hound, index: 1, value: 100, position: {x: 120, y: -80}, exp: 156/750}
@@ -318,14 +326,16 @@ red:
 kind: state
 round: 4
 random_state: [6436315819564378776, 8828013966263714754, 9781467346315997911, 16069912288884054687]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, elite_crawler, elite_hacker, mass_produced_sabertooth, improved_sandworm, strike_hound]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.elite, hacker.elite, sabertooth.mass_produced, sandworm.improved, hound.strike]
+    offers:
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [7679048953991154262, 13628953133590375323, 1188485437684475218, 10012166799842345994]
   reactor_core: 2071
@@ -335,7 +345,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 11, contraption: 0}
-  officers: [speed_specialist, improved_sandworm]
+  perks: [speed_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -362,7 +374,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 11, contraption: 0}
-  officers: [sabertooth_specialist, elite_hacker]
+  perks: [sabertooth_specialist]
+  variants:
+    hacker: [elite]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -407,14 +421,16 @@ red:
 kind: state
 round: 5
 random_state: [11322646981380468146, 1557466858331523476, 5470365538247902333, 15247023129741514111]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, elite_crawler, elite_hacker, mass_produced_sabertooth, improved_sandworm, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.elite, hacker.elite, sabertooth.mass_produced, sandworm.improved, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7679048953991154262, 13628953133590375323, 1188485437684475218, 10012166799842345994]
   reactor_core: 678
@@ -424,7 +440,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 14, contraption: 0}
-  officers: [speed_specialist, improved_sandworm]
+  perks: [speed_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     fire_badger: [counter_fire]
     sabertooth: [field_maintenance]
@@ -456,7 +474,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 15, contraption: 0}
-  officers: [sabertooth_specialist, elite_hacker]
+  perks: [sabertooth_specialist]
+  variants:
+    hacker: [elite]
   techs:
     sabertooth: [field_maintenance]
   units:

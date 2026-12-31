@@ -122,7 +122,7 @@ blue:
   unlocked_units: [crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -182,14 +182,16 @@ red:
 kind: state
 round: 2
 random_state: [14640006059352059388, 809308211264093786, 742713799770619300, 805115861559876421]
-reinforce_pool:
-  removed: [elite_fang, subsidized_crawler, mass_produced_sledgehammer, mass_produced_sabertooth, strike_hound]
-reinforce_offers:
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, crawler.subsidized, sledgehammer.mass_produced, sabertooth.mass_produced, hound.strike]
+    offers:
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1475213401813018155, 13058450848697573281, 5188082697654458958, 16963716240300072187]
   reactor_core: 3662
@@ -200,7 +202,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 30, y: -105}, exp: 6/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 10, y: -285}, exp: 20/450, rotated: true}
@@ -221,7 +223,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 20, y: -120}, exp: 328/750}
   - {name: hound, index: 1, value: 100, position: {x: 130, y: -100}, exp: 292/750}
@@ -248,7 +250,7 @@ blue:
 - {type: move_unit, index: 9, position: {x: 20, y: -195}, rotated: true}
 - {type: unlock_unit, name: mustang}
 red:
-- {type: choose_reinforce_item, index: 1, name: improved_overlord}
+- {type: choose_reinforce_item, index: 1, name: overlord.improved}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 0}}
 - {type: unlock_unit, name: wraith}
 - {type: buy_unit, name: wraith}
@@ -259,14 +261,16 @@ red:
 kind: state
 round: 3
 random_state: [10494661093215156535, 7660893428701415136, 12458664898324544097, 14452414351278650801]
-reinforce_pool:
-  removed: [elite_fang, subsidized_crawler, improved_overlord, mass_produced_sledgehammer, improved_wraith, mass_produced_sabertooth, strike_hound]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, crawler.subsidized, overlord.improved, sledgehammer.mass_produced, wraith.improved, sabertooth.mass_produced, hound.strike]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1475213401813018155, 13058450848697573281, 5188082697654458958, 16963716240300072187]
   reactor_core: 3662
@@ -277,7 +281,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     fang: [range_enhancement]
   units:
@@ -301,7 +305,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [aerial_specialist, improved_overlord]
+  perks: [aerial_specialist]
+  variants:
+    overlord: [improved]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 20, y: -120}, exp: 581/750}
   - {name: hound, index: 1, value: 100, position: {x: 130, y: -100}, exp: 566/750}
@@ -346,14 +352,16 @@ red:
 kind: state
 round: 4
 random_state: [11272134317043511306, 18385159297992904200, 10914815042270072906, 3567623272472704990]
-reinforce_pool:
-  removed: [elite_fang, subsidized_crawler, improved_overlord, mass_produced_sledgehammer, improved_wraith, mass_produced_sabertooth, strike_hound, orbital_bombardment]
-reinforce_offers:
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, crawler.subsidized, overlord.improved, sledgehammer.mass_produced, wraith.improved, sabertooth.mass_produced, hound.strike, orbital_bombardment]
+    offers:
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [1475213401813018155, 13058450848697573281, 5188082697654458958, 16963716240300072187]
   reactor_core: 3662
@@ -365,7 +373,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 13, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     fang: [range_enhancement, ignite]
   units:
@@ -391,7 +399,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [aerial_specialist, improved_overlord]
+  perks: [aerial_specialist]
+  variants:
+    overlord: [improved]
   techs:
     hound: [range_enhancement]
   units:
@@ -437,14 +447,16 @@ red:
 kind: state
 round: 5
 random_state: [4152738980291039134, 12549737180840467731, 2030733431585908810, 12909856849111603339]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_fang, subsidized_crawler, improved_overlord, mass_produced_sledgehammer, improved_wraith, mass_produced_sabertooth, strike_hound, orbital_bombardment]
-reinforce_offers:
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, fang.elite, crawler.subsidized, overlord.improved, sledgehammer.mass_produced, wraith.improved, sabertooth.mass_produced, hound.strike, orbital_bombardment]
+    offers:
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1475213401813018155, 13058450848697573281, 5188082697654458958, 16963716240300072187]
   reactor_core: 3416
@@ -456,7 +468,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 16, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     vulcan: [range_enhancement]
     fang: [range_enhancement, ignite]
@@ -485,7 +497,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [aerial_specialist, improved_overlord]
+  perks: [aerial_specialist]
+  variants:
+    overlord: [improved]
   techs:
     sabertooth: [missile_interceptor]
     hound: [range_enhancement]
@@ -526,7 +540,7 @@ blue:
 - {type: active_blueprint, name: defense_enhancement}
 - {type: unlock_unit, name: void_eye}
 red:
-- {type: choose_reinforce_item, index: 3, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 3, name: phantom_ray.extended_range}
 - {type: unlock_unit, name: overlord}
 - {type: buy_unit, name: overlord}
 - {type: buy_unit, name: hound}
@@ -541,14 +555,16 @@ red:
 kind: state
 round: 6
 random_state: [11615826388892278123, 13891791207682323129, 13570042828847966359, 10441763376941179375]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_fang, subsidized_crawler, improved_overlord, mass_produced_sledgehammer, improved_wraith, mass_produced_sabertooth, extended_range_phantom_ray, strike_hound, orbital_bombardment]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, fang.elite, crawler.subsidized, overlord.improved, sledgehammer.mass_produced, wraith.improved, sabertooth.mass_produced, phantom_ray.extended_range, hound.strike, orbital_bombardment]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1475213401813018155, 13058450848697573281, 5188082697654458958, 16963716240300072187]
   reactor_core: 2768
@@ -560,7 +576,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 2}
   next_index: {unit: 19, contraption: 1}
-  officers: [mass_production_fire_control_system, cost_control_specialist]
+  perks: [mass_production_fire_control_system, cost_control_specialist]
   techs:
     vulcan: [range_enhancement]
     fang: [range_enhancement, ignite]
@@ -592,7 +608,10 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [aerial_specialist, improved_overlord, extended_range_phantom_ray]
+  perks: [aerial_specialist]
+  variants:
+    overlord: [improved]
+    phantom_ray: [extended_range]
   techs:
     sabertooth: [missile_interceptor]
     hound: [range_enhancement]
@@ -652,14 +671,16 @@ red:
 kind: state
 round: 7
 random_state: [4787060052071786983, 2675358096934493995, 16862708448471183803, 14495976775724990256]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_fang, subsidized_crawler, improved_overlord, mass_produced_sledgehammer, improved_wraith, mass_produced_sabertooth, extended_range_phantom_ray, strike_hound, orbital_bombardment]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 100}
-- {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, fang.elite, crawler.subsidized, overlord.improved, sledgehammer.mass_produced, wraith.improved, sabertooth.mass_produced, phantom_ray.extended_range, hound.strike, orbital_bombardment]
+    offers:
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [1475213401813018155, 13058450848697573281, 5188082697654458958, 16963716240300072187]
   reactor_core: 2768
@@ -671,7 +692,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 1}
   next_index: {unit: 22, contraption: 3}
-  officers: [mass_production_fire_control_system, cost_control_specialist]
+  perks: [mass_production_fire_control_system, cost_control_specialist]
   techs:
     vulcan: [best_partner, range_enhancement]
     fang: [range_enhancement, ignite]
@@ -707,7 +728,10 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [aerial_specialist, improved_overlord, extended_range_phantom_ray]
+  perks: [aerial_specialist]
+  variants:
+    overlord: [improved]
+    phantom_ray: [extended_range]
   techs:
     vulcan: [armor_enhancement]
     overlord: [range_enhancement]
@@ -771,15 +795,17 @@ red:
 kind: state
 round: 8
 random_state: [14751931038875531394, 7596139840320760496, 1416355871140086865, 1459602377315851663]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_wasp, elite_fang, subsidized_crawler, improved_overlord, mass_produced_sledgehammer, improved_wraith, mass_produced_scorpion, mass_produced_sabertooth, extended_range_phantom_ray, strike_hound, orbital_bombardment]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, wasp.elite, fang.elite, crawler.subsidized, overlord.improved, sledgehammer.mass_produced, wraith.improved, scorpion.mass_produced, sabertooth.mass_produced, phantom_ray.extended_range, hound.strike, orbital_bombardment]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1475213401813018155, 13058450848697573281, 5188082697654458958, 16963716240300072187]
   reactor_core: 2768
@@ -791,7 +817,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 0}
   next_index: {unit: 27, contraption: 3}
-  officers: [mass_production_fire_control_system, cost_control_specialist]
+  perks: [mass_production_fire_control_system, cost_control_specialist]
   techs:
     vulcan: [best_partner, range_enhancement]
     fang: [range_enhancement, ignite]
@@ -830,7 +856,10 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 0}
-  officers: [aerial_specialist, improved_overlord, extended_range_phantom_ray]
+  perks: [aerial_specialist]
+  variants:
+    overlord: [improved]
+    phantom_ray: [extended_range]
   techs:
     vulcan: [armor_enhancement]
     wasp: [energy_shield]

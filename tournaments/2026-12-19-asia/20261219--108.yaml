@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [1355235093844840112, 12324999137068936481, 588824343870673204, 15175682344570097708]
-reinforce_pool:
-  removed: [smart_marksman, elite_fang, subsidized_crawler, elite_sledgehammer, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.elite, crawler.subsidized, sledgehammer.elite, void_eye.improved]
+    offers:
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6890295765168253929, 1777086618844386117, 16805992360519300413, 10716882250944243808]
   reactor_core: 4315
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 0, y: -170}, exp: 288/650}
   - {name: marksman, index: 1, value: 100, position: {x: -60, y: -170}, exp: 139/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [fang, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 110, y: -210}, exp: 484/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -50, y: -210}, exp: 351/650}
@@ -222,14 +224,14 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: extended_range_vulcan}
+- {type: choose_reinforce_item, index: 1, name: vulcan.extended_range}
 - {type: buy_unit, name: crawler}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
 - {type: move_unit, index: 7, position: {x: 260, y: -285}, rotated: true}
 - {type: move_unit, index: 8, position: {x: 105, y: -170}}
 red:
-- {type: choose_reinforce_item, index: 0, name: improved_wasp}
+- {type: choose_reinforce_item, index: 0, name: wasp.improved}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -243,14 +245,16 @@ red:
 kind: state
 round: 3
 random_state: [10152279330395101811, 2975271983126887773, 15644645448570079364, 6971393955329432232]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, improved_wasp, elite_fang, subsidized_crawler, elite_sledgehammer, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
-- {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
-- {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, wasp.improved, fang.elite, crawler.subsidized, sledgehammer.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [6890295765168253929, 1777086618844386117, 16805992360519300413, 10716882250944243808]
   reactor_core: 3917
@@ -258,7 +262,9 @@ blue:
   unlocked_units: [marksman, crawler, stormcaller, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 0, y: -170}, exp: 428/650}
   - {name: marksman, index: 1, value: 100, position: {x: -60, y: -170}, exp: 195/650}
@@ -279,7 +285,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [quick_supply_specialist, improved_wasp]
+  perks: [quick_supply_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 110, y: -210}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -50, y: -210}, exp: 650/650}
@@ -325,14 +333,16 @@ red:
 kind: state
 round: 4
 random_state: [30776106904925330, 18328990739673101553, 17480852705998338890, 7655818485098530854]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, improved_wasp, elite_fang, subsidized_crawler, elite_sledgehammer, mass_produced_scorpion, fortified_farseer, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, wasp.improved, fang.elite, crawler.subsidized, sledgehammer.elite, scorpion.mass_produced, farseer.fortified, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6890295765168253929, 1777086618844386117, 16805992360519300413, 10716882250944243808]
   reactor_core: 3455
@@ -341,7 +351,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 1}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 0, y: -170}, exp: 601/650}
   - {name: marksman, index: 1, value: 100, position: {x: -60, y: -170}, exp: 368/650}
@@ -370,7 +382,9 @@ red:
   battle_skills:
   - {index: 0, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [quick_supply_specialist, improved_wasp]
+  perks: [quick_supply_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: void_eye, index: 0, value: 100, level: 2, position: {x: 110, y: -210}, exp: 428/1465}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: -50, y: -210}, exp: 1465/1465}
@@ -420,14 +434,16 @@ red:
 kind: state
 round: 5
 random_state: [8521035336887431143, 603301528675764516, 10359447348686826518, 1318193504242673095]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, improved_wasp, elite_fang, subsidized_crawler, elite_sledgehammer, mass_produced_scorpion, fortified_farseer, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, wasp.improved, fang.elite, crawler.subsidized, sledgehammer.elite, scorpion.mass_produced, farseer.fortified, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6890295765168253929, 1777086618844386117, 16805992360519300413, 10716882250944243808]
   reactor_core: 2564
@@ -438,7 +454,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 1}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     vulcan: [range_enhancement]
   units:
@@ -471,7 +489,9 @@ red:
   - {index: 0, name: mobile_beacon, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 16, contraption: 0}
-  officers: [quick_supply_specialist, improved_wasp]
+  perks: [quick_supply_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: void_eye, index: 0, value: 100, level: 2, position: {x: 110, y: -210}, exp: 1054/1465}
   - {name: void_eye, index: 1, value: 100, level: 3, position: {x: -50, y: -210}, exp: 255/2315}
@@ -526,14 +546,16 @@ red:
 kind: state
 round: 6
 random_state: [17906969258014211616, 3023261614408593437, 7072705992059526437, 16010613950283177716]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, improved_wasp, elite_fang, subsidized_crawler, assault_stormcaller, elite_sledgehammer, mass_produced_scorpion, fortified_farseer, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: officer, name: fortified_arclight, cost: 100}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, wasp.improved, fang.elite, crawler.subsidized, stormcaller.assault, sledgehammer.elite, scorpion.mass_produced, farseer.fortified, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: variant, name: arclight.fortified, cost: 100}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6890295765168253929, 1777086618844386117, 16805992360519300413, 10716882250944243808]
   reactor_core: 2564
@@ -545,7 +567,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 18, contraption: 1}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     vulcan: [range_enhancement]
   units:
@@ -580,7 +604,9 @@ red:
   - {index: 0, name: mobile_beacon, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 2}
   next_index: {unit: 18, contraption: 1}
-  officers: [quick_supply_specialist, improved_wasp]
+  perks: [quick_supply_specialist]
+  variants:
+    wasp: [improved]
   techs:
     steel_ball: [kinetic_charge]
     scorpion: [range_enhancement]
@@ -644,14 +670,16 @@ red:
 kind: state
 round: 7
 random_state: [12359277781307391281, 16458707354049332340, 12746455112264249156, 12256027330712981322]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, improved_wasp, elite_fang, subsidized_crawler, assault_stormcaller, elite_sledgehammer, mass_produced_scorpion, fortified_farseer, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, wasp.improved, fang.elite, crawler.subsidized, stormcaller.assault, sledgehammer.elite, scorpion.mass_produced, farseer.fortified, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [6890295765168253929, 1777086618844386117, 16805992360519300413, 10716882250944243808]
   reactor_core: 2564
@@ -663,7 +691,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 21, contraption: 1}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     vulcan: [range_enhancement, scorching_fire]
   units:
@@ -700,7 +730,9 @@ red:
   - {index: 1, name: orbital_javelin, cooldown: 1}
   - {index: 2, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 21, contraption: 3}
-  officers: [quick_supply_specialist, improved_wasp]
+  perks: [quick_supply_specialist]
+  variants:
+    wasp: [improved]
   techs:
     steel_ball: [kinetic_charge]
     scorpion: [range_enhancement]

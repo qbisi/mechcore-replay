@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -138,7 +138,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -177,14 +177,16 @@ red:
 kind: state
 round: 2
 random_state: [10209555206635278685, 11555926478240029374, 8738678421085105899, 4399568906405114356]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_sledgehammer, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: elite_fang, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, sledgehammer.extended_range, tarantula.improved, hound.strike]
+    offers:
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9577518892782905988, 12523141161737884012, 14717225485361897160, 3735032033488046461]
   reactor_core: 5000
@@ -192,7 +194,7 @@ blue:
   unlocked_units: [marksman, sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     sledgehammer: [armor_piercing_bullets]
   units:
@@ -214,7 +216,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     tarantula: [spider_mine]
   units:
@@ -238,7 +240,7 @@ blue:
 - {type: release_contraption, name: missile, position: {x: 184, y: -13}}
 - {type: release_commander_skill, index: 0, name: electromagnetic_impact, target: {area: [{x: 147, y: 54}]}}
 red:
-- {type: choose_reinforce_item, index: 3, name: elite_fang}
+- {type: choose_reinforce_item, index: 3, name: fang.elite}
 - {type: unlock_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [7156869544251220277, 10577853224064089837, 11399099430516568670, 8641908975231747819]
-reinforce_pool:
-  removed: [elite_marksman, elite_fang, extended_range_sledgehammer, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: crawler_3x_lv1, unit: crawler, level: 1, squads: 3, cost: 50}
-- {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.elite, sledgehammer.extended_range, tarantula.improved, hound.strike]
+    offers:
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: crawler_3x_lv1, unit: crawler, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [9577518892782905988, 12523141161737884012, 14717225485361897160, 3735032033488046461]
   reactor_core: 5000
@@ -266,7 +270,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 9, contraption: 1}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     sledgehammer: [armor_piercing_bullets]
   units:
@@ -290,7 +294,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 7, contraption: 1}
-  officers: [training_specialist, elite_fang]
+  perks: [training_specialist]
+  variants:
+    fang: [elite]
   techs:
     tarantula: [spider_mine]
   units:
@@ -329,14 +335,16 @@ red:
 kind: state
 round: 4
 random_state: [2925002834285768370, 6863223425552916154, 1032837181540251516, 2975338721221178948]
-reinforce_pool:
-  removed: [elite_marksman, elite_fang, extended_range_sledgehammer, improved_phoenix, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.elite, sledgehammer.extended_range, phoenix.improved, tarantula.improved, hound.strike]
+    offers:
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9577518892782905988, 12523141161737884012, 14717225485361897160, 3735032033488046461]
   reactor_core: 4142
@@ -346,7 +354,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   next_index: {unit: 12, contraption: 1}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     sledgehammer: [armor_piercing_bullets]
     phoenix: [quantum_reassembly]
@@ -374,7 +382,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 10, contraption: 2}
-  officers: [training_specialist, elite_fang]
+  perks: [training_specialist]
+  variants:
+    fang: [elite]
   techs:
     tarantula: [field_maintenance, spider_mine]
   units:
@@ -420,14 +430,16 @@ red:
 kind: state
 round: 5
 random_state: [1237562226244580660, 6897920369730442321, 5475776958026945987, 16687268512371033633]
-reinforce_pool:
-  removed: [elite_marksman, elite_fang, extended_range_sledgehammer, improved_phoenix, improved_tarantula, strike_hound, lightning_storm]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.elite, sledgehammer.extended_range, phoenix.improved, tarantula.improved, hound.strike, lightning_storm]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9577518892782905988, 12523141161737884012, 14717225485361897160, 3735032033488046461]
   reactor_core: 4142
@@ -437,7 +449,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   next_index: {unit: 14, contraption: 5}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     marksman: [electromagnetic_shot]
     sledgehammer: [armor_piercing_bullets]
@@ -469,7 +481,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: lightning_storm, cooldown: 0}
   next_index: {unit: 12, contraption: 3}
-  officers: [training_specialist, elite_fang]
+  perks: [training_specialist]
+  variants:
+    fang: [elite]
   techs:
     tarantula: [field_maintenance, spider_mine]
   units:
@@ -525,14 +539,16 @@ red:
 kind: state
 round: 6
 random_state: [7366299190619455500, 8873205318899316844, 14184633804623590866, 257681410269579357]
-reinforce_pool:
-  removed: [elite_marksman, elite_fang, extended_range_sledgehammer, improved_phoenix, improved_tarantula, strike_hound, lightning_storm]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.elite, sledgehammer.extended_range, phoenix.improved, tarantula.improved, hound.strike, lightning_storm]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9577518892782905988, 12523141161737884012, 14717225485361897160, 3735032033488046461]
   reactor_core: 3115
@@ -542,7 +558,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 15, contraption: 8}
-  officers: [mass_production_fire_control_system, aerial_specialist]
+  perks: [mass_production_fire_control_system, aerial_specialist]
   techs:
     marksman: [electromagnetic_shot]
     sledgehammer: [armor_enhancement, armor_piercing_bullets]
@@ -577,7 +593,9 @@ red:
   - {index: 1, name: lightning_storm, cooldown: 4}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 14, contraption: 7}
-  officers: [training_specialist, elite_fang]
+  perks: [training_specialist]
+  variants:
+    fang: [elite]
   techs:
     tarantula: [field_maintenance, spider_mine]
   units:
@@ -636,14 +654,16 @@ red:
 kind: state
 round: 7
 random_state: [18106187461994412303, 618153176663201593, 427019815973163206, 8574946927636380992]
-reinforce_pool:
-  removed: [elite_marksman, elite_fang, extended_range_sledgehammer, improved_phoenix, improved_tarantula, strike_hound, lightning_storm]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 100}
-- {type: unit, name: vulcan_1x_lv2, unit: vulcan, level: 2, squads: 1, cost: 200}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.elite, sledgehammer.extended_range, phoenix.improved, tarantula.improved, hound.strike, lightning_storm]
+    offers:
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: vulcan_1x_lv2, unit: vulcan, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [9577518892782905988, 12523141161737884012, 14717225485361897160, 3735032033488046461]
   reactor_core: 3115
@@ -654,7 +674,7 @@ blue:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   - {index: 1, name: mobilize_battleship, cooldown: 3}
   next_index: {unit: 18, contraption: 11}
-  officers: [mass_production_fire_control_system, aerial_specialist]
+  perks: [mass_production_fire_control_system, aerial_specialist]
   techs:
     marksman: [electromagnetic_shot]
     sledgehammer: [armor_enhancement, armor_piercing_bullets]
@@ -693,7 +713,9 @@ red:
   - {index: 1, name: lightning_storm, cooldown: 3}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 16, contraption: 8}
-  officers: [training_specialist, advanced_offensive_tactics, elite_fang]
+  perks: [training_specialist, advanced_offensive_tactics]
+  variants:
+    fang: [elite]
   techs:
     phoenix: [energy_shield]
     tarantula: [field_maintenance, spider_mine]
@@ -754,14 +776,16 @@ red:
 kind: state
 round: 8
 random_state: [1203292720539680551, 5494963470125071238, 8090859610934271074, 7652305482438882111]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, elite_fang, extended_range_sledgehammer, improved_phoenix, improved_tarantula, extended_range_phantom_ray, strike_hound, lightning_storm]
-reinforce_offers:
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, fang.elite, sledgehammer.extended_range, phoenix.improved, tarantula.improved, phantom_ray.extended_range, hound.strike, lightning_storm]
+    offers:
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9577518892782905988, 12523141161737884012, 14717225485361897160, 3735032033488046461]
   reactor_core: 2981
@@ -772,7 +796,7 @@ blue:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   - {index: 1, name: mobilize_battleship, cooldown: 2}
   next_index: {unit: 22, contraption: 12}
-  officers: [mass_production_fire_control_system, aerial_specialist]
+  perks: [mass_production_fire_control_system, aerial_specialist]
   techs:
     marksman: [electromagnetic_shot]
     vulcan: [range_enhancement]
@@ -816,7 +840,9 @@ red:
   - {index: 1, name: lightning_storm, cooldown: 2}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 11}
-  officers: [training_specialist, advanced_offensive_tactics, elite_fang]
+  perks: [training_specialist, advanced_offensive_tactics]
+  variants:
+    fang: [elite]
   techs:
     phoenix: [energy_shield]
     tarantula: [field_maintenance, spider_mine]

@@ -121,7 +121,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_heavy_armor]
   next_index: {unit: 5, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -137,7 +137,7 @@ red:
   unlocked_units: [steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,12 +174,14 @@ red:
 kind: state
 round: 2
 random_state: [9208711996295097911, 8774083831412367491, 17078486388492742803, 16203822374420103894]
-reinforce_offers:
-- {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
-- {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
-- {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11726576922673209625, 2573558289446811790, 6995923946338657, 7037032762214152960]
   reactor_core: 4800
@@ -188,7 +190,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core, basic_heavy_armor]
   next_index: {unit: 7, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -80, y: -180}, exp: 116/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -180}, exp: 176/650}
@@ -209,7 +211,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 6, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [1435869687934755480, 10800267014002279661, 8344793284172020057, 9452694748984787094]
-reinforce_pool:
-  removed: [elite_marksman, improved_steel_ball, subsidized_crawler, elite_sledgehammer, smart_arclight, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: improved_phoenix, cost: 0}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.improved, crawler.subsidized, sledgehammer.elite, arclight.smart, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: variant, name: phoenix.improved, cost: 0}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16186682764543173271, 9300756716305359094, 11090104392074172536, 5220173637242605174]
   reactor_core: 4800
@@ -264,7 +268,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_laser_sight]
   next_index: {unit: 10, contraption: 2}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -80, y: -180}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -180}, exp: 582/650}
@@ -291,7 +295,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [charged_shot]
@@ -311,7 +315,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 2, name: improved_phoenix}
+- {type: choose_reinforce_item, index: 2, name: phoenix.improved}
 - {type: unlock_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
@@ -319,21 +323,23 @@ blue:
 - {type: move_unit, index: 10, position: {x: -180, y: -210}}
 - {type: move_unit, index: 11, position: {x: 180, y: -210}}
 red:
-- {type: choose_reinforce_item, index: 1, name: extended_range_vulcan}
+- {type: choose_reinforce_item, index: 1, name: vulcan.extended_range}
 - {type: upgrade_technology, unit: arclight, tech: range_enhancement}
 - {type: active_blueprint, name: attack_enhancement}
 ---
 kind: state
 round: 4
 random_state: [1423824614436724281, 2756689681228133825, 1772740283972061712, 8640168531839975955]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, improved_steel_ball, subsidized_crawler, elite_sledgehammer, smart_arclight, improved_phoenix, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, steel_ball.improved, crawler.subsidized, sledgehammer.elite, arclight.smart, phoenix.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3008829520792341527, 17894980473250748953, 11577666616073140975, 4454087709926287616]
   reactor_core: 4800
@@ -342,7 +348,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 12, contraption: 2}
-  officers: [basic_equipment_specialist, improved_phoenix]
+  perks: [basic_equipment_specialist]
+  variants:
+    phoenix: [improved]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -80, y: -180}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -180}, exp: 650/650}
@@ -371,7 +379,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [elite_specialist, extended_range_vulcan]
+  perks: [elite_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [range_enhancement, charged_shot]
@@ -411,14 +421,16 @@ red:
 kind: state
 round: 5
 random_state: [6376653136554679392, 13582894407932374722, 14169718959172366321, 4446735256580796117]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, improved_steel_ball, subsidized_crawler, elite_sledgehammer, smart_arclight, improved_phoenix, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: officer, name: mass_produced_scorpion, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, steel_ball.improved, crawler.subsidized, sledgehammer.elite, arclight.smart, phoenix.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: variant, name: scorpion.mass_produced, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17025337499229503246, 8158865689634991329, 17489207576197035768, 17177635736390218951]
   reactor_core: 4800
@@ -429,7 +441,9 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 13, contraption: 2}
-  officers: [basic_equipment_specialist, improved_phoenix]
+  perks: [basic_equipment_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     marksman: [electromagnetic_shot]
     phoenix: [quantum_reassembly]
@@ -462,7 +476,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [elite_specialist, extended_range_vulcan]
+  perks: [elite_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [range_enhancement, charged_shot]
@@ -508,14 +524,16 @@ red:
 kind: state
 round: 6
 random_state: [6027701013275401365, 6211193180399196550, 2353803795999805033, 13759858242218928637]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_marksman, extended_range_vulcan, improved_steel_ball, subsidized_crawler, elite_sledgehammer, smart_arclight, improved_phoenix, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.elite, vulcan.extended_range, steel_ball.improved, crawler.subsidized, sledgehammer.elite, arclight.smart, phoenix.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [8295353362245674792, 8055284962597643543, 2651496760710482422, 1946913945817570953]
   reactor_core: 3861
@@ -526,7 +544,9 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 2}
   next_index: {unit: 14, contraption: 2}
-  officers: [advanced_shield_device, basic_equipment_specialist, improved_phoenix]
+  perks: [advanced_shield_device, basic_equipment_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     marksman: [electromagnetic_shot]
     phoenix: [electromagnetic_shot, quantum_reassembly]
@@ -560,7 +580,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [elite_specialist, extended_range_vulcan]
+  perks: [elite_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     mustang: [aerial_specialization]
     steel_ball: [kinetic_charge]
@@ -616,14 +638,16 @@ red:
 kind: state
 round: 7
 random_state: [6002509799570366909, 2169148727527149145, 15626282664542589987, 5696956907071055507]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_marksman, extended_range_vulcan, fortified_mustang, improved_steel_ball, subsidized_crawler, elite_sledgehammer, smart_arclight, improved_phoenix, extended_range_phantom_ray, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.elite, vulcan.extended_range, mustang.fortified, steel_ball.improved, crawler.subsidized, sledgehammer.elite, arclight.smart, phoenix.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [563459006474394806, 4042296575239392201, 7651142927811325662, 1113460693067280787]
   reactor_core: 3861
@@ -635,7 +659,9 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 1}
   next_index: {unit: 19, contraption: 2}
-  officers: [advanced_shield_device, basic_equipment_specialist, improved_phoenix]
+  perks: [advanced_shield_device, basic_equipment_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     marksman: [electromagnetic_shot]
     phoenix: [electromagnetic_shot, quantum_reassembly]
@@ -675,7 +701,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [elite_specialist, extended_range_vulcan]
+  perks: [elite_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     mustang: [aerial_specialization, armor_piercing_bullets]
     steel_ball: [kinetic_charge]

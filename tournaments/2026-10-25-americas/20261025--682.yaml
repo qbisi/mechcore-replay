@@ -122,7 +122,7 @@ blue:
   unlocked_units: [crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [5028454166622047927, 16300447783605709345, 5230604251242616987, 2499114684843877005]
-reinforce_pool:
-  removed: [subsidized_crawler, extended_range_sledgehammer, elite_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: mass_produced_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, sledgehammer.extended_range, arclight.elite, sabertooth.extended_range]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: rhino.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8627761727207343767, 17130302928068000436, 16757571136515649485, 17248816068979066943]
   reactor_core: 4700
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [crawler, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 105, y: -300}, exp: 53/450}
   - {name: crawler, index: 1, value: 100, position: {x: -105, y: -300}, exp: 51/450}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [crawler, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -200, y: -125}, exp: 14/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -135, y: -190}, exp: 43/450}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 1, name: scorpion.assault}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 1}}
 - {type: unlock_unit, name: fang}
@@ -247,14 +249,16 @@ red:
 kind: state
 round: 3
 random_state: [5796250830567919512, 10433324407524039489, 4791702128008544911, 1849152472792912221]
-reinforce_pool:
-  removed: [advanced_shield_device, subsidized_crawler, extended_range_sledgehammer, elite_arclight, assault_scorpion, extended_range_sabertooth]
-reinforce_offers:
-- {type: unit, name: marksman_2x_lv2, unit: marksman, level: 2, squads: 2, cost: 50}
-- {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, crawler.subsidized, sledgehammer.extended_range, arclight.elite, scorpion.assault, sabertooth.extended_range]
+    offers:
+    - {type: unit, name: marksman_2x_lv2, unit: marksman, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [8627761727207343767, 17130302928068000436, 16757571136515649485, 17248816068979066943]
   reactor_core: 4100
@@ -265,7 +269,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [elite_specialist, assault_scorpion]
+  perks: [elite_specialist]
+  variants:
+    scorpion: [assault]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 105, y: -300}, exp: 87/450}
   - {name: crawler, index: 1, value: 100, position: {x: -105, y: -300}, exp: 117/450}
@@ -285,7 +291,7 @@ red:
   unlocked_units: [crawler, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [advanced_shield_device, sabertooth_specialist]
+  perks: [advanced_shield_device, sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -200, y: -125}, exp: 131/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -135, y: -190}, exp: 93/450}
@@ -325,15 +331,17 @@ red:
 kind: state
 round: 4
 random_state: [1143271011302093446, 15381851368088338340, 12463013723668515980, 16357634059601848509]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_marksman, subsidized_crawler, extended_range_sledgehammer, elite_arclight, assault_scorpion, extended_range_sabertooth, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.elite, crawler.subsidized, sledgehammer.extended_range, arclight.elite, scorpion.assault, sabertooth.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8627761727207343767, 17130302928068000436, 16757571136515649485, 17248816068979066943]
   reactor_core: 3001
@@ -344,7 +352,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [elite_specialist, assault_scorpion]
+  perks: [elite_specialist]
+  variants:
+    scorpion: [assault]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 105, y: -300}, exp: 124/450}
   - {name: crawler, index: 1, value: 100, position: {x: -105, y: -300}, exp: 131/450}
@@ -368,7 +378,7 @@ red:
   unlocked_units: [crawler, arclight, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [advanced_shield_device, sabertooth_specialist]
+  perks: [advanced_shield_device, sabertooth_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -416,15 +426,17 @@ red:
 kind: state
 round: 5
 random_state: [2577515722185957417, 301173604271075006, 3733278252079666753, 13088325754309340509]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_marksman, subsidized_crawler, extended_range_sledgehammer, elite_arclight, assault_scorpion, extended_range_sabertooth, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.elite, crawler.subsidized, sledgehammer.extended_range, arclight.elite, scorpion.assault, sabertooth.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8627761727207343767, 17130302928068000436, 16757571136515649485, 17248816068979066943]
   reactor_core: 1771
@@ -435,7 +447,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [elite_specialist, assault_scorpion]
+  perks: [elite_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     arclight: [range_enhancement]
   units:
@@ -463,7 +477,7 @@ red:
   unlocked_units: [crawler, arclight, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [advanced_shield_device, sabertooth_specialist]
+  perks: [advanced_shield_device, sabertooth_specialist]
   techs:
     arclight: [range_enhancement]
     void_eye: [range_enhancement]
@@ -513,15 +527,17 @@ red:
 kind: state
 round: 6
 random_state: [465335472337220901, 10161697174342984232, 14902640111137426934, 4681807959319846635]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_marksman, subsidized_crawler, extended_range_sledgehammer, elite_arclight, assault_scorpion, extended_range_sabertooth, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.elite, crawler.subsidized, sledgehammer.extended_range, arclight.elite, scorpion.assault, sabertooth.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [8627761727207343767, 17130302928068000436, 16757571136515649485, 17248816068979066943]
   reactor_core: 1771
@@ -532,7 +548,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [elite_specialist, assault_scorpion]
+  perks: [elite_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     arclight: [range_enhancement]
     sabertooth: [field_maintenance]
@@ -563,7 +581,7 @@ red:
   unlocked_units: [crawler, arclight, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [advanced_shield_device, sabertooth_specialist]
+  perks: [advanced_shield_device, sabertooth_specialist]
   techs:
     arclight: [range_enhancement]
     sabertooth: [range_enhancement]

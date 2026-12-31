@@ -122,7 +122,7 @@ blue:
   unlocked_units: [sledgehammer, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -182,14 +182,16 @@ red:
 kind: state
 round: 2
 random_state: [6866432809131736698, 4160948605933610041, 15993593210571222167, 5249521465095543627]
-reinforce_pool:
-  removed: [elite_crawler, mass_produced_sledgehammer, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: officer, name: elite_fang, cost: 0}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.elite, sledgehammer.mass_produced, tarantula.improved]
+    offers:
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18325608998786231653, 17902098650894660967, 9248153651720500207, 1657149684977627112]
   reactor_core: 5000
@@ -200,7 +202,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -240, y: -150}, exp: 155/750}
   - {name: vortex, index: 1, value: 100, position: {x: -140, y: -150}, exp: 280/750}
@@ -221,7 +223,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -70, y: -90}, exp: 7/750}
   - {name: vortex, index: 1, value: 100, position: {x: -170, y: -90}, exp: 103/750}
@@ -236,7 +238,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: improved_wraith}
+- {type: choose_reinforce_item, index: 0, name: wraith.improved}
 - {type: unlock_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: crawler}
@@ -246,7 +248,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 140, y: -285}, rotated: true}
 - {type: move_unit, index: 9, position: {x: -240, y: -185}, rotated: true}
 red:
-- {type: choose_reinforce_item, index: 0, name: improved_wraith}
+- {type: choose_reinforce_item, index: 0, name: wraith.improved}
 - {type: unlock_unit, name: arclight}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: crawler}
@@ -258,14 +260,16 @@ red:
 kind: state
 round: 3
 random_state: [7871802273671167607, 7436058679164271804, 2904765928448322766, 7398615609393475156]
-reinforce_pool:
-  removed: [elite_crawler, mass_produced_sledgehammer, improved_wraith, improved_tarantula]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.elite, sledgehammer.mass_produced, wraith.improved, tarantula.improved]
+    offers:
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [18325608998786231653, 17902098650894660967, 9248153651720500207, 1657149684977627112]
   reactor_core: 4332
@@ -276,7 +280,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [fire_badger_specialist, improved_wraith]
+  perks: [fire_badger_specialist]
+  variants:
+    wraith: [improved]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -240, y: -150}, exp: 247/750}
   - {name: vortex, index: 1, value: 100, position: {x: -140, y: -150}, exp: 449/750}
@@ -301,7 +307,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [aerial_specialist, improved_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [improved]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -70, y: -90}, exp: 18/750}
   - {name: vortex, index: 1, value: 100, position: {x: -170, y: -90}, exp: 269/750}
@@ -350,14 +358,16 @@ red:
 kind: state
 round: 4
 random_state: [13797226669782495644, 11179311237308066833, 13701505431882883163, 10435368522773986048]
-reinforce_pool:
-  removed: [elite_crawler, mass_produced_sledgehammer, improved_wraith, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.elite, sledgehammer.mass_produced, wraith.improved, tarantula.improved]
+    offers:
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18325608998786231653, 17902098650894660967, 9248153651720500207, 1657149684977627112]
   reactor_core: 3184
@@ -368,7 +378,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [fire_badger_specialist, improved_wraith]
+  perks: [fire_badger_specialist]
+  variants:
+    wraith: [improved]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -240, y: -150}, exp: 408/750}
   - {name: vortex, index: 1, value: 100, position: {x: -140, y: -150}, exp: 469/750}
@@ -396,7 +408,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [aerial_specialist, improved_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [improved]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -70, y: -90}, exp: 342/750}
   - {name: vortex, index: 1, value: 100, position: {x: -170, y: -90}, exp: 437/750}
@@ -442,14 +456,16 @@ red:
 kind: state
 round: 5
 random_state: [11818410264997538775, 11642597880014963780, 17781492656256844161, 15215576649979253380]
-reinforce_pool:
-  removed: [quick_teleport, elite_crawler, mass_produced_sledgehammer, improved_wraith, improved_tarantula, orbital_javelin]
-reinforce_offers:
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, crawler.elite, sledgehammer.mass_produced, wraith.improved, tarantula.improved, orbital_javelin]
+    offers:
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18325608998786231653, 17902098650894660967, 9248153651720500207, 1657149684977627112]
   reactor_core: 1950
@@ -460,7 +476,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 1}
-  officers: [quick_teleport, fire_badger_specialist, improved_wraith]
+  perks: [quick_teleport, fire_badger_specialist]
+  variants:
+    wraith: [improved]
   techs:
     centurion: [range_enhancement]
   units:
@@ -493,7 +511,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 15, contraption: 0}
-  officers: [aerial_specialist, improved_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     centurion: [range_enhancement]
   units:
@@ -550,14 +570,16 @@ red:
 kind: state
 round: 6
 random_state: [10905838924834220372, 3907748939091477979, 1861069618363993722, 5268659794942297944]
-reinforce_pool:
-  removed: [quick_teleport, elite_crawler, mass_produced_sledgehammer, improved_wraith, improved_tarantula, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 150}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, crawler.elite, sledgehammer.mass_produced, wraith.improved, tarantula.improved, orbital_javelin]
+    offers:
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 150}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [18325608998786231653, 17902098650894660967, 9248153651720500207, 1657149684977627112]
   reactor_core: 384
@@ -568,7 +590,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 2}
-  officers: [quick_teleport, fire_badger_specialist, improved_wraith]
+  perks: [quick_teleport, fire_badger_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fire_badger: [range_enhancement]
     centurion: [range_enhancement]
@@ -604,7 +628,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 2}
   next_index: {unit: 17, contraption: 1}
-  officers: [aerial_specialist, improved_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     tarantula: [field_maintenance]
     centurion: [range_enhancement]
@@ -666,14 +692,16 @@ red:
 kind: state
 round: 7
 random_state: [6365802804428912260, 7114305608529452215, 11140451230447726240, 14493980785702398227]
-reinforce_pool:
-  removed: [quick_teleport, assault_fortress, elite_crawler, mass_produced_sledgehammer, improved_wraith, improved_tarantula, orbital_javelin]
-reinforce_offers:
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: officer, name: elite_wasp, cost: 0}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, fortress.assault, crawler.elite, sledgehammer.mass_produced, wraith.improved, tarantula.improved, orbital_javelin]
+    offers:
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: variant, name: wasp.elite, cost: 0}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18325608998786231653, 17902098650894660967, 9248153651720500207, 1657149684977627112]
   reactor_core: 384
@@ -685,7 +713,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 25, contraption: 2}
-  officers: [quick_teleport, fire_badger_specialist, improved_wraith]
+  perks: [quick_teleport, fire_badger_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fire_badger: [range_enhancement]
     centurion: [range_enhancement]
@@ -725,7 +755,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 1}
   next_index: {unit: 20, contraption: 4}
-  officers: [aerial_specialist, improved_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fortress: [barrier]
     tarantula: [field_maintenance]
@@ -787,14 +819,16 @@ red:
 kind: state
 round: 8
 random_state: [14092921644334991622, 439961324754628254, 2703631294555668526, 12163463254691270694]
-reinforce_pool:
-  removed: [quick_teleport, assault_fortress, elite_crawler, fortified_overlord, mass_produced_sledgehammer, improved_wraith, improved_tarantula, orbital_javelin]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, fortress.assault, crawler.elite, overlord.fortified, sledgehammer.mass_produced, wraith.improved, tarantula.improved, orbital_javelin]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18325608998786231653, 17902098650894660967, 9248153651720500207, 1657149684977627112]
   reactor_core: 384
@@ -806,7 +840,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 28, contraption: 5}
-  officers: [quick_teleport, fire_badger_specialist, improved_wraith]
+  perks: [quick_teleport, fire_badger_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fire_badger: [range_enhancement]
     centurion: [range_enhancement]
@@ -848,7 +884,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 0}
   next_index: {unit: 22, contraption: 7}
-  officers: [aerial_specialist, improved_wraith]
+  perks: [aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fortress: [barrier]
     tarantula: [field_maintenance]
@@ -919,14 +957,16 @@ red:
 kind: state
 round: 9
 random_state: [13335466185562968066, 16105168249404542721, 18001535589505871866, 10249514903556233064]
-reinforce_pool:
-  removed: [quick_teleport, assault_fortress, elite_crawler, fortified_overlord, mass_produced_sledgehammer, improved_wraith, improved_tarantula, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: marksman_2x_lv5, unit: marksman, level: 5, squads: 2, cost: 150}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 0}
-- {type: unit, name: vulcan_1x_lv2, unit: vulcan, level: 2, squads: 1, cost: 100}
-- {type: unit, name: typhoon_3x_lv1, unit: typhoon, level: 1, squads: 3, cost: 250}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, fortress.assault, crawler.elite, overlord.fortified, sledgehammer.mass_produced, wraith.improved, tarantula.improved, orbital_javelin]
+    offers:
+    - {type: unit, name: marksman_2x_lv5, unit: marksman, level: 5, squads: 2, cost: 150}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: vulcan_1x_lv2, unit: vulcan, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_3x_lv1, unit: typhoon, level: 1, squads: 3, cost: 250}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [18325608998786231653, 17902098650894660967, 9248153651720500207, 1657149684977627112]
   reactor_core: 384
@@ -939,7 +979,9 @@ blue:
   - {index: 1, name: sticky_oil_bomb, cooldown: 1}
   - {index: 2, name: rhino_assault, cooldown: 3}
   next_index: {unit: 30, contraption: 10}
-  officers: [quick_teleport, fire_badger_specialist, improved_wraith]
+  perks: [quick_teleport, fire_badger_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fire_badger: [range_enhancement]
     centurion: [range_enhancement]
@@ -985,7 +1027,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 25, contraption: 9}
-  officers: [mass_produced_laser_sight, aerial_specialist, improved_wraith]
+  perks: [mass_produced_laser_sight, aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fortress: [barrier]
     tarantula: [field_maintenance]
@@ -1061,14 +1105,16 @@ red:
 kind: state
 round: 10
 random_state: [10103700701278392875, 6612636287252599336, 11594278701046979194, 11678688899627643166]
-reinforce_pool:
-  removed: [quick_teleport, assault_fortress, elite_crawler, fortified_overlord, mass_produced_sledgehammer, improved_wraith, improved_tarantula, orbital_javelin]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, fortress.assault, crawler.elite, overlord.fortified, sledgehammer.mass_produced, wraith.improved, tarantula.improved, orbital_javelin]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18325608998786231653, 17902098650894660967, 9248153651720500207, 1657149684977627112]
   reactor_core: 384
@@ -1081,7 +1127,9 @@ blue:
   - {index: 1, name: sticky_oil_bomb, cooldown: 0}
   - {index: 2, name: rhino_assault, cooldown: 2}
   next_index: {unit: 35, contraption: 12}
-  officers: [quick_teleport, fire_badger_specialist, improved_wraith]
+  perks: [quick_teleport, fire_badger_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fortress: [launcher_overload]
     marksman: [aerial_specialization]
@@ -1135,7 +1183,9 @@ red:
   - {index: 1, name: orbital_javelin, cooldown: 2}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 29, contraption: 12}
-  officers: [mass_produced_laser_sight, aerial_specialist, improved_wraith]
+  perks: [mass_produced_laser_sight, aerial_specialist]
+  variants:
+    wraith: [improved]
   techs:
     fortress: [barrier]
     tarantula: [high_explosive_ammo, field_maintenance]

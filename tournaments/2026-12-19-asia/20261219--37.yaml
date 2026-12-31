@@ -122,7 +122,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -138,7 +138,7 @@ red:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [17496983704871596083, 6335841197306578845, 10558227487424091413, 7506199320134060647]
-reinforce_pool:
-  removed: [subsidized_crawler, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_fortress, cost: 0}
-- {type: officer, name: assault_melting_point, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, void_eye.improved]
+    offers:
+    - {type: variant, name: fortress.improved, cost: 0}
+    - {type: variant, name: melting_point.assault, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3127798203958513964, 14115836456644248246, 1614921903035158468, 4917088538553443760]
   reactor_core: 4568
@@ -195,7 +197,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -170, y: -110}, exp: 173/750}
   - {name: vortex, index: 1, value: 100, position: {x: -120, y: -110}, exp: 350/750}
@@ -213,7 +215,7 @@ red:
   unlocked_units: [crawler, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -230, y: -105}, exp: 79/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -205}, exp: 450/450, rotated: true}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 3, name: scorpion.assault}
 - {type: buy_unit, name: fire_badger}
 - {type: buy_unit, name: crawler}
 - {type: move_unit, index: 7, position: {x: 165, y: -150}}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [9916986246523490929, 5514427185332551057, 12553174234611019362, 1015745670941960186]
-reinforce_pool:
-  removed: [subsidized_crawler, assault_scorpion, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, scorpion.assault, void_eye.improved]
+    offers:
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [3127798203958513964, 14115836456644248246, 1614921903035158468, 4917088538553443760]
   reactor_core: 4568
@@ -266,7 +270,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [training_specialist, assault_scorpion]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -170, y: -110}, exp: 541/750}
   - {name: vortex, index: 1, value: 100, position: {x: -120, y: -110}, exp: 545/750}
@@ -286,7 +292,7 @@ red:
   unlocked_units: [fang, crawler, fire_badger, void_eye]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 10, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -230, y: -105}, exp: 308/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -205}, exp: 450/450, rotated: true}
@@ -330,14 +336,16 @@ red:
 kind: state
 round: 4
 random_state: [12582764113362928741, 17339659679314470926, 1314515736446759668, 16693250217228320596]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, assault_scorpion, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: officer, name: subsidized_arclight, cost: 100}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, scorpion.assault, void_eye.improved]
+    offers:
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: variant, name: arclight.subsidized, cost: 100}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3127798203958513964, 14115836456644248246, 1614921903035158468, 4917088538553443760]
   reactor_core: 3732
@@ -347,7 +355,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 13, contraption: 0}
-  officers: [training_specialist, assault_scorpion]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -170, y: -110}, exp: 592/750}
   - {name: vortex, index: 1, value: 100, position: {x: -120, y: -110}, exp: 689/750}
@@ -371,7 +381,7 @@ red:
   unlocked_units: [mustang, fang, crawler, scorpion, fire_badger, void_eye]
   tower_strengthen_levels: [0, 2]
   next_index: {unit: 13, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -230, y: -105}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -205}, exp: 450/450, rotated: true}
@@ -418,14 +428,16 @@ red:
 kind: state
 round: 5
 random_state: [4016795418994416634, 9351880224501578089, 11138362792267532723, 10030729053023365523]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, assault_scorpion, improved_void_eye, incendiary_bomb]
-reinforce_offers:
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: farseer_1x_lv2, unit: farseer, level: 2, squads: 1, cost: 100}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, scorpion.assault, void_eye.improved, incendiary_bomb]
+    offers:
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: farseer_1x_lv2, unit: farseer, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [3127798203958513964, 14115836456644248246, 1614921903035158468, 4917088538553443760]
   reactor_core: 3732
@@ -437,7 +449,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 15, contraption: 1}
-  officers: [training_specialist, assault_scorpion]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -469,7 +483,7 @@ red:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 15, contraption: 2}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     void_eye: [range_enhancement]
   units:
@@ -532,14 +546,16 @@ red:
 kind: state
 round: 6
 random_state: [8591868770478406699, 6989901117211052879, 3249956793502096928, 12541300189183570782]
-reinforce_pool:
-  removed: [assault_vulcan, subsidized_mustang, subsidized_crawler, assault_scorpion, improved_void_eye, incendiary_bomb]
-reinforce_offers:
-- {type: officer, name: mass_produced_fire_control_system, cost: 100}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: elite_fang, cost: 0}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.assault, mustang.subsidized, crawler.subsidized, scorpion.assault, void_eye.improved, incendiary_bomb]
+    offers:
+    - {type: perk, name: mass_produced_fire_control_system, cost: 100}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3127798203958513964, 14115836456644248246, 1614921903035158468, 4917088538553443760]
   reactor_core: 3732
@@ -552,7 +568,9 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 2}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 2}
-  officers: [training_specialist, assault_scorpion]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     scorpion: [range_enhancement]
     vortex: [mobile_power_station]
@@ -590,7 +608,7 @@ red:
   - {index: 0, name: incendiary_bomb, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 2}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     void_eye: [range_enhancement, charged_shot]
   units:
@@ -653,14 +671,16 @@ red:
 kind: state
 round: 7
 random_state: [4583661470100770155, 7596092008067682827, 3412569056853047498, 2020830525530139157]
-reinforce_pool:
-  removed: [assault_vulcan, subsidized_mustang, subsidized_crawler, assault_scorpion, improved_void_eye, incendiary_bomb]
-reinforce_offers:
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.assault, mustang.subsidized, crawler.subsidized, scorpion.assault, void_eye.improved, incendiary_bomb]
+    offers:
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3127798203958513964, 14115836456644248246, 1614921903035158468, 4917088538553443760]
   reactor_core: 2533
@@ -673,7 +693,9 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 1}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 4}
-  officers: [training_specialist, assault_scorpion]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     scorpion: [range_enhancement]
     vortex: [mobile_power_station]
@@ -710,7 +732,7 @@ red:
   - {index: 0, name: incendiary_bomb, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 2}
-  officers: [mass_produced_fire_control_system, speed_specialist]
+  perks: [mass_produced_fire_control_system, speed_specialist]
   techs:
     vulcan: [range_enhancement]
     void_eye: [range_enhancement, charged_shot]
@@ -779,14 +801,16 @@ red:
 kind: state
 round: 8
 random_state: [6956423996324321426, 2597986463950340930, 17093042408009474187, 6791874242563860603]
-reinforce_pool:
-  removed: [assault_vulcan, subsidized_mustang, subsidized_crawler, assault_scorpion, improved_void_eye, incendiary_bomb]
-reinforce_offers:
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.assault, mustang.subsidized, crawler.subsidized, scorpion.assault, void_eye.improved, incendiary_bomb]
+    offers:
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3127798203958513964, 14115836456644248246, 1614921903035158468, 4917088538553443760]
   reactor_core: 2533
@@ -800,7 +824,9 @@ blue:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 24, contraption: 6}
-  officers: [training_specialist, assault_scorpion]
+  perks: [training_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     vulcan: [range_enhancement]
     scorpion: [range_enhancement]
@@ -841,7 +867,7 @@ red:
   - {index: 0, name: incendiary_bomb, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 2}
-  officers: [mass_produced_fire_control_system, speed_specialist]
+  perks: [mass_produced_fire_control_system, speed_specialist]
   techs:
     vulcan: [range_enhancement]
     void_eye: [range_enhancement, charged_shot]
@@ -913,14 +939,16 @@ red:
 kind: state
 round: 9
 random_state: [15104161295695895307, 13832794594524569638, 4707889436221845640, 9329366000170527684]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, subsidized_mustang, subsidized_crawler, assault_scorpion, improved_void_eye, incendiary_bomb]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 100}
-- {type: unit, name: overlord_1x_lv2, unit: overlord, level: 2, squads: 1, cost: 300}
-- {type: unit, name: wraith_3x_lv1, unit: wraith, level: 1, squads: 3, cost: 250}
-- {type: unit, name: sandworm_2x_lv1, unit: sandworm, level: 1, squads: 2, cost: 250}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, mustang.subsidized, crawler.subsidized, scorpion.assault, void_eye.improved, incendiary_bomb]
+    offers:
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: overlord_1x_lv2, unit: overlord, level: 2, squads: 1, cost: 300}
+    - {type: unit, name: wraith_3x_lv1, unit: wraith, level: 1, squads: 3, cost: 250}
+    - {type: unit, name: sandworm_2x_lv1, unit: sandworm, level: 1, squads: 2, cost: 250}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [3127798203958513964, 14115836456644248246, 1614921903035158468, 4917088538553443760]
   reactor_core: 1504
@@ -934,7 +962,9 @@ blue:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 26, contraption: 8}
-  officers: [training_specialist, advanced_offensive_tactics, assault_scorpion]
+  perks: [training_specialist, advanced_offensive_tactics]
+  variants:
+    scorpion: [assault]
   techs:
     vulcan: [range_enhancement]
     scorpion: [range_enhancement]
@@ -976,7 +1006,7 @@ red:
   - {index: 0, name: incendiary_bomb, cooldown: 3}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 26, contraption: 7}
-  officers: [advanced_shield_device, mass_produced_fire_control_system, speed_specialist]
+  perks: [advanced_shield_device, mass_produced_fire_control_system, speed_specialist]
   techs:
     vulcan: [range_enhancement]
     void_eye: [range_enhancement, charged_shot, suppression_shots]
@@ -1056,14 +1086,16 @@ red:
 kind: state
 round: 10
 random_state: [5787674497455961832, 9066074127227670506, 17935583285257183667, 12231966851540614972]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, subsidized_mustang, subsidized_crawler, assault_scorpion, improved_void_eye, incendiary_bomb]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: mass_produced_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, mustang.subsidized, crawler.subsidized, scorpion.assault, void_eye.improved, incendiary_bomb]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: variant, name: rhino.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3127798203958513964, 14115836456644248246, 1614921903035158468, 4917088538553443760]
   reactor_core: 1104
@@ -1077,7 +1109,9 @@ blue:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: sticky_oil_bomb, cooldown: 1}
   next_index: {unit: 30, contraption: 12}
-  officers: [training_specialist, advanced_offensive_tactics, assault_scorpion]
+  perks: [training_specialist, advanced_offensive_tactics]
+  variants:
+    scorpion: [assault]
   techs:
     vulcan: [range_enhancement]
     crawler: [subterranean_blitz]
@@ -1124,7 +1158,7 @@ red:
   - {index: 0, name: incendiary_bomb, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 29, contraption: 8}
-  officers: [advanced_shield_device, mass_produced_fire_control_system, speed_specialist]
+  perks: [advanced_shield_device, mass_produced_fire_control_system, speed_specialist]
   techs:
     marksman: [range_enhancement]
     vulcan: [best_partner, range_enhancement]
@@ -1213,15 +1247,17 @@ red:
 kind: state
 round: 11
 random_state: [14301020134972794605, 930946115520892653, 1557854917713952464, 12617420448020439227]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, elite_wasp, subsidized_mustang, subsidized_crawler, assault_scorpion, improved_void_eye, incendiary_bomb]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, wasp.elite, mustang.subsidized, crawler.subsidized, scorpion.assault, void_eye.improved, incendiary_bomb]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3127798203958513964, 14115836456644248246, 1614921903035158468, 4917088538553443760]
   reactor_core: 704
@@ -1235,7 +1271,9 @@ blue:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: sticky_oil_bomb, cooldown: 0}
   next_index: {unit: 33, contraption: 15}
-  officers: [training_specialist, advanced_defensive_tactics, advanced_offensive_tactics, assault_scorpion]
+  perks: [training_specialist, advanced_defensive_tactics, advanced_offensive_tactics]
+  variants:
+    scorpion: [assault]
   techs:
     vulcan: [range_enhancement]
     wasp: [electromagnetic_shot]
@@ -1285,7 +1323,7 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 32, contraption: 10}
-  officers: [advanced_shield_device, mass_produced_fire_control_system, speed_specialist]
+  perks: [advanced_shield_device, mass_produced_fire_control_system, speed_specialist]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     vulcan: [best_partner, range_enhancement]

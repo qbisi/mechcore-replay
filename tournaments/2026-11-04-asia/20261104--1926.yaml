@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -170,14 +170,16 @@ red:
 kind: state
 round: 2
 random_state: [14893038310848131885, 11377545283046440967, 8884238365814325909, 702345256729607179]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_steel_ball, assault_fang, smart_arclight, mass_produced_sabertooth]
-reinforce_offers:
-- {type: officer, name: assault_melting_point, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: improved_fortress, cost: 0}
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.elite, fang.assault, arclight.smart, sabertooth.mass_produced]
+    offers:
+    - {type: variant, name: melting_point.assault, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: variant, name: fortress.improved, cost: 0}
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1530396221124185980, 15346683343851860957, 162629464715914947, 16157476804498261946]
   reactor_core: 4284
@@ -186,7 +188,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -120, y: -210}}
   - {name: arclight, index: 1, value: 100, position: {x: -160, y: -210}}
@@ -204,7 +206,7 @@ red:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -90, y: -65}, exp: 200/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -20, y: -65}, exp: 225/600, rotated: true}
@@ -217,7 +219,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: elite_hacker}
+- {type: choose_reinforce_item, index: 3, name: hacker.elite}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -234,14 +236,16 @@ red:
 kind: state
 round: 3
 random_state: [15121885147656108584, 6476272865419714437, 931837010662117815, 2907694595537672411]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_steel_ball, assault_fang, elite_hacker, smart_arclight, mass_produced_sabertooth]
-reinforce_offers:
-- {type: unit, name: void_eye_3x_lv1, unit: void_eye, level: 1, squads: 3, cost: 50}
-- {type: unit, name: mustang_2x_lv1, unit: mustang, level: 1, squads: 2, cost: 100}
-- {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.elite, fang.assault, hacker.elite, arclight.smart, sabertooth.mass_produced]
+    offers:
+    - {type: unit, name: void_eye_3x_lv1, unit: void_eye, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: mustang_2x_lv1, unit: mustang, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [1530396221124185980, 15346683343851860957, 162629464715914947, 16157476804498261946]
   reactor_core: 4284
@@ -250,7 +254,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist, elite_hacker]
+  perks: [cost_control_specialist]
+  variants:
+    hacker: [elite]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -273,7 +279,7 @@ red:
   unlocked_units: [marksman, fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -90, y: -65}, exp: 308/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -20, y: -65}, exp: 393/600, rotated: true}
@@ -302,14 +308,16 @@ red:
 kind: state
 round: 4
 random_state: [1486427393180467725, 18154526204770840968, 7181256940561660376, 2182545305040851958]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_melting_point, elite_mustang, elite_steel_ball, assault_fang, elite_hacker, smart_arclight, mass_produced_sabertooth, extended_range_phantom_ray]
-reinforce_offers:
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, melting_point.assault, mustang.elite, steel_ball.elite, fang.assault, hacker.elite, arclight.smart, sabertooth.mass_produced, phantom_ray.extended_range]
+    offers:
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1530396221124185980, 15346683343851860957, 162629464715914947, 16157476804498261946]
   reactor_core: 4284
@@ -318,7 +326,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [cost_control_specialist, elite_hacker]
+  perks: [cost_control_specialist]
+  variants:
+    hacker: [elite]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -344,7 +354,7 @@ red:
   unlocked_units: [marksman, fang, sabertooth, phantom_ray, mountain]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -90, y: -65}, exp: 408/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -20, y: -65}, exp: 514/600, rotated: true}
@@ -379,14 +389,16 @@ red:
 kind: state
 round: 5
 random_state: [5132790766751891397, 6443384960485455342, 13468872377786998242, 17247141907771940633]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_melting_point, elite_mustang, elite_steel_ball, assault_fang, elite_hacker, smart_arclight, mass_produced_sabertooth, extended_range_phantom_ray]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: improved_fortress, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, melting_point.assault, mustang.elite, steel_ball.elite, fang.assault, hacker.elite, arclight.smart, sabertooth.mass_produced, phantom_ray.extended_range]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: variant, name: fortress.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1530396221124185980, 15346683343851860957, 162629464715914947, 16157476804498261946]
   reactor_core: 4284
@@ -395,7 +407,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [cost_control_specialist, elite_hacker]
+  perks: [cost_control_specialist]
+  variants:
+    hacker: [elite]
   techs:
     melting_point: [range_enhancement]
     steel_ball: [kinetic_charge]
@@ -426,7 +440,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [tank_production_line]
   next_index: {unit: 8, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -90, y: -65}, exp: 502/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -20, y: -65}, exp: 600/600, rotated: true}
@@ -466,14 +480,16 @@ red:
 kind: state
 round: 6
 random_state: [647684653013588857, 11529011420487358899, 9400873378439989207, 12847005570191243409]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_melting_point, elite_mustang, elite_steel_ball, assault_fang, elite_hacker, smart_arclight, assault_scorpion, mass_produced_sabertooth, extended_range_phantom_ray]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, melting_point.assault, mustang.elite, steel_ball.elite, fang.assault, hacker.elite, arclight.smart, scorpion.assault, sabertooth.mass_produced, phantom_ray.extended_range]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1530396221124185980, 15346683343851860957, 162629464715914947, 16157476804498261946]
   reactor_core: 4284
@@ -482,7 +498,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 1}
-  officers: [mass_produced_laser_sight, cost_control_specialist, elite_hacker]
+  perks: [mass_produced_laser_sight, cost_control_specialist]
+  variants:
+    hacker: [elite]
   techs:
     melting_point: [energy_diffraction, range_enhancement]
     steel_ball: [kinetic_charge]
@@ -513,7 +531,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [tank_production_line, secondary_laser_sight, secondary_laser_sight, secondary_laser_sight]
   next_index: {unit: 10, contraption: 0}
-  officers: [mass_produced_laser_sight, fortified_specialist]
+  perks: [mass_produced_laser_sight, fortified_specialist]
   techs:
     scorpion: [range_enhancement, convergent_fire]
   units:
@@ -540,7 +558,7 @@ blue:
 - {type: move_unit, index: 15, position: {x: -110, y: -180}}
 - {type: upgrade_unit, index: 8}
 red:
-- {type: choose_reinforce_item, index: 3, name: extended_range_vulcan}
+- {type: choose_reinforce_item, index: 3, name: vulcan.extended_range}
 - {type: buy_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
 - {type: move_unit, index: 10, position: {x: -115, y: -145}}
@@ -552,14 +570,16 @@ red:
 kind: state
 round: 7
 random_state: [16161404526916721543, 6699634983026746632, 14186432185065314654, 13013491879728977829]
-reinforce_pool:
-  removed: [subsidized_marksman, extended_range_vulcan, assault_melting_point, elite_mustang, elite_steel_ball, assault_fang, elite_hacker, smart_arclight, assault_scorpion, mass_produced_sabertooth, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 0}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.extended_range, melting_point.assault, mustang.elite, steel_ball.elite, fang.assault, hacker.elite, arclight.smart, scorpion.assault, sabertooth.mass_produced, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 0}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [1530396221124185980, 15346683343851860957, 162629464715914947, 16157476804498261946]
   reactor_core: 4284
@@ -568,7 +588,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 1}
-  officers: [mass_produced_laser_sight, cost_control_specialist, elite_hacker]
+  perks: [mass_produced_laser_sight, cost_control_specialist]
+  variants:
+    hacker: [elite]
   techs:
     melting_point: [energy_diffraction, range_enhancement]
     steel_ball: [kinetic_charge]
@@ -600,7 +622,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [tank_production_line, secondary_laser_sight, secondary_laser_sight, secondary_laser_sight]
   next_index: {unit: 12, contraption: 0}
-  officers: [mass_produced_laser_sight, fortified_specialist, extended_range_vulcan]
+  perks: [mass_produced_laser_sight, fortified_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     scorpion: [range_enhancement, convergent_fire]
   units:

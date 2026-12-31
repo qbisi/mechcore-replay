@@ -124,7 +124,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -141,7 +141,7 @@ red:
   unlocked_units: [mustang, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -179,14 +179,16 @@ red:
 kind: state
 round: 2
 random_state: [4871133014292622664, 255421272231599451, 1189623233388438278, 18148928147966357424]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_steel_ball, subsidized_crawler, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: improved_sledgehammer, cost: 0}
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.elite, crawler.subsidized, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: sledgehammer.improved, cost: 0}
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10038221264537942906, 1190013590055606291, 1480621611262200797, 15083302468010380424]
   reactor_core: 4470
@@ -196,7 +198,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 6, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -95, y: -240}, exp: 25/450}
   - {name: crawler, index: 1, value: 100, position: {x: 5, y: -240}, exp: 58/450}
@@ -214,7 +216,7 @@ red:
   unlocked_units: [mustang, hound, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -10, y: -200}, exp: 154/750}
   - {name: hound, index: 1, value: 100, position: {x: -90, y: -200}, exp: 223/750}
@@ -230,7 +232,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: subsidized_stormcaller}
+- {type: choose_reinforce_item, index: 3, name: stormcaller.subsidized}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
@@ -256,14 +258,16 @@ red:
 kind: state
 round: 3
 random_state: [14461789888009415719, 11682089186671985556, 11031773514627025295, 15323042822025270038]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_steel_ball, subsidized_crawler, subsidized_stormcaller, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: officer, name: fortified_arclight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.elite, crawler.subsidized, stormcaller.subsidized, hound.strike, void_eye.improved]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: variant, name: arclight.fortified, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10038221264537942906, 1190013590055606291, 1480621611262200797, 15083302468010380424]
   reactor_core: 4470
@@ -273,7 +277,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [training_specialist, subsidized_stormcaller]
+  perks: [training_specialist]
+  variants:
+    stormcaller: [subsidized]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -95, y: -240}, exp: 143/450}
   - {name: crawler, index: 1, value: 100, position: {x: 5, y: -240}, exp: 139/450}
@@ -297,7 +303,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -341,14 +347,16 @@ red:
 kind: state
 round: 4
 random_state: [10224304227124331098, 1110795824710571209, 14423352072121202149, 7245583115195545578]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_steel_ball, subsidized_crawler, subsidized_stormcaller, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.elite, crawler.subsidized, stormcaller.subsidized, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [10038221264537942906, 1190013590055606291, 1480621611262200797, 15083302468010380424]
   reactor_core: 3872
@@ -358,7 +366,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [training_specialist, subsidized_stormcaller]
+  perks: [training_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -386,7 +396,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     mustang: [missile_interceptor]
     void_eye: [suppression_shots]
@@ -436,14 +446,16 @@ red:
 kind: state
 round: 5
 random_state: [8964807167841672612, 15047580996762084218, 1098248593593407473, 1493329836532188716]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_steel_ball, subsidized_crawler, subsidized_stormcaller, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.elite, crawler.subsidized, stormcaller.subsidized, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10038221264537942906, 1190013590055606291, 1480621611262200797, 15083302468010380424]
   reactor_core: 3872
@@ -453,7 +465,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [training_specialist, subsidized_stormcaller]
+  perks: [training_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     steel_ball: [kinetic_charge]
     stormcaller: [heavy_missile]
@@ -485,7 +499,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 2}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     mustang: [missile_interceptor]
     crawler: [mechanical_rage]
@@ -541,14 +555,16 @@ red:
 kind: state
 round: 6
 random_state: [12782676822475135736, 14021276677194124421, 9336537078001567502, 202237616146111705]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_steel_ball, subsidized_crawler, subsidized_stormcaller, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
-- {type: unit, name: sabertooth_1x_lv4, unit: sabertooth, level: 4, squads: 1, cost: 50}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.elite, crawler.subsidized, stormcaller.subsidized, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: sabertooth_1x_lv4, unit: sabertooth, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [10038221264537942906, 1190013590055606291, 1480621611262200797, 15083302468010380424]
   reactor_core: 3572
@@ -559,7 +575,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist, subsidized_stormcaller]
+  perks: [training_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     steel_ball: [kinetic_charge]
     stormcaller: [heavy_missile]
@@ -593,7 +611,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobilize_battleship, cooldown: 3}
   next_index: {unit: 21, contraption: 4}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     mustang: [missile_interceptor]
     crawler: [mechanical_rage]
@@ -652,15 +670,17 @@ red:
 kind: state
 round: 7
 random_state: [8087810882722781294, 17911643089807588723, 13456417646002655145, 342916237223870549]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_steel_ball, subsidized_crawler, improved_overlord, subsidized_stormcaller, assault_scorpion, strike_hound, improved_void_eye]
-  added: [fortified_overlord]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.elite, crawler.subsidized, overlord.improved, stormcaller.subsidized, scorpion.assault, hound.strike, void_eye.improved]
+      added: [overlord.fortified]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10038221264537942906, 1190013590055606291, 1480621611262200797, 15083302468010380424]
   reactor_core: 3572
@@ -670,7 +690,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [training_specialist, subsidized_stormcaller]
+  perks: [training_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     steel_ball: [range_enhancement, kinetic_charge]
     stormcaller: [heavy_missile]
@@ -706,7 +728,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobilize_battleship, cooldown: 2}
   next_index: {unit: 24, contraption: 6}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     mustang: [missile_interceptor]
     crawler: [mechanical_rage]
@@ -775,15 +797,17 @@ red:
 kind: state
 round: 8
 random_state: [15979887228292713909, 8988287007961221333, 16968492545956372221, 12719274103853182643]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_steel_ball, subsidized_crawler, improved_overlord, subsidized_stormcaller, assault_scorpion, strike_hound, improved_void_eye, incendiary_bomb]
-  added: [fortified_overlord]
-reinforce_offers:
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
-- {type: unit, name: sandworm_1x_lv2, unit: sandworm, level: 2, squads: 1, cost: 300}
-- {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 250}
-- {type: unit, name: sledgehammer_3x_lv1, unit: sledgehammer, level: 1, squads: 3, cost: 0}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.elite, crawler.subsidized, overlord.improved, stormcaller.subsidized, scorpion.assault, hound.strike, void_eye.improved, incendiary_bomb]
+      added: [overlord.fortified]
+    offers:
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
+    - {type: unit, name: sandworm_1x_lv2, unit: sandworm, level: 2, squads: 1, cost: 300}
+    - {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 250}
+    - {type: unit, name: sledgehammer_3x_lv1, unit: sledgehammer, level: 1, squads: 3, cost: 0}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [10038221264537942906, 1190013590055606291, 1480621611262200797, 15083302468010380424]
   reactor_core: 1738
@@ -794,7 +818,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 17, contraption: 0}
-  officers: [training_specialist, subsidized_stormcaller]
+  perks: [training_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     steel_ball: [range_enhancement, kinetic_charge]
     stormcaller: [heavy_missile]
@@ -833,7 +859,7 @@ red:
   - {index: 1, name: mobilize_battleship, cooldown: 1}
   - {index: 2, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 26, contraption: 10}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     mustang: [missile_interceptor]
     crawler: [mechanical_rage]
@@ -909,15 +935,17 @@ red:
 kind: state
 round: 9
 random_state: [17360438330180499017, 9403362004939712695, 4286966300541314139, 3893558099473261048]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_steel_ball, subsidized_crawler, improved_overlord, subsidized_stormcaller, assault_scorpion, strike_hound, improved_void_eye, incendiary_bomb]
-  added: [fortified_overlord]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.elite, crawler.subsidized, overlord.improved, stormcaller.subsidized, scorpion.assault, hound.strike, void_eye.improved, incendiary_bomb]
+      added: [overlord.fortified]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10038221264537942906, 1190013590055606291, 1480621611262200797, 15083302468010380424]
   reactor_core: 150
@@ -928,7 +956,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 20, contraption: 2}
-  officers: [training_specialist, subsidized_stormcaller]
+  perks: [training_specialist]
+  variants:
+    stormcaller: [subsidized]
   techs:
     melting_point: [range_enhancement]
     steel_ball: [range_enhancement, kinetic_charge]
@@ -971,7 +1001,7 @@ red:
   - {index: 1, name: mobilize_battleship, cooldown: 0}
   - {index: 2, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 30, contraption: 11}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     mustang: [missile_interceptor]
     crawler: [mechanical_rage]

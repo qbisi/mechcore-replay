@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -179,12 +179,14 @@ red:
 kind: state
 round: 2
 random_state: [16043482805639277599, 15005209066230773225, 12363681434010447295, 3927640947980608646]
-reinforce_offers:
-- {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
-- {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7801653955790280026, 1980337411596347110, 11802031725908404517, 7021982442916107800]
   reactor_core: 5000
@@ -192,7 +194,7 @@ blue:
   unlocked_units: [steel_ball, crawler, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 70, y: -235}, exp: 40/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 270, y: -185}, exp: 84/450, rotated: true}
@@ -211,7 +213,7 @@ red:
   unlocked_units: [crawler, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -80, y: -205}, exp: 70/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 50, y: -185}, exp: 233/450, rotated: true}
@@ -253,14 +255,16 @@ red:
 kind: state
 round: 3
 random_state: [5452569739331687127, 15439138113723207648, 4378167894568502620, 8565278837523919733]
-reinforce_pool:
-  removed: [elite_steel_ball, subsidized_crawler, subsidized_arclight, improved_phoenix, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: extended_range_sabertooth, cost: 0}
-- {type: officer, name: elite_tarantula, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, crawler.subsidized, arclight.subsidized, phoenix.improved, void_eye.improved]
+    offers:
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: sabertooth.extended_range, cost: 0}
+    - {type: variant, name: tarantula.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7801653955790280026, 1980337411596347110, 11802031725908404517, 7021982442916107800]
   reactor_core: 4600
@@ -268,7 +272,7 @@ blue:
   unlocked_units: [marksman, steel_ball, crawler, arclight, phoenix]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 70, y: -235}, exp: 115/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 270, y: -185}, exp: 135/450, rotated: true}
@@ -293,7 +297,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -338,15 +342,17 @@ red:
 kind: state
 round: 4
 random_state: [9669231823941319686, 10969582092251427391, 5246399145994394681, 13312263090247166361]
-reinforce_pool:
-  removed: [elite_marksman, elite_steel_ball, subsidized_crawler, subsidized_arclight, improved_phoenix, improved_void_eye]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.elite, crawler.subsidized, arclight.subsidized, phoenix.improved, void_eye.improved]
+      added: [marksman.subsidized]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7801653955790280026, 1980337411596347110, 11802031725908404517, 7021982442916107800]
   reactor_core: 4400
@@ -356,7 +362,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -386,7 +392,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -443,15 +449,17 @@ red:
 kind: state
 round: 5
 random_state: [12117025725800155898, 2618868520335046341, 7278753588445483418, 1031946524746883270]
-reinforce_pool:
-  removed: [elite_marksman, elite_steel_ball, subsidized_crawler, subsidized_arclight, improved_phoenix, improved_void_eye]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: elite_fang, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.elite, crawler.subsidized, arclight.subsidized, phoenix.improved, void_eye.improved]
+      added: [marksman.subsidized]
+    offers:
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7801653955790280026, 1980337411596347110, 11802031725908404517, 7021982442916107800]
   reactor_core: 3900
@@ -462,7 +470,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 15, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -496,7 +504,7 @@ red:
   - {index: 1, name: intensive_training, cooldown: 1}
   - {index: 2, name: underground_threat, cooldown: 3}
   next_index: {unit: 17, contraption: 1}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -554,15 +562,17 @@ red:
 kind: state
 round: 6
 random_state: [13520187135021419605, 732000894068037404, 2422525158992452695, 14457532800386202369]
-reinforce_pool:
-  removed: [elite_marksman, elite_steel_ball, subsidized_crawler, subsidized_arclight, improved_phoenix, improved_void_eye]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.elite, crawler.subsidized, arclight.subsidized, phoenix.improved, void_eye.improved]
+      added: [marksman.subsidized]
+    offers:
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [7801653955790280026, 1980337411596347110, 11802031725908404517, 7021982442916107800]
   reactor_core: 3000
@@ -573,7 +583,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 17, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -611,7 +621,7 @@ red:
   - {index: 3, name: photon_emission, cooldown: 3}
   - {index: 4, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 234, y: 74}, {x: 129, y: 79}]}]}
   next_index: {unit: 20, contraption: 1}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -685,15 +695,17 @@ red:
 kind: state
 round: 7
 random_state: [287605680394715962, 2930831574221329004, 9833068596521605774, 10504828557304085066]
-reinforce_pool:
-  removed: [elite_marksman, assault_vulcan, elite_steel_ball, subsidized_crawler, subsidized_arclight, improved_phoenix, mass_produced_scorpion, mass_produced_farseer, improved_void_eye]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.assault, steel_ball.elite, crawler.subsidized, arclight.subsidized, phoenix.improved, scorpion.mass_produced, farseer.mass_produced, void_eye.improved]
+      added: [marksman.subsidized]
+    offers:
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7801653955790280026, 1980337411596347110, 11802031725908404517, 7021982442916107800]
   reactor_core: 1600
@@ -706,7 +718,7 @@ blue:
   - {index: 1, name: shield_airdrop, cooldown: 0}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     vulcan: [range_enhancement]
     steel_ball: [kinetic_charge]
@@ -750,7 +762,7 @@ red:
   - {index: 3, name: photon_emission, cooldown: 2}
   - {index: 4, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 25, contraption: 1}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     arclight: [range_enhancement]
     phoenix: [range_enhancement]
@@ -820,15 +832,17 @@ red:
 kind: state
 round: 8
 random_state: [12777726103022497264, 15802919236664522314, 11130438915303913097, 12823241134307295909]
-reinforce_pool:
-  removed: [elite_marksman, assault_vulcan, elite_steel_ball, subsidized_crawler, subsidized_arclight, improved_phoenix, mass_produced_scorpion, mass_produced_farseer, improved_void_eye]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: officer, name: elite_tarantula, cost: 0}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.assault, steel_ball.elite, crawler.subsidized, arclight.subsidized, phoenix.improved, scorpion.mass_produced, farseer.mass_produced, void_eye.improved]
+      added: [marksman.subsidized]
+    offers:
+    - {type: variant, name: tarantula.elite, cost: 0}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7801653955790280026, 1980337411596347110, 11802031725908404517, 7021982442916107800]
   reactor_core: 1600
@@ -841,7 +855,7 @@ blue:
   - {index: 1, name: shield_airdrop, cooldown: 2}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     vulcan: [range_enhancement]
     steel_ball: [kinetic_charge]
@@ -889,7 +903,7 @@ red:
   - {index: 3, name: photon_emission, cooldown: 1}
   - {index: 4, name: sticky_oil_bomb, cooldown: 1}
   next_index: {unit: 27, contraption: 3}
-  officers: [super_supply_enhancement, quick_supply_specialist]
+  perks: [super_supply_enhancement, quick_supply_specialist]
   techs:
     arclight: [range_enhancement]
     phoenix: [range_enhancement]

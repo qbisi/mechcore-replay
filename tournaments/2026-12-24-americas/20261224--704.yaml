@@ -120,7 +120,7 @@ blue:
   unlocked_units: [fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [5432129171027482712, 13871663689187889925, 4222848181314673383, 16901516001604740304]
-reinforce_pool:
-  removed: [smart_marksman, elite_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: officer, name: improved_phoenix, cost: 0}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, arclight.elite, sabertooth.improved]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: variant, name: phoenix.improved, cost: 0}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5328574729408420392, 17226866710720899553, 11143941217221361611, 168407127894380223]
   reactor_core: 4400
@@ -191,7 +193,7 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 90, y: -70}, exp: 202/750}
   - {name: vortex, index: 1, value: 100, position: {x: 130, y: -70}, exp: 102/750}
@@ -209,7 +211,7 @@ red:
   unlocked_units: [marksman, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -170, y: -190}, exp: 33/750}
   - {name: arclight, index: 1, value: 100, position: {x: 160, y: -190}, exp: 33/750}
@@ -224,7 +226,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: improved_phoenix}
+- {type: choose_reinforce_item, index: 2, name: phoenix.improved}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: buy_unit, name: wasp}
@@ -232,7 +234,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: -310, y: 175}}
 - {type: active_energy_tower_skill, name: high_mobility}
 red:
-- {type: choose_reinforce_item, index: 3, name: fortified_hacker}
+- {type: choose_reinforce_item, index: 3, name: hacker.fortified}
 - {type: unlock_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: sabertooth}
@@ -243,14 +245,16 @@ red:
 kind: state
 round: 3
 random_state: [1749102280266522270, 12165226193614207231, 13019979612185815738, 6368371243896938213]
-reinforce_pool:
-  removed: [smart_marksman, improved_wasp, fortified_hacker, elite_arclight, improved_phoenix, improved_sabertooth]
-reinforce_offers:
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.improved, hacker.fortified, arclight.elite, phoenix.improved, sabertooth.improved]
+    offers:
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5328574729408420392, 17226866710720899553, 11143941217221361611, 168407127894380223]
   reactor_core: 4400
@@ -259,7 +263,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist, improved_phoenix]
+  perks: [cost_control_specialist]
+  variants:
+    phoenix: [improved]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 90, y: -70}, exp: 750/750}
   - {name: vortex, index: 1, value: 100, position: {x: 130, y: -70}, exp: 750/750}
@@ -279,7 +285,9 @@ red:
   unlocked_units: [marksman, fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [sabertooth_specialist, fortified_hacker]
+  perks: [sabertooth_specialist]
+  variants:
+    hacker: [fortified]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -170, y: -190}, exp: 155/750}
   - {name: arclight, index: 1, value: 100, position: {x: 160, y: -190}, exp: 33/750}
@@ -331,14 +339,16 @@ red:
 kind: state
 round: 4
 random_state: [163363892427135959, 8282561234599850829, 14319089820770133217, 545062254683364354]
-reinforce_pool:
-  removed: [smart_marksman, improved_wasp, fortified_hacker, elite_arclight, improved_phoenix, improved_sabertooth]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.improved, hacker.fortified, arclight.elite, phoenix.improved, sabertooth.improved]
+    offers:
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [5328574729408420392, 17226866710720899553, 11143941217221361611, 168407127894380223]
   reactor_core: 3538
@@ -349,7 +359,9 @@ blue:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 12, contraption: 0}
-  officers: [cost_control_specialist, improved_phoenix]
+  perks: [cost_control_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     vortex: [machine_learning]
   units:
@@ -377,7 +389,9 @@ red:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 13, contraption: 2}
-  officers: [sabertooth_specialist, fortified_hacker]
+  perks: [sabertooth_specialist]
+  variants:
+    hacker: [fortified]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -170, y: -190}, exp: 188/750}
   - {name: arclight, index: 1, value: 100, position: {x: 160, y: -190}, exp: 289/750}
@@ -425,14 +439,16 @@ red:
 kind: state
 round: 5
 random_state: [5911555305991593512, 5373741000188210696, 10905218537966137205, 18160683371573545242]
-reinforce_pool:
-  removed: [smart_marksman, improved_wasp, assault_fang, fortified_hacker, elite_arclight, improved_phoenix, improved_wraith, improved_sabertooth, improved_sandworm]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.improved, fang.assault, hacker.fortified, arclight.elite, phoenix.improved, wraith.improved, sabertooth.improved, sandworm.improved]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5328574729408420392, 17226866710720899553, 11143941217221361611, 168407127894380223]
   reactor_core: 2626
@@ -443,7 +459,9 @@ blue:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 16, contraption: 0}
-  officers: [cost_control_specialist, improved_phoenix]
+  perks: [cost_control_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     fang: [ignite]
     vortex: [machine_learning]
@@ -476,7 +494,9 @@ red:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 16, contraption: 2}
-  officers: [sabertooth_specialist, fortified_hacker]
+  perks: [sabertooth_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     sabertooth: [doubleshot]
     sandworm: [anti_aerial]
@@ -535,14 +555,16 @@ red:
 kind: state
 round: 6
 random_state: [1612349297431864672, 18046990456714852969, 345922349230108462, 1815169945604115371]
-reinforce_pool:
-  removed: [advanced_shield_device, smart_marksman, improved_wasp, assault_fang, fortified_hacker, elite_arclight, improved_phoenix, improved_wraith, improved_sabertooth, improved_sandworm, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
-- {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 50}
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.smart, wasp.improved, fang.assault, hacker.fortified, arclight.elite, phoenix.improved, wraith.improved, sabertooth.improved, sandworm.improved, orbital_javelin]
+    offers:
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 50}
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [5328574729408420392, 17226866710720899553, 11143941217221361611, 168407127894380223]
   reactor_core: 2626
@@ -555,7 +577,9 @@ blue:
   - {index: 1, name: orbital_javelin, cooldown: 3}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [cost_control_specialist, improved_phoenix]
+  perks: [cost_control_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     fang: [ignite]
     wraith: [range_enhancement]
@@ -591,7 +615,9 @@ red:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 1}
   next_index: {unit: 18, contraption: 2}
-  officers: [advanced_shield_device, sabertooth_specialist, fortified_hacker]
+  perks: [advanced_shield_device, sabertooth_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     fang: [ignite]
     sabertooth: [doubleshot]
@@ -653,15 +679,17 @@ red:
 kind: state
 round: 7
 random_state: [16709884948276588399, 7668419368655805520, 13699244215084281, 5694915901885542009]
-reinforce_pool:
-  removed: [advanced_shield_device, smart_marksman, improved_wasp, assault_fang, fortified_hacker, elite_arclight, improved_phoenix, improved_wraith, improved_scorpion, improved_sabertooth, improved_sandworm, orbital_javelin]
-  added: [assault_scorpion]
-reinforce_offers:
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.smart, wasp.improved, fang.assault, hacker.fortified, arclight.elite, phoenix.improved, wraith.improved, scorpion.improved, sabertooth.improved, sandworm.improved, orbital_javelin]
+      added: [scorpion.assault]
+    offers:
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5328574729408420392, 17226866710720899553, 11143941217221361611, 168407127894380223]
   reactor_core: 2626
@@ -674,7 +702,9 @@ blue:
   - {index: 1, name: orbital_javelin, cooldown: 2}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [cost_control_specialist, improved_phoenix]
+  perks: [cost_control_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     wasp: [ground_specialization]
     fang: [ignite]
@@ -716,7 +746,9 @@ red:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 0}
   next_index: {unit: 22, contraption: 3}
-  officers: [advanced_shield_device, sabertooth_specialist, fortified_hacker]
+  perks: [advanced_shield_device, sabertooth_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     marksman: [aerial_specialization]
     fang: [mechanical_rage, ignite]
@@ -786,15 +818,17 @@ red:
 kind: state
 round: 8
 random_state: [4240792102213046711, 17224498802683053497, 18413264981141493903, 13221075200379587823]
-reinforce_pool:
-  removed: [advanced_shield_device, smart_marksman, improved_wasp, assault_fang, fortified_hacker, elite_arclight, improved_phoenix, improved_wraith, improved_scorpion, improved_sabertooth, improved_sandworm, orbital_bombardment, ion_blast, orbital_javelin]
-  added: [assault_scorpion]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.smart, wasp.improved, fang.assault, hacker.fortified, arclight.elite, phoenix.improved, wraith.improved, scorpion.improved, sabertooth.improved, sandworm.improved, orbital_bombardment, ion_blast, orbital_javelin]
+      added: [scorpion.assault]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [5328574729408420392, 17226866710720899553, 11143941217221361611, 168407127894380223]
   reactor_core: 2626
@@ -808,7 +842,9 @@ blue:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 25, contraption: 0}
-  officers: [cost_control_specialist, improved_phoenix]
+  perks: [cost_control_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     wasp: [ground_specialization]
     fang: [ignite]
@@ -851,7 +887,9 @@ red:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   - {index: 1, name: ion_blast, cooldown: 0}
   next_index: {unit: 24, contraption: 4}
-  officers: [advanced_shield_device, sabertooth_specialist, fortified_hacker]
+  perks: [advanced_shield_device, sabertooth_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     marksman: [aerial_specialization]
     fang: [range_enhancement, mechanical_rage, ignite]

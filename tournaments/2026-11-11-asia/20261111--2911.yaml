@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, arclight, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -170,14 +170,16 @@ red:
 kind: state
 round: 2
 random_state: [11744303647516175161, 4674215419737434201, 16132654068076713171, 17195831449334807028]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_steel_ball, elite_sledgehammer, elite_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.improved, sledgehammer.elite, arclight.elite, sabertooth.extended_range]
+    offers:
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1262488338281745564, 16024779505275821699, 9011057350501431074, 4109898720672035684]
   reactor_core: 3920
@@ -185,7 +187,7 @@ blue:
   unlocked_units: [steel_ball, arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, position: {x: -50, y: -160}}
@@ -202,7 +204,7 @@ red:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 10, y: -160}, exp: 416/650}
   - {name: marksman, index: 1, value: 100, position: {x: 80, y: -170}, exp: 316/650}
@@ -225,7 +227,7 @@ blue:
 - {type: move_unit, index: 7, position: {x: -120, y: -215}, rotated: true}
 - {type: release_contraption, name: shield, position: {x: -1, y: -102}}
 red:
-- {type: choose_reinforce_item, index: 3, name: improved_wasp}
+- {type: choose_reinforce_item, index: 3, name: wasp.improved}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: move_unit, index: 7, position: {x: -310, y: 285}}
@@ -234,14 +236,16 @@ red:
 kind: state
 round: 3
 random_state: [15794076849449961312, 989807045908298375, 8774292376198863586, 10453239351326903824]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_wasp, improved_steel_ball, elite_sledgehammer, elite_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.improved, steel_ball.improved, sledgehammer.elite, arclight.elite, sabertooth.extended_range]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1262488338281745564, 16024779505275821699, 9011057350501431074, 4109898720672035684]
   reactor_core: 3176
@@ -250,7 +254,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [anti_interference_module]
   next_index: {unit: 8, contraption: 1}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 0, y: -160}, exp: 40/750}
   - {name: arclight, index: 1, value: 100, position: {x: -50, y: -160}, exp: 20/750}
@@ -269,7 +273,9 @@ red:
   unlocked_units: [marksman, wasp, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 1}
-  officers: [aerial_specialist, improved_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 10, y: -160}, exp: 611/650}
   - {name: marksman, index: 1, value: 100, position: {x: 80, y: -170}, exp: 650/650}
@@ -308,14 +314,16 @@ red:
 kind: state
 round: 4
 random_state: [17321374339561176542, 6529342869432026998, 5220851283458296719, 13725588426050927123]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_wasp, improved_steel_ball, elite_sledgehammer, elite_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.improved, steel_ball.improved, sledgehammer.elite, arclight.elite, sabertooth.extended_range]
+    offers:
+    - {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [1262488338281745564, 16024779505275821699, 9011057350501431074, 4109898720672035684]
   reactor_core: 3176
@@ -324,7 +332,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [anti_interference_module, anti_interference_module]
   next_index: {unit: 12, contraption: 1}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 0, y: -160}, exp: 40/750}
   - {name: arclight, index: 1, value: 100, position: {x: -50, y: -160}, exp: 20/750}
@@ -350,7 +358,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 10, contraption: 1}
-  officers: [aerial_specialist, improved_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 10, y: -160}, exp: 650/650}
   - {name: marksman, index: 1, value: 100, level: 2, position: {x: 80, y: -170}, exp: 201/1465}
@@ -395,14 +405,16 @@ red:
 kind: state
 round: 5
 random_state: [1299925894222368089, 11637182508608330475, 2757081821852025062, 11639475410879877192]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_wasp, improved_steel_ball, elite_sledgehammer, elite_arclight, improved_phoenix, extended_range_sabertooth, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.improved, steel_ball.improved, sledgehammer.elite, arclight.elite, phoenix.improved, sabertooth.extended_range, tarantula.improved]
+    offers:
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1262488338281745564, 16024779505275821699, 9011057350501431074, 4109898720672035684]
   reactor_core: 3176
@@ -410,7 +422,7 @@ blue:
   unlocked_units: [mustang, steel_ball, crawler, arclight, sabertooth, typhoon, tarantula, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 3}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     steel_ball: [mechanical_division]
   units:
@@ -443,7 +455,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 13, contraption: 1}
-  officers: [aerial_specialist, improved_wasp]
+  perks: [aerial_specialist]
+  variants:
+    wasp: [improved]
   techs:
     arclight: [shockwave]
   units:
@@ -491,14 +505,16 @@ red:
 kind: state
 round: 6
 random_state: [6065605245062208043, 5453930338492415829, 7083777775180002367, 5498109603571980313]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_wasp, improved_steel_ball, elite_sledgehammer, elite_arclight, improved_phoenix, extended_range_sabertooth, improved_tarantula]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.improved, steel_ball.improved, sledgehammer.elite, arclight.elite, phoenix.improved, sabertooth.extended_range, tarantula.improved]
+    offers:
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [1262488338281745564, 16024779505275821699, 9011057350501431074, 4109898720672035684]
   reactor_core: 3176
@@ -506,7 +522,7 @@ blue:
   unlocked_units: [mustang, steel_ball, crawler, arclight, sabertooth, typhoon, tarantula, void_eye, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 4}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     mustang: [aerial_specialization]
     steel_ball: [mechanical_division]
@@ -542,7 +558,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [additional_deployment_slot, aerial_specialist, improved_wasp]
+  perks: [additional_deployment_slot, aerial_specialist]
+  variants:
+    wasp: [improved]
   techs:
     arclight: [shockwave, range_enhancement]
   units:
@@ -593,14 +611,16 @@ red:
 kind: state
 round: 7
 random_state: [3339401877391776085, 9176741044539380241, 18366347971517181540, 16815411937334030160]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_melting_point, improved_wasp, subsidized_mustang, improved_steel_ball, elite_sledgehammer, elite_arclight, improved_phoenix, extended_range_sabertooth, improved_tarantula]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, melting_point.mass_produced, wasp.improved, mustang.subsidized, steel_ball.improved, sledgehammer.elite, arclight.elite, phoenix.improved, sabertooth.extended_range, tarantula.improved]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1262488338281745564, 16024779505275821699, 9011057350501431074, 4109898720672035684]
   reactor_core: 3176
@@ -608,7 +628,7 @@ blue:
   unlocked_units: [marksman, melting_point, mustang, steel_ball, crawler, arclight, sabertooth, typhoon, tarantula, void_eye, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 6}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     mustang: [aerial_specialization]
     steel_ball: [mechanical_division, range_enhancement]
@@ -646,7 +666,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 18, contraption: 1}
-  officers: [additional_deployment_slot, aerial_specialist, improved_wasp]
+  perks: [additional_deployment_slot, aerial_specialist]
+  variants:
+    wasp: [improved]
   techs:
     melting_point: [energy_diffraction, range_enhancement]
     arclight: [shockwave, range_enhancement]

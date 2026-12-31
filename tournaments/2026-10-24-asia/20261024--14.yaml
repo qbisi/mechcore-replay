@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [17618174226629506989, 13739770675605336141, 16186041711330470284, 7445297987401470223]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_fang, subsidized_crawler, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.assault, crawler.subsidized, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13355239954983021253, 7018634019096465359, 5308995849008905486, 16511369205701832917]
   reactor_core: 4800
@@ -198,7 +200,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 50, y: -80}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 230, y: -80}, exp: 501/650}
@@ -216,7 +218,7 @@ red:
   unlocked_units: [marksman, fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -85}, exp: 115/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -85}, exp: 23/600, rotated: true}
@@ -245,7 +247,7 @@ blue:
 - {type: upgrade_unit, index: 0}
 - {type: release_commander_skill, index: 1, name: wasp_swarm, target: {area: [{x: -263, y: 284}]}}
 red:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_wasp}
+- {type: choose_reinforce_item, index: 1, name: wasp.mass_produced}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: buy_unit, name: fang}
@@ -255,14 +257,16 @@ red:
 kind: state
 round: 3
 random_state: [7840102573486880281, 3971943947923259055, 18158634792870415009, 15057313436861873908]
-reinforce_pool:
-  removed: [subsidized_marksman, mass_produced_wasp, assault_fang, subsidized_crawler, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.mass_produced, fang.assault, crawler.subsidized, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [13355239954983021253, 7018634019096465359, 5308995849008905486, 16511369205701832917]
   reactor_core: 4800
@@ -274,7 +278,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 10, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, level: 2, position: {x: 50, y: -80}, exp: 1465/1465}
   - {name: void_eye, index: 1, value: 100, position: {x: 230, y: -80}, exp: 650/650}
@@ -293,7 +297,9 @@ red:
   unlocked_units: [marksman, wasp, fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [elite_specialist, mass_produced_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [mass_produced]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -85}, exp: 202/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -85}, exp: 357/600, rotated: true}
@@ -336,14 +342,16 @@ red:
 kind: state
 round: 4
 random_state: [4174483201961578602, 7006470635678728956, 11995980881263045808, 5319345015605634349]
-reinforce_pool:
-  removed: [subsidized_marksman, mass_produced_wasp, assault_fang, subsidized_crawler, mass_produced_wraith, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.mass_produced, fang.assault, crawler.subsidized, wraith.mass_produced, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13355239954983021253, 7018634019096465359, 5308995849008905486, 16511369205701832917]
   reactor_core: 4800
@@ -355,7 +363,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 13, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, level: 3, position: {x: 50, y: -80}, exp: 1031/2315}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 230, y: -80}, exp: 149/1465}
@@ -380,7 +388,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [elite_specialist, mass_produced_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [mass_produced]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -120, y: -85}, exp: 286/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -85}, exp: 381/600, rotated: true}
@@ -428,14 +438,16 @@ red:
 kind: state
 round: 5
 random_state: [10807121167202634636, 8587838096535467101, 142017988151509627, 3557206450818941442]
-reinforce_pool:
-  removed: [subsidized_marksman, mass_produced_wasp, assault_fang, subsidized_crawler, mass_produced_wraith, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: unit, name: farseer_1x_lv2, unit: farseer, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.mass_produced, fang.assault, crawler.subsidized, wraith.mass_produced, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: farseer_1x_lv2, unit: farseer, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [13355239954983021253, 7018634019096465359, 5308995849008905486, 16511369205701832917]
   reactor_core: 4800
@@ -447,7 +459,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: wasp_swarm, cooldown: 1}
   next_index: {unit: 16, contraption: 0}
-  officers: [aerial_specialist, efficient_light_manufacturing]
+  perks: [aerial_specialist, efficient_light_manufacturing]
   techs:
     fire_badger: [counter_fire]
   units:
@@ -476,7 +488,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [advanced_defensive_tactics, elite_specialist, mass_produced_wasp]
+  perks: [advanced_defensive_tactics, elite_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     wraith: [range_enhancement]
   units:
@@ -528,14 +542,16 @@ red:
 kind: state
 round: 6
 random_state: [15915846985698720753, 16561230335876470549, 6389126425459395804, 8705193695585879165]
-reinforce_pool:
-  removed: [subsidized_marksman, mass_produced_wasp, assault_fang, subsidized_crawler, extended_range_phoenix, mass_produced_wraith, mass_produced_scorpion, elite_tarantula, fortified_farseer, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: barrier, cost: 100}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.mass_produced, fang.assault, crawler.subsidized, phoenix.extended_range, wraith.mass_produced, scorpion.mass_produced, tarantula.elite, farseer.fortified, void_eye.improved]
+    offers:
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13355239954983021253, 7018634019096465359, 5308995849008905486, 16511369205701832917]
   reactor_core: 4800
@@ -547,7 +563,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: wasp_swarm, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [aerial_specialist, efficient_light_manufacturing]
+  perks: [aerial_specialist, efficient_light_manufacturing]
   techs:
     fire_badger: [counter_fire]
     farseer: [aerial_specialization]
@@ -580,7 +596,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [advanced_defensive_tactics, elite_specialist, mass_produced_wasp]
+  perks: [advanced_defensive_tactics, elite_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     wasp: [energy_shield]
     wraith: [range_enhancement]
@@ -640,14 +658,16 @@ red:
 kind: state
 round: 7
 random_state: [8518293054654013349, 8918022542290641870, 2509173903475660329, 12445748508752714673]
-reinforce_pool:
-  removed: [subsidized_marksman, mass_produced_wasp, assault_fang, subsidized_crawler, extended_range_phoenix, mass_produced_wraith, mass_produced_scorpion, elite_tarantula, fortified_farseer, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.mass_produced, fang.assault, crawler.subsidized, phoenix.extended_range, wraith.mass_produced, scorpion.mass_produced, tarantula.elite, farseer.fortified, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13355239954983021253, 7018634019096465359, 5308995849008905486, 16511369205701832917]
   reactor_core: 4800
@@ -659,7 +679,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 22, contraption: 0}
-  officers: [aerial_specialist, efficient_light_manufacturing]
+  perks: [aerial_specialist, efficient_light_manufacturing]
   techs:
     fire_badger: [range_enhancement, counter_fire]
     farseer: [aerial_specialization]
@@ -695,7 +715,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 0}
-  officers: [advanced_defensive_tactics, elite_specialist, mass_produced_wasp]
+  perks: [advanced_defensive_tactics, elite_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     wasp: [energy_shield]
     wraith: [range_enhancement]

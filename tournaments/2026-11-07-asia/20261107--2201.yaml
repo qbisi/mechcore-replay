@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -168,14 +168,16 @@ red:
 kind: state
 round: 2
 random_state: [17064596478511608196, 9177366389842470075, 16483523523819965229, 14668256469773033095]
-reinforce_pool:
-  removed: [smart_marksman, elite_fang, extended_range_sledgehammer, elite_tarantula]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: officer, name: improved_fortress, cost: 0}
-- {type: officer, name: assault_melting_point, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.elite, sledgehammer.extended_range, tarantula.elite]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: variant, name: fortress.improved, cost: 0}
+    - {type: variant, name: melting_point.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6110854896330401341, 13316317286839068219, 6635946074274647414, 2753993582860371118]
   reactor_core: 3962
@@ -183,7 +185,7 @@ blue:
   unlocked_units: [marksman, sledgehammer, sandworm]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 120, y: -170}, exp: 434/650}
   - {name: marksman, index: 1, value: 100, position: {x: -120, y: -170}, exp: 132/650}
@@ -199,7 +201,7 @@ red:
   unlocked_units: [fang, sledgehammer, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 185, y: -170}, exp: 66/600}
   - {name: fang, index: 1, value: 100, position: {x: 95, y: -170}, exp: 123/600}
@@ -218,7 +220,7 @@ blue:
 - {type: upgrade_technology, unit: sandworm, tech: replicate}
 - {type: move_unit, index: 5, position: {x: 280, y: -30}}
 red:
-- {type: choose_reinforce_item, index: 2, name: improved_fortress}
+- {type: choose_reinforce_item, index: 2, name: fortress.improved}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -230,14 +232,16 @@ red:
 kind: state
 round: 3
 random_state: [10412758779838652617, 13425619151038000303, 9275340227990998347, 11558374213983560252]
-reinforce_pool:
-  removed: [improved_fortress, smart_marksman, elite_fang, elite_crawler, extended_range_sledgehammer, improved_sandworm, elite_tarantula]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.smart, fang.elite, crawler.elite, sledgehammer.extended_range, sandworm.improved, tarantula.elite]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6110854896330401341, 13316317286839068219, 6635946074274647414, 2753993582860371118]
   reactor_core: 3962
@@ -245,7 +249,7 @@ blue:
   unlocked_units: [marksman, sledgehammer, sandworm]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     sandworm: [replicate]
   units:
@@ -265,7 +269,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [fortified_specialist, improved_fortress]
+  perks: [fortified_specialist]
+  variants:
+    fortress: [improved]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 185, y: -170}, exp: 288/600}
   - {name: fang, index: 1, value: 100, position: {x: 95, y: -170}, exp: 284/600}
@@ -302,14 +308,16 @@ red:
 kind: state
 round: 4
 random_state: [8460067357228474675, 12672450762421039138, 4461388114046372191, 7333900537427626891]
-reinforce_pool:
-  removed: [improved_fortress, smart_marksman, elite_fang, elite_crawler, extended_range_sledgehammer, improved_sandworm, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.smart, fang.elite, crawler.elite, sledgehammer.extended_range, sandworm.improved, tarantula.elite]
+    offers:
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [6110854896330401341, 13316317286839068219, 6635946074274647414, 2753993582860371118]
   reactor_core: 3034
@@ -317,7 +325,7 @@ blue:
   unlocked_units: [marksman, overlord, sledgehammer, sandworm]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     marksman: [range_enhancement]
     sandworm: [replicate]
@@ -340,7 +348,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 1}
-  officers: [fortified_specialist, improved_fortress]
+  perks: [fortified_specialist]
+  variants:
+    fortress: [improved]
   techs:
     raiden: [ionization]
   units:
@@ -382,14 +392,16 @@ red:
 kind: state
 round: 5
 random_state: [7074497041952552501, 1708184578259001369, 18141744052332097160, 10418504444235110346]
-reinforce_pool:
-  removed: [improved_fortress, smart_marksman, elite_fang, elite_crawler, extended_range_sledgehammer, elite_phoenix, improved_sandworm, elite_tarantula, fortified_farseer, assault_raiden]
-reinforce_offers:
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: subsidized_arclight, cost: 100}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.smart, fang.elite, crawler.elite, sledgehammer.extended_range, phoenix.elite, sandworm.improved, tarantula.elite, farseer.fortified, raiden.assault]
+    offers:
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: arclight.subsidized, cost: 100}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6110854896330401341, 13316317286839068219, 6635946074274647414, 2753993582860371118]
   reactor_core: 2628
@@ -397,7 +409,7 @@ blue:
   unlocked_units: [marksman, overlord, sledgehammer, phoenix, sandworm, farseer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     marksman: [range_enhancement]
     sandworm: [replicate]
@@ -424,7 +436,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 12, contraption: 3}
-  officers: [fortified_specialist, improved_fortress]
+  perks: [fortified_specialist]
+  variants:
+    fortress: [improved]
   techs:
     raiden: [ionization]
   units:
@@ -446,7 +460,7 @@ red:
 kind: action
 round: 5
 blue:
-- {type: choose_reinforce_item, index: 2, name: subsidized_arclight}
+- {type: choose_reinforce_item, index: 2, name: arclight.subsidized}
 - {type: unlock_unit, name: arclight}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: arclight}
@@ -475,14 +489,16 @@ red:
 kind: state
 round: 6
 random_state: [911057934456524451, 2269532622351144116, 17897291664896158976, 6838776284646785240]
-reinforce_pool:
-  removed: [improved_fortress, smart_marksman, elite_fang, elite_crawler, extended_range_sledgehammer, subsidized_arclight, elite_phoenix, improved_sandworm, elite_tarantula, fortified_farseer, assault_raiden]
-reinforce_offers:
-- {type: officer, name: improved_steel_ball, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.smart, fang.elite, crawler.elite, sledgehammer.extended_range, arclight.subsidized, phoenix.elite, sandworm.improved, tarantula.elite, farseer.fortified, raiden.assault]
+    offers:
+    - {type: variant, name: steel_ball.improved, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6110854896330401341, 13316317286839068219, 6635946074274647414, 2753993582860371118]
   reactor_core: 1822
@@ -491,7 +507,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [giant_specialist, subsidized_arclight]
+  perks: [giant_specialist]
+  variants:
+    arclight: [subsidized]
   techs:
     marksman: [range_enhancement]
     arclight: [range_enhancement]
@@ -521,7 +539,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 14, contraption: 4}
-  officers: [fortified_specialist, improved_fortress]
+  perks: [fortified_specialist]
+  variants:
+    fortress: [improved]
   techs:
     phoenix: [range_enhancement]
     raiden: [ionization]

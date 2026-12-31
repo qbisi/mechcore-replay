@@ -122,7 +122,7 @@ blue:
   unlocked_units: [sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,12 +174,14 @@ red:
 kind: state
 round: 2
 random_state: [10375042989920078144, 10241472743488554303, 4867073404492389622, 17641898328634465218]
-reinforce_offers:
-- {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
-- {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
-- {type: unit, name: sabertooth_1x_lv1, unit: sabertooth, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: sabertooth_1x_lv1, unit: sabertooth, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6025511154253112543, 14779266813339620055, 2144647762787554118, 11675534275517630359]
   reactor_core: 4300
@@ -188,7 +190,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 140, y: -190}, exp: 156/750}
   - {name: hound, index: 1, value: 100, position: {x: -160, y: -190}, exp: 47/750}
@@ -206,7 +208,7 @@ red:
   unlocked_units: [fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -25, y: -130}, exp: 51/600}
   - {name: fang, index: 1, value: 100, position: {x: -175, y: -150}, exp: 127/600}
@@ -239,14 +241,16 @@ red:
 kind: state
 round: 3
 random_state: [3828446284051724483, 10232541228465412229, 6403078702985889244, 14175932586852744396]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, improved_sledgehammer, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: improved_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, sledgehammer.improved, tarantula.elite, hound.strike]
+    offers:
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: variant, name: steel_ball.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6025511154253112543, 14779266813339620055, 2144647762787554118, 11675534275517630359]
   reactor_core: 4000
@@ -255,7 +259,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 140, y: -190}, exp: 204/750}
   - {name: hound, index: 1, value: 100, position: {x: -160, y: -190}, exp: 122/750}
@@ -277,7 +281,7 @@ red:
   unlocked_units: [marksman, fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -25, y: -130}, exp: 316/600}
   - {name: fang, index: 1, value: 100, position: {x: -175, y: -150}, exp: 127/600}
@@ -294,7 +298,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 3, name: improved_steel_ball}
+- {type: choose_reinforce_item, index: 3, name: steel_ball.improved}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 3}}
@@ -317,14 +321,16 @@ red:
 kind: state
 round: 4
 random_state: [2118931686795891381, 17544253076407255472, 978405975701932081, 1003619682881580341]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, improved_sledgehammer, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, sledgehammer.improved, tarantula.elite, hound.strike]
+    offers:
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6025511154253112543, 14779266813339620055, 2144647762787554118, 11675534275517630359]
   reactor_core: 4000
@@ -335,7 +341,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [cost_control_specialist, improved_steel_ball]
+  perks: [cost_control_specialist]
+  variants:
+    steel_ball: [improved]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -360,7 +368,7 @@ red:
   unlocked_units: [marksman, fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     tarantula: [spider_mine]
   units:
@@ -403,14 +411,16 @@ red:
 kind: state
 round: 5
 random_state: [1637344960285364528, 11788655327622257678, 2173921881133077441, 15874082597051841390]
-reinforce_pool:
-  removed: [advanced_shield_device, subsidized_marksman, improved_steel_ball, elite_fang, improved_sledgehammer, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 150}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 150}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.subsidized, steel_ball.improved, fang.elite, sledgehammer.improved, tarantula.elite, hound.strike]
+    offers:
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [6025511154253112543, 14779266813339620055, 2144647762787554118, 11675534275517630359]
   reactor_core: 3444
@@ -421,7 +431,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [advanced_shield_device, cost_control_specialist, improved_steel_ball]
+  perks: [advanced_shield_device, cost_control_specialist]
+  variants:
+    steel_ball: [improved]
   techs:
     marksman: [elite_marksman]
     steel_ball: [kinetic_charge]
@@ -448,7 +460,7 @@ red:
   unlocked_units: [marksman, fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     marksman: [range_enhancement]
     tarantula: [spider_mine]
@@ -502,14 +514,16 @@ red:
 kind: state
 round: 6
 random_state: [10104216296966272999, 10977150359012603998, 301425006415749238, 4076766751357420801]
-reinforce_pool:
-  removed: [advanced_shield_device, subsidized_marksman, improved_steel_ball, elite_fang, improved_sledgehammer, elite_arclight, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.subsidized, steel_ball.improved, fang.elite, sledgehammer.improved, arclight.elite, tarantula.elite, hound.strike]
+    offers:
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6025511154253112543, 14779266813339620055, 2144647762787554118, 11675534275517630359]
   reactor_core: 2403
@@ -520,7 +534,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [advanced_shield_device, cost_control_specialist, improved_steel_ball]
+  perks: [advanced_shield_device, cost_control_specialist]
+  variants:
+    steel_ball: [improved]
   techs:
     marksman: [elite_marksman]
     steel_ball: [kinetic_charge]
@@ -552,7 +568,7 @@ red:
   unlocked_units: [marksman, rhino, fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     marksman: [range_enhancement]
     tarantula: [spider_mine]
@@ -612,14 +628,16 @@ red:
 kind: state
 round: 7
 random_state: [2538323651990255697, 2909103992734073169, 7532085137669258828, 7408896015589478495]
-reinforce_pool:
-  removed: [advanced_shield_device, subsidized_marksman, improved_steel_ball, elite_fang, improved_sledgehammer, elite_arclight, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.subsidized, steel_ball.improved, fang.elite, sledgehammer.improved, arclight.elite, tarantula.elite, hound.strike]
+    offers:
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6025511154253112543, 14779266813339620055, 2144647762787554118, 11675534275517630359]
   reactor_core: 1134
@@ -630,7 +648,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 0}
-  officers: [advanced_shield_device, advanced_targeting_system, cost_control_specialist, improved_steel_ball]
+  perks: [advanced_shield_device, advanced_targeting_system, cost_control_specialist]
+  variants:
+    steel_ball: [improved]
   techs:
     marksman: [range_enhancement, elite_marksman]
     steel_ball: [kinetic_charge]
@@ -668,7 +688,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [advanced_targeting_system, elite_specialist]
+  perks: [advanced_targeting_system, elite_specialist]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield]

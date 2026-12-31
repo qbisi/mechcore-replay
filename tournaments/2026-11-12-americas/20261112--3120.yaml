@@ -124,7 +124,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -141,7 +141,7 @@ red:
   unlocked_units: [fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -184,12 +184,14 @@ red:
 kind: state
 round: 2
 random_state: [5318974043273484836, 8773543025192137735, 7566244877969620888, 9587578545757451355]
-reinforce_offers:
-- {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
-- {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13499505908135308945, 5081276352678236240, 9127908635684152404, 2330918284719931662]
   reactor_core: 5100
@@ -199,7 +201,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -220, y: -80}, exp: 108/650}
   - {name: marksman, index: 1, value: 100, position: {x: -170, y: -70}, exp: 272/650}
@@ -221,7 +223,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 160, y: -175}, exp: 110/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -160, y: -175}, exp: 177/600, rotated: true}
@@ -261,15 +263,17 @@ red:
 kind: state
 round: 3
 random_state: [5112492301312600378, 1166120656486500044, 11047350574899401079, 16292948306663560775]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_fang, elite_crawler, improved_sledgehammer, improved_tarantula]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.assault, crawler.elite, sledgehammer.improved, tarantula.improved]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13499505908135308945, 5081276352678236240, 9127908635684152404, 2330918284719931662]
   reactor_core: 4740
@@ -281,7 +285,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -220, y: -80}, exp: 517/650}
   - {name: marksman, index: 1, value: 100, position: {x: -170, y: -70}, exp: 650/650}
@@ -305,7 +309,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fang: [range_enhancement]
   units:
@@ -359,15 +363,17 @@ red:
 kind: state
 round: 4
 random_state: [9113280554510131367, 8693757552479543165, 5636369119605973561, 8241761058337829770]
-reinforce_pool:
-  removed: [advanced_power_system, subsidized_marksman, extended_range_vulcan, assault_fang, elite_crawler, improved_sledgehammer, improved_tarantula, redeployment]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.subsidized, vulcan.extended_range, fang.assault, crawler.elite, sledgehammer.improved, tarantula.improved, redeployment]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13499505908135308945, 5081276352678236240, 9127908635684152404, 2330918284719931662]
   reactor_core: 4506
@@ -379,7 +385,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [training_specialist, advanced_power_system]
+  perks: [training_specialist, advanced_power_system]
   techs:
     vulcan: [range_enhancement]
   units:
@@ -407,7 +413,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fang: [range_enhancement, ignite]
   units:
@@ -462,15 +468,17 @@ red:
 kind: state
 round: 5
 random_state: [6040800465048877623, 17292225507147996587, 8656912653561431709, 7968602155195237526]
-reinforce_pool:
-  removed: [advanced_power_system, subsidized_marksman, extended_range_vulcan, assault_fang, elite_crawler, improved_sledgehammer, improved_tarantula, redeployment]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 200}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.subsidized, vulcan.extended_range, fang.assault, crawler.elite, sledgehammer.improved, tarantula.improved, redeployment]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [13499505908135308945, 5081276352678236240, 9127908635684152404, 2330918284719931662]
   reactor_core: 4506
@@ -482,7 +490,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist, advanced_power_system]
+  perks: [training_specialist, advanced_power_system]
   techs:
     vulcan: [range_enhancement]
   units:
@@ -511,7 +519,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 17, contraption: 1}
-  officers: [supply_specialist, mass_production_fire_control_system]
+  perks: [supply_specialist, mass_production_fire_control_system]
   techs:
     fang: [range_enhancement, ignite]
   units:
@@ -568,15 +576,17 @@ red:
 kind: state
 round: 6
 random_state: [9877379198002556245, 6238279046029041886, 2536135223229653595, 12905834107209393373]
-reinforce_pool:
-  removed: [advanced_power_system, subsidized_marksman, extended_range_vulcan, assault_fang, elite_crawler, improved_sledgehammer, extended_range_arclight, improved_tarantula, redeployment]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: mass_produced_scorpion, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.subsidized, vulcan.extended_range, fang.assault, crawler.elite, sledgehammer.improved, arclight.extended_range, tarantula.improved, redeployment]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: variant, name: scorpion.mass_produced, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13499505908135308945, 5081276352678236240, 9127908635684152404, 2330918284719931662]
   reactor_core: 4506
@@ -588,7 +598,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [training_specialist, advanced_power_system]
+  perks: [training_specialist, advanced_power_system]
   techs:
     vulcan: [range_enhancement]
   units:
@@ -621,7 +631,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 20, contraption: 2}
-  officers: [supply_specialist, mass_production_fire_control_system]
+  perks: [supply_specialist, mass_production_fire_control_system]
   techs:
     fang: [range_enhancement, ignite]
     arclight: [range_enhancement]
@@ -654,7 +664,7 @@ blue:
 - {type: move_unit, index: 19, position: {x: -140, y: -55}, rotated: true}
 - {type: move_unit, index: 20, position: {x: 135, y: -70}}
 red:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_scorpion}
+- {type: choose_reinforce_item, index: 0, name: scorpion.mass_produced}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 0}}
 - {type: unlock_unit, name: scorpion}

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [mustang, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -173,14 +173,16 @@ red:
 kind: state
 round: 2
 random_state: [18247857925667547796, 14819378509523663525, 14820632581538812028, 5724756856037394766]
-reinforce_pool:
-  removed: [fortified_mustang, elite_fang, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: extended_range_phoenix, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.elite, tarantula.elite]
+    offers:
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: variant, name: phoenix.extended_range, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5017806677924191739, 13698797773076396621, 11866987631402934368, 104545986977072024]
   reactor_core: 4249
@@ -188,7 +190,7 @@ blue:
   unlocked_units: [marksman, fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 2}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -210, y: -185}, exp: 66/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -115}, exp: 66/600, rotated: true}
@@ -206,7 +208,7 @@ red:
   unlocked_units: [mustang, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 50, y: -50}, exp: 600/750}
   - {name: vortex, index: 1, value: 100, position: {x: 280, y: -30}, exp: 66/750}
@@ -221,7 +223,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: extended_range_phoenix}
+- {type: choose_reinforce_item, index: 1, name: phoenix.extended_range}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
@@ -243,14 +245,16 @@ red:
 kind: state
 round: 3
 random_state: [15664177131279634483, 15655119901862602071, 16068861497772148530, 6035815774712835068]
-reinforce_pool:
-  removed: [fortified_mustang, elite_fang, extended_range_phoenix, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.elite, phoenix.extended_range, tarantula.elite]
+    offers:
+    - {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [5017806677924191739, 13698797773076396621, 11866987631402934368, 104545986977072024]
   reactor_core: 4216
@@ -258,7 +262,9 @@ blue:
   unlocked_units: [marksman, fang, phoenix, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 3}
-  officers: [marksman_specialist, extended_range_phoenix]
+  perks: [marksman_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     fang: [range_enhancement]
   units:
@@ -279,7 +285,7 @@ red:
   unlocked_units: [mustang, fire_badger, void_eye, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 1}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     void_eye: [aerial_mode]
   units:
@@ -322,15 +328,17 @@ red:
 kind: state
 round: 4
 random_state: [11475134433787007065, 12713082902020286099, 5364473962513468330, 11056235532085354436]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_fang, extended_range_phoenix, elite_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: equipment, name: nullifier_armor, cost: 300}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, fang.elite, phoenix.extended_range, tarantula.elite, phantom_ray.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: equipment, name: nullifier_armor, cost: 300}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5017806677924191739, 13698797773076396621, 11866987631402934368, 104545986977072024]
   reactor_core: 4216
@@ -338,7 +346,9 @@ blue:
   unlocked_units: [marksman, fang, phoenix, tarantula, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 5}
-  officers: [marksman_specialist, extended_range_phoenix]
+  perks: [marksman_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     fang: [range_enhancement]
     phantom_ray: [armor_enhancement]
@@ -362,7 +372,7 @@ red:
   unlocked_units: [mustang, crawler, fire_badger, phantom_ray, void_eye, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 1}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     fire_badger: [counter_fire]
     void_eye: [aerial_mode]
@@ -411,15 +421,17 @@ red:
 kind: state
 round: 5
 random_state: [17176567202645551727, 5502216662678036863, 683535819955245385, 9897235597567748454]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_fang, extended_range_phoenix, elite_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 200}
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, fang.elite, phoenix.extended_range, tarantula.elite, phantom_ray.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 200}
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [5017806677924191739, 13698797773076396621, 11866987631402934368, 104545986977072024]
   reactor_core: 4216
@@ -431,7 +443,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 12, contraption: 5}
-  officers: [marksman_specialist, extended_range_phoenix]
+  perks: [marksman_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     fang: [range_enhancement]
     fire_badger: [scorching_charge]
@@ -460,7 +474,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 13, contraption: 5}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     mustang: [armor_piercing_bullets]
     fire_badger: [counter_fire]
@@ -523,15 +537,17 @@ red:
 kind: state
 round: 6
 random_state: [11599417802668622489, 6072124110336303937, 2737405764040225488, 5503332335405985198]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_fang, extended_range_phoenix, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, fang.elite, phoenix.extended_range, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5017806677924191739, 13698797773076396621, 11866987631402934368, 104545986977072024]
   reactor_core: 4216
@@ -544,7 +560,9 @@ blue:
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 5}
-  officers: [marksman_specialist, extended_range_phoenix]
+  perks: [marksman_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     fang: [range_enhancement]
     fire_badger: [scorching_charge]
@@ -576,7 +594,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 16, contraption: 8}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     mustang: [armor_piercing_bullets]
     scorpion: [range_enhancement]
@@ -642,15 +660,17 @@ red:
 kind: state
 round: 7
 random_state: [4376972008302407540, 1078035700563940458, 5952546903258144086, 15559978809632746774]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_fang, extended_range_phoenix, mass_produced_scorpion, elite_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [smart_marksman]
-reinforce_offers:
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: regeneration_barrier, cost: 350}
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, fang.elite, phoenix.extended_range, scorpion.mass_produced, tarantula.elite, phantom_ray.extended_range, void_eye.improved]
+      added: [marksman.smart]
+    offers:
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: regeneration_barrier, cost: 350}
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5017806677924191739, 13698797773076396621, 11866987631402934368, 104545986977072024]
   reactor_core: 4216
@@ -664,7 +684,9 @@ blue:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: missile_strike, cooldown: 2}
   next_index: {unit: 19, contraption: 5}
-  officers: [marksman_specialist, extended_range_phoenix]
+  perks: [marksman_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     fang: [range_enhancement]
     phoenix: [quantum_reassembly]
@@ -701,7 +723,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 18, contraption: 11}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     mustang: [missile_interceptor, armor_piercing_bullets]
     scorpion: [range_enhancement]

@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [15482107688778361382, 4892424468133638988, 4372676101649819751, 6088612047114164848]
-reinforce_pool:
-  removed: [elite_steel_ball, assault_fang, subsidized_crawler, improved_sledgehammer]
-reinforce_offers:
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, fang.assault, crawler.subsidized, sledgehammer.improved]
+    offers:
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8312393391425936414, 1713436449758321435, 2111291110504195888, 15022468472501834006]
   reactor_core: 3936
@@ -198,7 +200,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -5, y: -70}, exp: 2/600}
   - {name: fang, index: 1, value: 100, position: {x: 85, y: -70}, exp: 62/600}
@@ -216,7 +218,7 @@ red:
   unlocked_units: [marksman, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -40, y: -285}, exp: 111/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 112/450, rotated: true}
@@ -232,7 +234,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: extended_range_fortress}
+- {type: choose_reinforce_item, index: 3, name: fortress.extended_range}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 4}}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -258,14 +260,16 @@ red:
 kind: state
 round: 3
 random_state: [12474667746240859076, 1009263810304682675, 8011050425045768425, 3260398229776592588]
-reinforce_pool:
-  removed: [extended_range_fortress, elite_steel_ball, assault_fang, subsidized_crawler, improved_sledgehammer]
-reinforce_offers:
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: officer, name: elite_stormcaller, cost: 0}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, steel_ball.elite, fang.assault, crawler.subsidized, sledgehammer.improved]
+    offers:
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: variant, name: stormcaller.elite, cost: 0}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8312393391425936414, 1713436449758321435, 2111291110504195888, 15022468472501834006]
   reactor_core: 3204
@@ -276,7 +280,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [quick_supply_specialist, extended_range_fortress]
+  perks: [quick_supply_specialist]
+  variants:
+    fortress: [extended_range]
   techs:
     fang: [range_enhancement]
   units:
@@ -301,7 +307,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -40, y: -285}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 164/450, rotated: true}
@@ -342,14 +348,16 @@ red:
 kind: state
 round: 4
 random_state: [9307085885183966398, 13439701727924027192, 2491787767148713229, 4527493436562478547]
-reinforce_pool:
-  removed: [extended_range_fortress, elite_steel_ball, assault_fang, subsidized_crawler, improved_sledgehammer]
-reinforce_offers:
-- {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, steel_ball.elite, fang.assault, crawler.subsidized, sledgehammer.improved]
+    offers:
+    - {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [8312393391425936414, 1713436449758321435, 2111291110504195888, 15022468472501834006]
   reactor_core: 2432
@@ -360,7 +368,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 1}
-  officers: [quick_supply_specialist, efficient_giant_manufacturing, extended_range_fortress]
+  perks: [quick_supply_specialist, efficient_giant_manufacturing]
+  variants:
+    fortress: [extended_range]
   techs:
     fortress: [launcher_overload]
     fang: [range_enhancement]
@@ -389,7 +399,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     sledgehammer: [range_enhancement]
   units:
@@ -439,14 +449,16 @@ red:
 kind: state
 round: 5
 random_state: [8080041362529906847, 7986195291618803069, 7788979652354296406, 16724395438237107730]
-reinforce_pool:
-  removed: [extended_range_fortress, elite_steel_ball, assault_fang, subsidized_crawler, improved_sledgehammer, extended_range_phantom_ray]
-reinforce_offers:
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, steel_ball.elite, fang.assault, crawler.subsidized, sledgehammer.improved, phantom_ray.extended_range]
+    offers:
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8312393391425936414, 1713436449758321435, 2111291110504195888, 15022468472501834006]
   reactor_core: 1003
@@ -457,7 +469,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 2}
-  officers: [quick_supply_specialist, efficient_giant_manufacturing, extended_range_fortress]
+  perks: [quick_supply_specialist, efficient_giant_manufacturing]
+  variants:
+    fortress: [extended_range]
   techs:
     fortress: [range_enhancement, launcher_overload]
     fang: [range_enhancement]
@@ -488,7 +502,7 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     sledgehammer: [range_enhancement]
     phantom_ray: [armor_enhancement]

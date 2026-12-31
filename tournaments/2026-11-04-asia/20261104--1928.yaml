@@ -122,7 +122,7 @@ blue:
   unlocked_units: [mustang, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [rhino, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [14818934196997979460, 13639483944071029877, 702793094978457664, 16520266580249483654]
-reinforce_pool:
-  removed: [subsidized_mustang, extended_range_sledgehammer, fortified_arclight, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: officer, name: mass_produced_phoenix, cost: 0}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, sledgehammer.extended_range, arclight.fortified, hound.strike]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: variant, name: phoenix.mass_produced, cost: 0}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1392211752354137106, 6321383861619673792, 752979803873967017, 9025149341650555366]
   reactor_core: 5013
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [mustang, sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -190}, exp: 73/750}
   - {name: hound, index: 1, value: 100, position: {x: -110, y: -190}}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [rhino, sledgehammer, arclight, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -120, y: -130}, exp: 229/750}
   - {name: arclight, index: 1, value: 100, position: {x: 200, y: -130}, exp: 40/750}
@@ -222,7 +224,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: improved_overlord}
+- {type: choose_reinforce_item, index: 1, name: overlord.improved}
 - {type: unlock_unit, name: hacker}
 - {type: buy_unit, name: hacker}
 - {type: move_unit, index: 6, position: {x: 35, y: -195}}
@@ -236,14 +238,16 @@ red:
 kind: state
 round: 3
 random_state: [11475376635244443245, 16479532385998403978, 7372618097924554232, 9902546324559648313]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_rhino, subsidized_mustang, improved_overlord, extended_range_sledgehammer, fortified_hacker, fortified_arclight, strike_hound]
-reinforce_offers:
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, rhino.mass_produced, mustang.subsidized, overlord.improved, sledgehammer.extended_range, hacker.fortified, arclight.fortified, hound.strike]
+    offers:
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1392211752354137106, 6321383861619673792, 752979803873967017, 9025149341650555366]
   reactor_core: 5013
@@ -251,7 +255,9 @@ blue:
   unlocked_units: [mustang, sledgehammer, hacker, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist, improved_overlord]
+  perks: [fortified_specialist]
+  variants:
+    overlord: [improved]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -190}, exp: 135/750}
   - {name: hound, index: 1, value: 100, position: {x: -110, y: -190}, exp: 28/750}
@@ -270,7 +276,7 @@ red:
   unlocked_units: [rhino, sledgehammer, arclight, fire_badger, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [advanced_shield_device, rhino_specialist]
+  perks: [advanced_shield_device, rhino_specialist]
   techs:
     rhino: [whirlwind]
   units:
@@ -305,14 +311,16 @@ red:
 kind: state
 round: 4
 random_state: [18298054143468590216, 4429238876769313395, 17587943618750159015, 18044551893842323221]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_rhino, subsidized_mustang, improved_overlord, extended_range_sledgehammer, fortified_hacker, fortified_arclight, strike_hound]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, rhino.mass_produced, mustang.subsidized, overlord.improved, sledgehammer.extended_range, hacker.fortified, arclight.fortified, hound.strike]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [1392211752354137106, 6321383861619673792, 752979803873967017, 9025149341650555366]
   reactor_core: 4723
@@ -320,7 +328,9 @@ blue:
   unlocked_units: [mustang, overlord, sledgehammer, hacker, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [supply_enhancement, fortified_specialist, improved_overlord]
+  perks: [supply_enhancement, fortified_specialist]
+  variants:
+    overlord: [improved]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -190}, exp: 175/750}
   - {name: hound, index: 1, value: 100, position: {x: -110, y: -190}, exp: 28/750}
@@ -342,7 +352,7 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 10, contraption: 0}
-  officers: [advanced_shield_device, rhino_specialist]
+  perks: [advanced_shield_device, rhino_specialist]
   techs:
     rhino: [whirlwind]
     centurion: [range_enhancement]
@@ -389,14 +399,16 @@ red:
 kind: state
 round: 5
 random_state: [9144977570517073048, 5200351372776666196, 3732872353093817521, 8911774292116958822]
-reinforce_pool:
-  removed: [advanced_shield_device, mass_produced_rhino, mass_produced_wasp, subsidized_mustang, improved_overlord, extended_range_sledgehammer, fortified_hacker, fortified_arclight, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, rhino.mass_produced, wasp.mass_produced, mustang.subsidized, overlord.improved, sledgehammer.extended_range, hacker.fortified, arclight.fortified, hound.strike]
+    offers:
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1392211752354137106, 6321383861619673792, 752979803873967017, 9025149341650555366]
   reactor_core: 3751
@@ -404,7 +416,9 @@ blue:
   unlocked_units: [wasp, mustang, overlord, sledgehammer, hacker, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [supply_enhancement, fortified_specialist, improved_overlord]
+  perks: [supply_enhancement, fortified_specialist]
+  variants:
+    overlord: [improved]
   techs:
     hacker: [range_enhancement]
   units:
@@ -431,7 +445,7 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 14, contraption: 0}
-  officers: [advanced_shield_device, rhino_specialist]
+  perks: [advanced_shield_device, rhino_specialist]
   techs:
     rhino: [whirlwind]
     centurion: [range_enhancement]
@@ -482,14 +496,16 @@ red:
 kind: state
 round: 6
 random_state: [11710928417655812118, 3608357171724405484, 2075943141611125808, 13062399166371539991]
-reinforce_pool:
-  removed: [advanced_shield_device, equipment_expansion, mass_produced_rhino, mass_produced_wasp, subsidized_mustang, improved_overlord, extended_range_sledgehammer, fortified_hacker, fortified_arclight, extended_range_phantom_ray, strike_hound, orbital_javelin]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: barrier, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, equipment_expansion, rhino.mass_produced, wasp.mass_produced, mustang.subsidized, overlord.improved, sledgehammer.extended_range, hacker.fortified, arclight.fortified, phantom_ray.extended_range, hound.strike, orbital_javelin]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1392211752354137106, 6321383861619673792, 752979803873967017, 9025149341650555366]
   reactor_core: 3751
@@ -497,7 +513,9 @@ blue:
   unlocked_units: [wasp, mustang, overlord, sledgehammer, hacker, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [equipment_expansion, supply_enhancement, fortified_specialist, improved_overlord]
+  perks: [equipment_expansion, supply_enhancement, fortified_specialist]
+  variants:
+    overlord: [improved]
   techs:
     wasp: [jump_drive]
     overlord: [field_maintenance]
@@ -528,7 +546,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 16, contraption: 0}
-  officers: [advanced_shield_device, rhino_specialist]
+  perks: [advanced_shield_device, rhino_specialist]
   techs:
     rhino: [whirlwind]
     centurion: [range_enhancement]
@@ -572,14 +590,16 @@ red:
 kind: state
 round: 7
 random_state: [6779029666034464682, 16063116963006343087, 16675470921255917844, 2414104514726994433]
-reinforce_pool:
-  removed: [advanced_shield_device, equipment_expansion, mass_produced_rhino, mass_produced_wasp, subsidized_mustang, improved_overlord, extended_range_sledgehammer, fortified_hacker, fortified_arclight, extended_range_phantom_ray, strike_hound, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
-- {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, equipment_expansion, rhino.mass_produced, wasp.mass_produced, mustang.subsidized, overlord.improved, sledgehammer.extended_range, hacker.fortified, arclight.fortified, phantom_ray.extended_range, hound.strike, orbital_javelin]
+    offers:
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [1392211752354137106, 6321383861619673792, 752979803873967017, 9025149341650555366]
   reactor_core: 3751
@@ -587,7 +607,9 @@ blue:
   unlocked_units: [wasp, mustang, overlord, sledgehammer, hacker, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [equipment_expansion, advanced_targeting_system, supply_enhancement, fortified_specialist, improved_overlord]
+  perks: [equipment_expansion, advanced_targeting_system, supply_enhancement, fortified_specialist]
+  variants:
+    overlord: [improved]
   techs:
     wasp: [jump_drive]
     overlord: [field_maintenance, mothership]
@@ -618,7 +640,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 2}
   - {index: 1, name: orbital_javelin, cooldown: 2}
   next_index: {unit: 17, contraption: 0}
-  officers: [advanced_shield_device, advanced_defensive_tactics, rhino_specialist]
+  perks: [advanced_shield_device, advanced_defensive_tactics, rhino_specialist]
   techs:
     rhino: [whirlwind]
     centurion: [range_enhancement]

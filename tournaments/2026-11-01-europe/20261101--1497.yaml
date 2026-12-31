@@ -122,7 +122,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -138,7 +138,7 @@ red:
   unlocked_units: [mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,12 +178,14 @@ red:
 kind: state
 round: 2
 random_state: [13115300696244241422, 8248346057899230173, 4788666288707364846, 7802990734541385110]
-reinforce_offers:
-- {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
-- {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
-- {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
-- {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [396528089420291866, 8113226356604288748, 625507729443769601, 17394534711557860890]
   reactor_core: 5100
@@ -193,7 +195,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 60, y: -110}, exp: 251/650}
   - {name: marksman, index: 1, value: 100, level: 2, position: {x: 140, y: -110}, exp: 129/1465}
@@ -211,7 +213,7 @@ red:
   unlocked_units: [marksman, mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 225, y: -280}, exp: 405/450}
   - {name: crawler, index: 1, value: 100, position: {x: -275, y: -300}, exp: 40/450}
@@ -248,15 +250,17 @@ red:
 kind: state
 round: 3
 random_state: [9743394528733390454, 16200123939667146818, 8512961913641549860, 9797385171025472893]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_mustang, elite_steel_ball, assault_fang, subsidized_crawler, elite_tarantula]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.subsidized, steel_ball.elite, fang.assault, crawler.subsidized, tarantula.elite]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [396528089420291866, 8113226356604288748, 625507729443769601, 17394534711557860890]
   reactor_core: 5100
@@ -267,7 +271,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 60, y: -110}, exp: 370/650}
   - {name: marksman, index: 1, value: 100, level: 2, position: {x: 140, y: -110}, exp: 576/1465}
@@ -289,7 +293,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 225, y: -280}, exp: 405/450}
   - {name: crawler, index: 1, value: 100, position: {x: -275, y: -300}, exp: 85/450}
@@ -319,7 +323,7 @@ blue:
 - {type: unlock_unit, name: sledgehammer}
 - {type: release_commander_skill, index: 1, name: incendiary_bomb, target: {area: [{x: 111, y: 167}, {x: 250, y: 164}]}}
 red:
-- {type: choose_reinforce_item, index: 2, name: extended_range_vulcan}
+- {type: choose_reinforce_item, index: 2, name: vulcan.extended_range}
 - {type: unlock_unit, name: vulcan}
 - {type: buy_unit, name: vulcan}
 - {type: buy_unit, name: crawler}
@@ -330,15 +334,17 @@ red:
 kind: state
 round: 4
 random_state: [1459878998345547587, 11524842953926285099, 1412000517570910377, 14415322424620769049]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, subsidized_mustang, elite_steel_ball, assault_fang, subsidized_crawler, elite_tarantula, incendiary_bomb]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, mustang.subsidized, steel_ball.elite, fang.assault, crawler.subsidized, tarantula.elite, incendiary_bomb]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [396528089420291866, 8113226356604288748, 625507729443769601, 17394534711557860890]
   reactor_core: 5100
@@ -350,7 +356,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 12, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 60, y: -110}, exp: 650/650}
   - {name: marksman, index: 1, value: 100, level: 2, position: {x: 140, y: -110}, exp: 1291/1465}
@@ -374,7 +380,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 225, y: -280}, exp: 405/450}
   - {name: crawler, index: 1, value: 100, position: {x: -275, y: -300}, exp: 85/450}
@@ -419,15 +427,17 @@ red:
 kind: state
 round: 5
 random_state: [5858979258080286394, 10381475856099594949, 11240252376850393581, 3784326499326028446]
-reinforce_pool:
-  removed: [extended_range_marksman, extended_range_vulcan, subsidized_mustang, elite_steel_ball, assault_fang, subsidized_crawler, elite_tarantula, incendiary_bomb, orbital_bombardment, orbital_javelin]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.extended_range, mustang.subsidized, steel_ball.elite, fang.assault, crawler.subsidized, tarantula.elite, incendiary_bomb, orbital_bombardment, orbital_javelin]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [396528089420291866, 8113226356604288748, 625507729443769601, 17394534711557860890]
   reactor_core: 4312
@@ -440,7 +450,7 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 2}
   - {index: 2, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     tarantula: [spider_mine]
   units:
@@ -470,7 +480,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 15, contraption: 0}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 225, y: -280}, exp: 450/450}
   - {name: crawler, index: 1, value: 100, position: {x: -275, y: -300}, exp: 228/450}
@@ -517,15 +529,17 @@ red:
 kind: state
 round: 6
 random_state: [14746843878299440801, 11488272435566353179, 11280586364852772005, 8027448716215988859]
-reinforce_pool:
-  removed: [improved_fortress, extended_range_marksman, extended_range_vulcan, subsidized_mustang, elite_steel_ball, assault_fang, subsidized_crawler, elite_tarantula, incendiary_bomb, orbital_bombardment, orbital_javelin]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.extended_range, vulcan.extended_range, mustang.subsidized, steel_ball.elite, fang.assault, crawler.subsidized, tarantula.elite, incendiary_bomb, orbital_bombardment, orbital_javelin]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [396528089420291866, 8113226356604288748, 625507729443769601, 17394534711557860890]
   reactor_core: 4312
@@ -538,7 +552,7 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 1}
   - {index: 2, name: orbital_javelin, cooldown: 2}
   next_index: {unit: 17, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     fortress: [barrier]
     tarantula: [spider_mine]
@@ -572,7 +586,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 19, contraption: 0}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 225, y: -280}, exp: 450/450}
   - {name: crawler, index: 1, value: 100, position: {x: -275, y: -300}, exp: 234/450}
@@ -630,15 +646,17 @@ red:
 kind: state
 round: 7
 random_state: [4734606203952287515, 2365582860741905892, 3085758847531464758, 8335693929405731326]
-reinforce_pool:
-  removed: [improved_fortress, extended_range_marksman, extended_range_vulcan, subsidized_mustang, elite_steel_ball, assault_fang, subsidized_crawler, elite_tarantula, incendiary_bomb, orbital_bombardment, orbital_javelin]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.extended_range, vulcan.extended_range, mustang.subsidized, steel_ball.elite, fang.assault, crawler.subsidized, tarantula.elite, incendiary_bomb, orbital_bombardment, orbital_javelin]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [396528089420291866, 8113226356604288748, 625507729443769601, 17394534711557860890]
   reactor_core: 4312
@@ -652,7 +670,7 @@ blue:
   - {index: 2, name: orbital_javelin, cooldown: 1}
   - {index: 3, name: missile_strike, cooldown: 2}
   next_index: {unit: 19, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     fortress: [barrier]
     marksman: [range_enhancement]
@@ -689,7 +707,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 2}
   next_index: {unit: 21, contraption: 0}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     marksman: [doubleshot]
     vulcan: [best_partner]
@@ -753,15 +773,17 @@ red:
 kind: state
 round: 8
 random_state: [17175068363896452588, 12381221815144640565, 12765126828368277088, 1184477940084327708]
-reinforce_pool:
-  removed: [advanced_power_system, improved_fortress, extended_range_marksman, extended_range_vulcan, subsidized_mustang, elite_steel_ball, assault_fang, subsidized_crawler, elite_sledgehammer, elite_tarantula, incendiary_bomb, orbital_bombardment, orbital_javelin]
-  added: [subsidized_steel_ball, mass_produced_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, fortress.improved, marksman.extended_range, vulcan.extended_range, mustang.subsidized, steel_ball.elite, fang.assault, crawler.subsidized, sledgehammer.elite, tarantula.elite, incendiary_bomb, orbital_bombardment, orbital_javelin]
+      added: [steel_ball.subsidized, sledgehammer.mass_produced]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [396528089420291866, 8113226356604288748, 625507729443769601, 17394534711557860890]
   reactor_core: 4312
@@ -775,7 +797,7 @@ blue:
   - {index: 2, name: orbital_javelin, cooldown: 0}
   - {index: 3, name: missile_strike, cooldown: 1}
   next_index: {unit: 21, contraption: 0}
-  officers: [training_specialist, advanced_power_system]
+  perks: [training_specialist, advanced_power_system]
   techs:
     fortress: [barrier]
     marksman: [range_enhancement]
@@ -814,7 +836,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 1}
   next_index: {unit: 23, contraption: 1}
-  officers: [advanced_power_system, giant_specialist, extended_range_vulcan]
+  perks: [advanced_power_system, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     marksman: [doubleshot, range_enhancement]
     vulcan: [best_partner, range_enhancement]

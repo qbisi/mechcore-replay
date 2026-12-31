@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -140,7 +140,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -180,12 +180,14 @@ red:
 kind: state
 round: 2
 random_state: [12688357086956054832, 5604816787450047715, 18378896768796094511, 6669284319103160698]
-reinforce_offers:
-- {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
-- {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
-- {type: unit, name: sabertooth_1x_lv1, unit: sabertooth, level: 1, squads: 1, cost: 0}
-- {type: unit, name: sledgehammer_1x_lv1, unit: sledgehammer, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: sabertooth_1x_lv1, unit: sabertooth, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: sledgehammer_1x_lv1, unit: sledgehammer, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11131795765201624660, 18179702042207543322, 33866379099233083, 14412162291762174260]
   reactor_core: 4132
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -205}, exp: 150/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -205}, exp: 100/600, rotated: true}
@@ -215,7 +217,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 180, y: -155}, exp: 33/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 60, y: -155}, exp: 34/450, rotated: true}
@@ -252,15 +254,17 @@ red:
 kind: state
 round: 3
 random_state: [5614824690408559698, 12976102602894160402, 9465118865932281192, 2231412244683578120]
-reinforce_pool:
-  removed: [elite_marksman, assault_fang, elite_crawler, mass_produced_sabertooth]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.assault, crawler.elite, sabertooth.mass_produced]
+      added: [marksman.subsidized]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11131795765201624660, 18179702042207543322, 33866379099233083, 14412162291762174260]
   reactor_core: 4132
@@ -271,7 +275,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -297,7 +301,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 180, y: -155}, exp: 35/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 60, y: -155}, exp: 70/450, rotated: true}
@@ -341,15 +345,17 @@ red:
 kind: state
 round: 4
 random_state: [2529495130668434295, 13583120832020316789, 4819816320427643551, 18323623119278358814]
-reinforce_pool:
-  removed: [advanced_missile_device, elite_marksman, assault_fang, elite_crawler, extended_range_phoenix, mass_produced_sabertooth]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.elite, fang.assault, crawler.elite, phoenix.extended_range, sabertooth.mass_produced]
+      added: [marksman.subsidized]
+    offers:
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11131795765201624660, 18179702042207543322, 33866379099233083, 14412162291762174260]
   reactor_core: 4132
@@ -360,7 +366,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 1}
-  officers: [advanced_missile_device, fire_badger_specialist]
+  perks: [advanced_missile_device, fire_badger_specialist]
   techs:
     fire_badger: [range_enhancement]
     sabertooth: [field_maintenance]
@@ -387,7 +393,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 14, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 180, y: -155}, exp: 46/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 60, y: -155}, exp: 81/450, rotated: true}
@@ -435,15 +441,17 @@ red:
 kind: state
 round: 5
 random_state: [13489692223971960018, 16609853172752056506, 4067029518366532373, 10981021949662098857]
-reinforce_pool:
-  removed: [advanced_missile_device, elite_marksman, assault_fang, elite_crawler, extended_range_phoenix, mass_produced_sabertooth, fortified_farseer]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.elite, fang.assault, crawler.elite, phoenix.extended_range, sabertooth.mass_produced, farseer.fortified]
+      added: [marksman.subsidized]
+    offers:
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11131795765201624660, 18179702042207543322, 33866379099233083, 14412162291762174260]
   reactor_core: 4132
@@ -454,7 +462,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 1}
-  officers: [advanced_missile_device, fire_badger_specialist]
+  perks: [advanced_missile_device, fire_badger_specialist]
   techs:
     fire_badger: [range_enhancement]
     sabertooth: [field_maintenance]
@@ -484,7 +492,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 1}
   next_index: {unit: 17, contraption: 0}
-  officers: [secondary_equipment_expert, advanced_offensive_tactics]
+  perks: [secondary_equipment_expert, advanced_offensive_tactics]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 180, y: -155}, exp: 65/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 60, y: -155}, exp: 115/450, rotated: true}
@@ -534,15 +542,17 @@ red:
 kind: state
 round: 6
 random_state: [8066403436772265488, 9089648655403636914, 4237268950305550796, 6208428819506243026]
-reinforce_pool:
-  removed: [advanced_shield_device, advanced_missile_device, elite_marksman, assault_fang, elite_crawler, extended_range_phoenix, mass_produced_sabertooth, fortified_farseer]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, advanced_missile_device, marksman.elite, fang.assault, crawler.elite, phoenix.extended_range, sabertooth.mass_produced, farseer.fortified]
+      added: [marksman.subsidized]
+    offers:
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [11131795765201624660, 18179702042207543322, 33866379099233083, 14412162291762174260]
   reactor_core: 4132
@@ -553,7 +563,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 1}
-  officers: [advanced_shield_device, advanced_missile_device, fire_badger_specialist]
+  perks: [advanced_shield_device, advanced_missile_device, fire_badger_specialist]
   techs:
     fire_badger: [range_enhancement]
     sabertooth: [field_maintenance]
@@ -586,7 +596,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [secondary_equipment_expert, advanced_offensive_tactics]
+  perks: [secondary_equipment_expert, advanced_offensive_tactics]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -650,15 +660,17 @@ red:
 kind: state
 round: 7
 random_state: [8514387687230063306, 6492051201678644527, 10230283568823182898, 3328903579185907185]
-reinforce_pool:
-  removed: [advanced_shield_device, advanced_missile_device, elite_marksman, assault_fang, elite_crawler, extended_range_phoenix, improved_scorpion, mass_produced_sabertooth, fortified_farseer]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, advanced_missile_device, marksman.elite, fang.assault, crawler.elite, phoenix.extended_range, scorpion.improved, sabertooth.mass_produced, farseer.fortified]
+      added: [marksman.subsidized]
+    offers:
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11131795765201624660, 18179702042207543322, 33866379099233083, 14412162291762174260]
   reactor_core: 2832
@@ -669,7 +681,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 3}
-  officers: [advanced_shield_device, advanced_missile_device, fire_badger_specialist]
+  perks: [advanced_shield_device, advanced_missile_device, fire_badger_specialist]
   techs:
     fire_badger: [range_enhancement]
     sabertooth: [field_maintenance]
@@ -705,7 +717,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 24, contraption: 0}
-  officers: [secondary_equipment_expert, advanced_offensive_tactics]
+  perks: [secondary_equipment_expert, advanced_offensive_tactics]
   techs:
     phoenix: [range_enhancement]
     scorpion: [range_enhancement]
@@ -775,15 +787,17 @@ red:
 kind: state
 round: 8
 random_state: [4304693371670624587, 17805206741234511505, 292795206018362538, 2302496076971649378]
-reinforce_pool:
-  removed: [advanced_shield_device, advanced_missile_device, elite_marksman, mass_produced_wasp, elite_mustang, assault_fang, elite_crawler, extended_range_phoenix, improved_scorpion, mass_produced_sabertooth, fortified_farseer]
-  added: [subsidized_marksman, fortified_mustang]
-reinforce_offers:
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, advanced_missile_device, marksman.elite, wasp.mass_produced, mustang.elite, fang.assault, crawler.elite, phoenix.extended_range, scorpion.improved, sabertooth.mass_produced, farseer.fortified]
+      added: [marksman.subsidized, mustang.fortified]
+    offers:
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11131795765201624660, 18179702042207543322, 33866379099233083, 14412162291762174260]
   reactor_core: 2832
@@ -794,7 +808,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 4}
-  officers: [advanced_shield_device, advanced_missile_device, fire_badger_specialist]
+  perks: [advanced_shield_device, advanced_missile_device, fire_badger_specialist]
   techs:
     wasp: [energy_shield]
     fire_badger: [range_enhancement]
@@ -833,7 +847,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 1}
   next_index: {unit: 27, contraption: 1}
-  officers: [secondary_equipment_expert, advanced_offensive_tactics]
+  perks: [secondary_equipment_expert, advanced_offensive_tactics]
   techs:
     mustang: [range_enhancement]
     phoenix: [range_enhancement]

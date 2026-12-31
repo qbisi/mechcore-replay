@@ -122,7 +122,7 @@ blue:
   unlocked_units: [crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -140,7 +140,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -176,12 +176,14 @@ red:
 kind: state
 round: 2
 random_state: [15007788915063568324, 5668094615298947530, 2596122123493215677, 7649984615973425968]
-reinforce_offers:
-- {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
-- {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
-- {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
-- {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4843169720196037713, 12263187988020207728, 1593002234769677013, 13803416160957876596]
   reactor_core: 4100
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [crawler, scorpion, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 1}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -140}, exp: 400/450}
   - {name: crawler, index: 1, value: 100, position: {x: -55, y: -140}, exp: 80/450}
@@ -208,7 +210,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 6, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -175, y: -100}, exp: 9/450}
   - {name: crawler, index: 1, value: 100, position: {x: -105, y: -100}, exp: 9/450}
@@ -240,14 +242,16 @@ red:
 kind: state
 round: 3
 random_state: [14976964458062702227, 9230187650095942093, 4424066546021313281, 8927361232897070537]
-reinforce_pool:
-  removed: [smart_marksman, elite_mustang, subsidized_crawler, mass_produced_scorpion, mass_produced_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: elite_fang, cost: 0}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.elite, crawler.subsidized, scorpion.mass_produced, sabertooth.mass_produced]
+    offers:
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4843169720196037713, 12263187988020207728, 1593002234769677013, 13803416160957876596]
   reactor_core: 3845
@@ -255,7 +259,7 @@ blue:
   unlocked_units: [marksman, steel_ball, crawler, scorpion, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 1}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -140}, exp: 450/450}
   - {name: crawler, index: 1, value: 100, position: {x: -55, y: -140}, exp: 109/450}
@@ -276,7 +280,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 8, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     marksman: [quick_reload]
   units:
@@ -295,7 +299,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 3, name: elite_rhino}
+- {type: choose_reinforce_item, index: 3, name: rhino.elite}
 - {type: unlock_unit, name: rhino}
 - {type: buy_unit, name: rhino}
 - {type: upgrade_technology, unit: rhino, tech: field_maintenance}
@@ -311,14 +315,16 @@ red:
 kind: state
 round: 4
 random_state: [12227413855341584984, 16224874033386893878, 13781897781933246211, 10731784781429857541]
-reinforce_pool:
-  removed: [smart_marksman, elite_rhino, elite_mustang, subsidized_crawler, mass_produced_scorpion, mass_produced_sabertooth]
-reinforce_offers:
-- {type: equipment, name: barrier, cost: 100}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, rhino.elite, mustang.elite, crawler.subsidized, scorpion.mass_produced, sabertooth.mass_produced]
+    offers:
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4843169720196037713, 12263187988020207728, 1593002234769677013, 13803416160957876596]
   reactor_core: 3303
@@ -326,7 +332,9 @@ blue:
   unlocked_units: [marksman, rhino, steel_ball, crawler, scorpion, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 2}
-  officers: [giant_specialist, elite_rhino]
+  perks: [giant_specialist]
+  variants:
+    rhino: [elite]
   techs:
     rhino: [field_maintenance]
   units:
@@ -352,7 +360,7 @@ red:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     marksman: [quick_reload]
     mustang: [range_enhancement]
@@ -399,14 +407,16 @@ red:
 kind: state
 round: 5
 random_state: [3667817318545882042, 14257495186401898473, 4376506209107709565, 7669262404276379623]
-reinforce_pool:
-  removed: [smart_marksman, elite_rhino, elite_mustang, subsidized_crawler, mass_produced_scorpion, mass_produced_sabertooth]
-reinforce_offers:
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, rhino.elite, mustang.elite, crawler.subsidized, scorpion.mass_produced, sabertooth.mass_produced]
+    offers:
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [4843169720196037713, 12263187988020207728, 1593002234769677013, 13803416160957876596]
   reactor_core: 3303
@@ -415,7 +425,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 2}
-  officers: [giant_specialist, elite_rhino]
+  perks: [giant_specialist]
+  variants:
+    rhino: [elite]
   techs:
     rhino: [field_maintenance]
   units:
@@ -444,7 +456,7 @@ red:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 11, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     marksman: [quick_reload]
     mustang: [range_enhancement]
@@ -488,14 +500,16 @@ red:
 kind: state
 round: 6
 random_state: [18230753513167186465, 11673838983952398423, 7308005674936079085, 4105669797473063838]
-reinforce_pool:
-  removed: [extended_range_fortress, smart_marksman, elite_rhino, elite_wasp, elite_mustang, subsidized_crawler, mass_produced_scorpion, mass_produced_sabertooth]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.smart, rhino.elite, wasp.elite, mustang.elite, crawler.subsidized, scorpion.mass_produced, sabertooth.mass_produced]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4843169720196037713, 12263187988020207728, 1593002234769677013, 13803416160957876596]
   reactor_core: 1879
@@ -504,7 +518,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 2}
-  officers: [giant_specialist, elite_rhino]
+  perks: [giant_specialist]
+  variants:
+    rhino: [elite]
   techs:
     fortress: [barrier]
     rhino: [field_maintenance]
@@ -536,7 +552,7 @@ red:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 1}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     marksman: [quick_reload]
     wasp: [ground_specialization]
@@ -581,15 +597,17 @@ red:
 kind: state
 round: 7
 random_state: [11209457072640842367, 12253232347963015648, 10569474668576829839, 2336652111095901769]
-reinforce_pool:
-  removed: [extended_range_fortress, smart_marksman, elite_rhino, elite_wasp, elite_mustang, subsidized_crawler, mass_produced_scorpion, mass_produced_sabertooth, improved_sandworm]
-  added: [mass_produced_sandworm]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.smart, rhino.elite, wasp.elite, mustang.elite, crawler.subsidized, scorpion.mass_produced, sabertooth.mass_produced, sandworm.improved]
+      added: [sandworm.mass_produced]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4843169720196037713, 12263187988020207728, 1593002234769677013, 13803416160957876596]
   reactor_core: 361
@@ -598,7 +616,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 2}
-  officers: [advanced_offensive_tactics, giant_specialist, elite_rhino]
+  perks: [advanced_offensive_tactics, giant_specialist]
+  variants:
+    rhino: [elite]
   techs:
     fortress: [barrier]
     rhino: [field_maintenance]
@@ -634,7 +654,7 @@ red:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 15, contraption: 1}
-  officers: [secondary_equipment_expert, advanced_offensive_tactics]
+  perks: [secondary_equipment_expert, advanced_offensive_tactics]
   techs:
     marksman: [quick_reload]
     wasp: [ground_specialization, range_enhancement]
@@ -662,7 +682,7 @@ red:
 kind: action
 round: 7
 blue:
-- {type: choose_reinforce_item, index: 2, name: mass_produced_melting_point}
+- {type: choose_reinforce_item, index: 2, name: melting_point.mass_produced}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: vulcan}
 - {type: buy_unit, name: vulcan}

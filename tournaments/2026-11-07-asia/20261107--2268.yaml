@@ -124,7 +124,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -141,7 +141,7 @@ red:
   unlocked_units: [steel_ball, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -182,12 +182,14 @@ red:
 kind: state
 round: 2
 random_state: [10957906452961289315, 17992436462619162679, 13727349447596823707, 9011718083211149732]
-reinforce_offers:
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
-- {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
-- {type: unit, name: sledgehammer_1x_lv1, unit: sledgehammer, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: sledgehammer_1x_lv1, unit: sledgehammer, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008139628948070658, 12475439964962809764, 811788104663890494, 5691729865381319879]
   reactor_core: 5300
@@ -197,7 +199,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -50, y: -170}, exp: 315/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 0, y: -170}, exp: 231/1465}
@@ -216,7 +218,7 @@ red:
   unlocked_units: [steel_ball, crawler, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -170, y: -190}, exp: 293/750}
   - {name: hound, index: 1, value: 100, position: {x: 170, y: -190}, exp: 273/750}
@@ -252,14 +254,16 @@ red:
 kind: state
 round: 3
 random_state: [14833638066585281502, 3943386349689047079, 4254735226451914467, 13380092382128198075]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_steel_ball, improved_sledgehammer, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: improved_sabertooth, cost: 0}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, steel_ball.subsidized, sledgehammer.improved, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: sabertooth.improved, cost: 0}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008139628948070658, 12475439964962809764, 811788104663890494, 5691729865381319879]
   reactor_core: 5300
@@ -269,7 +273,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -50, y: -170}, exp: 630/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 0, y: -170}, exp: 1107/1465}
@@ -291,7 +295,7 @@ red:
   unlocked_units: [steel_ball, fang, crawler, tarantula, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     hound: [range_enhancement]
   units:
@@ -312,7 +316,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 1, name: improved_sabertooth}
+- {type: choose_reinforce_item, index: 1, name: sabertooth.improved}
 - {type: buy_unit, name: sledgehammer}
 - {type: buy_unit, name: crawler}
 - {type: move_unit, index: 10, position: {x: 160, y: -155}, rotated: true}
@@ -337,14 +341,16 @@ red:
 kind: state
 round: 4
 random_state: [315837717540115938, 5600957483282632552, 16039813265084559538, 8515324096551460576]
-reinforce_pool:
-  removed: [advanced_power_system, subsidized_mustang, subsidized_steel_ball, improved_sledgehammer, improved_sabertooth, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, mustang.subsidized, steel_ball.subsidized, sledgehammer.improved, sabertooth.improved, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008139628948070658, 12475439964962809764, 811788104663890494, 5691729865381319879]
   reactor_core: 5300
@@ -354,7 +360,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 0}
-  officers: [training_specialist, improved_sabertooth]
+  perks: [training_specialist]
+  variants:
+    sabertooth: [improved]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -50, y: -170}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 0, y: -170}, exp: 1453/1465}
@@ -378,7 +386,7 @@ red:
   unlocked_units: [mustang, steel_ball, fang, crawler, tarantula, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [quick_supply_specialist, advanced_power_system]
+  perks: [quick_supply_specialist, advanced_power_system]
   techs:
     steel_ball: [kinetic_charge]
     hound: [range_enhancement]
@@ -425,15 +433,17 @@ red:
 kind: state
 round: 5
 random_state: [6760067376290792987, 17247350821714377113, 10285583526074013700, 5815397369259535829]
-reinforce_pool:
-  removed: [advanced_power_system, subsidized_mustang, subsidized_steel_ball, improved_sledgehammer, improved_phoenix, improved_sabertooth, improved_tarantula, strike_hound, improved_void_eye]
-  added: [mass_produced_phoenix]
-reinforce_offers:
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, mustang.subsidized, steel_ball.subsidized, sledgehammer.improved, phoenix.improved, sabertooth.improved, tarantula.improved, hound.strike, void_eye.improved]
+      added: [phoenix.mass_produced]
+    offers:
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008139628948070658, 12475439964962809764, 811788104663890494, 5691729865381319879]
   reactor_core: 5300
@@ -443,7 +453,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist, advanced_targeting_system, improved_sabertooth]
+  perks: [training_specialist, advanced_targeting_system]
+  variants:
+    sabertooth: [improved]
   units:
   - {name: void_eye, index: 0, value: 100, level: 2, position: {x: -50, y: -170}, exp: 388/1465}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 0, y: -170}, exp: 1465/1465}
@@ -471,7 +483,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [quick_supply_specialist, advanced_power_system]
+  perks: [quick_supply_specialist, advanced_power_system]
   techs:
     steel_ball: [kinetic_charge]
     hound: [range_enhancement]
@@ -532,15 +544,17 @@ red:
 kind: state
 round: 6
 random_state: [7768337360986226738, 2101341600535642523, 12645688929272505752, 2111341112745332097]
-reinforce_pool:
-  removed: [advanced_power_system, subsidized_mustang, subsidized_steel_ball, improved_sledgehammer, improved_phoenix, improved_sabertooth, improved_tarantula, strike_hound, improved_void_eye]
-  added: [mass_produced_phoenix]
-reinforce_offers:
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, mustang.subsidized, steel_ball.subsidized, sledgehammer.improved, phoenix.improved, sabertooth.improved, tarantula.improved, hound.strike, void_eye.improved]
+      added: [phoenix.mass_produced]
+    offers:
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [2008139628948070658, 12475439964962809764, 811788104663890494, 5691729865381319879]
   reactor_core: 4790
@@ -550,7 +564,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 17, contraption: 0}
-  officers: [additional_deployment_slot, training_specialist, advanced_targeting_system, improved_sabertooth]
+  perks: [additional_deployment_slot, training_specialist, advanced_targeting_system]
+  variants:
+    sabertooth: [improved]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -583,7 +599,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 19, contraption: 0}
-  officers: [additional_deployment_slot, quick_supply_specialist, advanced_power_system]
+  perks: [additional_deployment_slot, quick_supply_specialist, advanced_power_system]
   techs:
     steel_ball: [kinetic_charge]
     hound: [range_enhancement]
@@ -650,15 +666,17 @@ red:
 kind: state
 round: 7
 random_state: [11487502167180703484, 2901732256224272047, 9324144153284266722, 10140237186939004378]
-reinforce_pool:
-  removed: [advanced_power_system, subsidized_mustang, subsidized_steel_ball, improved_sledgehammer, improved_phoenix, assault_scorpion, improved_sabertooth, improved_tarantula, assault_raiden, strike_hound, improved_void_eye]
-  added: [mass_produced_phoenix]
-reinforce_offers:
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, mustang.subsidized, steel_ball.subsidized, sledgehammer.improved, phoenix.improved, scorpion.assault, sabertooth.improved, tarantula.improved, raiden.assault, hound.strike, void_eye.improved]
+      added: [phoenix.mass_produced]
+    offers:
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2008139628948070658, 12475439964962809764, 811788104663890494, 5691729865381319879]
   reactor_core: 4790
@@ -670,7 +688,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [additional_deployment_slot, training_specialist, advanced_targeting_system, improved_sabertooth]
+  perks: [additional_deployment_slot, training_specialist, advanced_targeting_system]
+  variants:
+    sabertooth: [improved]
   techs:
     sledgehammer: [range_enhancement, mechanical_rage, armor_piercing_bullets]
   units:
@@ -705,7 +725,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 22, contraption: 0}
-  officers: [additional_deployment_slot, quick_supply_specialist, advanced_power_system]
+  perks: [additional_deployment_slot, quick_supply_specialist, advanced_power_system]
   techs:
     steel_ball: [kinetic_charge]
     scorpion: [range_enhancement]

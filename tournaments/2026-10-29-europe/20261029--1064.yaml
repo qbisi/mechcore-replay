@@ -121,7 +121,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -137,7 +137,7 @@ red:
   unlocked_units: [steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [17714660741139519087, 4776051816681757160, 11639459280893433697, 18142584986843464940]
-reinforce_pool:
-  removed: [subsidized_steel_ball, elite_fang, subsidized_crawler, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, fang.elite, crawler.subsidized, tarantula.elite]
+    offers:
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13469200099310600239, 12970255434164115476, 11020081558530301153, 2244568229719930214]
   reactor_core: 4900
@@ -192,7 +194,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -160, y: -240}, exp: 87/750}
   - {name: vortex, index: 1, value: 100, position: {x: 110, y: -210}, exp: 75/750}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [marksman, steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 1}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -234,7 +236,7 @@ blue:
 - {type: move_unit, index: 7, position: {x: -255, y: -280}}
 - {type: move_unit, index: 8, position: {x: 255, y: -270}}
 red:
-- {type: choose_reinforce_item, index: 1, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 1, name: phantom_ray.extended_range}
 - {type: unlock_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [8573648643806339803, 9486742856032820800, 8512095618550559437, 12953078980576219225]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, elite_tarantula, extended_range_phantom_ray]
-reinforce_offers:
-- {type: equipment, name: barrier, cost: 100}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, steel_ball.subsidized, fang.elite, crawler.subsidized, tarantula.elite, phantom_ray.extended_range]
+    offers:
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1600434076125982045, 10519455950425162970, 1671162257027931342, 9056270025879328319]
   reactor_core: 4699
@@ -261,7 +265,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 9, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -160, y: -240}, exp: 540/750}
   - {name: vortex, index: 1, value: 100, position: {x: 110, y: -210}, exp: 135/750}
@@ -281,7 +285,9 @@ red:
   unlocked_units: [marksman, steel_ball, crawler, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 2}
-  officers: [cost_control_specialist, extended_range_phantom_ray]
+  perks: [cost_control_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -323,14 +329,16 @@ red:
 kind: state
 round: 4
 random_state: [11495623300278903233, 6175200043879255484, 9959357254622757197, 10655496913826889182]
-reinforce_pool:
-  removed: [advanced_power_system, mass_produced_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, elite_tarantula, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.mass_produced, steel_ball.subsidized, fang.elite, crawler.subsidized, tarantula.elite, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [18043437406007558072, 10446193980502570313, 4315413315685708179, 170219287831452991]
   reactor_core: 4348
@@ -341,7 +349,7 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 11, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     tarantula: [spider_mine]
   units:
@@ -365,7 +373,9 @@ red:
   unlocked_units: [marksman, steel_ball, fang, crawler, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 2}
-  officers: [advanced_power_system, cost_control_specialist, extended_range_phantom_ray]
+  perks: [advanced_power_system, cost_control_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     steel_ball: [energy_absorption, kinetic_charge]
   units:
@@ -417,15 +427,17 @@ red:
 kind: state
 round: 5
 random_state: [7050120023489230655, 18157571879828488245, 17836946676190571693, 7770263118372648084]
-reinforce_pool:
-  removed: [advanced_power_system, mass_produced_wasp, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, mass_produced_sandworm, elite_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [subsidized_mustang]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: improved_phoenix, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.mass_produced, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, sandworm.mass_produced, tarantula.elite, phantom_ray.extended_range, void_eye.improved]
+      added: [mustang.subsidized]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: variant, name: phoenix.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7549089771900082126, 5871586873969834850, 7902738076570390059, 2093842137634557430]
   reactor_core: 3825
@@ -436,7 +448,7 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 2}
   next_index: {unit: 15, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     wasp: [aerial_specialization]
     sandworm: [burrow_maintenance]
@@ -466,7 +478,9 @@ red:
   unlocked_units: [marksman, steel_ball, fang, crawler, tarantula, phantom_ray, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 2}
-  officers: [advanced_power_system, cost_control_specialist, extended_range_phantom_ray]
+  perks: [advanced_power_system, cost_control_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     steel_ball: [energy_absorption, kinetic_charge]
     void_eye: [aerial_mode]
@@ -503,7 +517,7 @@ blue:
 - {type: upgrade_unit, index: 7}
 - {type: active_blueprint, name: defense_enhancement}
 red:
-- {type: choose_reinforce_item, index: 3, name: improved_phoenix}
+- {type: choose_reinforce_item, index: 3, name: phoenix.improved}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -520,15 +534,17 @@ red:
 kind: state
 round: 6
 random_state: [14912547355708146420, 12758918750963274728, 12167723289047202092, 17240416571855926605]
-reinforce_pool:
-  removed: [advanced_power_system, mass_produced_wasp, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, improved_phoenix, mass_produced_sandworm, elite_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [subsidized_mustang]
-reinforce_offers:
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.mass_produced, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, phoenix.improved, sandworm.mass_produced, tarantula.elite, phantom_ray.extended_range, void_eye.improved]
+      added: [mustang.subsidized]
+    offers:
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [2643897021009830234, 6058461253890499207, 2819727173022718437, 6256214076833036276]
   reactor_core: 3379
@@ -540,7 +556,7 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 1}
   next_index: {unit: 17, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     wasp: [aerial_specialization]
     mustang: [aerial_specialization]
@@ -573,7 +589,10 @@ red:
   unlocked_units: [marksman, steel_ball, fang, crawler, tarantula, phantom_ray, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 2}
-  officers: [advanced_power_system, cost_control_specialist, improved_phoenix, extended_range_phantom_ray]
+  perks: [advanced_power_system, cost_control_specialist]
+  variants:
+    phoenix: [improved]
+    phantom_ray: [extended_range]
   techs:
     steel_ball: [energy_absorption, kinetic_charge]
     phantom_ray: [range_enhancement]
@@ -630,15 +649,17 @@ red:
 kind: state
 round: 7
 random_state: [10872688127682648871, 2818066924937403627, 7482009273741030266, 5576928307056059758]
-reinforce_pool:
-  removed: [advanced_power_system, improved_melting_point, mass_produced_wasp, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, improved_phoenix, mass_produced_sandworm, elite_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [assault_melting_point, subsidized_mustang]
-reinforce_offers:
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, melting_point.improved, wasp.mass_produced, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, phoenix.improved, sandworm.mass_produced, tarantula.elite, phantom_ray.extended_range, void_eye.improved]
+      added: [melting_point.assault, mustang.subsidized]
+    offers:
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2769838781156766761, 6305979358831204920, 17816868502989322431, 4804883784304222846]
   reactor_core: 3379
@@ -650,7 +671,7 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     wasp: [aerial_specialization]
     mustang: [aerial_specialization]
@@ -685,7 +706,10 @@ red:
   unlocked_units: [marksman, melting_point, steel_ball, fang, crawler, phoenix, tarantula, phantom_ray, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 2}
-  officers: [advanced_power_system, cost_control_specialist, improved_phoenix, extended_range_phantom_ray]
+  perks: [advanced_power_system, cost_control_specialist]
+  variants:
+    phoenix: [improved]
+    phantom_ray: [extended_range]
   techs:
     melting_point: [energy_diffraction]
     steel_ball: [energy_absorption, kinetic_charge]
@@ -754,15 +778,17 @@ red:
 kind: state
 round: 8
 random_state: [11680429854570457457, 8665468298102926691, 11180820048243288115, 11425430195621198175]
-reinforce_pool:
-  removed: [advanced_power_system, improved_melting_point, mass_produced_wasp, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, improved_phoenix, mass_produced_sandworm, elite_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [subsidized_mustang]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, melting_point.improved, wasp.mass_produced, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, phoenix.improved, sandworm.mass_produced, tarantula.elite, phantom_ray.extended_range, void_eye.improved]
+      added: [mustang.subsidized]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3701192787121376367, 9705570436286338734, 8976714315558358166, 1659790479410141773]
   reactor_core: 3379
@@ -774,7 +800,7 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 20, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     melting_point: [crawler_production]
     wasp: [aerial_specialization]
@@ -813,7 +839,10 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 22, contraption: 2}
-  officers: [mass_production_fire_control_system, advanced_power_system, cost_control_specialist, improved_phoenix, extended_range_phantom_ray]
+  perks: [mass_production_fire_control_system, advanced_power_system, cost_control_specialist]
+  variants:
+    phoenix: [improved]
+    phantom_ray: [extended_range]
   techs:
     melting_point: [energy_absorption, energy_diffraction]
     steel_ball: [energy_absorption, kinetic_charge]
@@ -882,15 +911,17 @@ red:
 kind: state
 round: 9
 random_state: [6516463706443384031, 13037622225417949940, 10693537548047765169, 11958460496269341971]
-reinforce_pool:
-  removed: [advanced_power_system, improved_melting_point, mass_produced_wasp, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, improved_phoenix, mass_produced_sandworm, elite_tarantula, extended_range_phantom_ray, improved_void_eye]
-  added: [subsidized_mustang]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv4, unit: typhoon, level: 4, squads: 1, cost: 250}
-- {type: unit, name: sabertooth_2x_lv3, unit: sabertooth, level: 3, squads: 2, cost: 300}
-- {type: unit, name: farseer_3x_lv1, unit: farseer, level: 1, squads: 3, cost: 250}
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, melting_point.improved, wasp.mass_produced, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, phoenix.improved, sandworm.mass_produced, tarantula.elite, phantom_ray.extended_range, void_eye.improved]
+      added: [mustang.subsidized]
+    offers:
+    - {type: unit, name: typhoon_1x_lv4, unit: typhoon, level: 4, squads: 1, cost: 250}
+    - {type: unit, name: sabertooth_2x_lv3, unit: sabertooth, level: 3, squads: 2, cost: 300}
+    - {type: unit, name: farseer_3x_lv1, unit: farseer, level: 1, squads: 3, cost: 250}
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [11737675290886520972, 14519580745816594007, 8505505171688816889, 692554024259994230]
   reactor_core: 1961
@@ -902,7 +933,7 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 2}
   next_index: {unit: 22, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     melting_point: [crawler_production]
     wasp: [aerial_specialization]
@@ -946,7 +977,10 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 24, contraption: 3}
-  officers: [mass_production_fire_control_system, advanced_power_system, cost_control_specialist, improved_phoenix, extended_range_phantom_ray]
+  perks: [mass_production_fire_control_system, advanced_power_system, cost_control_specialist]
+  variants:
+    phoenix: [improved]
+    phantom_ray: [extended_range]
   techs:
     melting_point: [energy_absorption, energy_diffraction]
     steel_ball: [energy_absorption, kinetic_charge]
@@ -1026,15 +1060,17 @@ red:
 kind: state
 round: 10
 random_state: [1350869851917802200, 17130893990343087408, 10198088164560286439, 9628899215234437740]
-reinforce_pool:
-  removed: [advanced_power_system, improved_melting_point, mass_produced_wasp, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, improved_phoenix, improved_sabertooth, mass_produced_sandworm, elite_tarantula, extended_range_phantom_ray, fortified_farseer, improved_void_eye]
-  added: [subsidized_mustang, extended_range_sabertooth]
-reinforce_offers:
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, melting_point.improved, wasp.mass_produced, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, phoenix.improved, sabertooth.improved, sandworm.mass_produced, tarantula.elite, phantom_ray.extended_range, farseer.fortified, void_eye.improved]
+      added: [mustang.subsidized, sabertooth.extended_range]
+    offers:
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7063617329600189613, 2131028760203793954, 533752838477004917, 16322232644345443142]
   reactor_core: 659
@@ -1046,7 +1082,7 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 1}
   next_index: {unit: 27, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     melting_point: [crawler_production]
     wasp: [aerial_specialization]
@@ -1097,7 +1133,10 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 26, contraption: 3}
-  officers: [mass_production_fire_control_system, advanced_power_system, cost_control_specialist, improved_phoenix, extended_range_phantom_ray]
+  perks: [mass_production_fire_control_system, advanced_power_system, cost_control_specialist]
+  variants:
+    phoenix: [improved]
+    phantom_ray: [extended_range]
   techs:
     melting_point: [energy_absorption, energy_diffraction]
     steel_ball: [energy_absorption, kinetic_charge]

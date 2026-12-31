@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [7568972581864666529, 15149072752198942620, 5336501258579621589, 9089400011175796620]
-reinforce_pool:
-  removed: [elite_marksman, elite_steel_ball, assault_fang, improved_sledgehammer, extended_range_arclight]
-reinforce_offers:
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: officer, name: equipment_expansion, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.elite, fang.assault, sledgehammer.improved, arclight.extended_range]
+    offers:
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: perk, name: equipment_expansion, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4185697685793934104, 10564019411255180534, 18425816607796051825, 8823173353840495785]
   reactor_core: 4114
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 140, y: -150}, exp: 180/750}
   - {name: arclight, index: 1, value: 100, position: {x: 200, y: -170}, exp: 20/750}
@@ -208,7 +210,7 @@ red:
   unlocked_units: [marksman, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 80, y: -65}, exp: 150/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -10, y: -65}, exp: 62/600, rotated: true}
@@ -223,7 +225,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_sandworm}
+- {type: choose_reinforce_item, index: 1, name: sandworm.mass_produced}
 - {type: buy_unit, name: steel_ball}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -244,14 +246,16 @@ red:
 kind: state
 round: 3
 random_state: [6060430591883861583, 14705330509277228524, 14390052941897783442, 1603703198849505311]
-reinforce_pool:
-  removed: [elite_marksman, elite_steel_ball, assault_fang, improved_sledgehammer, extended_range_arclight, mass_produced_sandworm]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
-- {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
-- {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.elite, fang.assault, sledgehammer.improved, arclight.extended_range, sandworm.mass_produced]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: tarantula_2x_lv1, unit: tarantula, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: phoenix_1x_lv2, unit: phoenix, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [4185697685793934104, 10564019411255180534, 18425816607796051825, 8823173353840495785]
   reactor_core: 3438
@@ -259,7 +263,9 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, crawler, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [marksman_specialist, mass_produced_sandworm]
+  perks: [marksman_specialist]
+  variants:
+    sandworm: [mass_produced]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 140, y: -150}, exp: 320/750}
   - {name: arclight, index: 1, value: 100, position: {x: 200, y: -170}, exp: 76/750}
@@ -280,7 +286,7 @@ red:
   unlocked_units: [marksman, fang, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     sledgehammer: [range_enhancement]
   units:
@@ -324,14 +330,16 @@ red:
 kind: state
 round: 4
 random_state: [15344063849008776553, 13938204176275856523, 6948624547857237421, 4292837837430264917]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, elite_steel_ball, assault_fang, improved_sledgehammer, extended_range_arclight, extended_range_phoenix, mass_produced_sandworm, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: nuke, cost: 200}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.elite, fang.assault, sledgehammer.improved, arclight.extended_range, phoenix.extended_range, sandworm.mass_produced, tarantula.improved]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: nuke, cost: 200}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4185697685793934104, 10564019411255180534, 18425816607796051825, 8823173353840495785]
   reactor_core: 2758
@@ -339,7 +347,9 @@ blue:
   unlocked_units: [marksman, mustang, steel_ball, fang, crawler, arclight, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 1}
-  officers: [marksman_specialist, mass_produced_sandworm]
+  perks: [marksman_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     tarantula: [spider_mine]
   units:
@@ -366,7 +376,7 @@ red:
   unlocked_units: [marksman, fang, crawler, sledgehammer, phoenix, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     sledgehammer: [range_enhancement]
   units:
@@ -414,14 +424,16 @@ red:
 kind: state
 round: 5
 random_state: [3839255378068209538, 783145572407881093, 5223332049262036201, 17516369857051629689]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_marksman, elite_mustang, elite_steel_ball, assault_fang, improved_sledgehammer, extended_range_arclight, extended_range_phoenix, mass_produced_sandworm, improved_tarantula, nuke]
-reinforce_offers:
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.elite, mustang.elite, steel_ball.elite, fang.assault, sledgehammer.improved, arclight.extended_range, phoenix.extended_range, sandworm.mass_produced, tarantula.improved, nuke]
+    offers:
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4185697685793934104, 10564019411255180534, 18425816607796051825, 8823173353840495785]
   reactor_core: 1916
@@ -433,7 +445,9 @@ blue:
   - {index: 0, name: nuke, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [marksman_specialist, mass_produced_sandworm]
+  perks: [marksman_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     steel_ball: [mechanical_division]
     tarantula: [spider_mine]
@@ -462,7 +476,7 @@ red:
   unlocked_units: [marksman, steel_ball, fang, crawler, sledgehammer, phoenix, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [advanced_shield_device, quick_supply_specialist]
+  perks: [advanced_shield_device, quick_supply_specialist]
   techs:
     sledgehammer: [range_enhancement]
     phoenix: [quantum_reassembly]
@@ -518,14 +532,16 @@ red:
 kind: state
 round: 6
 random_state: [5246528420299541285, 6644753524229213612, 9685186237268080886, 10101091697350852114]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_marksman, elite_mustang, elite_steel_ball, assault_fang, improved_sledgehammer, extended_range_arclight, extended_range_phoenix, mass_produced_sandworm, improved_tarantula, nuke]
-reinforce_offers:
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.elite, mustang.elite, steel_ball.elite, fang.assault, sledgehammer.improved, arclight.extended_range, phoenix.extended_range, sandworm.mass_produced, tarantula.improved, nuke]
+    offers:
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [4185697685793934104, 10564019411255180534, 18425816607796051825, 8823173353840495785]
   reactor_core: 1916
@@ -537,7 +553,9 @@ blue:
   - {index: 0, name: nuke, cooldown: 4}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 1}
-  officers: [marksman_specialist, mass_produced_sandworm]
+  perks: [marksman_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     mustang: [range_enhancement]
     steel_ball: [mechanical_division]
@@ -568,7 +586,7 @@ red:
   unlocked_units: [marksman, mustang, steel_ball, fang, crawler, sledgehammer, phoenix, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 0}
-  officers: [advanced_shield_device, quick_supply_specialist, advanced_targeting_system]
+  perks: [advanced_shield_device, quick_supply_specialist, advanced_targeting_system]
   techs:
     sledgehammer: [range_enhancement]
     phoenix: [quantum_reassembly]
@@ -637,14 +655,16 @@ red:
 kind: state
 round: 7
 random_state: [6368488066347350237, 13362784848899912420, 6974942231702841422, 7370025440795819969]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_marksman, elite_mustang, elite_steel_ball, assault_fang, improved_sledgehammer, extended_range_arclight, extended_range_phoenix, mass_produced_sandworm, improved_tarantula, mass_produced_farseer, strike_hound, nuke]
-reinforce_offers:
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: equipment, name: nullifier_armor, cost: 300}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.elite, mustang.elite, steel_ball.elite, fang.assault, sledgehammer.improved, arclight.extended_range, phoenix.extended_range, sandworm.mass_produced, tarantula.improved, farseer.mass_produced, hound.strike, nuke]
+    offers:
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: equipment, name: nullifier_armor, cost: 300}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4185697685793934104, 10564019411255180534, 18425816607796051825, 8823173353840495785]
   reactor_core: 976
@@ -656,7 +676,9 @@ blue:
   - {index: 0, name: nuke, cooldown: 3}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 3}
-  officers: [marksman_specialist, mass_produced_sandworm]
+  perks: [marksman_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     mustang: [range_enhancement]
     steel_ball: [mechanical_division]
@@ -691,7 +713,7 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 23, contraption: 0}
-  officers: [advanced_shield_device, quick_supply_specialist, advanced_targeting_system]
+  perks: [advanced_shield_device, quick_supply_specialist, advanced_targeting_system]
   techs:
     sledgehammer: [range_enhancement, mechanical_rage]
     phoenix: [quantum_reassembly]
@@ -760,15 +782,17 @@ red:
 kind: state
 round: 8
 random_state: [17570924713788606556, 3543358883600121207, 2716330259494760530, 9038105679583645452]
-reinforce_pool:
-  removed: [advanced_shield_device, elite_marksman, elite_wasp, elite_mustang, elite_steel_ball, assault_fang, improved_sledgehammer, extended_range_arclight, extended_range_phoenix, mass_produced_sandworm, improved_tarantula, mass_produced_farseer, strike_hound, orbital_bombardment, nuke]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.elite, wasp.elite, mustang.elite, steel_ball.elite, fang.assault, sledgehammer.improved, arclight.extended_range, phoenix.extended_range, sandworm.mass_produced, tarantula.improved, farseer.mass_produced, hound.strike, orbital_bombardment, nuke]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4185697685793934104, 10564019411255180534, 18425816607796051825, 8823173353840495785]
   reactor_core: 197
@@ -781,7 +805,9 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 24, contraption: 4}
-  officers: [marksman_specialist, mass_produced_sandworm]
+  perks: [marksman_specialist]
+  variants:
+    sandworm: [mass_produced]
   techs:
     mustang: [range_enhancement]
     steel_ball: [mechanical_division]
@@ -819,7 +845,7 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 25, contraption: 0}
-  officers: [advanced_shield_device, quick_supply_specialist, advanced_targeting_system]
+  perks: [advanced_shield_device, quick_supply_specialist, advanced_targeting_system]
   techs:
     sledgehammer: [range_enhancement, mechanical_rage, armor_piercing_bullets]
     phoenix: [quantum_reassembly]

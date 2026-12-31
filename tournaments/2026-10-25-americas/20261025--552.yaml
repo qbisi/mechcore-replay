@@ -124,7 +124,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -142,7 +142,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -183,14 +183,16 @@ red:
 kind: state
 round: 2
 random_state: [13299295845411704046, 16981093114046156506, 5753494624556175634, 14803153577505134696]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_steel_ball, elite_crawler]
-reinforce_offers:
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: elite_fang, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.subsidized, crawler.elite]
+    offers:
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12513054081447436832, 13874218088285191737, 9674798507141382120, 9316275486336913010]
   reactor_core: 5000
@@ -200,7 +202,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -85, y: -190}, exp: 33/450}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: -205, y: -190}}
@@ -220,7 +222,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -80, y: -60}, exp: 111/750}
   - {name: vortex, index: 1, value: 100, position: {x: 70, y: -60}, exp: 419/750}
@@ -236,7 +238,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: elite_fang}
+- {type: choose_reinforce_item, index: 3, name: fang.elite}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: unlock_unit, name: fang}
@@ -258,14 +260,16 @@ red:
 kind: state
 round: 3
 random_state: [17284881178103234803, 11123329961099779683, 7160622687216614217, 2204396569404055578]
-reinforce_pool:
-  removed: [advanced_missile_device, extended_range_marksman, subsidized_steel_ball, elite_fang, elite_crawler]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: extended_range_sledgehammer, cost: 0}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: mass_produced_phoenix, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.extended_range, steel_ball.subsidized, fang.elite, crawler.elite]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: sledgehammer.extended_range, cost: 0}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: variant, name: phoenix.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12513054081447436832, 13874218088285191737, 9674798507141382120, 9316275486336913010]
   reactor_core: 4766
@@ -275,7 +279,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist, elite_fang]
+  perks: [training_specialist]
+  variants:
+    fang: [elite]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -85, y: -190}, exp: 33/450}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: -205, y: -190}}
@@ -298,7 +304,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 9, contraption: 2}
-  officers: [advanced_missile_device, secondary_equipment_expert]
+  perks: [advanced_missile_device, secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -80, y: -60}, exp: 235/750}
   - {name: vortex, index: 1, value: 100, position: {x: 70, y: -60}, exp: 750/750}
@@ -347,14 +353,16 @@ red:
 kind: state
 round: 4
 random_state: [12263272585258697889, 16044340482137470854, 13761130496078179219, 6368985224101805057]
-reinforce_pool:
-  removed: [advanced_missile_device, extended_range_marksman, subsidized_steel_ball, elite_fang, elite_crawler]
-reinforce_offers:
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.extended_range, steel_ball.subsidized, fang.elite, crawler.elite]
+    offers:
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [12513054081447436832, 13874218088285191737, 9674798507141382120, 9316275486336913010]
   reactor_core: 4766
@@ -365,7 +373,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 2}
-  officers: [training_specialist, elite_fang]
+  perks: [training_specialist]
+  variants:
+    fang: [elite]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -85, y: -190}, exp: 72/450}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: -205, y: -190}, exp: 328/1014}
@@ -394,7 +404,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 11, contraption: 3}
-  officers: [advanced_missile_device, secondary_equipment_expert]
+  perks: [advanced_missile_device, secondary_equipment_expert]
   techs:
     marksman: [quick_reload]
   units:
@@ -439,14 +449,16 @@ red:
 kind: state
 round: 5
 random_state: [14772058777258381438, 11171539299737645870, 9330740428089240467, 17203732330795713650]
-reinforce_pool:
-  removed: [advanced_missile_device, extended_range_marksman, subsidized_steel_ball, elite_fang, elite_crawler, assault_scorpion, mass_produced_sandworm]
-reinforce_offers:
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: officer, name: elite_wasp, cost: 0}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.extended_range, steel_ball.subsidized, fang.elite, crawler.elite, scorpion.assault, sandworm.mass_produced]
+    offers:
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: variant, name: wasp.elite, cost: 0}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12513054081447436832, 13874218088285191737, 9674798507141382120, 9316275486336913010]
   reactor_core: 4766
@@ -457,7 +469,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 15, contraption: 3}
-  officers: [training_specialist, elite_fang]
+  perks: [training_specialist]
+  variants:
+    fang: [elite]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -85, y: -190}, exp: 72/450}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: -205, y: -190}, exp: 372/1014}
@@ -487,7 +501,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 3}
-  officers: [advanced_missile_device, secondary_equipment_expert]
+  perks: [advanced_missile_device, secondary_equipment_expert]
   techs:
     marksman: [quick_reload]
     scorpion: [range_enhancement]
@@ -541,14 +555,16 @@ red:
 kind: state
 round: 6
 random_state: [8619152687391172197, 3089117122062412453, 7085501775914998110, 13333280467988646416]
-reinforce_pool:
-  removed: [advanced_missile_device, extended_range_marksman, subsidized_steel_ball, elite_fang, elite_crawler, assault_scorpion, mass_produced_sandworm]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.extended_range, steel_ball.subsidized, fang.elite, crawler.elite, scorpion.assault, sandworm.mass_produced]
+    offers:
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [12513054081447436832, 13874218088285191737, 9674798507141382120, 9316275486336913010]
   reactor_core: 4766
@@ -559,7 +575,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 17, contraption: 3}
-  officers: [training_specialist, advanced_targeting_system, elite_fang]
+  perks: [training_specialist, advanced_targeting_system]
+  variants:
+    fang: [elite]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -85, y: -190}, exp: 72/450}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: -205, y: -190}, exp: 372/1014}
@@ -591,7 +609,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 15, contraption: 4}
-  officers: [advanced_missile_device, secondary_equipment_expert, advanced_targeting_system]
+  perks: [advanced_missile_device, secondary_equipment_expert, advanced_targeting_system]
   techs:
     marksman: [quick_reload]
     scorpion: [range_enhancement]

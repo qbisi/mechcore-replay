@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [1453007466986493910, 10208589010512666720, 8641400204209830364, 11942182968166082112]
-reinforce_pool:
-  removed: [subsidized_crawler, improved_sledgehammer, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: assault_fang, cost: 0}
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, sledgehammer.improved, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1030673496293661660, 13483678255760307291, 5229701107414076629, 475376939402858430]
   reactor_core: 3769
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [crawler, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 0, y: -180}, exp: 170/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -90, y: -180}, exp: 52/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [crawler, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -130, y: -110}, exp: 445/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -40, y: -110}, exp: 106/650}
@@ -233,7 +235,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: -90, y: -105}, rotated: true}
 - {type: move_unit, index: 9, position: {x: 140, y: -205}, rotated: true}
 red:
-- {type: choose_reinforce_item, index: 3, name: mass_produced_wraith}
+- {type: choose_reinforce_item, index: 3, name: wraith.mass_produced}
 - {type: unlock_unit, name: wraith}
 - {type: buy_unit, name: wraith}
 - {type: buy_unit, name: crawler}
@@ -244,14 +246,16 @@ red:
 kind: state
 round: 3
 random_state: [386845883109643841, 10410212826453342640, 3319757649363599523, 3017989425481028183]
-reinforce_pool:
-  removed: [assault_fang, subsidized_crawler, improved_sledgehammer, mass_produced_wraith, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_sabertooth, cost: 0}
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, crawler.subsidized, sledgehammer.improved, wraith.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: sabertooth.improved, cost: 0}
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1030673496293661660, 13483678255760307291, 5229701107414076629, 475376939402858430]
   reactor_core: 2775
@@ -259,7 +263,7 @@ blue:
   unlocked_units: [fang, crawler, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fang: [grenade_launcher]
   units:
@@ -282,7 +286,9 @@ red:
   unlocked_units: [crawler, wraith, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist, mass_produced_wraith]
+  perks: [giant_specialist]
+  variants:
+    wraith: [mass_produced]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -130, y: -110}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -40, y: -110}, exp: 415/650}
@@ -320,14 +326,16 @@ red:
 kind: state
 round: 4
 random_state: [1970290101459621693, 2216369032019883750, 10646007395208835128, 12633284333201147796]
-reinforce_pool:
-  removed: [assault_fang, subsidized_crawler, improved_sledgehammer, mass_produced_wraith, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, crawler.subsidized, sledgehammer.improved, wraith.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [1030673496293661660, 13483678255760307291, 5229701107414076629, 475376939402858430]
   reactor_core: 2525
@@ -335,7 +343,7 @@ blue:
   unlocked_units: [mustang, fang, crawler, sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [supply_specialist, supply_enhancement]
+  perks: [supply_specialist, supply_enhancement]
   techs:
     fang: [grenade_launcher]
   units:
@@ -361,7 +369,9 @@ red:
   unlocked_units: [crawler, wraith, sabertooth, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist, mass_produced_wraith]
+  perks: [giant_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     wraith: [range_enhancement]
   units:
@@ -409,14 +419,16 @@ red:
 kind: state
 round: 5
 random_state: [18128695812405136728, 4599951882034305733, 2263229028176317520, 110693408951253604]
-reinforce_pool:
-  removed: [improved_fortress, smart_marksman, assault_fang, subsidized_crawler, improved_sledgehammer, mass_produced_wraith, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.smart, fang.assault, crawler.subsidized, sledgehammer.improved, wraith.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1030673496293661660, 13483678255760307291, 5229701107414076629, 475376939402858430]
   reactor_core: 2525
@@ -424,7 +436,7 @@ blue:
   unlocked_units: [marksman, mustang, fang, crawler, sledgehammer, hound, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 0}
-  officers: [supply_specialist, supply_enhancement]
+  perks: [supply_specialist, supply_enhancement]
   techs:
     marksman: [aerial_specialization]
     fang: [grenade_launcher]
@@ -457,7 +469,9 @@ red:
   unlocked_units: [fortress, rhino, crawler, wraith, sabertooth, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [giant_specialist, mass_produced_wraith]
+  perks: [giant_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     rhino: [armor_enhancement]
     wraith: [range_enhancement]
@@ -515,14 +529,16 @@ red:
 kind: state
 round: 6
 random_state: [5930054912698601166, 6772083799881875209, 7262901516856941404, 14025366739796285735]
-reinforce_pool:
-  removed: [improved_fortress, smart_marksman, assault_fang, subsidized_crawler, improved_sledgehammer, mass_produced_wraith, mass_produced_sandworm, improved_tarantula, improved_void_eye, redeployment]
-reinforce_offers:
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.smart, fang.assault, crawler.subsidized, sledgehammer.improved, wraith.mass_produced, sandworm.mass_produced, tarantula.improved, void_eye.improved, redeployment]
+    offers:
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1030673496293661660, 13483678255760307291, 5229701107414076629, 475376939402858430]
   reactor_core: 2525
@@ -531,7 +547,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 21, contraption: 0}
-  officers: [supply_specialist, supply_enhancement]
+  perks: [supply_specialist, supply_enhancement]
   techs:
     marksman: [aerial_specialization]
     fang: [grenade_launcher]
@@ -572,7 +588,9 @@ red:
   - {index: 0, name: redeployment, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 1}
-  officers: [giant_specialist, mass_produced_wraith]
+  perks: [giant_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     rhino: [armor_enhancement]
     wraith: [range_enhancement]
@@ -633,14 +651,16 @@ red:
 kind: state
 round: 7
 random_state: [4704068144095816268, 17431658598511730769, 5733204335729624600, 15663026403014234374]
-reinforce_pool:
-  removed: [improved_fortress, smart_marksman, assault_fang, subsidized_crawler, improved_sledgehammer, mass_produced_wraith, mass_produced_sandworm, improved_tarantula, improved_void_eye, ion_blast, redeployment]
-reinforce_offers:
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.smart, fang.assault, crawler.subsidized, sledgehammer.improved, wraith.mass_produced, sandworm.mass_produced, tarantula.improved, void_eye.improved, ion_blast, redeployment]
+    offers:
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [1030673496293661660, 13483678255760307291, 5229701107414076629, 475376939402858430]
   reactor_core: 2525
@@ -649,7 +669,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 24, contraption: 1}
-  officers: [supply_specialist, supply_enhancement]
+  perks: [supply_specialist, supply_enhancement]
   techs:
     marksman: [aerial_specialization]
     fang: [grenade_launcher, range_enhancement]
@@ -695,7 +715,9 @@ red:
   - {index: 2, name: ion_blast, cooldown: 0}
   - {index: 3, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 18, contraption: 1}
-  officers: [giant_specialist, mass_produced_wraith]
+  perks: [giant_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     rhino: [armor_enhancement]
     wraith: [range_enhancement]

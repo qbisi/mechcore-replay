@@ -121,7 +121,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_heavy_armor]
   next_index: {unit: 5, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -137,7 +137,7 @@ red:
   unlocked_units: [crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [16482681882199434046, 11541632183286129696, 1662772925976839162, 2231610967708128868]
-reinforce_pool:
-  removed: [assault_fang, subsidized_crawler, extended_range_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: officer, name: mass_produced_scorpion, cost: 0}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, crawler.subsidized, sledgehammer.extended_range, hound.strike]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: variant, name: scorpion.mass_produced, cost: 0}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18074065331782001924, 11493195315290381436, 12105406590011549029, 16511155591860537998]
   reactor_core: 4600
@@ -192,7 +194,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_laser_sight]
   next_index: {unit: 7, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -140, y: -190}, exp: 280/750}
   - {name: hound, index: 1, value: 100, position: {x: 140, y: -190}, exp: 353/750}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [fang, crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -225}, exp: 37/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -225}, exp: 41/450, rotated: true}
@@ -225,7 +227,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: improved_wasp}
+- {type: choose_reinforce_item, index: 3, name: wasp.improved}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: move_unit, index: 7, position: {x: -270, y: -265}, rotated: true}
@@ -244,14 +246,16 @@ red:
 kind: state
 round: 3
 random_state: [1470304226601476340, 492370699252735046, 9694085419208379584, 5365649015354353970]
-reinforce_pool:
-  removed: [improved_wasp, assault_fang, subsidized_crawler, extended_range_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
-- {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
-- {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
-- {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, fang.assault, crawler.subsidized, sledgehammer.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [9255066634971640822, 14027861535021276189, 5571301982572249185, 10006522646073123139]
   reactor_core: 4400
@@ -261,7 +265,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_laser_sight, basic_fire_control_system]
   next_index: {unit: 9, contraption: 0}
-  officers: [basic_equipment_specialist, improved_wasp]
+  perks: [basic_equipment_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -140, y: -190}, exp: 598/750}
   - {name: hound, index: 1, value: 100, position: {x: 140, y: -190}, exp: 405/750}
@@ -282,7 +288,7 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -225}, exp: 66/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -225}, exp: 83/450, rotated: true}
@@ -325,14 +331,16 @@ red:
 kind: state
 round: 4
 random_state: [2362046331719469556, 1087640164967001775, 14543404589517233396, 15006340476098635399]
-reinforce_pool:
-  removed: [improved_wasp, assault_fang, subsidized_crawler, extended_range_sledgehammer, mass_produced_scorpion, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, fang.assault, crawler.subsidized, sledgehammer.extended_range, scorpion.mass_produced, tarantula.improved, hound.strike]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14412131216425078440, 1120655294106759050, 4493806470601765783, 552756442707084459]
   reactor_core: 3829
@@ -342,7 +350,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 12, contraption: 0}
-  officers: [basic_equipment_specialist, improved_wasp]
+  perks: [basic_equipment_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -140, y: -190}, exp: 750/750}
   - {name: hound, index: 1, value: 100, position: {x: 140, y: -190}, exp: 457/750}
@@ -366,7 +376,7 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -225}, exp: 86/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -225}, exp: 120/450, rotated: true}
@@ -413,14 +423,16 @@ red:
 kind: state
 round: 5
 random_state: [2664462717335429341, 807275788693041029, 10104979462876650487, 10769356034137227871]
-reinforce_pool:
-  removed: [improved_wasp, assault_fang, subsidized_crawler, extended_range_sledgehammer, mass_produced_scorpion, improved_tarantula, strike_hound, electromagnetic_impact]
-reinforce_offers:
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: equipment, name: nullifier_armor, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, fang.assault, crawler.subsidized, sledgehammer.extended_range, scorpion.mass_produced, tarantula.improved, hound.strike, electromagnetic_impact]
+    offers:
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: equipment, name: nullifier_armor, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13845397831179593097, 18001529670673158837, 5351956545667087679, 3847236286282753223]
   reactor_core: 3829
@@ -430,7 +442,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 14, contraption: 0}
-  officers: [basic_equipment_specialist, improved_wasp]
+  perks: [basic_equipment_specialist]
+  variants:
+    wasp: [improved]
   techs:
     wasp: [range_enhancement]
   units:
@@ -460,7 +474,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 17, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -225}, exp: 93/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -140, y: -225}, exp: 171/450, rotated: true}
@@ -514,14 +528,16 @@ red:
 kind: state
 round: 6
 random_state: [13381856479332930705, 796103445716350585, 18061296613804858424, 16238981665199407527]
-reinforce_pool:
-  removed: [improved_wasp, assault_fang, subsidized_crawler, extended_range_sledgehammer, mass_produced_phoenix, mass_produced_scorpion, improved_tarantula, strike_hound, electromagnetic_impact, lightning_storm, acid_blast]
-reinforce_offers:
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, fang.assault, crawler.subsidized, sledgehammer.extended_range, phoenix.mass_produced, scorpion.mass_produced, tarantula.improved, hound.strike, electromagnetic_impact, lightning_storm, acid_blast]
+    offers:
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [906029636871050235, 8337011990981282307, 420725540372502710, 1643349418253739288]
   reactor_core: 2853
@@ -533,7 +549,9 @@ blue:
   battle_skills:
   - {index: 0, name: lightning_storm, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [basic_equipment_specialist, improved_wasp]
+  perks: [basic_equipment_specialist]
+  variants:
+    wasp: [improved]
   techs:
     wasp: [range_enhancement]
     hound: [range_enhancement]
@@ -567,7 +585,7 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   - {index: 1, name: acid_blast, cooldown: 3}
   next_index: {unit: 19, contraption: 3}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fang: [range_enhancement]
   units:
@@ -627,14 +645,16 @@ red:
 kind: state
 round: 7
 random_state: [15909298424343309537, 3044466712039808317, 14404056355424483595, 9043161121625686192]
-reinforce_pool:
-  removed: [improved_wasp, assault_fang, subsidized_crawler, extended_range_sledgehammer, mass_produced_phoenix, mass_produced_scorpion, improved_tarantula, strike_hound, incendiary_bomb, electromagnetic_impact, lightning_storm, acid_blast]
-reinforce_offers:
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, fang.assault, crawler.subsidized, sledgehammer.extended_range, phoenix.mass_produced, scorpion.mass_produced, tarantula.improved, hound.strike, incendiary_bomb, electromagnetic_impact, lightning_storm, acid_blast]
+    offers:
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [7633461237768764640, 8860672553575121230, 89068932135947085, 17141664108458105288]
   reactor_core: 1807
@@ -646,7 +666,9 @@ blue:
   battle_skills:
   - {index: 0, name: lightning_storm, cooldown: 4}
   next_index: {unit: 18, contraption: 0}
-  officers: [basic_equipment_specialist, efficient_light_manufacturing, improved_wasp]
+  perks: [basic_equipment_specialist, efficient_light_manufacturing]
+  variants:
+    wasp: [improved]
   techs:
     wasp: [range_enhancement]
     hound: [range_enhancement]
@@ -683,7 +705,7 @@ red:
   - {index: 1, name: acid_blast, cooldown: 2}
   - {index: 2, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 21, contraption: 3}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fang: [range_enhancement]
     scorpion: [range_enhancement]
@@ -753,14 +775,16 @@ red:
 kind: state
 round: 8
 random_state: [15894123769304960011, 6605235710646152136, 3121936026715715730, 16334595466568873388]
-reinforce_pool:
-  removed: [improved_wasp, assault_fang, subsidized_crawler, extended_range_sledgehammer, mass_produced_phoenix, mass_produced_scorpion, improved_tarantula, strike_hound, incendiary_bomb, electromagnetic_impact, lightning_storm, acid_blast]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, fang.assault, crawler.subsidized, sledgehammer.extended_range, phoenix.mass_produced, scorpion.mass_produced, tarantula.improved, hound.strike, incendiary_bomb, electromagnetic_impact, lightning_storm, acid_blast]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18373422725184676966, 1307312214527522531, 13089812344677808045, 7714898031941930538]
   reactor_core: 1687
@@ -773,7 +797,9 @@ blue:
   - {index: 0, name: lightning_storm, cooldown: 3}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 71, y: 75}, {x: 176, y: 75}], grid_rows: {3: [16, 28, 62, 126, 255, 511, 2047, 4095, 2046, 2046, 1020, 240], 4: [112, 252, 510, 2046, 4095, 4095, 4095, 4095, 2046, 2046, 1020, 240], 5: [240, 1020, 2046, 2046, 4095, 4095, 4095, 2047, 1022, 510, 252, 112], 6: [240, 1020, 2046, 2046, 2047, 1023, 511, 255, 126, 126, 60, 48]}}]}
   next_index: {unit: 21, contraption: 0}
-  officers: [basic_equipment_specialist, efficient_light_manufacturing, improved_wasp]
+  perks: [basic_equipment_specialist, efficient_light_manufacturing]
+  variants:
+    wasp: [improved]
   techs:
     wasp: [range_enhancement]
     hound: [range_enhancement]
@@ -815,7 +841,7 @@ red:
   - {index: 2, name: incendiary_bomb, cooldown: 2}
   - {index: 3, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 25, contraption: 5}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fang: [range_enhancement]
     scorpion: [range_enhancement]

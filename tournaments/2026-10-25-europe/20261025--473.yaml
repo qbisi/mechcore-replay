@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [9357365765276508707, 8954310268752727442, 9309803365798763312, 7122702608281382362]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_crawler, improved_sledgehammer]
-reinforce_offers:
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, crawler.elite, sledgehammer.improved]
+    offers:
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4950578115742142384, 7505506482511970328, 4368399441851795151, 8254601385937567633]
   reactor_core: 4200
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [crawler, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 10, y: -110}, exp: 200/750}
   - {name: vortex, index: 1, value: 100, position: {x: -90, y: -110}, exp: 383/750}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [marksman, sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -60, y: -190}, exp: 334/750}
   - {name: vortex, index: 1, value: 100, position: {x: 70, y: -190}, exp: 301/750}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: assault_vulcan}
+- {type: choose_reinforce_item, index: 3, name: vulcan.assault}
 - {type: unlock_unit, name: vulcan}
 - {type: buy_unit, name: vulcan}
 - {type: move_unit, index: 7, position: {x: 60, y: -30}}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [14307644722874035313, 14734273577817661605, 15085929437077738257, 17898903848280021036]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, elite_crawler, improved_sledgehammer]
-reinforce_offers:
-- {type: unit, name: fang_2x_lv2, unit: fang, level: 2, squads: 2, cost: 0}
-- {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
-- {type: unit, name: sabertooth_2x_lv1, unit: sabertooth, level: 1, squads: 2, cost: 100}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, crawler.elite, sledgehammer.improved]
+    offers:
+    - {type: unit, name: fang_2x_lv2, unit: fang, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: sabertooth_2x_lv1, unit: sabertooth, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [4950578115742142384, 7505506482511970328, 4368399441851795151, 8254601385937567633]
   reactor_core: 4200
@@ -260,7 +264,9 @@ blue:
   unlocked_units: [vulcan, crawler, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [giant_specialist, assault_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [assault]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 10, y: -110}, exp: 350/750}
   - {name: vortex, index: 1, value: 100, position: {x: -90, y: -110}, exp: 573/750}
@@ -280,7 +286,7 @@ red:
   unlocked_units: [marksman, sledgehammer, sabertooth, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     vortex: [machine_learning]
@@ -324,14 +330,16 @@ red:
 kind: state
 round: 4
 random_state: [2622116705506740467, 2955736114910034018, 9122805878546104700, 9190206168496874845]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, elite_crawler, improved_sledgehammer, mass_produced_scorpion, extended_range_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, crawler.elite, sledgehammer.improved, scorpion.mass_produced, sabertooth.extended_range]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4950578115742142384, 7505506482511970328, 4368399441851795151, 8254601385937567633]
   reactor_core: 3300
@@ -339,7 +347,9 @@ blue:
   unlocked_units: [marksman, vulcan, crawler, scorpion, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist, assault_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     scorpion: [siege_mode]
   units:
@@ -363,7 +373,7 @@ red:
   unlocked_units: [marksman, mustang, sledgehammer, sabertooth, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     sabertooth: [doubleshot]
@@ -413,14 +423,16 @@ red:
 kind: state
 round: 5
 random_state: [3534807040570073657, 12767390139826806088, 6292045865125782119, 6886006258395565605]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, elite_crawler, improved_sledgehammer, mass_produced_scorpion, extended_range_sabertooth]
-reinforce_offers:
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, crawler.elite, sledgehammer.improved, scorpion.mass_produced, sabertooth.extended_range]
+    offers:
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4950578115742142384, 7505506482511970328, 4368399441851795151, 8254601385937567633]
   reactor_core: 3300
@@ -430,7 +442,9 @@ blue:
   battle_skills:
   - {index: 0, name: mobilize_battleship, cooldown: 3}
   next_index: {unit: 12, contraption: 0}
-  officers: [giant_specialist, assault_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     vulcan: [incendiary_bomb]
     scorpion: [siege_mode]
@@ -457,7 +471,7 @@ red:
   unlocked_units: [marksman, mustang, steel_ball, sledgehammer, sabertooth, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     sabertooth: [doubleshot, range_enhancement]
@@ -507,14 +521,16 @@ red:
 kind: state
 round: 6
 random_state: [13414734877760561209, 15205466765576313269, 17598463285409135366, 15009959817292913019]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, mass_produced_melting_point, elite_crawler, improved_sledgehammer, mass_produced_scorpion, extended_range_sabertooth]
-reinforce_offers:
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, melting_point.mass_produced, crawler.elite, sledgehammer.improved, scorpion.mass_produced, sabertooth.extended_range]
+    offers:
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4950578115742142384, 7505506482511970328, 4368399441851795151, 8254601385937567633]
   reactor_core: 3300
@@ -524,7 +540,9 @@ blue:
   battle_skills:
   - {index: 0, name: mobilize_battleship, cooldown: 2}
   next_index: {unit: 14, contraption: 0}
-  officers: [giant_specialist, assault_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     vulcan: [incendiary_bomb]
     scorpion: [doubleshot, siege_mode]
@@ -553,7 +571,7 @@ red:
   unlocked_units: [marksman, melting_point, mustang, steel_ball, sledgehammer, sabertooth, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     melting_point: [energy_diffraction]
@@ -616,14 +634,16 @@ red:
 kind: state
 round: 7
 random_state: [15997977491939675505, 12713785172039821107, 12329717588947642965, 9394519131834812750]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_vulcan, mass_produced_melting_point, elite_crawler, improved_sledgehammer, mass_produced_scorpion, extended_range_sabertooth]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.assault, melting_point.mass_produced, crawler.elite, sledgehammer.improved, scorpion.mass_produced, sabertooth.extended_range]
+    offers:
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [4950578115742142384, 7505506482511970328, 4368399441851795151, 8254601385937567633]
   reactor_core: 1088
@@ -633,7 +653,9 @@ blue:
   battle_skills:
   - {index: 0, name: mobilize_battleship, cooldown: 1}
   next_index: {unit: 16, contraption: 0}
-  officers: [mass_produced_laser_sight, giant_specialist, assault_vulcan]
+  perks: [mass_produced_laser_sight, giant_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     vulcan: [incendiary_bomb]
     scorpion: [doubleshot, siege_mode]
@@ -665,7 +687,7 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 0}
-  officers: [mass_produced_laser_sight, cost_control_specialist]
+  perks: [mass_produced_laser_sight, cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     melting_point: [energy_diffraction]

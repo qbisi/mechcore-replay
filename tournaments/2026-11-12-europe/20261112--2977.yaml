@@ -122,7 +122,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [10758462481869814803, 14802338070730246308, 15932582631084460683, 8613963991008372883]
-reinforce_pool:
-  removed: [subsidized_marksman, assault_fang, improved_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: officer, name: extended_range_arclight, cost: 50}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: officer, name: extended_range_sabertooth, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.assault, sledgehammer.improved, hound.strike]
+    offers:
+    - {type: variant, name: arclight.extended_range, cost: 50}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: variant, name: sabertooth.extended_range, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17042781766639039471, 9569434890162040514, 12545998638459507927, 11496577517901217327]
   reactor_core: 4900
@@ -197,7 +199,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -280, y: -190}, exp: 216/750}
   - {name: hound, index: 1, value: 100, position: {x: 70, y: -150}, exp: 198/750}
@@ -216,7 +218,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -250, y: -145}, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -85, y: -130}, exp: 40/600}
@@ -231,7 +233,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 3, name: phantom_ray.extended_range}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
@@ -251,14 +253,16 @@ red:
 kind: state
 round: 3
 random_state: [1719982695471095926, 14062007716518448987, 5037930502598910387, 12426421398865878624]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, assault_fang, improved_sledgehammer, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.assault, sledgehammer.improved, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17042781766639039471, 9569434890162040514, 12545998638459507927, 11496577517901217327]
   reactor_core: 4900
@@ -268,7 +272,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [training_specialist, extended_range_phantom_ray]
+  perks: [training_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     phantom_ray: [stealth_cloak]
   units:
@@ -291,7 +297,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 9, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -250, y: -145}, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -85, y: -130}, exp: 60/600}
@@ -331,14 +337,16 @@ red:
 kind: state
 round: 4
 random_state: [9003074671648595000, 3561194973307810535, 13772972744805680371, 3594793526333309844]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, assault_fang, improved_sledgehammer, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.assault, sledgehammer.improved, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: sabertooth_1x_lv3, unit: sabertooth, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [17042781766639039471, 9569434890162040514, 12545998638459507927, 11496577517901217327]
   reactor_core: 3834
@@ -348,7 +356,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 11, contraption: 0}
-  officers: [training_specialist, extended_range_phantom_ray]
+  perks: [training_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     phantom_ray: [stealth_cloak]
   units:
@@ -375,7 +385,7 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 3}
   next_index: {unit: 11, contraption: 1}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     wasp: [electromagnetic_shot]
   units:
@@ -426,14 +436,16 @@ red:
 kind: state
 round: 5
 random_state: [17126276561314199107, 7518459177990995189, 11571211837427670736, 17943723619077891593]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, improved_steel_ball, assault_fang, improved_sledgehammer, improved_wraith, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, steel_ball.improved, fang.assault, sledgehammer.improved, wraith.improved, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17042781766639039471, 9569434890162040514, 12545998638459507927, 11496577517901217327]
   reactor_core: 3834
@@ -444,7 +456,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 15, contraption: 1}
-  officers: [training_specialist, extended_range_phantom_ray]
+  perks: [training_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     wraith: [degeneration_beam]
     phantom_ray: [stealth_cloak]
@@ -476,7 +490,7 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 2}
   next_index: {unit: 16, contraption: 1}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     wasp: [electromagnetic_shot]
     steel_ball: [kinetic_charge]
@@ -534,14 +548,16 @@ red:
 kind: state
 round: 6
 random_state: [17505636757779931675, 7827720517818348381, 8757398314953646294, 18333377137269727780]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, improved_steel_ball, assault_fang, improved_sledgehammer, improved_wraith, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, steel_ball.improved, fang.assault, sledgehammer.improved, wraith.improved, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [17042781766639039471, 9569434890162040514, 12545998638459507927, 11496577517901217327]
   reactor_core: 3834
@@ -552,7 +568,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 17, contraption: 1}
-  officers: [training_specialist, mass_production_fire_control_system, extended_range_phantom_ray]
+  perks: [training_specialist, mass_production_fire_control_system]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     wraith: [degeneration_beam]
     phantom_ray: [stealth_cloak]
@@ -586,7 +604,7 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 1}
   next_index: {unit: 17, contraption: 1}
-  officers: [secondary_equipment_expert, mass_production_fire_control_system]
+  perks: [secondary_equipment_expert, mass_production_fire_control_system]
   techs:
     wasp: [electromagnetic_shot, range_enhancement]
     steel_ball: [kinetic_charge]
@@ -645,14 +663,16 @@ red:
 kind: state
 round: 7
 random_state: [17202098070017831332, 15045555053917818697, 5272636142230156151, 196367162153485074]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, fortified_mustang, improved_steel_ball, assault_fang, improved_sledgehammer, extended_range_phoenix, improved_wraith, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.fortified, steel_ball.improved, fang.assault, sledgehammer.improved, phoenix.extended_range, wraith.improved, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17042781766639039471, 9569434890162040514, 12545998638459507927, 11496577517901217327]
   reactor_core: 3834
@@ -663,7 +683,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 21, contraption: 2}
-  officers: [training_specialist, mass_production_fire_control_system, extended_range_phantom_ray]
+  perks: [training_specialist, mass_production_fire_control_system]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     wraith: [degeneration_beam]
     phantom_ray: [stealth_cloak]
@@ -702,7 +724,7 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 0}
   next_index: {unit: 21, contraption: 1}
-  officers: [secondary_equipment_expert, mass_production_fire_control_system]
+  perks: [secondary_equipment_expert, mass_production_fire_control_system]
   techs:
     wasp: [energy_shield, electromagnetic_shot, range_enhancement]
     steel_ball: [kinetic_charge]
@@ -768,14 +790,16 @@ red:
 kind: state
 round: 8
 random_state: [16719027576554464223, 1863567453433827627, 3315177724730384858, 15240974899159561962]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, fortified_mustang, improved_steel_ball, assault_fang, improved_sledgehammer, extended_range_phoenix, improved_wraith, extended_range_phantom_ray, strike_hound, orbital_javelin]
-reinforce_offers:
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, mustang.fortified, steel_ball.improved, fang.assault, sledgehammer.improved, phoenix.extended_range, wraith.improved, phantom_ray.extended_range, hound.strike, orbital_javelin]
+    offers:
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17042781766639039471, 9569434890162040514, 12545998638459507927, 11496577517901217327]
   reactor_core: 1815
@@ -787,7 +811,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 23, contraption: 2}
-  officers: [training_specialist, mass_production_fire_control_system, extended_range_phantom_ray]
+  perks: [training_specialist, mass_production_fire_control_system]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     phoenix: [elite_marksman]
     wraith: [degeneration_beam]
@@ -830,7 +856,7 @@ red:
   - {index: 0, name: rhino_assault, cooldown: 3}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 23, contraption: 1}
-  officers: [secondary_equipment_expert, mass_production_fire_control_system]
+  perks: [secondary_equipment_expert, mass_production_fire_control_system]
   techs:
     wasp: [energy_shield, electromagnetic_shot, range_enhancement]
     mustang: [aerial_specialization, range_enhancement]

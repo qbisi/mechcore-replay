@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -171,14 +171,16 @@ red:
 kind: state
 round: 2
 random_state: [2273989252240509723, 17682026214017766946, 12963138865734269960, 11182667760973110211]
-reinforce_pool:
-  removed: [fortified_mustang, assault_fang, smart_arclight, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: smart_marksman, cost: 0}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.assault, arclight.smart, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: variant, name: marksman.smart, cost: 0}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13892129356103948404, 3620485679133638825, 13092002099391705234, 4398065222644024764]
   reactor_core: 4500
@@ -186,7 +188,7 @@ blue:
   unlocked_units: [fang, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 200, y: -230}, exp: 313/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -180}}
@@ -204,7 +206,7 @@ red:
   unlocked_units: [mustang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -120, y: -110}, exp: 96/750}
   - {name: arclight, index: 1, value: 100, position: {x: 120, y: -110}, exp: 84/750}
@@ -218,13 +220,13 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: elite_steel_ball}
+- {type: choose_reinforce_item, index: 3, name: steel_ball.elite}
 - {type: buy_unit, name: fang}
 - {type: upgrade_technology, unit: hound, tech: incendiary_bomb}
 - {type: move_unit, index: 7, position: {x: -15, y: -250}}
 - {type: unlock_unit, name: scorpion}
 red:
-- {type: choose_reinforce_item, index: 3, name: elite_steel_ball}
+- {type: choose_reinforce_item, index: 3, name: steel_ball.elite}
 - {type: unlock_unit, name: steel_ball}
 - {type: buy_unit, name: steel_ball}
 - {type: move_unit, index: 6, position: {x: 155, y: -300}}
@@ -234,14 +236,16 @@ red:
 kind: state
 round: 3
 random_state: [15324690227717175423, 3727847918299295204, 8871069496402930347, 13882460093756510215]
-reinforce_pool:
-  removed: [fortified_mustang, elite_steel_ball, assault_fang, smart_arclight, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
-- {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
-- {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, steel_ball.elite, fang.assault, arclight.smart, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: tarantula_1x_lv2, unit: tarantula, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [13892129356103948404, 3620485679133638825, 13092002099391705234, 4398065222644024764]
   reactor_core: 4500
@@ -249,7 +253,9 @@ blue:
   unlocked_units: [fang, scorpion, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [fortified_specialist, elite_steel_ball]
+  perks: [fortified_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     hound: [incendiary_bomb]
   units:
@@ -272,7 +278,9 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 7, contraption: 2}
-  officers: [missile_specialist, elite_steel_ball]
+  perks: [missile_specialist]
+  variants:
+    steel_ball: [elite]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -120, y: -110}, exp: 126/750}
   - {name: arclight, index: 1, value: 100, position: {x: 120, y: -110}, exp: 201/750}
@@ -311,14 +319,16 @@ red:
 kind: state
 round: 4
 random_state: [16680442666175312255, 228122342026418505, 14058565654176492955, 16357394152180071076]
-reinforce_pool:
-  removed: [fortified_mustang, elite_steel_ball, assault_fang, extended_range_sledgehammer, smart_arclight, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: equipment, name: haste_module, cost: 0}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, steel_ball.elite, fang.assault, sledgehammer.extended_range, arclight.smart, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13892129356103948404, 3620485679133638825, 13092002099391705234, 4398065222644024764]
   reactor_core: 4500
@@ -326,7 +336,9 @@ blue:
   unlocked_units: [marksman, fang, sledgehammer, scorpion, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 2}
-  officers: [fortified_specialist, elite_steel_ball]
+  perks: [fortified_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     hound: [incendiary_bomb]
   units:
@@ -355,7 +367,9 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 11, contraption: 2}
-  officers: [missile_specialist, elite_steel_ball]
+  perks: [missile_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -401,14 +415,16 @@ red:
 kind: state
 round: 5
 random_state: [6228513684160112002, 5498912747295779235, 2187232269196633390, 16468723045421814573]
-reinforce_pool:
-  removed: [fortified_mustang, elite_steel_ball, assault_fang, extended_range_sledgehammer, smart_arclight, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, steel_ball.elite, fang.assault, sledgehammer.extended_range, arclight.smart, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13892129356103948404, 3620485679133638825, 13092002099391705234, 4398065222644024764]
   reactor_core: 4500
@@ -416,7 +432,9 @@ blue:
   unlocked_units: [marksman, fang, sledgehammer, scorpion, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 5}
-  officers: [advanced_defensive_tactics, fortified_specialist, elite_steel_ball]
+  perks: [advanced_defensive_tactics, fortified_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     hound: [incendiary_bomb]
   units:
@@ -445,7 +463,9 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   next_index: {unit: 13, contraption: 4}
-  officers: [missile_specialist, elite_steel_ball]
+  perks: [missile_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -493,14 +513,16 @@ red:
 kind: state
 round: 6
 random_state: [15380863211050954339, 14821506339231609314, 12120599524715618313, 16593993287370138888]
-reinforce_pool:
-  removed: [fortified_mustang, elite_steel_ball, assault_fang, extended_range_sledgehammer, smart_arclight, assault_scorpion, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, steel_ball.elite, fang.assault, sledgehammer.extended_range, arclight.smart, scorpion.assault, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13892129356103948404, 3620485679133638825, 13092002099391705234, 4398065222644024764]
   reactor_core: 4050
@@ -508,7 +530,9 @@ blue:
   unlocked_units: [marksman, fang, sledgehammer, scorpion, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 5}
-  officers: [advanced_defensive_tactics, fortified_specialist, elite_steel_ball]
+  perks: [advanced_defensive_tactics, fortified_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     scorpion: [range_enhancement]
     hound: [incendiary_bomb]
@@ -541,7 +565,9 @@ red:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   - {index: 1, name: mobile_beacon_card, cooldown: 0}
   next_index: {unit: 15, contraption: 6}
-  officers: [missile_specialist, elite_steel_ball]
+  perks: [missile_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     steel_ball: [range_enhancement, kinetic_charge]
   units:
@@ -592,14 +618,16 @@ red:
 kind: state
 round: 7
 random_state: [12480423574012846953, 15508896637935825688, 4608503165236206350, 14509694876593654366]
-reinforce_pool:
-  removed: [fortified_mustang, elite_steel_ball, assault_fang, extended_range_sledgehammer, smart_arclight, assault_scorpion, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 50}
-- {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
-- {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, steel_ball.elite, fang.assault, sledgehammer.extended_range, arclight.smart, scorpion.assault, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [13892129356103948404, 3620485679133638825, 13092002099391705234, 4398065222644024764]
   reactor_core: 4050
@@ -610,7 +638,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 18, contraption: 5}
-  officers: [advanced_defensive_tactics, fortified_specialist, elite_steel_ball]
+  perks: [advanced_defensive_tactics, fortified_specialist]
+  variants:
+    steel_ball: [elite]
   techs:
     scorpion: [range_enhancement]
     hound: [incendiary_bomb]
@@ -645,7 +675,9 @@ red:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   - {index: 1, name: mobile_beacon_card, cooldown: 0}
   next_index: {unit: 17, contraption: 6}
-  officers: [missile_specialist, advanced_targeting_system, elite_steel_ball]
+  perks: [missile_specialist, advanced_targeting_system]
+  variants:
+    steel_ball: [elite]
   techs:
     steel_ball: [range_enhancement, kinetic_charge]
   units:

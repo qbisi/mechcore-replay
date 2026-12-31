@@ -120,7 +120,7 @@ blue:
   unlocked_units: [fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [17518744793660341371, 18357446080149247270, 18290362687727703469, 8501321927982265121]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, elite_crawler]
-reinforce_offers:
-- {type: officer, name: extended_range_arclight, cost: 50}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: officer, name: extended_range_sledgehammer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, crawler.elite]
+    offers:
+    - {type: variant, name: arclight.extended_range, cost: 50}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: variant, name: sledgehammer.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9331184942202499006, 5284512922142411312, 8651717860864471651, 6849971547418770120]
   reactor_core: 4000
@@ -190,7 +192,7 @@ blue:
   unlocked_units: [crawler, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -210,7 +212,7 @@ red:
   unlocked_units: [marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -205, y: -170}}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -105}, exp: 17/600, rotated: true}
@@ -236,7 +238,7 @@ blue:
 - {type: upgrade_unit, index: 0}
 - {type: upgrade_unit, index: 1}
 red:
-- {type: choose_reinforce_item, index: 0, name: extended_range_arclight}
+- {type: choose_reinforce_item, index: 0, name: arclight.extended_range}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 4}}
 - {type: unlock_unit, name: arclight}
@@ -251,14 +253,16 @@ red:
 kind: state
 round: 3
 random_state: [8740242175880605303, 18335660682740984237, 11132706982241048545, 13560842165833098960]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, elite_crawler, extended_range_arclight]
-reinforce_offers:
-- {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, crawler.elite, arclight.extended_range]
+    offers:
+    - {type: unit, name: void_eye_2x_lv2, unit: void_eye, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [9331184942202499006, 5284512922142411312, 8651717860864471651, 6849971547418770120]
   reactor_core: 4000
@@ -266,7 +270,7 @@ blue:
   unlocked_units: [crawler, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -292,7 +296,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -205, y: -170}}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -105}, exp: 54/600, rotated: true}
@@ -333,14 +339,16 @@ red:
 kind: state
 round: 4
 random_state: [2892096320517722617, 714819603337078428, 14998378070162953011, 12658035366081521631]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, elite_crawler, extended_range_arclight, mass_produced_phoenix]
-reinforce_offers:
-- {type: equipment, name: nullifier_armor, cost: 300}
-- {type: equipment, name: regeneration_barrier, cost: 350}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, crawler.elite, arclight.extended_range, phoenix.mass_produced]
+    offers:
+    - {type: equipment, name: nullifier_armor, cost: 300}
+    - {type: equipment, name: regeneration_barrier, cost: 350}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9331184942202499006, 5284512922142411312, 8651717860864471651, 6849971547418770120]
   reactor_core: 4000
@@ -348,7 +356,7 @@ blue:
   unlocked_units: [crawler, phoenix, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -378,7 +386,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     marksman: [range_enhancement]
     fang: [range_enhancement]
@@ -426,14 +436,16 @@ red:
 kind: state
 round: 5
 random_state: [16350841524781114848, 5893407881890586075, 5926097258540244001, 11034213776665070563]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_fang, elite_crawler, extended_range_arclight, mass_produced_phoenix]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 150}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 150}
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, fang.assault, crawler.elite, arclight.extended_range, phoenix.mass_produced]
+    offers:
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: hound_2x_lv3, unit: hound, level: 3, squads: 2, cost: 150}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [9331184942202499006, 5284512922142411312, 8651717860864471651, 6849971547418770120]
   reactor_core: 3214
@@ -442,7 +454,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [regeneration_barrier]
   next_index: {unit: 16, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     vortex: [machine_learning, range_enhancement]
   units:
@@ -474,7 +486,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     marksman: [range_enhancement]
     fang: [range_enhancement]
@@ -540,14 +554,16 @@ red:
 kind: state
 round: 6
 random_state: [11590077378089489051, 10516097579202466059, 1931998603105649795, 16088569621165709049]
-reinforce_pool:
-  removed: [extended_range_fortress, extended_range_marksman, assault_fang, elite_crawler, extended_range_arclight, mass_produced_phoenix, mass_produced_scorpion]
-reinforce_offers:
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: officer, name: elite_wasp, cost: 0}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.extended_range, fang.assault, crawler.elite, arclight.extended_range, phoenix.mass_produced, scorpion.mass_produced]
+    offers:
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: variant, name: wasp.elite, cost: 0}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9331184942202499006, 5284512922142411312, 8651717860864471651, 6849971547418770120]
   reactor_core: 2410
@@ -558,7 +574,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fortress: [range_enhancement]
     vortex: [machine_learning, range_enhancement]
@@ -594,7 +610,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 4}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     fang: [range_enhancement]
@@ -665,14 +683,16 @@ red:
 kind: state
 round: 7
 random_state: [7408935963320454382, 6349643288521669223, 10269660693597594324, 15849647286423910790]
-reinforce_pool:
-  removed: [extended_range_fortress, extended_range_marksman, assault_fang, elite_crawler, extended_range_arclight, mass_produced_phoenix, mass_produced_scorpion, incendiary_bomb]
-reinforce_offers:
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.extended_range, fang.assault, crawler.elite, arclight.extended_range, phoenix.mass_produced, scorpion.mass_produced, incendiary_bomb]
+    offers:
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9331184942202499006, 5284512922142411312, 8651717860864471651, 6849971547418770120]
   reactor_core: 854
@@ -684,7 +704,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 23, contraption: 1}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     fortress: [range_enhancement]
     vortex: [machine_learning, range_enhancement]
@@ -726,7 +746,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 23, contraption: 5}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     fang: [range_enhancement, ignite]

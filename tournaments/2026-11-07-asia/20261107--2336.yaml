@@ -122,7 +122,7 @@ blue:
   unlocked_units: [tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -179,14 +179,16 @@ red:
 kind: state
 round: 2
 random_state: [9841205548826338555, 7269953436652068289, 1751866010919755157, 15568675831277771342]
-reinforce_pool:
-  removed: [subsidized_crawler, smart_arclight, extended_range_sabertooth, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, arclight.smart, sabertooth.extended_range, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13567605997572324581, 575262682862304855, 18069540536980890094, 5924033893752302425]
   reactor_core: 4200
@@ -194,7 +196,7 @@ blue:
   unlocked_units: [crawler, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     void_eye: [charged_shot]
   units:
@@ -215,7 +217,7 @@ red:
   unlocked_units: [crawler, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 110, y: -80}, exp: 60/750}
   - {name: arclight, index: 1, value: 100, position: {x: 180, y: -70}, exp: 29/750}
@@ -242,7 +244,7 @@ blue:
 - {type: strengthen_tower, tower: 0}
 - {type: release_commander_skill, index: 0, name: rhino_assault, target: {area: [{x: -247, y: 289}]}}
 red:
-- {type: choose_reinforce_item, index: 2, name: mass_produced_wasp}
+- {type: choose_reinforce_item, index: 2, name: wasp.mass_produced}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 1}}
 - {type: unlock_unit, name: wasp}
@@ -257,14 +259,16 @@ red:
 kind: state
 round: 3
 random_state: [987158503310714252, 13010901268577313510, 4382718767055099542, 12279981921678412334]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_crawler, smart_arclight, extended_range_sabertooth, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
-- {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, crawler.subsidized, arclight.smart, sabertooth.extended_range, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [13567605997572324581, 575262682862304855, 18069540536980890094, 5924033893752302425]
   reactor_core: 4200
@@ -275,7 +279,7 @@ blue:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 3}
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     void_eye: [charged_shot]
   units:
@@ -301,7 +305,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [sabertooth_specialist, mass_produced_wasp]
+  perks: [sabertooth_specialist]
+  variants:
+    wasp: [mass_produced]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 110, y: -80}, exp: 146/750}
   - {name: arclight, index: 1, value: 100, position: {x: 180, y: -70}, exp: 49/750}
@@ -343,14 +349,16 @@ red:
 kind: state
 round: 4
 random_state: [16251043513543358752, 11028372614172787759, 2952315961348116993, 15227948919754253678]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_crawler, smart_arclight, extended_range_sabertooth, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, crawler.subsidized, arclight.smart, sabertooth.extended_range, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13567605997572324581, 575262682862304855, 18069540536980890094, 5924033893752302425]
   reactor_core: 3414
@@ -361,7 +369,7 @@ blue:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 2}
   next_index: {unit: 12, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     tarantula: [range_enhancement]
     void_eye: [charged_shot]
@@ -391,7 +399,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [sabertooth_specialist, mass_produced_wasp]
+  perks: [sabertooth_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     arclight: [range_enhancement]
   units:
@@ -444,14 +454,16 @@ red:
 kind: state
 round: 5
 random_state: [6726804790682617917, 6868001738386235380, 9404337337280221487, 680295859778265283]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_crawler, smart_arclight, extended_range_sabertooth, improved_tarantula, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 200}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 150}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, crawler.subsidized, arclight.smart, sabertooth.extended_range, tarantula.improved, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [13567605997572324581, 575262682862304855, 18069540536980890094, 5924033893752302425]
   reactor_core: 3414
@@ -464,7 +476,7 @@ blue:
   - {index: 1, name: orbital_javelin, cooldown: 3}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -236, y: -14}, {x: -131, y: -13}]}]}
   next_index: {unit: 14, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     tarantula: [range_enhancement]
     void_eye: [charged_shot]
@@ -497,7 +509,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [sabertooth_specialist, mass_produced_wasp]
+  perks: [sabertooth_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     arclight: [range_enhancement]
     sabertooth: [range_enhancement]
@@ -560,14 +574,16 @@ red:
 kind: state
 round: 6
 random_state: [10547814502557928986, 2128239665637428360, 17089087086241961645, 16793189134047298889]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_crawler, smart_arclight, extended_range_sabertooth, improved_tarantula, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, crawler.subsidized, arclight.smart, sabertooth.extended_range, tarantula.improved, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13567605997572324581, 575262682862304855, 18069540536980890094, 5924033893752302425]
   reactor_core: 2864
@@ -580,7 +596,7 @@ blue:
   - {index: 1, name: orbital_javelin, cooldown: 2}
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 17, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     tarantula: [range_enhancement]
     void_eye: [range_enhancement, charged_shot]
@@ -617,7 +633,9 @@ red:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -154, y: 35}, {x: -49, y: 37}]}]}
   next_index: {unit: 21, contraption: 1}
-  officers: [sabertooth_specialist, mass_produced_wasp]
+  perks: [sabertooth_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     arclight: [range_enhancement]
     sabertooth: [range_enhancement]
@@ -688,14 +706,16 @@ red:
 kind: state
 round: 7
 random_state: [10087315315153071429, 17940635891204504960, 13449275621511133124, 2186081254173649731]
-reinforce_pool:
-  removed: [mass_produced_wasp, subsidized_crawler, smart_arclight, extended_range_sabertooth, improved_tarantula, improved_void_eye, ion_blast, orbital_javelin]
-reinforce_offers:
-- {type: officer, name: assault_fang, cost: 0}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, crawler.subsidized, arclight.smart, sabertooth.extended_range, tarantula.improved, void_eye.improved, ion_blast, orbital_javelin]
+    offers:
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13567605997572324581, 575262682862304855, 18069540536980890094, 5924033893752302425]
   reactor_core: 2272
@@ -709,7 +729,7 @@ blue:
   - {index: 2, name: sticky_oil_bomb, cooldown: 1}
   - {index: 3, name: mobilize_battleship, cooldown: 3}
   next_index: {unit: 20, contraption: 2}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     tarantula: [range_enhancement]
     void_eye: [range_enhancement, charged_shot]
@@ -752,7 +772,9 @@ red:
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   - {index: 3, name: ion_blast, cooldown: 0}
   next_index: {unit: 24, contraption: 1}
-  officers: [sabertooth_specialist, mass_produced_wasp]
+  perks: [sabertooth_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     arclight: [range_enhancement]
     sabertooth: [range_enhancement, secondary_armament]
@@ -823,14 +845,16 @@ red:
 kind: state
 round: 8
 random_state: [18261184636069690837, 950589798400813717, 2750379175390264415, 9326701758725066905]
-reinforce_pool:
-  removed: [quick_teleport, mass_produced_wasp, subsidized_crawler, smart_arclight, extended_range_sabertooth, improved_tarantula, improved_void_eye, ion_blast, orbital_javelin]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, wasp.mass_produced, crawler.subsidized, arclight.smart, sabertooth.extended_range, tarantula.improved, void_eye.improved, ion_blast, orbital_javelin]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13567605997572324581, 575262682862304855, 18069540536980890094, 5924033893752302425]
   reactor_core: 1557
@@ -846,7 +870,7 @@ blue:
   - {index: 4, name: field_recovery, cooldown: 0}
   - {index: 5, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 23, contraption: 5}
-  officers: [quick_teleport, cost_control_specialist]
+  perks: [quick_teleport, cost_control_specialist]
   techs:
     tarantula: [high_explosive_ammo, range_enhancement]
     void_eye: [range_enhancement, charged_shot, suppression_shots]
@@ -891,7 +915,9 @@ red:
   - {index: 2, name: sticky_oil_bomb, cooldown: 1}
   - {index: 3, name: ion_blast, cooldown: 3}
   next_index: {unit: 26, contraption: 2}
-  officers: [sabertooth_specialist, mass_produced_wasp]
+  perks: [sabertooth_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     arclight: [shockwave, range_enhancement]
     sabertooth: [range_enhancement, secondary_armament]
@@ -978,14 +1004,16 @@ red:
 kind: state
 round: 9
 random_state: [13905726855825572947, 16537886399753589027, 2071560261041964030, 7443287721643003233]
-reinforce_pool:
-  removed: [quick_teleport, mass_produced_wasp, subsidized_crawler, smart_arclight, extended_range_sabertooth, improved_tarantula, improved_void_eye, ion_blast, orbital_javelin, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, wasp.mass_produced, crawler.subsidized, arclight.smart, sabertooth.extended_range, tarantula.improved, void_eye.improved, ion_blast, orbital_javelin, redeployment]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13567605997572324581, 575262682862304855, 18069540536980890094, 5924033893752302425]
   reactor_core: 1557
@@ -1002,7 +1030,7 @@ blue:
   - {index: 5, name: mobile_beacon, cooldown: 0}
   - {index: 6, name: redeployment, cooldown: 0}
   next_index: {unit: 26, contraption: 6}
-  officers: [quick_teleport, cost_control_specialist]
+  perks: [quick_teleport, cost_control_specialist]
   techs:
     mustang: [range_enhancement]
     tarantula: [high_explosive_ammo, range_enhancement]
@@ -1053,7 +1081,9 @@ red:
   - {index: 3, name: ion_blast, cooldown: 2}
   - {index: 4, name: redeployment, cooldown: 0}
   next_index: {unit: 29, contraption: 4}
-  officers: [sabertooth_specialist, mass_produced_wasp]
+  perks: [sabertooth_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     crawler: [loose_formation]
     arclight: [shockwave, range_enhancement]
@@ -1150,14 +1180,16 @@ red:
 kind: state
 round: 10
 random_state: [11235865548588211421, 7069641977134408062, 10972201973983213903, 8409393595607835797]
-reinforce_pool:
-  removed: [quick_teleport, mass_produced_wasp, subsidized_crawler, smart_arclight, extended_range_sabertooth, improved_tarantula, improved_void_eye, ion_blast, orbital_javelin, redeployment]
-reinforce_offers:
-- {type: unit, name: hound_3x_lv3, unit: hound, level: 3, squads: 3, cost: 150}
-- {type: unit, name: raiden_1x_lv3, unit: raiden, level: 3, squads: 1, cost: 300}
-- {type: unit, name: wraith_3x_lv1, unit: wraith, level: 1, squads: 3, cost: 150}
-- {type: unit, name: rhino_3x_lv2, unit: rhino, level: 2, squads: 3, cost: 300}
-- {type: supply, name: refund_600, cost: -600}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, wasp.mass_produced, crawler.subsidized, arclight.smart, sabertooth.extended_range, tarantula.improved, void_eye.improved, ion_blast, orbital_javelin, redeployment]
+    offers:
+    - {type: unit, name: hound_3x_lv3, unit: hound, level: 3, squads: 3, cost: 150}
+    - {type: unit, name: raiden_1x_lv3, unit: raiden, level: 3, squads: 1, cost: 300}
+    - {type: unit, name: wraith_3x_lv1, unit: wraith, level: 1, squads: 3, cost: 150}
+    - {type: unit, name: rhino_3x_lv2, unit: rhino, level: 2, squads: 3, cost: 300}
+    - {type: supply, name: refund_600, cost: -600}
 blue:
   random_state: [13567605997572324581, 575262682862304855, 18069540536980890094, 5924033893752302425]
   reactor_core: 1557
@@ -1175,7 +1207,7 @@ blue:
   - {index: 6, name: redeployment, cooldown: 0}
   - {index: 7, name: rhino_assault, cooldown: 3}
   next_index: {unit: 29, contraption: 12}
-  officers: [quick_teleport, cost_control_specialist]
+  perks: [quick_teleport, cost_control_specialist]
   techs:
     mustang: [culling_rounds, range_enhancement]
     tarantula: [high_explosive_ammo, range_enhancement]
@@ -1232,7 +1264,9 @@ red:
   - {index: 4, name: redeployment, cooldown: 0}
   - {index: 5, name: photon_emission, cooldown: 3}
   next_index: {unit: 32, contraption: 11}
-  officers: [sabertooth_specialist, mass_produced_wasp]
+  perks: [sabertooth_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     crawler: [loose_formation]
     arclight: [shockwave, range_enhancement]
@@ -1333,15 +1367,17 @@ red:
 kind: state
 round: 11
 random_state: [4790564797144237835, 4410414388681474664, 325230281426293432, 5519201460364018757]
-reinforce_pool:
-  removed: [quick_teleport, mass_produced_wasp, fortified_mustang, subsidized_crawler, smart_arclight, improved_wraith, extended_range_sabertooth, improved_tarantula, assault_raiden, strike_hound, improved_void_eye, ion_blast, orbital_javelin, redeployment]
-  added: [mass_produced_wraith]
-reinforce_offers:
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [quick_teleport, wasp.mass_produced, mustang.fortified, crawler.subsidized, arclight.smart, wraith.improved, sabertooth.extended_range, tarantula.improved, raiden.assault, hound.strike, void_eye.improved, ion_blast, orbital_javelin, redeployment]
+      added: [wraith.mass_produced]
+    offers:
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13567605997572324581, 575262682862304855, 18069540536980890094, 5924033893752302425]
   reactor_core: 387
@@ -1359,7 +1395,7 @@ blue:
   - {index: 6, name: redeployment, cooldown: 0}
   - {index: 7, name: rhino_assault, cooldown: 2}
   next_index: {unit: 35, contraption: 15}
-  officers: [quick_teleport, cost_control_specialist]
+  perks: [quick_teleport, cost_control_specialist]
   techs:
     mustang: [culling_rounds, range_enhancement]
     wraith: [degeneration_beam]
@@ -1423,7 +1459,9 @@ red:
   - {index: 4, name: redeployment, cooldown: 0}
   - {index: 5, name: photon_emission, cooldown: 2}
   next_index: {unit: 36, contraption: 16}
-  officers: [sabertooth_specialist, mass_produced_wasp]
+  perks: [sabertooth_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     crawler: [loose_formation]
     arclight: [shockwave, range_enhancement]

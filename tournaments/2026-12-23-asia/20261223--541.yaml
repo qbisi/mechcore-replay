@@ -120,7 +120,7 @@ blue:
   unlocked_units: [crawler, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [mustang, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -170,12 +170,14 @@ red:
 kind: state
 round: 2
 random_state: [1320705427458737263, 15579012735749124624, 17384189781954970585, 12501183063691364257]
-reinforce_offers:
-- {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
-- {type: unit, name: hound_1x_lv2, unit: hound, level: 2, squads: 1, cost: 0}
-- {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: stormcaller_1x_lv1, unit: stormcaller, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: hound_1x_lv2, unit: hound, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13989398600904265529, 10227770986000984456, 5601502762967649908, 1537671942147458007]
   reactor_core: 3596
@@ -184,7 +186,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -205, y: -230}, exp: 410/450}
   - {name: crawler, index: 1, value: 100, position: {x: 275, y: -220}, exp: 254/450}
@@ -201,7 +203,7 @@ red:
   unlocked_units: [wasp, mustang, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -110}}
   - {name: vortex, index: 1, value: 100, position: {x: 40, y: -110}, exp: 115/750}
@@ -229,14 +231,16 @@ red:
 kind: state
 round: 3
 random_state: [2196810258532140683, 7864910912350102132, 555865516245056545, 17533755630701544546]
-reinforce_pool:
-  removed: [elite_wasp, subsidized_mustang, subsidized_crawler, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: smart_marksman, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.subsidized, crawler.subsidized, sabertooth.improved, hound.strike]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: marksman.smart, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13989398600904265529, 10227770986000984456, 5601502762967649908, 1537671942147458007]
   reactor_core: 3242
@@ -245,7 +249,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -205, y: -230}, exp: 450/450}
   - {name: crawler, index: 1, value: 100, position: {x: 275, y: -220}, exp: 254/450}
@@ -264,7 +268,7 @@ red:
   unlocked_units: [wasp, mustang, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     wasp: [range_enhancement]
   units:
@@ -281,7 +285,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 3, name: smart_marksman}
+- {type: choose_reinforce_item, index: 3, name: marksman.smart}
 - {type: buy_unit, name: sabertooth}
 - {type: buy_unit, name: typhoon}
 - {type: move_unit, index: 8, position: {x: 195, y: -135}}
@@ -299,14 +303,16 @@ red:
 kind: state
 round: 4
 random_state: [11147930170706687692, 6136431317383470423, 10057481885869088441, 16695065716603738715]
-reinforce_pool:
-  removed: [smart_marksman, elite_wasp, subsidized_mustang, subsidized_crawler, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.elite, mustang.subsidized, crawler.subsidized, sabertooth.improved, hound.strike]
+    offers:
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13989398600904265529, 10227770986000984456, 5601502762967649908, 1537671942147458007]
   reactor_core: 3242
@@ -315,7 +321,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 1}
-  officers: [typhoon_specialist, smart_marksman]
+  perks: [typhoon_specialist]
+  variants:
+    marksman: [smart]
   units:
   - {name: crawler, index: 0, value: 100, level: 2, position: {x: -205, y: -230}, exp: 85/1014}
   - {name: crawler, index: 1, value: 100, position: {x: 275, y: -220}, exp: 372/450}
@@ -337,7 +345,7 @@ red:
   unlocked_units: [wasp, mustang, fire_badger, vortex, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     wasp: [range_enhancement]
     centurion: [dual_wield]
@@ -376,14 +384,16 @@ red:
 kind: state
 round: 5
 random_state: [14020200484467881759, 16474763710704705595, 17847015094554963649, 15337714314504850618]
-reinforce_pool:
-  removed: [smart_marksman, elite_wasp, subsidized_mustang, subsidized_crawler, improved_overlord, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.elite, mustang.subsidized, crawler.subsidized, overlord.improved, sabertooth.improved, hound.strike]
+    offers:
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13989398600904265529, 10227770986000984456, 5601502762967649908, 1537671942147458007]
   reactor_core: 3242
@@ -392,7 +402,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 1}
-  officers: [typhoon_specialist, smart_marksman]
+  perks: [typhoon_specialist]
+  variants:
+    marksman: [smart]
   techs:
     crawler: [replicate]
     sabertooth: [field_maintenance]
@@ -420,7 +432,7 @@ red:
   unlocked_units: [wasp, mustang, overlord, fire_badger, vortex, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     wasp: [range_enhancement]
     overlord: [range_enhancement]
@@ -462,14 +474,16 @@ red:
 kind: state
 round: 6
 random_state: [16516310995708654932, 17181512723288122064, 12856845712721972427, 10345159971522480329]
-reinforce_pool:
-  removed: [smart_marksman, elite_wasp, subsidized_mustang, subsidized_crawler, improved_overlord, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.elite, mustang.subsidized, crawler.subsidized, overlord.improved, sabertooth.improved, hound.strike]
+    offers:
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13989398600904265529, 10227770986000984456, 5601502762967649908, 1537671942147458007]
   reactor_core: 3242
@@ -478,7 +492,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 1}
-  officers: [typhoon_specialist, smart_marksman]
+  perks: [typhoon_specialist]
+  variants:
+    marksman: [smart]
   techs:
     crawler: [replicate]
     sabertooth: [missile_interceptor, field_maintenance]
@@ -507,7 +523,7 @@ red:
   unlocked_units: [wasp, mustang, overlord, fire_badger, vortex, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     wasp: [range_enhancement]
     overlord: [overlord_artillery, range_enhancement]
@@ -552,14 +568,16 @@ red:
 kind: state
 round: 7
 random_state: [6125650998974142650, 4853786887897180320, 17219823375400267859, 15566079926458820030]
-reinforce_pool:
-  removed: [smart_marksman, elite_wasp, subsidized_mustang, subsidized_crawler, improved_overlord, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
-- {type: unit, name: fang_3x_lv4, unit: fang, level: 4, squads: 3, cost: 150}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.elite, mustang.subsidized, crawler.subsidized, overlord.improved, sabertooth.improved, hound.strike]
+    offers:
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: fang_3x_lv4, unit: fang, level: 4, squads: 3, cost: 150}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [13989398600904265529, 10227770986000984456, 5601502762967649908, 1537671942147458007]
   reactor_core: 3242
@@ -568,7 +586,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 1}
-  officers: [efficient_giant_manufacturing, typhoon_specialist, smart_marksman]
+  perks: [efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    marksman: [smart]
   techs:
     marksman: [doubleshot, range_enhancement]
     crawler: [replicate]
@@ -600,7 +620,7 @@ red:
   unlocked_units: [wasp, mustang, overlord, fire_badger, vortex, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 1}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   techs:
     wasp: [range_enhancement]
     overlord: [overlord_artillery, range_enhancement]

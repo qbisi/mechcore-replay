@@ -122,7 +122,7 @@ blue:
   unlocked_units: [tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [marksman, fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [10229776829391974085, 13913634684555313491, 816670645608640445, 12824440102402549942]
-reinforce_pool:
-  removed: [assault_fang, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: officer, name: improved_steel_ball, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, tarantula.improved]
+    offers:
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: variant, name: steel_ball.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12129006270712988484, 12879259867044662198, 10060672138274414959, 2156353414907204740]
   reactor_core: 5300
@@ -190,7 +192,7 @@ blue:
   unlocked_units: [tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     tarantula: [spider_mine]
   units:
@@ -212,7 +214,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 55, y: -150}, exp: 11/600}
   - {name: fang, index: 1, value: 100, position: {x: -55, y: -150}, exp: 11/600}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 0, name: scorpion.assault}
 - {type: unlock_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
 - {type: move_unit, index: 5, position: {x: -15, y: -115}}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [12743718077288914099, 13832262941877353827, 551103502648585843, 13615613646940664422]
-reinforce_pool:
-  removed: [assault_fang, assault_scorpion, improved_tarantula]
-reinforce_offers:
-- {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, scorpion.assault, tarantula.improved]
+    offers:
+    - {type: unit, name: sledgehammer_2x_lv1, unit: sledgehammer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [12129006270712988484, 12879259867044662198, 10060672138274414959, 2156353414907204740]
   reactor_core: 5300
@@ -264,7 +268,9 @@ blue:
   unlocked_units: [scorpion, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [fortified_specialist, assault_scorpion]
+  perks: [fortified_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     tarantula: [spider_mine]
   units:
@@ -287,7 +293,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 1}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     fang: [ignite]
   units:
@@ -326,14 +332,16 @@ red:
 kind: state
 round: 4
 random_state: [11062600463479636455, 9097810753073920401, 955774713284041229, 14174968431526467576]
-reinforce_pool:
-  removed: [assault_fang, elite_hacker, assault_scorpion, improved_tarantula]
-reinforce_offers:
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: subsidized_mustang, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, hacker.elite, scorpion.assault, tarantula.improved]
+    offers:
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: mustang.subsidized, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12129006270712988484, 12879259867044662198, 10060672138274414959, 2156353414907204740]
   reactor_core: 4318
@@ -341,7 +349,9 @@ blue:
   unlocked_units: [scorpion, tarantula, vortex, centurion]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [fortified_specialist, assault_scorpion]
+  perks: [fortified_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     scorpion: [convergent_fire]
     tarantula: [spider_mine]
@@ -368,7 +378,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 3}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     fang: [ignite]
     hacker: [barrier]
@@ -416,14 +426,16 @@ red:
 kind: state
 round: 5
 random_state: [423434719544769494, 9249130590319605063, 17997349802517411573, 9684891316571265400]
-reinforce_pool:
-  removed: [mass_produced_wasp, assault_fang, elite_hacker, assault_scorpion, improved_tarantula, nuke]
-reinforce_offers:
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: elite_crawler, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.mass_produced, fang.assault, hacker.elite, scorpion.assault, tarantula.improved, nuke]
+    offers:
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: crawler.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12129006270712988484, 12879259867044662198, 10060672138274414959, 2156353414907204740]
   reactor_core: 3440
@@ -433,7 +445,9 @@ blue:
   battle_skills:
   - {index: 0, name: nuke, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [fortified_specialist, assault_scorpion]
+  perks: [fortified_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     scorpion: [convergent_fire]
     tarantula: [spider_mine]
@@ -462,7 +476,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 3}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     fang: [range_enhancement, ignite]
     hacker: [barrier]
@@ -520,14 +534,16 @@ red:
 kind: state
 round: 6
 random_state: [14542276000605910252, 13080759085233789620, 6157135878454821236, 8763662989440157367]
-reinforce_pool:
-  removed: [advanced_power_system, mass_produced_wasp, assault_fang, elite_hacker, assault_scorpion, improved_tarantula, nuke]
-reinforce_offers:
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.mass_produced, fang.assault, hacker.elite, scorpion.assault, tarantula.improved, nuke]
+    offers:
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [12129006270712988484, 12879259867044662198, 10060672138274414959, 2156353414907204740]
   reactor_core: 1740
@@ -537,7 +553,9 @@ blue:
   battle_skills:
   - {index: 0, name: nuke, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [advanced_power_system, fortified_specialist, assault_scorpion]
+  perks: [advanced_power_system, fortified_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     stormcaller: [high_explosive_ammo]
     scorpion: [convergent_fire]
@@ -570,7 +588,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 3}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     fang: [range_enhancement, ignite]
     hacker: [barrier, range_enhancement]
@@ -630,15 +648,17 @@ red:
 kind: state
 round: 7
 random_state: [13634164835558956104, 11693399549649987442, 13416258684363762066, 12583716580203716492]
-reinforce_pool:
-  removed: [advanced_power_system, mass_produced_wasp, assault_fang, assault_stormcaller, elite_hacker, improved_phoenix, assault_scorpion, improved_tarantula, nuke]
-  added: [extended_range_phoenix]
-reinforce_offers:
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.mass_produced, fang.assault, stormcaller.assault, hacker.elite, phoenix.improved, scorpion.assault, tarantula.improved, nuke]
+      added: [phoenix.extended_range]
+    offers:
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12129006270712988484, 12879259867044662198, 10060672138274414959, 2156353414907204740]
   reactor_core: 62
@@ -649,7 +669,9 @@ blue:
   battle_skills:
   - {index: 0, name: nuke, cooldown: 4}
   next_index: {unit: 17, contraption: 0}
-  officers: [advanced_power_system, fortified_specialist, assault_scorpion]
+  perks: [advanced_power_system, fortified_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     stormcaller: [high_explosive_ammo]
     scorpion: [convergent_fire]
@@ -686,7 +708,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 3}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     fang: [portable_shield, range_enhancement, ignite]
     hacker: [barrier, range_enhancement]

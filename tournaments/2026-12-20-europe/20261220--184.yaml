@@ -120,7 +120,7 @@ blue:
   unlocked_units: [mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, fire_badger, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [18074555989962016554, 9049179164789456836, 15231488360191794075, 6397437192328120127]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_fang, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: fortified_overlord, cost: 0}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, fang.elite, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: overlord.fortified, cost: 0}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2349831133725119040, 1575626365758358073, 2896593991191339067, 16474767368204155828]
   reactor_core: 5500
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -170, y: -160}, exp: 250/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -90, y: -160}, exp: 139/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [marksman, fang, fire_badger, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -160, y: -165}, exp: 34/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -225}, exp: 8/600, rotated: true}
@@ -222,7 +224,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 2, name: phantom_ray.extended_range}
 - {type: unlock_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
 - {type: move_unit, index: 7, position: {x: 245, y: -120}}
@@ -241,14 +243,16 @@ red:
 kind: state
 round: 3
 random_state: [13664102263185869384, 13722267104763041819, 660131485547582438, 12882546622440975973]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, elite_fang, improved_tarantula, extended_range_phantom_ray, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, fang.elite, tarantula.improved, phantom_ray.extended_range, void_eye.improved]
+    offers:
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: steel_ball_2x_lv1, unit: steel_ball, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [2349831133725119040, 1575626365758358073, 2896593991191339067, 16474767368204155828]
   reactor_core: 5086
@@ -256,7 +260,9 @@ blue:
   unlocked_units: [marksman, mustang, phantom_ray, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 1}
-  officers: [elite_specialist, extended_range_phantom_ray]
+  perks: [elite_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -170, y: -160}, exp: 286/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -90, y: -160}, exp: 184/650}
@@ -277,7 +283,7 @@ red:
   unlocked_units: [marksman, fang, crawler, fire_badger, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -160, y: -165}, exp: 34/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -225}, exp: 42/600, rotated: true}
@@ -332,14 +338,16 @@ red:
 kind: state
 round: 4
 random_state: [16218777354061113957, 9419923229526642925, 27605209889528753, 1751373953788770165]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, improved_steel_ball, elite_fang, elite_crawler, elite_arclight, improved_tarantula, extended_range_phantom_ray, fortified_farseer, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.improved, fang.elite, crawler.elite, arclight.elite, tarantula.improved, phantom_ray.extended_range, farseer.fortified, void_eye.improved]
+    offers:
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2349831133725119040, 1575626365758358073, 2896593991191339067, 16474767368204155828]
   reactor_core: 4608
@@ -350,7 +358,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 2}
-  officers: [elite_specialist, extended_range_phantom_ray]
+  perks: [elite_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     farseer: [burst_mode]
   units:
@@ -380,7 +390,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -436,14 +446,16 @@ red:
 kind: state
 round: 5
 random_state: [1824274090551609633, 14916238789268906360, 14352246398151066554, 16952939556154019653]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, improved_steel_ball, elite_fang, elite_crawler, elite_arclight, improved_tarantula, extended_range_phantom_ray, fortified_farseer, improved_void_eye, orbital_bombardment]
-reinforce_offers:
-- {type: officer, name: mass_produced_fire_control_system, cost: 100}
-- {type: officer, name: elite_sledgehammer, cost: 0}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.improved, fang.elite, crawler.elite, arclight.elite, tarantula.improved, phantom_ray.extended_range, farseer.fortified, void_eye.improved, orbital_bombardment]
+    offers:
+    - {type: perk, name: mass_produced_fire_control_system, cost: 100}
+    - {type: variant, name: sledgehammer.elite, cost: 0}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2349831133725119040, 1575626365758358073, 2896593991191339067, 16474767368204155828]
   reactor_core: 4284
@@ -455,7 +467,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 14, contraption: 5}
-  officers: [elite_specialist, extended_range_phantom_ray]
+  perks: [elite_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     farseer: [burst_mode]
   units:
@@ -488,7 +502,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [range_enhancement]
@@ -554,14 +568,16 @@ red:
 kind: state
 round: 6
 random_state: [11562895795580007069, 6191633368781389959, 10083404253917017108, 3355122974510188753]
-reinforce_pool:
-  removed: [elite_marksman, fortified_mustang, improved_steel_ball, elite_fang, elite_crawler, elite_arclight, improved_tarantula, extended_range_phantom_ray, fortified_farseer, improved_void_eye, orbital_bombardment]
-reinforce_offers:
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.fortified, steel_ball.improved, fang.elite, crawler.elite, arclight.elite, tarantula.improved, phantom_ray.extended_range, farseer.fortified, void_eye.improved, orbital_bombardment]
+    offers:
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [2349831133725119040, 1575626365758358073, 2896593991191339067, 16474767368204155828]
   reactor_core: 3054
@@ -573,7 +589,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 17, contraption: 5}
-  officers: [mass_produced_fire_control_system, elite_specialist, extended_range_phantom_ray]
+  perks: [mass_produced_fire_control_system, elite_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     farseer: [burst_mode]
   units:
@@ -608,7 +626,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 1}
-  officers: [advanced_targeting_system, fire_badger_specialist]
+  perks: [advanced_targeting_system, fire_badger_specialist]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [range_enhancement]
@@ -670,14 +688,16 @@ red:
 kind: state
 round: 7
 random_state: [16506948611664357428, 9715391631918082939, 1488577373129933155, 5683316555980817845]
-reinforce_pool:
-  removed: [elite_marksman, elite_rhino, fortified_mustang, improved_steel_ball, elite_fang, elite_crawler, elite_arclight, improved_tarantula, extended_range_phantom_ray, fortified_farseer, improved_void_eye, orbital_bombardment]
-reinforce_offers:
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.elite, mustang.fortified, steel_ball.improved, fang.elite, crawler.elite, arclight.elite, tarantula.improved, phantom_ray.extended_range, farseer.fortified, void_eye.improved, orbital_bombardment]
+    offers:
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2349831133725119040, 1575626365758358073, 2896593991191339067, 16474767368204155828]
   reactor_core: 1655
@@ -690,7 +710,9 @@ blue:
   - {index: 1, name: orbital_bombardment, cooldown: 2}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 5}
-  officers: [mass_produced_fire_control_system, elite_specialist, extended_range_phantom_ray]
+  perks: [mass_produced_fire_control_system, elite_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     rhino: [whirlwind]
     farseer: [burst_mode]
@@ -727,7 +749,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 27, contraption: 1}
-  officers: [advanced_targeting_system, fire_badger_specialist]
+  perks: [advanced_targeting_system, fire_badger_specialist]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [range_enhancement]
@@ -816,14 +838,16 @@ red:
 kind: state
 round: 8
 random_state: [12305571100061272530, 13092627821221162766, 5147180499570815894, 16819720819692487759]
-reinforce_pool:
-  removed: [advanced_missile_device, elite_marksman, elite_rhino, fortified_mustang, improved_steel_ball, elite_fang, elite_crawler, elite_arclight, improved_tarantula, extended_range_phantom_ray, fortified_farseer, improved_void_eye, orbital_bombardment]
-reinforce_offers:
-- {type: unit, name: sabertooth_3x_lv1, unit: sabertooth, level: 1, squads: 3, cost: 0}
-- {type: unit, name: vortex_3x_lv3, unit: vortex, level: 3, squads: 3, cost: 200}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.elite, rhino.elite, mustang.fortified, steel_ball.improved, fang.elite, crawler.elite, arclight.elite, tarantula.improved, phantom_ray.extended_range, farseer.fortified, void_eye.improved, orbital_bombardment]
+    offers:
+    - {type: unit, name: sabertooth_3x_lv1, unit: sabertooth, level: 1, squads: 3, cost: 0}
+    - {type: unit, name: vortex_3x_lv3, unit: vortex, level: 3, squads: 3, cost: 200}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [2349831133725119040, 1575626365758358073, 2896593991191339067, 16474767368204155828]
   reactor_core: 755
@@ -836,7 +860,9 @@ blue:
   - {index: 1, name: orbital_bombardment, cooldown: 1}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 23, contraption: 11}
-  officers: [advanced_missile_device, mass_produced_fire_control_system, elite_specialist, extended_range_phantom_ray]
+  perks: [advanced_missile_device, mass_produced_fire_control_system, elite_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     rhino: [whirlwind, wreckage_recycling]
     farseer: [burst_mode]
@@ -876,7 +902,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 254, y: 100}, {x: 149, y: 107}]}]}
   next_index: {unit: 30, contraption: 4}
-  officers: [mass_produced_heavy_armor, advanced_targeting_system, fire_badger_specialist]
+  perks: [mass_produced_heavy_armor, advanced_targeting_system, fire_badger_specialist]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [range_enhancement]

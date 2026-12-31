@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [7600944356243359021, 7972880451268722829, 7150457054186562207, 4240559110509576813]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: elite_mustang, cost: 0}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: variant, name: mustang.elite, cost: 0}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11909232864415466910, 7558593261450295768, 8555579235533659105, 17603570038141909802]
   reactor_core: 3880
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 0, y: -135}, exp: 30/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 100, y: -135}, rotated: true}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [marksman, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -250, y: -60}, exp: 292/750}
   - {name: hound, index: 1, value: 100, position: {x: -170, y: -80}, exp: 400/750}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 3, name: phantom_ray.extended_range}
 - {type: unlock_unit, name: fortress}
 - {type: buy_unit, name: fortress}
 - {type: move_unit, index: 7, position: {x: 50, y: -160}}
@@ -244,14 +246,16 @@ red:
 kind: state
 round: 3
 random_state: [10132815916388233785, 18230050022080751805, 18255204809699921401, 15837138953469252662]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_fang, extended_range_sabertooth, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, fang.elite, sabertooth.extended_range, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [11909232864415466910, 7558593261450295768, 8555579235533659105, 17603570038141909802]
   reactor_core: 3060
@@ -259,7 +263,9 @@ blue:
   unlocked_units: [fortress, marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [giant_specialist, extended_range_phantom_ray]
+  perks: [giant_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 0, y: -135}, exp: 56/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 100, y: -135}, exp: 40/600, rotated: true}
@@ -279,7 +285,7 @@ red:
   unlocked_units: [marksman, mustang, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -250, y: -60}, exp: 448/750}
   - {name: hound, index: 1, value: 100, position: {x: -170, y: -80}, exp: 611/750}
@@ -323,14 +329,16 @@ red:
 kind: state
 round: 4
 random_state: [14641477969947832857, 12736931529128543432, 12943974035598725341, 6164357523300618680]
-reinforce_pool:
-  removed: [assault_fortress, subsidized_marksman, elite_fang, improved_scorpion, extended_range_sabertooth, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: officer, name: subsidized_crawler, cost: 100}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, marksman.subsidized, fang.elite, scorpion.improved, sabertooth.extended_range, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: variant, name: crawler.subsidized, cost: 100}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11909232864415466910, 7558593261450295768, 8555579235533659105, 17603570038141909802]
   reactor_core: 2260
@@ -341,7 +349,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [giant_specialist, extended_range_phantom_ray]
+  perks: [giant_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     phantom_ray: [ground_targeting]
   units:
@@ -366,7 +376,7 @@ red:
   unlocked_units: [marksman, mustang, fang, scorpion, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -250, y: -60}, exp: 737/750}
   - {name: hound, index: 1, value: 100, position: {x: -170, y: -80}, exp: 695/750}
@@ -401,7 +411,7 @@ blue:
 - {type: upgrade_unit, index: 10}
 - {type: active_blueprint, name: attack_enhancement}
 red:
-- {type: choose_reinforce_item, index: 0, name: subsidized_crawler}
+- {type: choose_reinforce_item, index: 0, name: crawler.subsidized}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -414,14 +424,16 @@ red:
 kind: state
 round: 5
 random_state: [5449391977832931335, 1972651167215168575, 5554050813659792001, 7899119436868888965]
-reinforce_pool:
-  removed: [assault_fortress, subsidized_marksman, elite_fang, subsidized_crawler, improved_scorpion, extended_range_sabertooth, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: equipment, name: barrier, cost: 100}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, marksman.subsidized, fang.elite, crawler.subsidized, scorpion.improved, sabertooth.extended_range, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11909232864415466910, 7558593261450295768, 8555579235533659105, 17603570038141909802]
   reactor_core: 2260
@@ -432,7 +444,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [giant_specialist, extended_range_phantom_ray]
+  perks: [giant_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     phantom_ray: [ground_targeting]
   units:
@@ -459,7 +473,9 @@ red:
   unlocked_units: [marksman, mustang, fang, crawler, scorpion, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 1}
-  officers: [speed_specialist, subsidized_crawler]
+  perks: [speed_specialist]
+  variants:
+    crawler: [subsidized]
   techs:
     sabertooth: [missile_interceptor, anti_air_missile]
   units:
@@ -513,14 +529,16 @@ red:
 kind: state
 round: 6
 random_state: [5693868302239235742, 4096767961703994588, 2011249074489249648, 16528300804361157202]
-reinforce_pool:
-  removed: [assault_fortress, subsidized_marksman, elite_fang, subsidized_crawler, improved_scorpion, extended_range_sabertooth, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, marksman.subsidized, fang.elite, crawler.subsidized, scorpion.improved, sabertooth.extended_range, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [11909232864415466910, 7558593261450295768, 8555579235533659105, 17603570038141909802]
   reactor_core: 2260
@@ -532,7 +550,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [giant_specialist, extended_range_phantom_ray]
+  perks: [giant_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     phantom_ray: [ground_targeting]
   units:
@@ -563,7 +583,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight, secondary_laser_sight]
   next_index: {unit: 17, contraption: 1}
-  officers: [mass_produced_laser_sight, speed_specialist, subsidized_crawler]
+  perks: [mass_produced_laser_sight, speed_specialist]
+  variants:
+    crawler: [subsidized]
   techs:
     scorpion: [siege_mode]
     sabertooth: [missile_interceptor, anti_air_missile]
@@ -627,15 +649,17 @@ red:
 kind: state
 round: 7
 random_state: [14656674812503064757, 12546190562648570068, 14934367836249477116, 4058183566951774202]
-reinforce_pool:
-  removed: [assault_fortress, subsidized_marksman, improved_steel_ball, elite_fang, subsidized_crawler, improved_scorpion, extended_range_sabertooth, improved_sandworm, extended_range_phantom_ray, strike_hound]
-  added: [subsidized_steel_ball, mass_produced_sandworm]
-reinforce_offers:
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, marksman.subsidized, steel_ball.improved, fang.elite, crawler.subsidized, scorpion.improved, sabertooth.extended_range, sandworm.improved, phantom_ray.extended_range, hound.strike]
+      added: [steel_ball.subsidized, sandworm.mass_produced]
+    offers:
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11909232864415466910, 7558593261450295768, 8555579235533659105, 17603570038141909802]
   reactor_core: 2260
@@ -646,7 +670,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 0}
-  officers: [giant_specialist, extended_range_phantom_ray]
+  perks: [giant_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     phantom_ray: [ground_targeting]
   units:
@@ -681,7 +707,9 @@ red:
   tower_strengthen_levels: [0, 1]
   equipments: [secondary_laser_sight, secondary_laser_sight]
   next_index: {unit: 21, contraption: 2}
-  officers: [mass_produced_laser_sight, speed_specialist, subsidized_crawler]
+  perks: [mass_produced_laser_sight, speed_specialist]
+  variants:
+    crawler: [subsidized]
   techs:
     marksman: [range_enhancement, elite_marksman]
     scorpion: [siege_mode]

@@ -122,7 +122,7 @@ blue:
   unlocked_units: [arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [mustang, typhoon, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -180,12 +180,14 @@ red:
 kind: state
 round: 2
 random_state: [1668940196311917800, 3225307728791413967, 6895319259466711888, 335780763554510849]
-reinforce_offers:
-- {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
-- {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16501769930104929092, 2191867592536358685, 16668400040398791948, 5057010299125564407]
   reactor_core: 4234
@@ -196,7 +198,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -250, y: -100}, exp: 40/750}
   - {name: arclight, index: 1, value: 100, position: {x: -30, y: -100}}
@@ -214,7 +216,7 @@ red:
   unlocked_units: [mustang, crawler, typhoon, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -270, y: -50}, exp: 318/750}
   - {name: vortex, index: 1, value: 100, position: {x: -180, y: -60}, exp: 191/750}
@@ -254,14 +256,16 @@ red:
 kind: state
 round: 3
 random_state: [8830331575006742108, 11184447324492892112, 6856662646618639043, 2263453930982526601]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, fortified_mustang, elite_crawler, smart_arclight, mass_produced_sabertooth]
-reinforce_offers:
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, mustang.fortified, crawler.elite, arclight.smart, sabertooth.mass_produced]
+    offers:
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16501769930104929092, 2191867592536358685, 16668400040398791948, 5057010299125564407]
   reactor_core: 3800
@@ -273,7 +277,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -250, y: -100}, exp: 40/750}
   - {name: arclight, index: 1, value: 100, position: {x: -30, y: -100}, exp: 517/750}
@@ -292,7 +296,7 @@ red:
   unlocked_units: [marksman, mustang, crawler, typhoon, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -339,15 +343,17 @@ red:
 kind: state
 round: 4
 random_state: [10383928390485399117, 10939845169953437260, 17981670520330260773, 9220519545116965700]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, fortified_mustang, elite_crawler, smart_arclight, elite_phoenix, mass_produced_sabertooth, incendiary_bomb]
-  added: [mass_produced_phoenix]
-reinforce_offers:
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: officer, name: mass_produced_sledgehammer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, mustang.fortified, crawler.elite, arclight.smart, phoenix.elite, sabertooth.mass_produced, incendiary_bomb]
+      added: [phoenix.mass_produced]
+    offers:
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: variant, name: sledgehammer.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16501769930104929092, 2191867592536358685, 16668400040398791948, 5057010299125564407]
   reactor_core: 3099
@@ -360,7 +366,7 @@ blue:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 13, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -250, y: -100}, exp: 90/750}
   - {name: arclight, index: 1, value: 100, position: {x: -30, y: -100}, exp: 750/750}
@@ -383,7 +389,7 @@ red:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 13, contraption: 1}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -438,15 +444,17 @@ red:
 kind: state
 round: 5
 random_state: [1194631151919378749, 16511765133830629716, 9735228658179926317, 12550692459592638377]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_marksman, elite_wasp, fortified_mustang, elite_crawler, smart_arclight, elite_phoenix, mass_produced_sabertooth, incendiary_bomb]
-  added: [mass_produced_phoenix]
-reinforce_offers:
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.extended_range, wasp.elite, mustang.fortified, crawler.elite, arclight.smart, phoenix.elite, sabertooth.mass_produced, incendiary_bomb]
+      added: [phoenix.mass_produced]
+    offers:
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16501769930104929092, 2191867592536358685, 16668400040398791948, 5057010299125564407]
   reactor_core: 2712
@@ -459,7 +467,7 @@ blue:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 15, contraption: 1}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -250, y: -100}, exp: 237/750}
   - {name: arclight, index: 1, value: 100, level: 2, position: {x: -30, y: -100}, exp: 75/1690}
@@ -484,7 +492,7 @@ red:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 16, contraption: 2}
-  officers: [advanced_power_system, typhoon_specialist]
+  perks: [advanced_power_system, typhoon_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -543,15 +551,17 @@ red:
 kind: state
 round: 6
 random_state: [15583152605140564459, 8691330904882483936, 12289997875539583200, 10148619811430561906]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_marksman, elite_wasp, fortified_mustang, elite_crawler, smart_arclight, elite_phoenix, mass_produced_sabertooth, incendiary_bomb, ion_blast]
-  added: [mass_produced_phoenix]
-reinforce_offers:
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.extended_range, wasp.elite, mustang.fortified, crawler.elite, arclight.smart, phoenix.elite, sabertooth.mass_produced, incendiary_bomb, ion_blast]
+      added: [phoenix.mass_produced]
+    offers:
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [16501769930104929092, 2191867592536358685, 16668400040398791948, 5057010299125564407]
   reactor_core: 2712
@@ -565,7 +575,7 @@ blue:
   - {index: 2, name: incendiary_bomb, cooldown: 1}
   - {index: 3, name: ion_blast, cooldown: 0}
   next_index: {unit: 18, contraption: 2}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -595,7 +605,7 @@ red:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 1}
   next_index: {unit: 19, contraption: 3}
-  officers: [advanced_power_system, advanced_targeting_system, typhoon_specialist]
+  perks: [advanced_power_system, advanced_targeting_system, typhoon_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -662,15 +672,17 @@ red:
 kind: state
 round: 7
 random_state: [9289365951530076352, 5523980207513941398, 16356082594897979058, 4823600491573895523]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_marksman, elite_wasp, fortified_mustang, elite_steel_ball, elite_crawler, smart_arclight, elite_phoenix, mass_produced_sabertooth, strike_hound, incendiary_bomb, ion_blast]
-  added: [mass_produced_phoenix]
-reinforce_offers:
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.extended_range, wasp.elite, mustang.fortified, steel_ball.elite, crawler.elite, arclight.smart, phoenix.elite, sabertooth.mass_produced, hound.strike, incendiary_bomb, ion_blast]
+      added: [phoenix.mass_produced]
+    offers:
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16501769930104929092, 2191867592536358685, 16668400040398791948, 5057010299125564407]
   reactor_core: 2712
@@ -684,7 +696,7 @@ blue:
   - {index: 2, name: incendiary_bomb, cooldown: 0}
   - {index: 3, name: ion_blast, cooldown: 3}
   next_index: {unit: 24, contraption: 3}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     sabertooth: [field_maintenance]
     hound: [armor_enhancement]
@@ -723,7 +735,7 @@ red:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 0}
   next_index: {unit: 23, contraption: 3}
-  officers: [advanced_power_system, advanced_targeting_system, typhoon_specialist]
+  perks: [advanced_power_system, advanced_targeting_system, typhoon_specialist]
   techs:
     marksman: [electromagnetic_shot]
     steel_ball: [kinetic_charge]
@@ -795,15 +807,17 @@ red:
 kind: state
 round: 8
 random_state: [13542462710048617057, 9904193807161073117, 246028508644479665, 11119398911716811284]
-reinforce_pool:
-  removed: [advanced_power_system, extended_range_marksman, elite_wasp, fortified_mustang, elite_steel_ball, elite_crawler, smart_arclight, elite_phoenix, mass_produced_sabertooth, strike_hound, incendiary_bomb, ion_blast]
-  added: [mass_produced_phoenix]
-reinforce_offers:
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, marksman.extended_range, wasp.elite, mustang.fortified, steel_ball.elite, crawler.elite, arclight.smart, phoenix.elite, sabertooth.mass_produced, hound.strike, incendiary_bomb, ion_blast]
+      added: [phoenix.mass_produced]
+    offers:
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16501769930104929092, 2191867592536358685, 16668400040398791948, 5057010299125564407]
   reactor_core: 2712
@@ -817,7 +831,7 @@ blue:
   - {index: 2, name: incendiary_bomb, cooldown: 3}
   - {index: 3, name: ion_blast, cooldown: 2}
   next_index: {unit: 26, contraption: 3}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     sabertooth: [field_maintenance, secondary_armament]
     hound: [armor_enhancement]
@@ -858,7 +872,7 @@ red:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 26, contraption: 3}
-  officers: [advanced_power_system, advanced_targeting_system, typhoon_specialist]
+  perks: [advanced_power_system, advanced_targeting_system, typhoon_specialist]
   techs:
     marksman: [electromagnetic_shot]
     vulcan: [range_enhancement]

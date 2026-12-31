@@ -120,7 +120,7 @@ blue:
   unlocked_units: [arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [steel_ball, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [16213097314895400572, 5571425692880191473, 14411455661559150917, 15956760159414440493]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_steel_ball, elite_fang, subsidized_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: mass_produced_sledgehammer, cost: 0}
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: elite_tarantula, cost: 0}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.subsidized, fang.elite, arclight.subsidized, sabertooth.improved]
+    offers:
+    - {type: variant, name: sledgehammer.mass_produced, cost: 0}
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: variant, name: tarantula.elite, cost: 0}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17933110435410254662, 13930042765423990518, 2361451745358282538, 14578191644280843197]
   reactor_core: 3600
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -140, y: -150}, exp: 380/750}
   - {name: arclight, index: 1, value: 100, position: {x: -50, y: -150}, exp: 371/750}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [marksman, steel_ball, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -225}, exp: 14/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 10, y: -225}, rotated: true}
@@ -222,7 +224,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: elite_tarantula}
+- {type: choose_reinforce_item, index: 2, name: tarantula.elite}
 - {type: unlock_unit, name: tarantula}
 - {type: buy_unit, name: tarantula}
 - {type: buy_unit, name: fang}
@@ -241,14 +243,16 @@ red:
 kind: state
 round: 3
 random_state: [6501858025739717024, 5398877527465728560, 17782094676744858308, 5891585331255930322]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_steel_ball, elite_fang, subsidized_stormcaller, subsidized_arclight, improved_sabertooth, elite_tarantula]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.subsidized, fang.elite, stormcaller.subsidized, arclight.subsidized, sabertooth.improved, tarantula.elite]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17933110435410254662, 13930042765423990518, 2361451745358282538, 14578191644280843197]
   reactor_core: 3276
@@ -256,7 +260,9 @@ blue:
   unlocked_units: [fang, arclight, sabertooth, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [supply_specialist, elite_tarantula]
+  perks: [supply_specialist]
+  variants:
+    tarantula: [elite]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -140, y: -150}, exp: 560/750}
   - {name: arclight, index: 1, value: 100, position: {x: -50, y: -150}, exp: 596/750}
@@ -279,7 +285,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -225}, exp: 14/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 10, y: -225}, rotated: true}
@@ -322,14 +328,16 @@ red:
 kind: state
 round: 4
 random_state: [13505205050263733417, 4928232519602972807, 14770911562948169245, 14138929602230702030]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_steel_ball, elite_fang, subsidized_stormcaller, subsidized_arclight, improved_sabertooth, elite_tarantula, incendiary_bomb]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, steel_ball.subsidized, fang.elite, stormcaller.subsidized, arclight.subsidized, sabertooth.improved, tarantula.elite, incendiary_bomb]
+    offers:
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [17933110435410254662, 13930042765423990518, 2361451745358282538, 14578191644280843197]
   reactor_core: 2714
@@ -339,7 +347,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -162, y: -102}}]}
   next_index: {unit: 11, contraption: 0}
-  officers: [supply_specialist, elite_tarantula]
+  perks: [supply_specialist]
+  variants:
+    tarantula: [elite]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -140, y: -150}, exp: 638/750}
   - {name: arclight, index: 1, value: 100, position: {x: -50, y: -150}, exp: 750/750}
@@ -365,7 +375,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 13, contraption: 1}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     fire_badger: [scorching_charge]
   units:
@@ -411,14 +421,16 @@ red:
 kind: state
 round: 5
 random_state: [14598625008119294691, 8986264796898942977, 1804525417745893674, 5550207229262587161]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_melting_point, subsidized_steel_ball, elite_fang, subsidized_stormcaller, subsidized_arclight, improved_sabertooth, elite_tarantula, strike_hound, incendiary_bomb]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, melting_point.improved, steel_ball.subsidized, fang.elite, stormcaller.subsidized, arclight.subsidized, sabertooth.improved, tarantula.elite, hound.strike, incendiary_bomb]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17933110435410254662, 13930042765423990518, 2361451745358282538, 14578191644280843197]
   reactor_core: 2152
@@ -430,7 +442,9 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [supply_specialist, elite_tarantula]
+  perks: [supply_specialist]
+  variants:
+    tarantula: [elite]
   techs:
     melting_point: [range_enhancement]
     tarantula: [range_enhancement]
@@ -461,7 +475,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 16, contraption: 1}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     melting_point: [range_enhancement]
     fire_badger: [scorching_charge]
@@ -512,14 +526,16 @@ red:
 kind: state
 round: 6
 random_state: [17273145712405130516, 10541122857132943335, 9451087609158258419, 2467949053063034012]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_melting_point, subsidized_steel_ball, elite_fang, subsidized_stormcaller, subsidized_arclight, improved_sabertooth, elite_tarantula, strike_hound, incendiary_bomb]
-reinforce_offers:
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: equipment_expansion, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, melting_point.improved, steel_ball.subsidized, fang.elite, stormcaller.subsidized, arclight.subsidized, sabertooth.improved, tarantula.elite, hound.strike, incendiary_bomb]
+    offers:
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: perk, name: equipment_expansion, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17933110435410254662, 13930042765423990518, 2361451745358282538, 14578191644280843197]
   reactor_core: 1752
@@ -531,7 +547,9 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [supply_specialist, advanced_defensive_tactics, elite_tarantula]
+  perks: [supply_specialist, advanced_defensive_tactics]
+  variants:
+    tarantula: [elite]
   techs:
     melting_point: [range_enhancement]
     tarantula: [range_enhancement, spider_mine]
@@ -563,7 +581,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 1}
   next_index: {unit: 19, contraption: 1}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     melting_point: [range_enhancement]
     fire_badger: [scorching_charge]
@@ -621,14 +639,16 @@ red:
 kind: state
 round: 7
 random_state: [9186450016027554216, 12190302807165512523, 16087137425641434444, 2496550565950164628]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_melting_point, subsidized_steel_ball, elite_fang, subsidized_stormcaller, subsidized_arclight, improved_sabertooth, elite_tarantula, strike_hound, incendiary_bomb]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
-- {type: unit, name: crawler_3x_lv3, unit: crawler, level: 3, squads: 3, cost: 0}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, melting_point.improved, steel_ball.subsidized, fang.elite, stormcaller.subsidized, arclight.subsidized, sabertooth.improved, tarantula.elite, hound.strike, incendiary_bomb]
+    offers:
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: crawler_3x_lv3, unit: crawler, level: 3, squads: 3, cost: 0}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [17933110435410254662, 13930042765423990518, 2361451745358282538, 14578191644280843197]
   reactor_core: 1752
@@ -640,7 +660,9 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [supply_specialist, additional_deployment_slot, advanced_defensive_tactics, elite_tarantula]
+  perks: [supply_specialist, additional_deployment_slot, advanced_defensive_tactics]
+  variants:
+    tarantula: [elite]
   techs:
     melting_point: [range_enhancement]
     tarantula: [range_enhancement, spider_mine]
@@ -675,7 +697,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 0}
   next_index: {unit: 22, contraption: 1}
-  officers: [additional_deployment_slot, fire_badger_specialist]
+  perks: [additional_deployment_slot, fire_badger_specialist]
   techs:
     melting_point: [range_enhancement]
     mustang: [range_enhancement]
@@ -745,14 +767,16 @@ red:
 kind: state
 round: 8
 random_state: [10647161801762011599, 15353416919869966551, 11476352494065762447, 12231985148304106863]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_melting_point, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_stormcaller, subsidized_arclight, improved_sabertooth, elite_tarantula, strike_hound, incendiary_bomb]
-reinforce_offers:
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: regeneration_barrier, cost: 350}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, melting_point.improved, mustang.elite, steel_ball.subsidized, fang.elite, stormcaller.subsidized, arclight.subsidized, sabertooth.improved, tarantula.elite, hound.strike, incendiary_bomb]
+    offers:
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: regeneration_barrier, cost: 350}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17933110435410254662, 13930042765423990518, 2361451745358282538, 14578191644280843197]
   reactor_core: 1752
@@ -764,7 +788,9 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 25, contraption: 0}
-  officers: [supply_specialist, additional_deployment_slot, advanced_defensive_tactics, elite_tarantula]
+  perks: [supply_specialist, additional_deployment_slot, advanced_defensive_tactics]
+  variants:
+    tarantula: [elite]
   techs:
     melting_point: [range_enhancement]
     tarantula: [range_enhancement, spider_mine]
@@ -804,7 +830,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 28, contraption: 1}
-  officers: [additional_deployment_slot, fire_badger_specialist]
+  perks: [additional_deployment_slot, fire_badger_specialist]
   techs:
     melting_point: [range_enhancement]
     mustang: [range_enhancement]
@@ -870,14 +896,16 @@ red:
 kind: state
 round: 9
 random_state: [14664188058570880191, 7429934168920140411, 13639868905907871110, 6645594665579586353]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_melting_point, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_stormcaller, subsidized_arclight, improved_sabertooth, elite_tarantula, strike_hound, incendiary_bomb]
-reinforce_offers:
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: mass_produced_scorpion, cost: 0}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, melting_point.improved, mustang.elite, steel_ball.subsidized, fang.elite, stormcaller.subsidized, arclight.subsidized, sabertooth.improved, tarantula.elite, hound.strike, incendiary_bomb]
+    offers:
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: variant, name: scorpion.mass_produced, cost: 0}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17933110435410254662, 13930042765423990518, 2361451745358282538, 14578191644280843197]
   reactor_core: 1752
@@ -889,7 +917,9 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 28, contraption: 0}
-  officers: [supply_specialist, additional_deployment_slot, advanced_defensive_tactics, elite_tarantula]
+  perks: [supply_specialist, additional_deployment_slot, advanced_defensive_tactics]
+  variants:
+    tarantula: [elite]
   techs:
     melting_point: [range_enhancement]
     tarantula: [high_explosive_ammo, range_enhancement, spider_mine]
@@ -932,7 +962,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 31, contraption: 2}
-  officers: [additional_deployment_slot, fire_badger_specialist]
+  perks: [additional_deployment_slot, fire_badger_specialist]
   techs:
     melting_point: [range_enhancement]
     mustang: [range_enhancement]

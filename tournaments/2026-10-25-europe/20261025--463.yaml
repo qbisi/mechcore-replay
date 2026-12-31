@@ -122,7 +122,7 @@ blue:
   unlocked_units: [mustang, fire_badger, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [2668455774620048770, 11964865060184735124, 1857569605025960169, 10415534824827569304]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, subsidized_crawler, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.subsidized, hound.strike]
+    offers:
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14754260364960168415, 18400403304164976557, 16619738711917752547, 9486270185171817297]
   reactor_core: 4416
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [mustang, crawler, fire_badger, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -110, y: -170}, exp: 40/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -170}, exp: 108/750}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [fang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 175, y: -100}, exp: 161/600}
   - {name: fang, index: 1, value: 100, position: {x: 105, y: -100}, exp: 401/600}
@@ -237,7 +239,7 @@ blue:
 - {type: move_unit, index: 7, position: {x: -75, y: -185}}
 - {type: move_unit, index: 8, position: {x: 0, y: -205}, rotated: true}
 red:
-- {type: choose_reinforce_item, index: 3, name: mass_produced_sabertooth}
+- {type: choose_reinforce_item, index: 3, name: sabertooth.mass_produced}
 - {type: unlock_unit, name: sabertooth}
 - {type: buy_unit, name: sabertooth}
 - {type: buy_unit, name: sabertooth}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [12457725386443122559, 11172113298279385847, 8320769411016895691, 15315313606453209885]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, subsidized_crawler, mass_produced_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: improved_phoenix, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.subsidized, sabertooth.mass_produced, hound.strike]
+    offers:
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: phoenix.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14754260364960168415, 18400403304164976557, 16619738711917752547, 9486270185171817297]
   reactor_core: 3923
@@ -266,7 +270,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -110, y: -170}, exp: 116/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -170}, exp: 540/750}
@@ -287,7 +291,9 @@ red:
   unlocked_units: [fang, crawler, fire_badger, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [fortified_specialist, mass_produced_sabertooth]
+  perks: [fortified_specialist]
+  variants:
+    sabertooth: [mass_produced]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -318,7 +324,7 @@ blue:
 - {type: move_unit, index: 12, position: {x: -200, y: -165}, rotated: true}
 - {type: release_commander_skill, index: 1, name: shield_airdrop, target: {area: [{x: -358, y: 269}]}}
 red:
-- {type: choose_reinforce_item, index: 1, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 1, name: scorpion.assault}
 - {type: unlock_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
 - {type: buy_unit, name: sabertooth}
@@ -329,14 +335,16 @@ red:
 kind: state
 round: 4
 random_state: [9478430358699188294, 2100254249478675837, 9754570695357233007, 8407610613195225197]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, subsidized_crawler, assault_scorpion, mass_produced_sabertooth, strike_hound]
-reinforce_offers:
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.subsidized, scorpion.assault, sabertooth.mass_produced, hound.strike]
+    offers:
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [14754260364960168415, 18400403304164976557, 16619738711917752547, 9486270185171817297]
   reactor_core: 3923
@@ -348,7 +356,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -358, y: 269}}]}
   next_index: {unit: 13, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -110, y: -170}, exp: 152/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -170}, exp: 540/750}
@@ -372,7 +380,10 @@ red:
   unlocked_units: [fang, crawler, scorpion, fire_badger, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [fortified_specialist, assault_scorpion, mass_produced_sabertooth]
+  perks: [fortified_specialist]
+  variants:
+    scorpion: [assault]
+    sabertooth: [mass_produced]
   techs:
     scorpion: [armor_enhancement]
     sabertooth: [field_maintenance]
@@ -420,14 +431,16 @@ red:
 kind: state
 round: 5
 random_state: [465982969845149145, 13431149321560800018, 4495333572425988283, 4699610102995943196]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, subsidized_crawler, assault_scorpion, mass_produced_sabertooth, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: elite_steel_ball, cost: 0}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.subsidized, scorpion.assault, sabertooth.mass_produced, raiden.assault, hound.strike]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: steel_ball.elite, cost: 0}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14754260364960168415, 18400403304164976557, 16619738711917752547, 9486270185171817297]
   reactor_core: 3407
@@ -439,7 +452,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 17, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     centurion: [range_enhancement]
   units:
@@ -469,7 +482,10 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [fortified_specialist, assault_scorpion, mass_produced_sabertooth]
+  perks: [fortified_specialist]
+  variants:
+    scorpion: [assault]
+    sabertooth: [mass_produced]
   techs:
     scorpion: [armor_enhancement]
     sabertooth: [field_maintenance]
@@ -522,14 +538,16 @@ red:
 kind: state
 round: 6
 random_state: [16133152630347258179, 10110154544454793204, 14722111546238360360, 13591420141683868093]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, subsidized_crawler, assault_scorpion, mass_produced_sabertooth, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: marksman_3x_lv2, unit: marksman, level: 2, squads: 3, cost: 50}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.subsidized, scorpion.assault, sabertooth.mass_produced, raiden.assault, hound.strike]
+    offers:
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: marksman_3x_lv2, unit: marksman, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [14754260364960168415, 18400403304164976557, 16619738711917752547, 9486270185171817297]
   reactor_core: 3407
@@ -542,7 +560,7 @@ blue:
   - {index: 1, name: shield_airdrop, cooldown: 0}
   - {index: 2, name: rhino_assault, cooldown: 3}
   next_index: {unit: 20, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     centurion: [range_enhancement]
   units:
@@ -574,7 +592,10 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [super_supply_enhancement, fortified_specialist, assault_scorpion, mass_produced_sabertooth]
+  perks: [super_supply_enhancement, fortified_specialist]
+  variants:
+    scorpion: [assault]
+    sabertooth: [mass_produced]
   techs:
     scorpion: [armor_enhancement]
     sabertooth: [field_maintenance]
@@ -632,14 +653,16 @@ red:
 kind: state
 round: 7
 random_state: [6554818573483614573, 2188631629181538819, 9139339179186117212, 7443369796651949340]
-reinforce_pool:
-  removed: [elite_mustang, assault_fang, subsidized_crawler, assault_scorpion, mass_produced_sabertooth, fortified_farseer, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, fang.assault, crawler.subsidized, scorpion.assault, sabertooth.mass_produced, farseer.fortified, raiden.assault, hound.strike]
+    offers:
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14754260364960168415, 18400403304164976557, 16619738711917752547, 9486270185171817297]
   reactor_core: 3407
@@ -652,7 +675,7 @@ blue:
   - {index: 1, name: shield_airdrop, cooldown: 2}
   - {index: 2, name: rhino_assault, cooldown: 2}
   next_index: {unit: 24, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     hound: [range_enhancement]
     centurion: [range_enhancement]
@@ -689,7 +712,10 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 21, contraption: 0}
-  officers: [super_supply_enhancement, fortified_specialist, assault_scorpion, mass_produced_sabertooth]
+  perks: [super_supply_enhancement, fortified_specialist]
+  variants:
+    scorpion: [assault]
+    sabertooth: [mass_produced]
   techs:
     scorpion: [armor_enhancement]
     sabertooth: [field_maintenance]
@@ -738,7 +764,7 @@ blue:
 - {type: upgrade_unit, index: 15}
 - {type: active_energy_tower_skill, name: enhanced_range}
 red:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_sandworm}
+- {type: choose_reinforce_item, index: 1, name: sandworm.mass_produced}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: sandworm}
 - {type: buy_unit, name: sandworm}

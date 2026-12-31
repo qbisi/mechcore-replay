@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -173,12 +173,14 @@ red:
 kind: state
 round: 2
 random_state: [14474533627961735733, 6995863635742333087, 15940224843288663351, 9562666422437745336]
-reinforce_offers:
-- {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
-- {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
-- {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
-- {type: unit, name: crawler_2x_lv1, unit: crawler, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: crawler_2x_lv1, unit: crawler, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3685766802352474672, 10921344367604028017, 7855586441709146901, 4487231043037018264]
   reactor_core: 3886
@@ -186,7 +188,7 @@ blue:
   unlocked_units: [marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -5, y: -130}, exp: 123/600}
   - {name: fang, index: 1, value: 100, position: {x: 125, y: -130}, exp: 327/600}
@@ -206,7 +208,7 @@ red:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -239,15 +241,17 @@ red:
 kind: state
 round: 3
 random_state: [4901162882486884497, 11986023858779244626, 6690183772625475910, 13786584351004820205]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, elite_steel_ball, assault_fang, mass_produced_sabertooth, improved_void_eye]
-  added: [subsidized_mustang, subsidized_steel_ball]
-reinforce_offers:
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.elite, fang.assault, sabertooth.mass_produced, void_eye.improved]
+      added: [mustang.subsidized, steel_ball.subsidized]
+    offers:
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3685766802352474672, 10921344367604028017, 7855586441709146901, 4487231043037018264]
   reactor_core: 3456
@@ -255,7 +259,7 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 2}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -5, y: -130}, exp: 290/600}
   - {name: fang, index: 1, value: 100, position: {x: 125, y: -130}, exp: 428/600}
@@ -278,7 +282,7 @@ red:
   unlocked_units: [mustang, fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     sabertooth: [doubleshot, field_maintenance]
   units:
@@ -311,14 +315,16 @@ red:
 kind: state
 round: 4
 random_state: [6469810957453648424, 8701255341449988559, 14462853611257711023, 11304009257635430838]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, elite_steel_ball, assault_fang, mass_produced_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.elite, fang.assault, sabertooth.mass_produced, void_eye.improved]
+    offers:
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3685766802352474672, 10921344367604028017, 7855586441709146901, 4487231043037018264]
   reactor_core: 2627
@@ -326,7 +332,7 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 2}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement]
     steel_ball: [range_enhancement]
@@ -352,7 +358,7 @@ red:
   unlocked_units: [mustang, fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 1}
-  officers: [additional_deployment_slot, giant_specialist]
+  perks: [additional_deployment_slot, giant_specialist]
   techs:
     sabertooth: [doubleshot, field_maintenance]
   units:
@@ -399,14 +405,16 @@ red:
 kind: state
 round: 5
 random_state: [16198380614148965720, 1012069114989267586, 15765289322910125676, 14339838503521533410]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, elite_steel_ball, assault_fang, mass_produced_sabertooth, improved_void_eye, acid_blast]
-reinforce_offers:
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 200}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.elite, fang.assault, sabertooth.mass_produced, void_eye.improved, acid_blast]
+    offers:
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [3685766802352474672, 10921344367604028017, 7855586441709146901, 4487231043037018264]
   reactor_core: 1977
@@ -414,7 +422,7 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, arclight, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 4}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement]
     steel_ball: [range_enhancement]
@@ -445,7 +453,7 @@ red:
   battle_skills:
   - {index: 0, name: acid_blast, cooldown: 3}
   next_index: {unit: 11, contraption: 3}
-  officers: [additional_deployment_slot, giant_specialist]
+  perks: [additional_deployment_slot, giant_specialist]
   techs:
     sabertooth: [doubleshot, field_maintenance]
   units:
@@ -491,14 +499,16 @@ red:
 kind: state
 round: 6
 random_state: [3076918476552341254, 15367033074602408677, 15271097455663570293, 14623297860779483326]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, elite_steel_ball, assault_fang, fortified_arclight, improved_scorpion, mass_produced_sabertooth, improved_void_eye, acid_blast]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.elite, fang.assault, arclight.fortified, scorpion.improved, sabertooth.mass_produced, void_eye.improved, acid_blast]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3685766802352474672, 10921344367604028017, 7855586441709146901, 4487231043037018264]
   reactor_core: 1977
@@ -506,7 +516,7 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, arclight, scorpion, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 5}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement]
     steel_ball: [range_enhancement]
@@ -541,7 +551,7 @@ red:
   battle_skills:
   - {index: 0, name: acid_blast, cooldown: 2}
   next_index: {unit: 12, contraption: 3}
-  officers: [additional_deployment_slot, giant_specialist]
+  perks: [additional_deployment_slot, giant_specialist]
   techs:
     mustang: [range_enhancement]
     fang: [range_enhancement]
@@ -592,14 +602,16 @@ red:
 kind: state
 round: 7
 random_state: [8636707026846645482, 16351265456394856406, 6877809623520100397, 13216333445945529290]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, elite_steel_ball, assault_fang, fortified_arclight, improved_scorpion, mass_produced_sabertooth, improved_void_eye, acid_blast]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.elite, fang.assault, arclight.fortified, scorpion.improved, sabertooth.mass_produced, void_eye.improved, acid_blast]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3685766802352474672, 10921344367604028017, 7855586441709146901, 4487231043037018264]
   reactor_core: 1375
@@ -607,7 +619,7 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, arclight, scorpion, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 6}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement]
     steel_ball: [range_enhancement]
@@ -645,7 +657,7 @@ red:
   - {index: 0, name: acid_blast, cooldown: 1}
   - {index: 1, name: vulcans_descent, cooldown: 3}
   next_index: {unit: 14, contraption: 3}
-  officers: [additional_deployment_slot, giant_specialist]
+  perks: [additional_deployment_slot, giant_specialist]
   techs:
     mustang: [range_enhancement]
     fang: [range_enhancement]
@@ -704,14 +716,16 @@ red:
 kind: state
 round: 8
 random_state: [2654134759754275871, 1549079247140561571, 13795783709829709374, 17875859266362518841]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, elite_steel_ball, assault_fang, fortified_arclight, improved_scorpion, mass_produced_sabertooth, improved_void_eye, incendiary_bomb, acid_blast]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.elite, fang.assault, arclight.fortified, scorpion.improved, sabertooth.mass_produced, void_eye.improved, incendiary_bomb, acid_blast]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3685766802352474672, 10921344367604028017, 7855586441709146901, 4487231043037018264]
   reactor_core: 924
@@ -721,7 +735,7 @@ blue:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 19, contraption: 10}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement]
     steel_ball: [range_enhancement]
@@ -764,7 +778,7 @@ red:
   - {index: 1, name: vulcans_descent, cooldown: 2}
   - {index: 2, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 15, contraption: 4}
-  officers: [additional_deployment_slot, giant_specialist]
+  perks: [additional_deployment_slot, giant_specialist]
   techs:
     mustang: [range_enhancement]
     fang: [portable_shield, range_enhancement]
@@ -823,14 +837,16 @@ red:
 kind: state
 round: 9
 random_state: [11997152279518851258, 5872051004634445684, 2392301905394161867, 17391250107866322561]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, elite_steel_ball, assault_fang, fortified_arclight, improved_scorpion, mass_produced_sabertooth, improved_void_eye, incendiary_bomb, acid_blast]
-reinforce_offers:
-- {type: unit, name: hound_3x_lv3, unit: hound, level: 3, squads: 3, cost: 250}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 0}
-- {type: unit, name: sledgehammer_2x_lv3, unit: sledgehammer, level: 3, squads: 2, cost: 200}
-- {type: unit, name: stormcaller_2x_lv3, unit: stormcaller, level: 3, squads: 2, cost: 200}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.elite, fang.assault, arclight.fortified, scorpion.improved, sabertooth.mass_produced, void_eye.improved, incendiary_bomb, acid_blast]
+    offers:
+    - {type: unit, name: hound_3x_lv3, unit: hound, level: 3, squads: 3, cost: 250}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: sledgehammer_2x_lv3, unit: sledgehammer, level: 3, squads: 2, cost: 200}
+    - {type: unit, name: stormcaller_2x_lv3, unit: stormcaller, level: 3, squads: 2, cost: 200}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [3685766802352474672, 10921344367604028017, 7855586441709146901, 4487231043037018264]
   reactor_core: 227
@@ -840,7 +856,7 @@ blue:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 19, contraption: 12}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement]
     steel_ball: [range_enhancement]
@@ -883,7 +899,7 @@ red:
   - {index: 1, name: vulcans_descent, cooldown: 1}
   - {index: 2, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 18, contraption: 5}
-  officers: [additional_deployment_slot, giant_specialist]
+  perks: [additional_deployment_slot, giant_specialist]
   techs:
     mustang: [range_enhancement]
     fang: [portable_shield, range_enhancement]

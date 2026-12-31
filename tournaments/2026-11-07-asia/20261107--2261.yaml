@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [steel_ball, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -173,14 +173,16 @@ red:
 kind: state
 round: 2
 random_state: [1029971907421155686, 3747668016566243587, 13588629836582881365, 7525302108065079005]
-reinforce_pool:
-  removed: [subsidized_steel_ball, assault_fang, elite_crawler, smart_arclight, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, fang.assault, crawler.elite, arclight.smart, hound.strike]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9522749423249637016, 2543074855306515142, 4091503478512479812, 3414576599215102717]
   reactor_core: 5140
@@ -188,7 +190,7 @@ blue:
   unlocked_units: [steel_ball, fang, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -225}, exp: 137/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 566/600, rotated: true}
@@ -206,7 +208,7 @@ red:
   unlocked_units: [steel_ball, crawler, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -160}, exp: 750/750}
   - {name: hound, index: 1, value: 100, position: {x: 120, y: -190}, exp: 561/750}
@@ -229,7 +231,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 0, y: -225}, rotated: true}
 - {type: release_commander_skill, index: 0, name: wasp_swarm, target: {area: [{x: 249, y: -246}]}}
 red:
-- {type: choose_reinforce_item, index: 2, name: mass_produced_overlord}
+- {type: choose_reinforce_item, index: 2, name: overlord.mass_produced}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: hound}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -243,14 +245,16 @@ red:
 kind: state
 round: 3
 random_state: [345956789759552721, 5091122301978646981, 15833512531965010741, 11245920131129061231]
-reinforce_pool:
-  removed: [subsidized_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, smart_arclight, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, fang.assault, crawler.elite, overlord.mass_produced, arclight.smart, hound.strike]
+    offers:
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9522749423249637016, 2543074855306515142, 4091503478512479812, 3414576599215102717]
   reactor_core: 5140
@@ -260,7 +264,7 @@ blue:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -282,7 +286,9 @@ red:
   unlocked_units: [mustang, steel_ball, crawler, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [typhoon_specialist, mass_produced_overlord]
+  perks: [typhoon_specialist]
+  variants:
+    overlord: [mass_produced]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 0, y: -160}, exp: 750/750}
   - {name: hound, index: 1, value: 100, position: {x: 120, y: -190}, exp: 750/750}
@@ -320,14 +326,16 @@ red:
 kind: state
 round: 4
 random_state: [7918889649175827076, 5751232461135715248, 14978527195703851340, 3018057577727672198]
-reinforce_pool:
-  removed: [subsidized_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, smart_arclight, strike_hound]
-reinforce_offers:
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, fang.assault, crawler.elite, overlord.mass_produced, arclight.smart, hound.strike]
+    offers:
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [9522749423249637016, 2543074855306515142, 4091503478512479812, 3414576599215102717]
   reactor_core: 5140
@@ -337,7 +345,7 @@ blue:
   battle_skills:
   - {index: 0, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 11, contraption: 0}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -361,7 +369,9 @@ red:
   unlocked_units: [marksman, mustang, steel_ball, crawler, typhoon, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 1}
-  officers: [efficient_giant_manufacturing, typhoon_specialist, mass_produced_overlord]
+  perks: [efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    overlord: [mass_produced]
   units:
   - {name: hound, index: 0, value: 100, level: 2, position: {x: 0, y: -160}, exp: 195/1690}
   - {name: hound, index: 1, value: 100, level: 2, position: {x: 120, y: -190}, exp: 285/1690}
@@ -410,15 +420,17 @@ red:
 kind: state
 round: 5
 random_state: [9271193034324349743, 10718236956997129903, 18109041793617441278, 11780914157745540652]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, subsidized_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, smart_arclight, assault_raiden, strike_hound]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, steel_ball.subsidized, fang.assault, crawler.elite, overlord.mass_produced, arclight.smart, raiden.assault, hound.strike]
+      added: [marksman.subsidized]
+    offers:
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9522749423249637016, 2543074855306515142, 4091503478512479812, 3414576599215102717]
   reactor_core: 3865
@@ -430,7 +442,7 @@ blue:
   - {index: 0, name: wasp_swarm, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -460,7 +472,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [efficient_giant_manufacturing, typhoon_specialist, mass_produced_overlord]
+  perks: [efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    overlord: [mass_produced]
   units:
   - {name: hound, index: 0, value: 100, level: 2, position: {x: 0, y: -160}, exp: 195/1690}
   - {name: hound, index: 1, value: 100, level: 2, position: {x: 120, y: -190}, exp: 385/1690}
@@ -517,15 +531,17 @@ red:
 kind: state
 round: 6
 random_state: [3548545547817193787, 5584484642772623664, 10530230908954440574, 4171134790715756728]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, subsidized_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, smart_arclight, assault_raiden, strike_hound, orbital_javelin]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, steel_ball.subsidized, fang.assault, crawler.elite, overlord.mass_produced, arclight.smart, raiden.assault, hound.strike, orbital_javelin]
+      added: [marksman.subsidized]
+    offers:
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [9522749423249637016, 2543074855306515142, 4091503478512479812, 3414576599215102717]
   reactor_core: 2525
@@ -537,7 +553,7 @@ blue:
   - {index: 0, name: wasp_swarm, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 1}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     marksman: [range_enhancement]
     vulcan: [range_enhancement]
@@ -572,7 +588,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 19, contraption: 1}
-  officers: [efficient_giant_manufacturing, typhoon_specialist, mass_produced_overlord]
+  perks: [efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     steel_ball: [kinetic_charge]
     hound: [incendiary_bomb]
@@ -633,15 +651,17 @@ red:
 kind: state
 round: 7
 random_state: [7829700289971229164, 3202405723134480654, 2056545655208345115, 4679548350973447531]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, fortified_mustang, subsidized_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, smart_arclight, assault_raiden, strike_hound, orbital_javelin]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, mustang.fortified, steel_ball.subsidized, fang.assault, crawler.elite, overlord.mass_produced, arclight.smart, raiden.assault, hound.strike, orbital_javelin]
+      added: [marksman.subsidized]
+    offers:
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9522749423249637016, 2543074855306515142, 4091503478512479812, 3414576599215102717]
   reactor_core: 2525
@@ -653,7 +673,7 @@ blue:
   - {index: 0, name: wasp_swarm, cooldown: 3}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 1}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     marksman: [range_enhancement]
     vulcan: [range_enhancement]
@@ -692,7 +712,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 2}
   next_index: {unit: 22, contraption: 1}
-  officers: [efficient_giant_manufacturing, typhoon_specialist, mass_produced_overlord]
+  perks: [efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     steel_ball: [kinetic_charge]
     overlord: [range_enhancement]
@@ -757,15 +779,17 @@ red:
 kind: state
 round: 8
 random_state: [2440964349124782266, 4211148127437706804, 8972285377403986891, 11601293126083720888]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, fortified_mustang, subsidized_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, smart_arclight, assault_raiden, strike_hound, orbital_bombardment, orbital_javelin]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 50}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
-- {type: unit, name: phoenix_3x_lv1, unit: phoenix, level: 1, squads: 3, cost: 50}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, mustang.fortified, steel_ball.subsidized, fang.assault, crawler.elite, overlord.mass_produced, arclight.smart, raiden.assault, hound.strike, orbital_bombardment, orbital_javelin]
+      added: [marksman.subsidized]
+    offers:
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: phoenix_3x_lv1, unit: phoenix, level: 1, squads: 3, cost: 50}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [9522749423249637016, 2543074855306515142, 4091503478512479812, 3414576599215102717]
   reactor_core: 615
@@ -778,7 +802,7 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 25, contraption: 1}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     marksman: [range_enhancement]
     vulcan: [range_enhancement]
@@ -821,7 +845,9 @@ red:
   - {index: 2, name: orbital_bombardment, cooldown: 4}
   - {index: 3, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 25, contraption: 2}
-  officers: [efficient_giant_manufacturing, typhoon_specialist, mass_produced_overlord]
+  perks: [efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     steel_ball: [kinetic_charge]
     overlord: [range_enhancement]
@@ -895,15 +921,17 @@ red:
 kind: state
 round: 9
 random_state: [5477127889025652201, 5509781414232919604, 12726764046692309618, 18202451699960878229]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, fortified_mustang, subsidized_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, smart_arclight, assault_raiden, strike_hound, orbital_bombardment, orbital_javelin]
-  added: [subsidized_marksman]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, mustang.fortified, steel_ball.subsidized, fang.assault, crawler.elite, overlord.mass_produced, arclight.smart, raiden.assault, hound.strike, orbital_bombardment, orbital_javelin]
+      added: [marksman.subsidized]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9522749423249637016, 2543074855306515142, 4091503478512479812, 3414576599215102717]
   reactor_core: 615
@@ -916,7 +944,7 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 30, contraption: 1}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     marksman: [range_enhancement]
     vulcan: [best_partner, range_enhancement]
@@ -965,7 +993,9 @@ red:
   - {index: 3, name: sticky_oil_bomb, cooldown: 2}
   - {index: 4, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 30, contraption: 4}
-  officers: [efficient_giant_manufacturing, typhoon_specialist, mass_produced_overlord]
+  perks: [efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     steel_ball: [kinetic_charge]
     overlord: [range_enhancement, launcher_overload]

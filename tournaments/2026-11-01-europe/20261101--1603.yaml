@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -178,12 +178,14 @@ red:
 kind: state
 round: 2
 random_state: [3076851585332544858, 14024317837398800503, 12857607031058879229, 5359117482175705168]
-reinforce_offers:
-- {type: unit, name: hound_1x_lv2, unit: hound, level: 2, squads: 1, cost: 0}
-- {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
-- {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
-- {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: hound_1x_lv2, unit: hound, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6141513255139561284, 12062275113877632421, 2070432929043684036, 10570593090100217720]
   reactor_core: 4235
@@ -192,7 +194,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -80, y: -130}, exp: 253/650}
   - {name: marksman, index: 1, value: 100, position: {x: -210, y: -130}, exp: 650/650}
@@ -211,7 +213,7 @@ red:
   unlocked_units: [sledgehammer, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -10, y: -150}, exp: 521/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -110, y: -150}, exp: 263/650}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [2732515351642473460, 8627353126315721816, 7745741397008519792, 6207757017623360507]
-reinforce_pool:
-  removed: [smart_marksman, elite_fang, elite_sledgehammer, extended_range_phoenix, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: strike_hound, cost: 0}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.elite, sledgehammer.elite, phoenix.extended_range, void_eye.improved]
+    offers:
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6141513255139561284, 12062275113877632421, 2070432929043684036, 10570593090100217720]
   reactor_core: 4235
@@ -264,7 +268,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -80, y: -130}, exp: 532/650}
   - {name: marksman, index: 1, value: 100, position: {x: -210, y: -130}, exp: 650/650}
@@ -289,7 +293,7 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -310,7 +314,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 0, name: strike_hound}
+- {type: choose_reinforce_item, index: 0, name: hound.strike}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: upgrade_technology, unit: fang, tech: portable_shield}
@@ -334,14 +338,16 @@ red:
 kind: state
 round: 4
 random_state: [838244862537511833, 7387707352261951086, 8978191321384851084, 11252415404774500640]
-reinforce_pool:
-  removed: [smart_marksman, elite_fang, elite_sledgehammer, extended_range_phoenix, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.elite, sledgehammer.elite, phoenix.extended_range, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6141513255139561284, 12062275113877632421, 2070432929043684036, 10570593090100217720]
   reactor_core: 3788
@@ -350,7 +356,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [cost_control_specialist, strike_hound]
+  perks: [cost_control_specialist]
+  variants:
+    hound: [strike]
   techs:
     fang: [portable_shield]
   units:
@@ -379,7 +387,7 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 13, contraption: 0}
-  officers: [additional_deployment_slot, missile_specialist]
+  perks: [additional_deployment_slot, missile_specialist]
   techs:
     phoenix: [quantum_reassembly]
     void_eye: [suppression_shots]
@@ -430,14 +438,16 @@ red:
 kind: state
 round: 5
 random_state: [33482657171846815, 4123858117713888842, 14823490208776197593, 13595318409534934068]
-reinforce_pool:
-  removed: [smart_marksman, elite_fang, elite_sledgehammer, extended_range_phoenix, strike_hound, improved_void_eye, lightning_storm]
-reinforce_offers:
-- {type: officer, name: improved_scorpion, cost: 0}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.elite, sledgehammer.elite, phoenix.extended_range, hound.strike, void_eye.improved, lightning_storm]
+    offers:
+    - {type: variant, name: scorpion.improved, cost: 0}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6141513255139561284, 12062275113877632421, 2070432929043684036, 10570593090100217720]
   reactor_core: 3788
@@ -448,7 +458,9 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 16, contraption: 1}
-  officers: [cost_control_specialist, strike_hound]
+  perks: [cost_control_specialist]
+  variants:
+    hound: [strike]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield]
@@ -485,7 +497,7 @@ red:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   - {index: 1, name: lightning_storm, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [additional_deployment_slot, missile_specialist]
+  perks: [additional_deployment_slot, missile_specialist]
   techs:
     phoenix: [quantum_reassembly]
     void_eye: [suppression_shots]
@@ -540,14 +552,16 @@ red:
 kind: state
 round: 6
 random_state: [7213908153548105376, 13389808649762733957, 11492173479491846207, 17614080954182909271]
-reinforce_pool:
-  removed: [smart_marksman, elite_fang, elite_sledgehammer, extended_range_phoenix, strike_hound, improved_void_eye, incendiary_bomb, lightning_storm]
-reinforce_offers:
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
-- {type: unit, name: sabertooth_1x_lv4, unit: sabertooth, level: 4, squads: 1, cost: 50}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.elite, sledgehammer.elite, phoenix.extended_range, hound.strike, void_eye.improved, incendiary_bomb, lightning_storm]
+    offers:
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: sabertooth_1x_lv4, unit: sabertooth, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [6141513255139561284, 12062275113877632421, 2070432929043684036, 10570593090100217720]
   reactor_core: 3788
@@ -559,7 +573,9 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 2}
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 18, contraption: 3}
-  officers: [cost_control_specialist, strike_hound]
+  perks: [cost_control_specialist]
+  variants:
+    hound: [strike]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield]
@@ -601,7 +617,7 @@ red:
   - {index: 1, name: lightning_storm, cooldown: 0}
   - {index: 2, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 17, contraption: 0}
-  officers: [additional_deployment_slot, missile_specialist]
+  perks: [additional_deployment_slot, missile_specialist]
   techs:
     phoenix: [quantum_reassembly]
     fire_badger: [range_enhancement]
@@ -664,14 +680,16 @@ red:
 kind: state
 round: 7
 random_state: [17157605140578720646, 6505148253506482424, 14056708987957094447, 5626053017332637794]
-reinforce_pool:
-  removed: [smart_marksman, elite_fang, elite_sledgehammer, extended_range_phoenix, improved_scorpion, strike_hound, improved_void_eye, incendiary_bomb, lightning_storm]
-reinforce_offers:
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.elite, sledgehammer.elite, phoenix.extended_range, scorpion.improved, hound.strike, void_eye.improved, incendiary_bomb, lightning_storm]
+    offers:
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6141513255139561284, 12062275113877632421, 2070432929043684036, 10570593090100217720]
   reactor_core: 3788
@@ -683,7 +701,9 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 1}
   - {index: 1, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 21, contraption: 5}
-  officers: [cost_control_specialist, strike_hound]
+  perks: [cost_control_specialist]
+  variants:
+    hound: [strike]
   techs:
     marksman: [range_enhancement]
     fang: [portable_shield]
@@ -728,7 +748,7 @@ red:
   - {index: 1, name: lightning_storm, cooldown: 4}
   - {index: 2, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 22, contraption: 1}
-  officers: [additional_deployment_slot, missile_specialist]
+  perks: [additional_deployment_slot, missile_specialist]
   techs:
     sledgehammer: [armor_piercing_bullets]
     phoenix: [quantum_reassembly]

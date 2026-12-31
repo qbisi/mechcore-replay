@@ -122,7 +122,7 @@ blue:
   unlocked_units: [mustang, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [marksman, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [16471530665652650138, 6458003914024980723, 5596376139660523865, 7230934334113140645]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, elite_fang, elite_crawler]
-reinforce_offers:
-- {type: officer, name: subsidized_stormcaller, cost: 50}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, fang.elite, crawler.elite]
+    offers:
+    - {type: variant, name: stormcaller.subsidized, cost: 50}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [721910339984640767, 16555535084063436625, 13818608283063670268, 4014493924891852142]
   reactor_core: 5200
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [mustang, crawler, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -20, y: -70}, exp: 588/750}
   - {name: vortex, index: 1, value: 100, position: {x: -180, y: -70}, exp: 157/750}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [marksman, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -120, y: -170}, exp: 160/650}
   - {name: marksman, index: 1, value: 100, position: {x: 120, y: -170}, exp: 574/650}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: assault_vulcan}
+- {type: choose_reinforce_item, index: 1, name: vulcan.assault}
 - {type: unlock_unit, name: steel_ball}
 - {type: buy_unit, name: steel_ball}
 - {type: buy_unit, name: steel_ball}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [13513213380190577826, 11633009099869075411, 6248334756585665128, 13072380451609337687]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, elite_mustang, elite_fang, elite_crawler]
-reinforce_offers:
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, mustang.elite, fang.elite, crawler.elite]
+    offers:
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [721910339984640767, 16555535084063436625, 13818608283063670268, 4014493924891852142]
   reactor_core: 5200
@@ -263,7 +267,9 @@ blue:
   unlocked_units: [mustang, steel_ball, crawler, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [aerial_specialist, assault_vulcan]
+  perks: [aerial_specialist]
+  variants:
+    vulcan: [assault]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -20, y: -70}, exp: 719/750}
   - {name: vortex, index: 1, value: 100, position: {x: -180, y: -70}, exp: 750/750}
@@ -286,7 +292,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 10, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -120, y: -170}, exp: 545/650}
   - {name: marksman, index: 1, value: 100, position: {x: 120, y: -170}, exp: 650/650}
@@ -326,14 +332,16 @@ red:
 kind: state
 round: 4
 random_state: [17650985189448573, 12598456560111936676, 1104820674013668042, 17287058378373021872]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, elite_mustang, elite_steel_ball, elite_fang, elite_crawler, mass_produced_wraith]
-reinforce_offers:
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, mustang.elite, steel_ball.elite, fang.elite, crawler.elite, wraith.mass_produced]
+    offers:
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [721910339984640767, 16555535084063436625, 13818608283063670268, 4014493924891852142]
   reactor_core: 5200
@@ -342,7 +350,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [aerial_specialist, assault_vulcan]
+  perks: [aerial_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     vortex: [machine_learning]
   units:
@@ -370,7 +380,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -120, y: -170}, exp: 650/650}
   - {name: marksman, index: 1, value: 100, position: {x: 120, y: -170}, exp: 650/650}
@@ -422,14 +432,16 @@ red:
 kind: state
 round: 5
 random_state: [3164252207667867212, 9801550676586321826, 5673198313006855925, 7801466367845562193]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, elite_mustang, elite_steel_ball, elite_fang, elite_crawler, mass_produced_wraith]
-reinforce_offers:
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 150}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, mustang.elite, steel_ball.elite, fang.elite, crawler.elite, wraith.mass_produced]
+    offers:
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [721910339984640767, 16555535084063436625, 13818608283063670268, 4014493924891852142]
   reactor_core: 5200
@@ -438,7 +450,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [mass_produced_laser_sight, aerial_specialist, assault_vulcan]
+  perks: [mass_produced_laser_sight, aerial_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     vortex: [machine_learning]
   units:
@@ -469,7 +483,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 15, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -521,14 +535,16 @@ red:
 kind: state
 round: 6
 random_state: [12844688124274190007, 7560151359584042774, 11345217758922657721, 17067537674596173390]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, elite_mustang, elite_steel_ball, elite_fang, elite_crawler, mass_produced_wraith, improved_scorpion, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: officer, name: extended_range_sledgehammer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, mustang.elite, steel_ball.elite, fang.elite, crawler.elite, wraith.mass_produced, scorpion.improved, void_eye.improved]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: variant, name: sledgehammer.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [721910339984640767, 16555535084063436625, 13818608283063670268, 4014493924891852142]
   reactor_core: 5200
@@ -537,7 +553,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 0}
-  officers: [mass_produced_laser_sight, aerial_specialist, assault_vulcan]
+  perks: [mass_produced_laser_sight, aerial_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     wraith: [range_enhancement]
     vortex: [machine_learning]
@@ -572,7 +590,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -632,14 +650,16 @@ red:
 kind: state
 round: 7
 random_state: [14295614382333775987, 9723758061985854841, 8978651314801845339, 13408523259740807357]
-reinforce_pool:
-  removed: [extended_range_marksman, assault_vulcan, elite_mustang, elite_steel_ball, elite_fang, elite_crawler, mass_produced_wraith, improved_scorpion, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, vulcan.assault, mustang.elite, steel_ball.elite, fang.elite, crawler.elite, wraith.mass_produced, scorpion.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [721910339984640767, 16555535084063436625, 13818608283063670268, 4014493924891852142]
   reactor_core: 5200
@@ -650,7 +670,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 20, contraption: 0}
-  officers: [mass_produced_laser_sight, aerial_specialist, assault_vulcan]
+  perks: [mass_produced_laser_sight, aerial_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     steel_ball: [range_enhancement]
     wraith: [range_enhancement]
@@ -688,7 +710,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 22, contraption: 2}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     scorpion: [range_enhancement]
     fire_badger: [range_enhancement]

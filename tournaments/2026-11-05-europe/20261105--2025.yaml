@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -171,14 +171,16 @@ red:
 kind: state
 round: 2
 random_state: [4137280975701210789, 5436698881256976439, 1585575151897451998, 13731396879470389531]
-reinforce_pool:
-  removed: [improved_steel_ball, assault_fang, elite_arclight]
-reinforce_offers:
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, fang.assault, arclight.elite]
+    offers:
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6271021744270094975, 12310318725647559957, 13860785932967184059, 10548996239187773947]
   reactor_core: 4300
@@ -186,7 +188,7 @@ blue:
   unlocked_units: [steel_ball, crawler, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     arclight: [charged_shot]
   units:
@@ -206,7 +208,7 @@ red:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     fire_badger: [scorching_charge]
   units:
@@ -232,7 +234,7 @@ blue:
 - {type: move_unit, index: 9, position: {x: -135, y: -190}}
 - {type: release_contraption, name: missile, position: {x: 220, y: -213}}
 red:
-- {type: choose_reinforce_item, index: 1, name: improved_sandworm}
+- {type: choose_reinforce_item, index: 1, name: sandworm.improved}
 - {type: unlock_unit, name: raiden}
 - {type: buy_unit, name: raiden}
 - {type: move_unit, index: 5, position: {x: 170, y: -130}}
@@ -240,14 +242,16 @@ red:
 kind: state
 round: 3
 random_state: [2043240769557700041, 5631176876097858746, 13753539009064890429, 1296152912124868196]
-reinforce_pool:
-  removed: [improved_steel_ball, assault_fang, elite_arclight, elite_phoenix, improved_sandworm, assault_raiden]
-reinforce_offers:
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, fang.assault, arclight.elite, phoenix.elite, sandworm.improved, raiden.assault]
+    offers:
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6271021744270094975, 12310318725647559957, 13860785932967184059, 10548996239187773947]
   reactor_core: 4300
@@ -255,7 +259,7 @@ blue:
   unlocked_units: [steel_ball, crawler, arclight, phoenix]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     arclight: [charged_shot]
   units:
@@ -280,7 +284,9 @@ red:
   unlocked_units: [fang, fire_badger, raiden]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [giant_specialist, improved_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     fire_badger: [scorching_charge]
   units:
@@ -319,14 +325,16 @@ red:
 kind: state
 round: 4
 random_state: [17217076488101014669, 58111103647642685, 14524590428583131253, 1613342739074198604]
-reinforce_pool:
-  removed: [improved_steel_ball, assault_fang, elite_arclight, elite_phoenix, improved_sandworm, assault_raiden]
-reinforce_offers:
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, fang.assault, arclight.elite, phoenix.elite, sandworm.improved, raiden.assault]
+    offers:
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [6271021744270094975, 12310318725647559957, 13860785932967184059, 10548996239187773947]
   reactor_core: 4300
@@ -334,7 +342,7 @@ blue:
   unlocked_units: [wasp, steel_ball, crawler, arclight, phoenix]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 1}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     arclight: [charged_shot]
   units:
@@ -362,7 +370,9 @@ red:
   unlocked_units: [fang, fire_badger, raiden, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [giant_specialist, improved_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     fire_badger: [scorching_charge]
     raiden: [range_enhancement]
@@ -407,14 +417,16 @@ red:
 kind: state
 round: 5
 random_state: [11163002487512184033, 15421130366348249366, 18334571051795422018, 13154260200233087288]
-reinforce_pool:
-  removed: [improved_wasp, improved_steel_ball, assault_fang, elite_arclight, elite_phoenix, improved_sandworm, improved_tarantula, assault_raiden]
-reinforce_offers:
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, steel_ball.improved, fang.assault, arclight.elite, phoenix.elite, sandworm.improved, tarantula.improved, raiden.assault]
+    offers:
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6271021744270094975, 12310318725647559957, 13860785932967184059, 10548996239187773947]
   reactor_core: 3600
@@ -423,7 +435,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 2}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     arclight: [charged_shot]
   units:
@@ -456,7 +468,9 @@ red:
   unlocked_units: [fang, fire_badger, typhoon, raiden, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 2}
-  officers: [giant_specialist, improved_sandworm]
+  perks: [giant_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     fire_badger: [scorching_charge]
     typhoon: [field_entrenchment]
@@ -503,14 +517,16 @@ red:
 kind: state
 round: 6
 random_state: [3128341074169155404, 8576669350001496162, 9510536963613754044, 5822567974113382457]
-reinforce_pool:
-  removed: [improved_wasp, improved_steel_ball, assault_fang, elite_arclight, elite_phoenix, improved_sandworm, improved_tarantula, assault_raiden]
-reinforce_offers:
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, steel_ball.improved, fang.assault, arclight.elite, phoenix.elite, sandworm.improved, tarantula.improved, raiden.assault]
+    offers:
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [6271021744270094975, 12310318725647559957, 13860785932967184059, 10548996239187773947]
   reactor_core: 3600
@@ -521,7 +537,7 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -329, y: 275}}]}
   next_index: {unit: 20, contraption: 4}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     arclight: [range_enhancement, charged_shot]
   units:
@@ -557,7 +573,9 @@ red:
   unlocked_units: [fang, fire_badger, typhoon, sandworm, raiden, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 3}
-  officers: [giant_specialist, efficient_giant_manufacturing, improved_sandworm]
+  perks: [giant_specialist, efficient_giant_manufacturing]
+  variants:
+    sandworm: [improved]
   techs:
     fire_badger: [scorching_charge]
     typhoon: [field_entrenchment]

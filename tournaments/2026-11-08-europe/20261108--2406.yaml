@@ -122,7 +122,7 @@ blue:
   unlocked_units: [mustang, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -140,7 +140,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [12987897291394954567, 2611152747829372624, 5819109623572916241, 12501968490038777139]
-reinforce_pool:
-  removed: [subsidized_mustang, elite_fang, subsidized_crawler, fortified_arclight, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, fang.elite, crawler.subsidized, arclight.fortified, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16525559534854308669, 6874306355797609085, 8977350924561788064, 1280451897288312451]
   reactor_core: 4900
@@ -195,7 +197,7 @@ blue:
   unlocked_units: [mustang, crawler, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -140, y: -255}, exp: 6/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 287/450, rotated: true}
@@ -215,7 +217,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 70, y: -70}, exp: 323/750}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -70}, exp: 693/750}
@@ -231,7 +233,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: fortified_hacker}
+- {type: choose_reinforce_item, index: 0, name: hacker.fortified}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 4}}
 - {type: unlock_unit, name: arclight}
@@ -258,14 +260,16 @@ red:
 kind: state
 round: 3
 random_state: [10182359881394623191, 9566825581761740157, 12003552159457605777, 6318802223414101363]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_mustang, elite_fang, subsidized_crawler, fortified_hacker, fortified_arclight, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.subsidized, fang.elite, crawler.subsidized, hacker.fortified, arclight.fortified, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16525559534854308669, 6874306355797609085, 8977350924561788064, 1280451897288312451]
   reactor_core: 4394
@@ -276,7 +280,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [fortified_specialist, fortified_hacker]
+  perks: [fortified_specialist]
+  variants:
+    hacker: [fortified]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -140, y: -255}, exp: 9/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 140, y: -205}, exp: 450/450, rotated: true}
@@ -300,7 +306,7 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 10, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 70, y: -70}, exp: 434/750}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -70}, exp: 750/750}
@@ -347,14 +353,16 @@ red:
 kind: state
 round: 4
 random_state: [3284622866268257861, 6112089817324134055, 4172671841761065628, 5418872729044887352]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_mustang, elite_fang, subsidized_crawler, fortified_hacker, fortified_arclight, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.subsidized, fang.elite, crawler.subsidized, hacker.fortified, arclight.fortified, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [16525559534854308669, 6874306355797609085, 8977350924561788064, 1280451897288312451]
   reactor_core: 3994
@@ -366,7 +374,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [fortified_specialist, fortified_hacker]
+  perks: [fortified_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     arclight: [range_enhancement]
   units:
@@ -396,7 +406,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 1}
   - {index: 1, name: underground_threat, cooldown: 3}
   next_index: {unit: 13, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 70, y: -70}, exp: 663/750}
   - {name: arclight, index: 1, value: 100, position: {x: 140, y: -70}, exp: 750/750}
@@ -452,14 +462,16 @@ red:
 kind: state
 round: 5
 random_state: [15401212091822793026, 5840470632637903315, 11913468102824655082, 8036336481332756940]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_mustang, elite_fang, subsidized_crawler, fortified_hacker, fortified_arclight, extended_range_phoenix, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.subsidized, fang.elite, crawler.subsidized, hacker.fortified, arclight.fortified, phoenix.extended_range, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16525559534854308669, 6874306355797609085, 8977350924561788064, 1280451897288312451]
   reactor_core: 3594
@@ -470,7 +482,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [fortified_specialist, fortified_hacker]
+  perks: [fortified_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     hacker: [range_enhancement]
     arclight: [range_enhancement]
@@ -505,7 +519,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 2}
   next_index: {unit: 17, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -565,14 +579,16 @@ red:
 kind: state
 round: 6
 random_state: [2963612756197282245, 3586013274406778510, 4364032210984790990, 11457534571406440494]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_mustang, elite_fang, subsidized_crawler, fortified_hacker, fortified_arclight, extended_range_phoenix, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.subsidized, fang.elite, crawler.subsidized, hacker.fortified, arclight.fortified, phoenix.extended_range, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16525559534854308669, 6874306355797609085, 8977350924561788064, 1280451897288312451]
   reactor_core: 3594
@@ -583,7 +599,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [super_supply_enhancement, fortified_specialist, fortified_hacker]
+  perks: [super_supply_enhancement, fortified_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     hacker: [range_enhancement]
     arclight: [range_enhancement]
@@ -621,7 +639,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 2}
   - {index: 1, name: underground_threat, cooldown: 1}
   next_index: {unit: 20, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -686,14 +704,16 @@ red:
 kind: state
 round: 7
 random_state: [10887546224453220381, 517218097894687487, 12237659678934498247, 13558741000305490565]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_mustang, elite_fang, subsidized_crawler, fortified_hacker, fortified_arclight, extended_range_phoenix, improved_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
-- {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
-- {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.subsidized, fang.elite, crawler.subsidized, hacker.fortified, arclight.fortified, phoenix.extended_range, sabertooth.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: steel_ball_2x_lv2, unit: steel_ball, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [16525559534854308669, 6874306355797609085, 8977350924561788064, 1280451897288312451]
   reactor_core: 3594
@@ -704,7 +724,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [super_supply_enhancement, super_supply_enhancement, fortified_specialist, fortified_hacker]
+  perks: [super_supply_enhancement, super_supply_enhancement, fortified_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     hacker: [range_enhancement]
     arclight: [shockwave, range_enhancement]
@@ -745,7 +767,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 1}
   - {index: 1, name: underground_threat, cooldown: 0}
   next_index: {unit: 23, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     stormcaller: [electromagnetic_explosion]
     sabertooth: [field_maintenance]
@@ -818,15 +840,17 @@ red:
 kind: state
 round: 8
 random_state: [11448992492857000621, 615881724363219515, 5691991982367867544, 11670827324123793466]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_wasp, subsidized_mustang, elite_fang, subsidized_crawler, fortified_hacker, fortified_arclight, extended_range_phoenix, improved_sabertooth, improved_void_eye]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.elite, mustang.subsidized, fang.elite, crawler.subsidized, hacker.fortified, arclight.fortified, phoenix.extended_range, sabertooth.improved, void_eye.improved]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16525559534854308669, 6874306355797609085, 8977350924561788064, 1280451897288312451]
   reactor_core: 1844
@@ -837,7 +861,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 27, contraption: 0}
-  officers: [super_supply_enhancement, super_supply_enhancement, fortified_specialist, fortified_hacker]
+  perks: [super_supply_enhancement, super_supply_enhancement, fortified_specialist]
+  variants:
+    hacker: [fortified]
   techs:
     mustang: [missile_interceptor]
     hacker: [barrier, range_enhancement]
@@ -883,7 +909,7 @@ red:
   - {index: 0, name: missile_strike, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 3}
   next_index: {unit: 28, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     stormcaller: [electromagnetic_explosion]
     phoenix: [range_enhancement]

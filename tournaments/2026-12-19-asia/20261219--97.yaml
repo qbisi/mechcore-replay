@@ -120,7 +120,7 @@ blue:
   unlocked_units: [tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -175,12 +175,14 @@ red:
 kind: state
 round: 2
 random_state: [11035883026474381021, 17665688753209022963, 9708021411919706438, 10169675379775508465]
-reinforce_offers:
-- {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
-- {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
-- {type: unit, name: sledgehammer_1x_lv1, unit: sledgehammer, level: 1, squads: 1, cost: 0}
-- {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: void_eye_2x_lv1, unit: void_eye, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: sledgehammer_1x_lv1, unit: sledgehammer, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8341417514144148935, 15483609816690620070, 3506258883340296099, 13744748391652999757]
   reactor_core: 4488
@@ -189,7 +191,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 140, y: -70}, exp: 236/750}
   - {name: vortex, index: 1, value: 100, position: {x: 70, y: -70}, exp: 36/750}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -160, y: -170}, exp: 170/750}
   - {name: arclight, index: 1, value: 100, position: {x: -70, y: -200}, exp: 166/750}
@@ -250,15 +252,17 @@ red:
 kind: state
 round: 3
 random_state: [16098057454046526049, 11284713041761769479, 3400685032993255299, 3428534202082469009]
-reinforce_pool:
-  removed: [elite_marksman, assault_fang, elite_crawler, fortified_arclight, mass_produced_sabertooth, improved_tarantula]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: officer, name: improved_scorpion, cost: 0}
-- {type: equipment, name: barrier, cost: 100}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.assault, crawler.elite, arclight.fortified, sabertooth.mass_produced, tarantula.improved]
+      added: [marksman.extended_range]
+    offers:
+    - {type: variant, name: scorpion.improved, cost: 0}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8341417514144148935, 15483609816690620070, 3506258883340296099, 13744748391652999757]
   reactor_core: 3464
@@ -267,7 +271,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 140, y: -70}, exp: 436/750}
   - {name: vortex, index: 1, value: 100, position: {x: 70, y: -70}, exp: 81/750}
@@ -292,7 +296,7 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -160, y: -170}, exp: 430/750}
   - {name: arclight, index: 1, value: 100, position: {x: -70, y: -200}, exp: 393/750}
@@ -312,7 +316,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 0, name: improved_scorpion}
+- {type: choose_reinforce_item, index: 0, name: scorpion.improved}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -340,15 +344,17 @@ red:
 kind: state
 round: 4
 random_state: [2681341797764789696, 14954655294677236068, 14642724172000150999, 11323857112992322355]
-reinforce_pool:
-  removed: [elite_marksman, assault_fang, elite_crawler, fortified_arclight, improved_scorpion, mass_produced_sabertooth, improved_tarantula]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.assault, crawler.elite, arclight.fortified, scorpion.improved, sabertooth.mass_produced, tarantula.improved]
+      added: [marksman.extended_range]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8341417514144148935, 15483609816690620070, 3506258883340296099, 13744748391652999757]
   reactor_core: 2222
@@ -357,7 +363,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 1}
-  officers: [cost_control_specialist, improved_scorpion]
+  perks: [cost_control_specialist]
+  variants:
+    scorpion: [improved]
   techs:
     tarantula: [spider_mine]
   units:
@@ -387,7 +395,7 @@ red:
   battle_skills:
   - {index: 0, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 15, contraption: 1}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     arclight: [shockwave]
   units:
@@ -444,15 +452,17 @@ red:
 kind: state
 round: 5
 random_state: [5043365045574538957, 8499856290644696508, 10502723420235542264, 14515570796224251668]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, assault_fang, elite_crawler, fortified_arclight, elite_phoenix, improved_scorpion, mass_produced_sabertooth, improved_tarantula]
-  added: [extended_range_marksman, subsidized_mustang, extended_range_phoenix]
-reinforce_offers:
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: equipment_expansion, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, fang.assault, crawler.elite, arclight.fortified, phoenix.elite, scorpion.improved, sabertooth.mass_produced, tarantula.improved]
+      added: [marksman.extended_range, mustang.subsidized, phoenix.extended_range]
+    offers:
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: perk, name: equipment_expansion, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8341417514144148935, 15483609816690620070, 3506258883340296099, 13744748391652999757]
   reactor_core: 868
@@ -464,7 +474,9 @@ blue:
   - {index: 0, name: missile_strike, cooldown: 2}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 18, contraption: 1}
-  officers: [cost_control_specialist, improved_scorpion]
+  perks: [cost_control_specialist]
+  variants:
+    scorpion: [improved]
   techs:
     tarantula: [spider_mine]
   units:
@@ -498,7 +510,7 @@ red:
   - {index: 0, name: heavy_missile_strike, cooldown: 1}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 18, contraption: 1}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     arclight: [shockwave]
   units:
@@ -561,15 +573,17 @@ red:
 kind: state
 round: 6
 random_state: [17060467675367285921, 17504098809085124142, 3323064881865260710, 6870345022708332314]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, assault_fang, elite_crawler, fortified_arclight, elite_phoenix, improved_scorpion, mass_produced_sabertooth, improved_tarantula, incendiary_bomb]
-  added: [extended_range_marksman, subsidized_mustang, extended_range_phoenix]
-reinforce_offers:
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, fang.assault, crawler.elite, arclight.fortified, phoenix.elite, scorpion.improved, sabertooth.mass_produced, tarantula.improved, incendiary_bomb]
+      added: [marksman.extended_range, mustang.subsidized, phoenix.extended_range]
+    offers:
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [8341417514144148935, 15483609816690620070, 3506258883340296099, 13744748391652999757]
   reactor_core: 868
@@ -583,7 +597,9 @@ blue:
   - {index: 2, name: incendiary_bomb, cooldown: 3}
   - {index: 3, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 21, contraption: 1}
-  officers: [cost_control_specialist, improved_scorpion]
+  perks: [cost_control_specialist]
+  variants:
+    scorpion: [improved]
   techs:
     tarantula: [spider_mine]
   units:
@@ -621,7 +637,7 @@ red:
   - {index: 1, name: missile_strike, cooldown: 1}
   - {index: 2, name: intensive_training, cooldown: 1}
   next_index: {unit: 21, contraption: 1}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     arclight: [shockwave]
   units:

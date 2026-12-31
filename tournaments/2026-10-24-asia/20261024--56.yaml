@@ -124,7 +124,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -141,7 +141,7 @@ red:
   unlocked_units: [steel_ball, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -186,14 +186,16 @@ red:
 kind: state
 round: 2
 random_state: [15777323133803467172, 18017468640267507354, 8368073867877843059, 18001720781540298800]
-reinforce_pool:
-  removed: [improved_steel_ball, elite_crawler, elite_sledgehammer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: elite_mustang, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.elite, sledgehammer.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: mustang.elite, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17228323855514280629, 9429622348591517728, 14500653545406160211, 13498362008803868150]
   reactor_core: 5100
@@ -203,7 +205,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 1}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 170, y: -250}, exp: 151/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 70, y: -250}, exp: 369/650}
@@ -225,7 +227,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 170, y: -20}, exp: 146/750}
   - {name: hound, index: 2, value: 100, position: {x: 130, y: -20}, exp: 90/750}
@@ -241,14 +243,14 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: elite_mustang}
+- {type: choose_reinforce_item, index: 2, name: mustang.elite}
 - {type: unlock_unit, name: mustang}
 - {type: buy_unit, name: mustang}
 - {type: buy_unit, name: crawler}
 - {type: move_unit, index: 7, position: {x: 5, y: -270}}
 - {type: move_unit, index: 8, position: {x: 5, y: -230}}
 red:
-- {type: choose_reinforce_item, index: 2, name: elite_mustang}
+- {type: choose_reinforce_item, index: 2, name: mustang.elite}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 0}}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -262,14 +264,16 @@ red:
 kind: state
 round: 3
 random_state: [1907213274372501181, 13932829669723007908, 8272877268887528025, 8111450192002069174]
-reinforce_pool:
-  removed: [elite_mustang, improved_steel_ball, elite_crawler, elite_sledgehammer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
-- {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, steel_ball.improved, crawler.elite, sledgehammer.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [17228323855514280629, 9429622348591517728, 14500653545406160211, 13498362008803868150]
   reactor_core: 5100
@@ -279,7 +283,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 9, contraption: 1}
-  officers: [training_specialist, elite_mustang]
+  perks: [training_specialist]
+  variants:
+    mustang: [elite]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 170, y: -250}, exp: 215/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 70, y: -250}, exp: 532/650}
@@ -303,7 +309,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [quick_supply_specialist, elite_mustang]
+  perks: [quick_supply_specialist]
+  variants:
+    mustang: [elite]
   techs:
     steel_ball: [energy_absorption]
   units:
@@ -349,15 +357,17 @@ red:
 kind: state
 round: 4
 random_state: [82969273185488501, 6716818703131005072, 8132284949347144039, 2040534851847821991]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, improved_steel_ball, elite_crawler, elite_sledgehammer, strike_hound, improved_void_eye]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.improved, crawler.elite, sledgehammer.elite, hound.strike, void_eye.improved]
+      added: [marksman.extended_range]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17228323855514280629, 9429622348591517728, 14500653545406160211, 13498362008803868150]
   reactor_core: 5100
@@ -367,7 +377,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 11, contraption: 3}
-  officers: [training_specialist, elite_mustang]
+  perks: [training_specialist]
+  variants:
+    mustang: [elite]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 170, y: -250}, exp: 452/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 70, y: -250}, exp: 650/650}
@@ -393,7 +405,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [quick_supply_specialist, elite_mustang]
+  perks: [quick_supply_specialist]
+  variants:
+    mustang: [elite]
   techs:
     steel_ball: [energy_absorption]
   units:
@@ -442,15 +456,17 @@ red:
 kind: state
 round: 5
 random_state: [9173774200125603996, 8938455533488310249, 4673077285631550391, 1329943433095555899]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, improved_steel_ball, elite_crawler, elite_sledgehammer, strike_hound, improved_void_eye]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.improved, crawler.elite, sledgehammer.elite, hound.strike, void_eye.improved]
+      added: [marksman.extended_range]
+    offers:
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [17228323855514280629, 9429622348591517728, 14500653545406160211, 13498362008803868150]
   reactor_core: 5100
@@ -461,7 +477,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 13, contraption: 6}
-  officers: [training_specialist, elite_mustang]
+  perks: [training_specialist]
+  variants:
+    mustang: [elite]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 170, y: -250}, exp: 624/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 70, y: -250}, exp: 729/1465}
@@ -489,7 +507,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [quick_supply_specialist, elite_mustang]
+  perks: [quick_supply_specialist]
+  variants:
+    mustang: [elite]
   techs:
     steel_ball: [energy_absorption]
     crawler: [impact_drill, replicate]
@@ -543,15 +563,17 @@ red:
 kind: state
 round: 6
 random_state: [15276593581059265394, 7973702353741908282, 12721389104876199658, 16058066431077257088]
-reinforce_pool:
-  removed: [elite_marksman, elite_mustang, improved_steel_ball, elite_crawler, extended_range_stormcaller, elite_sledgehammer, elite_tarantula, strike_hound, improved_void_eye]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.elite, steel_ball.improved, crawler.elite, stormcaller.extended_range, sledgehammer.elite, tarantula.elite, hound.strike, void_eye.improved]
+      added: [marksman.extended_range]
+    offers:
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17228323855514280629, 9429622348591517728, 14500653545406160211, 13498362008803868150]
   reactor_core: 4800
@@ -561,7 +583,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 15, contraption: 6}
-  officers: [training_specialist, elite_mustang]
+  perks: [training_specialist]
+  variants:
+    mustang: [elite]
   techs:
     stormcaller: [incendiary_bomb]
     tarantula: [spider_mine]
@@ -594,7 +618,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 1}
-  officers: [quick_supply_specialist, elite_mustang]
+  perks: [quick_supply_specialist]
+  variants:
+    mustang: [elite]
   techs:
     steel_ball: [energy_absorption, range_enhancement]
     crawler: [impact_drill, replicate]

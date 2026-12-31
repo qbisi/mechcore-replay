@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -180,12 +180,14 @@ red:
 kind: state
 round: 2
 random_state: [3261978374975137432, 17410223069207150079, 4634167930314970476, 11217048796431531870]
-reinforce_offers:
-- {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9831526081505872728, 15764103476529370571, 7384763124632713664, 2908086474903521047]
   reactor_core: 4600
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [marksman, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -110, y: -235}, exp: 4/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -190, y: -235}, exp: 123/600, rotated: true}
@@ -215,7 +217,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -110, y: -180}, exp: 287/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}}
@@ -251,14 +253,16 @@ red:
 kind: state
 round: 3
 random_state: [14808763426089343186, 5772298409286451231, 12598192684493130445, 2353027251443054727]
-reinforce_pool:
-  removed: [subsidized_marksman, berserk_rhino, fortified_mustang, elite_fang, elite_crawler, elite_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, rhino.berserk, mustang.fortified, fang.elite, crawler.elite, sledgehammer.elite, hound.strike]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9831526081505872728, 15764103476529370571, 7384763124632713664, 2908086474903521047]
   reactor_core: 3928
@@ -267,7 +271,7 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -110, y: -235}, exp: 48/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -190, y: -235}, exp: 209/600, rotated: true}
@@ -292,7 +296,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -312,7 +316,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 0, name: extended_range_vulcan}
+- {type: choose_reinforce_item, index: 0, name: vulcan.extended_range}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 1}}
 - {type: unlock_unit, name: vulcan}
@@ -336,14 +340,16 @@ red:
 kind: state
 round: 4
 random_state: [14187983099740106533, 14776493973968293968, 5132926876108947895, 11340343784956036212]
-reinforce_pool:
-  removed: [subsidized_marksman, extended_range_vulcan, berserk_rhino, fortified_mustang, elite_fang, elite_crawler, elite_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, vulcan.extended_range, rhino.berserk, mustang.fortified, fang.elite, crawler.elite, sledgehammer.elite, hound.strike]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9831526081505872728, 15764103476529370571, 7384763124632713664, 2908086474903521047]
   reactor_core: 3224
@@ -354,7 +360,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 1}
-  officers: [giant_specialist, extended_range_vulcan]
+  perks: [giant_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -110, y: -235}, exp: 84/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -190, y: -235}, exp: 223/600, rotated: true}
@@ -381,7 +389,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 13, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -430,14 +438,16 @@ red:
 kind: state
 round: 5
 random_state: [2008360686287831150, 3551955932557324457, 4494383955458591334, 11531099904044387824]
-reinforce_pool:
-  removed: [advanced_shield_device, subsidized_marksman, extended_range_vulcan, berserk_rhino, fortified_mustang, elite_fang, elite_crawler, elite_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: officer, name: elite_tarantula, cost: 0}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.subsidized, vulcan.extended_range, rhino.berserk, mustang.fortified, fang.elite, crawler.elite, sledgehammer.elite, hound.strike]
+    offers:
+    - {type: variant, name: tarantula.elite, cost: 0}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9831526081505872728, 15764103476529370571, 7384763124632713664, 2908086474903521047]
   reactor_core: 2584
@@ -448,7 +458,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 2}
-  officers: [advanced_shield_device, giant_specialist, extended_range_vulcan]
+  perks: [advanced_shield_device, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     sledgehammer: [armor_piercing_bullets]
   units:
@@ -479,7 +491,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 1}
   next_index: {unit: 16, contraption: 1}
-  officers: [advanced_shield_device, fortified_specialist]
+  perks: [advanced_shield_device, fortified_specialist]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -539,14 +551,16 @@ red:
 kind: state
 round: 6
 random_state: [6978704141159791139, 6172018069163357189, 17862703742501625350, 15325170446983444556]
-reinforce_pool:
-  removed: [advanced_shield_device, subsidized_marksman, extended_range_vulcan, berserk_rhino, fortified_mustang, elite_fang, elite_crawler, elite_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.subsidized, vulcan.extended_range, rhino.berserk, mustang.fortified, fang.elite, crawler.elite, sledgehammer.elite, hound.strike]
+    offers:
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [9831526081505872728, 15764103476529370571, 7384763124632713664, 2908086474903521047]
   reactor_core: 1482
@@ -557,7 +571,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 4}
-  officers: [advanced_shield_device, giant_specialist, extended_range_vulcan]
+  perks: [advanced_shield_device, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     sledgehammer: [armor_piercing_bullets]
   units:
@@ -591,7 +607,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 0}
   next_index: {unit: 19, contraption: 2}
-  officers: [advanced_shield_device, fortified_specialist]
+  perks: [advanced_shield_device, fortified_specialist]
   techs:
     sledgehammer: [mechanical_rage, armor_piercing_bullets]
   units:
@@ -655,15 +671,17 @@ red:
 kind: state
 round: 7
 random_state: [3291027219102384034, 8492466809062598646, 3049341779766908540, 14494777915014876707]
-reinforce_pool:
-  removed: [advanced_shield_device, subsidized_marksman, extended_range_vulcan, berserk_rhino, fortified_mustang, elite_fang, elite_crawler, elite_sledgehammer, improved_wraith, strike_hound]
-  added: [mass_produced_wraith]
-reinforce_offers:
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, marksman.subsidized, vulcan.extended_range, rhino.berserk, mustang.fortified, fang.elite, crawler.elite, sledgehammer.elite, wraith.improved, hound.strike]
+      added: [wraith.mass_produced]
+    offers:
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9831526081505872728, 15764103476529370571, 7384763124632713664, 2908086474903521047]
   reactor_core: 377
@@ -674,7 +692,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 5}
-  officers: [advanced_shield_device, giant_specialist, extended_range_vulcan]
+  perks: [advanced_shield_device, giant_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     vulcan: [scorching_fire]
     sledgehammer: [armor_piercing_bullets]
@@ -713,7 +733,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 23, contraption: 4}
-  officers: [advanced_shield_device, fortified_specialist]
+  perks: [advanced_shield_device, fortified_specialist]
   techs:
     rhino: [armor_enhancement]
     sledgehammer: [mechanical_rage, armor_piercing_bullets]

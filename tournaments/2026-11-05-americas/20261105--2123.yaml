@@ -122,7 +122,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -179,12 +179,14 @@ red:
 kind: state
 round: 2
 random_state: [5559573577400250543, 12657321797451117472, 4296696156318097778, 6113177975578454937]
-reinforce_offers:
-- {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
-- {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
-- {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
-- {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: tarantula_1x_lv1, unit: tarantula, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16908580036766480195, 9838420532142790120, 6287877700131140426, 16574732942839953853]
   reactor_core: 4032
@@ -194,7 +196,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     crawler: [impact_drill]
   units:
@@ -215,7 +217,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, secondary_fire_control_system]
   next_index: {unit: 6, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 80, y: -20}, exp: 84/650}
   - {name: marksman, index: 1, value: 100, position: {x: 290, y: -20}, exp: 500/650}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [191682836652073279, 14611359409034617804, 12281455849029180858, 13387449223031532254]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, improved_phoenix, improved_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: improved_fortress, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: elite_tarantula, cost: 0}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, phoenix.improved, sabertooth.improved, hound.strike]
+    offers:
+    - {type: variant, name: fortress.improved, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: tarantula.elite, cost: 0}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16908580036766480195, 9838420532142790120, 6287877700131140426, 16574732942839953853]
   reactor_core: 3832
@@ -265,7 +269,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     crawler: [impact_drill]
   units:
@@ -289,7 +293,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, secondary_fire_control_system, secondary_fire_control_system]
   next_index: {unit: 9, contraption: 2}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 80, y: -20}, exp: 124/650}
   - {name: marksman, index: 1, value: 100, position: {x: 290, y: -20}, exp: 650/650}
@@ -308,12 +312,12 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 2, name: elite_tarantula}
+- {type: choose_reinforce_item, index: 2, name: tarantula.elite}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: upgrade_technology, unit: phoenix, tech: launcher_overload}
 - {type: upgrade_technology, unit: crawler, tech: mechanical_rage}
 red:
-- {type: choose_reinforce_item, index: 0, name: improved_fortress}
+- {type: choose_reinforce_item, index: 0, name: fortress.improved}
 - {type: buy_unit, name: phoenix}
 - {type: move_unit, index: 9, position: {x: -260, y: -160}}
 - {type: release_contraption, name: shield, position: {x: 128, y: -162}}
@@ -326,14 +330,16 @@ red:
 kind: state
 round: 4
 random_state: [9709591539862138410, 9612063112651900957, 11871656769827166792, 10840279735270580788]
-reinforce_pool:
-  removed: [improved_fortress, elite_marksman, elite_crawler, improved_phoenix, improved_sabertooth, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: subsidized_arclight, cost: 100}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.elite, crawler.elite, phoenix.improved, sabertooth.improved, tarantula.elite, hound.strike]
+    offers:
+    - {type: variant, name: arclight.subsidized, cost: 100}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16908580036766480195, 9838420532142790120, 6287877700131140426, 16574732942839953853]
   reactor_core: 3165
@@ -343,7 +349,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist, elite_tarantula]
+  perks: [training_specialist]
+  variants:
+    tarantula: [elite]
   techs:
     crawler: [mechanical_rage, impact_drill]
     phoenix: [launcher_overload]
@@ -368,7 +376,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, secondary_fire_control_system, secondary_fire_control_system, secondary_fire_control_system]
   next_index: {unit: 10, contraption: 8}
-  officers: [secondary_equipment_expert, improved_fortress]
+  perks: [secondary_equipment_expert]
+  variants:
+    fortress: [improved]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 80, y: -20}, exp: 258/650}
   - {name: marksman, index: 1, value: 100, position: {x: 290, y: -20}, exp: 650/650}
@@ -413,14 +423,16 @@ red:
 kind: state
 round: 5
 random_state: [312890115689582189, 7963301780902200668, 1990421638870465872, 5379723174295275882]
-reinforce_pool:
-  removed: [improved_fortress, elite_marksman, elite_crawler, improved_phoenix, improved_sabertooth, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: subsidized_arclight, cost: 100}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: equipment, name: barrier, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.elite, crawler.elite, phoenix.improved, sabertooth.improved, tarantula.elite, hound.strike]
+    offers:
+    - {type: variant, name: arclight.subsidized, cost: 100}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16908580036766480195, 9838420532142790120, 6287877700131140426, 16574732942839953853]
   reactor_core: 2231
@@ -431,7 +443,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 1}
-  officers: [training_specialist, elite_tarantula]
+  perks: [training_specialist]
+  variants:
+    tarantula: [elite]
   techs:
     crawler: [mechanical_rage, impact_drill]
     phoenix: [launcher_overload]
@@ -457,7 +471,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, secondary_laser_sight, secondary_fire_control_system, secondary_fire_control_system, secondary_fire_control_system, secondary_heavy_armor, secondary_heavy_armor, secondary_heavy_armor]
   next_index: {unit: 12, contraption: 14}
-  officers: [secondary_equipment_expert, mass_production_heavy_armor, improved_fortress]
+  perks: [secondary_equipment_expert, mass_production_heavy_armor]
+  variants:
+    fortress: [improved]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 80, y: -20}, exp: 274/650}
   - {name: marksman, index: 1, value: 100, position: {x: 290, y: -20}, exp: 650/650}
@@ -506,14 +522,16 @@ red:
 kind: state
 round: 6
 random_state: [10968219613379553335, 5416202887813128266, 15776885743416101353, 7536151948864887719]
-reinforce_pool:
-  removed: [improved_fortress, elite_marksman, elite_crawler, improved_phoenix, improved_sabertooth, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.elite, crawler.elite, phoenix.improved, sabertooth.improved, tarantula.elite, hound.strike]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16908580036766480195, 9838420532142790120, 6287877700131140426, 16574732942839953853]
   reactor_core: 1231
@@ -524,7 +542,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 12, contraption: 2}
-  officers: [training_specialist, advanced_offensive_tactics, elite_tarantula]
+  perks: [training_specialist, advanced_offensive_tactics]
+  variants:
+    tarantula: [elite]
   techs:
     crawler: [mechanical_rage, impact_drill]
     phoenix: [launcher_overload]
@@ -552,7 +572,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, secondary_laser_sight, secondary_fire_control_system, secondary_fire_control_system, secondary_fire_control_system, secondary_heavy_armor, secondary_heavy_armor, secondary_heavy_armor, secondary_heavy_armor]
   next_index: {unit: 14, contraption: 20}
-  officers: [secondary_equipment_expert, mass_production_heavy_armor, advanced_offensive_tactics, improved_fortress]
+  perks: [secondary_equipment_expert, mass_production_heavy_armor, advanced_offensive_tactics]
+  variants:
+    fortress: [improved]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 80, y: -20}, exp: 364/650}
   - {name: marksman, index: 1, value: 100, position: {x: 290, y: -20}, exp: 650/650}
@@ -609,14 +631,16 @@ red:
 kind: state
 round: 7
 random_state: [14841924341327852280, 14918093950968228816, 16735227883305401475, 6626717330728785530]
-reinforce_pool:
-  removed: [improved_fortress, elite_marksman, elite_crawler, improved_phoenix, improved_sabertooth, elite_tarantula, strike_hound]
-reinforce_offers:
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 50}
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.elite, crawler.elite, phoenix.improved, sabertooth.improved, tarantula.elite, hound.strike]
+    offers:
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [16908580036766480195, 9838420532142790120, 6287877700131140426, 16574732942839953853]
   reactor_core: 531
@@ -627,7 +651,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 3}
-  officers: [training_specialist, advanced_offensive_tactics, elite_tarantula]
+  perks: [training_specialist, advanced_offensive_tactics]
+  variants:
+    tarantula: [elite]
   techs:
     crawler: [mechanical_rage, impact_drill, replicate]
     phoenix: [launcher_overload]
@@ -657,7 +683,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, small_amplifying_core, secondary_laser_sight, secondary_fire_control_system, secondary_fire_control_system, secondary_fire_control_system, secondary_heavy_armor, secondary_heavy_armor, secondary_heavy_armor, secondary_heavy_armor, explosive_ammo]
   next_index: {unit: 16, contraption: 28}
-  officers: [secondary_equipment_expert, mass_production_heavy_armor, advanced_offensive_tactics, improved_fortress]
+  perks: [secondary_equipment_expert, mass_production_heavy_armor, advanced_offensive_tactics]
+  variants:
+    fortress: [improved]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 80, y: -20}, exp: 575/650}
   - {name: marksman, index: 1, value: 100, position: {x: 290, y: -20}, exp: 650/650}

@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [marksman, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -182,14 +182,16 @@ red:
 kind: state
 round: 2
 random_state: [16781764133481282922, 17390788391088578851, 12502874105332057322, 4234214003672446139]
-reinforce_pool:
-  removed: [extended_range_marksman, subsidized_crawler, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: officer, name: fortified_overlord, cost: 0}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, crawler.subsidized, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: variant, name: overlord.fortified, cost: 0}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11710151860052139208, 7136369732927211894, 16359043587608855417, 12227087944179351941]
   reactor_core: 4200
@@ -200,7 +202,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -40, y: -90}}
   - {name: void_eye, index: 1, value: 100, position: {x: 50, y: -90}, exp: 591/650}
@@ -222,7 +224,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 120, y: -170}, exp: 229/650}
   - {name: marksman, index: 1, value: 100, position: {x: 160, y: -170}, exp: 418/650}
@@ -251,7 +253,7 @@ blue:
 - {type: release_contraption, name: missile, position: {x: -170, y: -182}}
 - {type: release_commander_skill, index: 1, name: missile_strike, target: {area: [{x: -127, y: 149}]}}
 red:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_wasp}
+- {type: choose_reinforce_item, index: 1, name: wasp.mass_produced}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: buy_unit, name: wasp}
@@ -264,14 +266,16 @@ red:
 kind: state
 round: 3
 random_state: [12695818072421700339, 15946660289999410544, 5484312015909638308, 17422835222833153475]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_wasp, subsidized_crawler, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
-- {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.mass_produced, crawler.subsidized, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: arclight_2x_lv2, unit: arclight, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [11710151860052139208, 7136369732927211894, 16359043587608855417, 12227087944179351941]
   reactor_core: 4200
@@ -283,7 +287,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 11, contraption: 1}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -40, y: -90}, exp: 80/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 50, y: -90}, exp: 650/650}
@@ -308,7 +312,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist, mass_produced_wasp]
+  perks: [cost_control_specialist]
+  variants:
+    wasp: [mass_produced]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 120, y: -170}, exp: 229/650}
   - {name: marksman, index: 1, value: 100, position: {x: 160, y: -170}, exp: 418/650}
@@ -353,14 +359,16 @@ red:
 kind: state
 round: 4
 random_state: [8952007021351810073, 768042847074323642, 12453445958757592020, 5779714623236720308]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_wasp, subsidized_crawler, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: mass_produced_phoenix, cost: 0}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.mass_produced, crawler.subsidized, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: phoenix.mass_produced, cost: 0}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11710151860052139208, 7136369732927211894, 16359043587608855417, 12227087944179351941]
   reactor_core: 4200
@@ -372,7 +380,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 1}
   next_index: {unit: 14, contraption: 1}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -40, y: -90}, exp: 435/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 50, y: -90}, exp: 63/1465}
@@ -400,7 +408,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [cost_control_specialist, mass_produced_wasp]
+  perks: [cost_control_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -453,14 +463,16 @@ red:
 kind: state
 round: 5
 random_state: [18044867724495531593, 8333651273259004679, 4545289172147763376, 4466572862238538962]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_wasp, subsidized_crawler, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv2, unit: farseer, level: 2, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.mass_produced, crawler.subsidized, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: farseer_1x_lv2, unit: farseer, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: vortex_2x_lv3, unit: vortex, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [11710151860052139208, 7136369732927211894, 16359043587608855417, 12227087944179351941]
   reactor_core: 4200
@@ -472,7 +484,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 0}
   next_index: {unit: 17, contraption: 1}
-  officers: [additional_deployment_slot, marksman_specialist]
+  perks: [additional_deployment_slot, marksman_specialist]
   techs:
     tarantula: [range_enhancement]
     void_eye: [charged_shot]
@@ -506,7 +518,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [additional_deployment_slot, cost_control_specialist, mass_produced_wasp]
+  perks: [additional_deployment_slot, cost_control_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     tarantula: [high_explosive_ammo, range_enhancement]
   units:
@@ -563,14 +577,16 @@ red:
 kind: state
 round: 6
 random_state: [1661734415030278018, 14725636165851820181, 2928820824121983799, 868505584643636307]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_wasp, subsidized_crawler, mass_produced_scorpion, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: equipment, name: barrier, cost: 100}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.mass_produced, crawler.subsidized, scorpion.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11710151860052139208, 7136369732927211894, 16359043587608855417, 12227087944179351941]
   reactor_core: 3300
@@ -582,7 +598,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: missile_strike, cooldown: 2}
   next_index: {unit: 20, contraption: 1}
-  officers: [additional_deployment_slot, marksman_specialist]
+  perks: [additional_deployment_slot, marksman_specialist]
   techs:
     tarantula: [high_explosive_ammo, range_enhancement]
     void_eye: [charged_shot]
@@ -618,7 +634,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 2}
-  officers: [additional_deployment_slot, cost_control_specialist, mass_produced_wasp]
+  perks: [additional_deployment_slot, cost_control_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     scorpion: [range_enhancement]
     tarantula: [high_explosive_ammo, range_enhancement]
@@ -688,14 +706,16 @@ red:
 kind: state
 round: 7
 random_state: [16815122524208196503, 9941562628071350610, 5750654401072180745, 12184747967969453879]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_wasp, subsidized_crawler, mass_produced_scorpion, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.mass_produced, crawler.subsidized, scorpion.mass_produced, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11710151860052139208, 7136369732927211894, 16359043587608855417, 12227087944179351941]
   reactor_core: 2700
@@ -708,7 +728,7 @@ blue:
   - {index: 1, name: missile_strike, cooldown: 1}
   - {index: 2, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 23, contraption: 5}
-  officers: [additional_deployment_slot, marksman_specialist]
+  perks: [additional_deployment_slot, marksman_specialist]
   techs:
     tarantula: [high_explosive_ammo, range_enhancement]
     void_eye: [range_enhancement, charged_shot]
@@ -747,7 +767,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 25, contraption: 3}
-  officers: [additional_deployment_slot, cost_control_specialist, mass_produced_wasp]
+  perks: [additional_deployment_slot, cost_control_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     scorpion: [range_enhancement]
     tarantula: [high_explosive_ammo, range_enhancement]
@@ -822,14 +844,16 @@ red:
 kind: state
 round: 8
 random_state: [10171621011308567133, 4571688819777457381, 16621374239442812901, 16046238689500742083]
-reinforce_pool:
-  removed: [extended_range_marksman, mass_produced_wasp, subsidized_crawler, mass_produced_scorpion, improved_tarantula, improved_void_eye, acid_blast]
-reinforce_offers:
-- {type: officer, name: elite_fang, cost: 0}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.mass_produced, crawler.subsidized, scorpion.mass_produced, tarantula.improved, void_eye.improved, acid_blast]
+    offers:
+    - {type: variant, name: fang.elite, cost: 0}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11710151860052139208, 7136369732927211894, 16359043587608855417, 12227087944179351941]
   reactor_core: 730
@@ -842,7 +866,7 @@ blue:
   - {index: 1, name: missile_strike, cooldown: 0}
   - {index: 2, name: electromagnetic_impact, cooldown: 1}
   next_index: {unit: 26, contraption: 10}
-  officers: [additional_deployment_slot, marksman_specialist]
+  perks: [additional_deployment_slot, marksman_specialist]
   techs:
     tarantula: [high_explosive_ammo, range_enhancement, spider_mine]
     void_eye: [range_enhancement, charged_shot]
@@ -885,7 +909,9 @@ red:
   - {index: 1, name: electromagnetic_impact, cooldown: 1}
   - {index: 2, name: acid_blast, cooldown: 3}
   next_index: {unit: 29, contraption: 4}
-  officers: [additional_deployment_slot, cost_control_specialist, mass_produced_wasp]
+  perks: [additional_deployment_slot, cost_control_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     scorpion: [range_enhancement]
     tarantula: [high_explosive_ammo, range_enhancement]

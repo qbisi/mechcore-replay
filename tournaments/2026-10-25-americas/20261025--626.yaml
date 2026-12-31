@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, fire_badger, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [10509773790635710171, 11434246011063615977, 4909032294724702542, 1844338794056948020]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_crawler]
-reinforce_offers:
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, crawler.elite]
+    offers:
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [577263754914980157, 16950641439291674082, 18109361236489279684, 14903963964940841987]
   reactor_core: 4700
@@ -195,7 +197,7 @@ blue:
   unlocked_units: [marksman, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -70, y: -170}, exp: 164/650}
   - {name: marksman, index: 1, value: 100, position: {x: 10, y: -170}, exp: 358/650}
@@ -217,7 +219,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -250, y: -285}, exp: 58/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -190, y: -35}, rotated: true}
@@ -232,7 +234,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: elite_hacker}
+- {type: choose_reinforce_item, index: 0, name: hacker.elite}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: hacker}
 - {type: buy_unit, name: hacker}
@@ -251,14 +253,16 @@ red:
 kind: state
 round: 3
 random_state: [2195275756996228479, 12090704980055534689, 8246534739453172330, 10811200057268435683]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_crawler, elite_hacker, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: improved_steel_ball, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, crawler.elite, hacker.elite, sabertooth.improved]
+    offers:
+    - {type: variant, name: steel_ball.improved, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [577263754914980157, 16950641439291674082, 18109361236489279684, 14903963964940841987]
   reactor_core: 4037
@@ -266,7 +270,9 @@ blue:
   unlocked_units: [marksman, crawler, hacker, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist, elite_hacker]
+  perks: [cost_control_specialist]
+  variants:
+    hacker: [elite]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -70, y: -170}, exp: 246/650}
   - {name: marksman, index: 1, value: 100, position: {x: 10, y: -170}, exp: 433/650}
@@ -291,7 +297,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -238, y: -17}}]}
   next_index: {unit: 10, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -250, y: -285}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -190, y: -35}, exp: 403/450, rotated: true}
@@ -332,14 +338,16 @@ red:
 kind: state
 round: 4
 random_state: [10805947904670362693, 14032358209471664180, 5455823371261477397, 11724003266766446305]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_crawler, elite_hacker, improved_sabertooth]
-reinforce_offers:
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, crawler.elite, hacker.elite, sabertooth.improved]
+    offers:
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [577263754914980157, 16950641439291674082, 18109361236489279684, 14903963964940841987]
   reactor_core: 3012
@@ -347,7 +355,9 @@ blue:
   unlocked_units: [marksman, fang, crawler, hacker, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [cost_control_specialist, elite_hacker]
+  perks: [cost_control_specialist]
+  variants:
+    hacker: [elite]
   techs:
     hacker: [range_enhancement]
   units:
@@ -377,7 +387,7 @@ red:
   - {index: 1, name: shield_airdrop, cooldown: 1, standing: [{position: {x: -238, y: -17}}]}
   - {index: 2, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -339, y: 291}}]}
   next_index: {unit: 12, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -250, y: -285}, exp: 450/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -190, y: -35}, exp: 450/450, rotated: true}
@@ -428,15 +438,17 @@ red:
 kind: state
 round: 5
 random_state: [16967637673097375636, 4003515827135234546, 1048604267126236638, 5277995564910309254]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_wasp, elite_crawler, elite_hacker, mass_produced_scorpion, improved_sabertooth]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: officer, name: elite_phoenix, cost: 0}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.improved, crawler.elite, hacker.elite, scorpion.mass_produced, sabertooth.improved]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: variant, name: phoenix.elite, cost: 0}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [577263754914980157, 16950641439291674082, 18109361236489279684, 14903963964940841987]
   reactor_core: 1757
@@ -444,7 +456,9 @@ blue:
   unlocked_units: [marksman, wasp, fang, crawler, hacker, scorpion, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [cost_control_specialist, elite_hacker]
+  perks: [cost_control_specialist]
+  variants:
+    hacker: [elite]
   techs:
     hacker: [range_enhancement]
     scorpion: [range_enhancement]
@@ -480,7 +494,7 @@ red:
   - {index: 2, name: shield_airdrop, cooldown: 1}
   - {index: 3, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 17, contraption: 1}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -546,15 +560,17 @@ red:
 kind: state
 round: 6
 random_state: [14401855570878243115, 8291317180255407505, 1820239464510385918, 10210419941852323255]
-reinforce_pool:
-  removed: [extended_range_marksman, improved_wasp, elite_crawler, elite_hacker, mass_produced_scorpion, improved_sabertooth, orbital_bombardment]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, wasp.improved, crawler.elite, hacker.elite, scorpion.mass_produced, sabertooth.improved, orbital_bombardment]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [577263754914980157, 16950641439291674082, 18109361236489279684, 14903963964940841987]
   reactor_core: 1666
@@ -564,7 +580,9 @@ blue:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 18, contraption: 3}
-  officers: [cost_control_specialist, elite_hacker]
+  perks: [cost_control_specialist]
+  variants:
+    hacker: [elite]
   techs:
     hacker: [range_enhancement]
     scorpion: [range_enhancement]
@@ -605,7 +623,7 @@ red:
   - {index: 3, name: mobile_beacon, cooldown: 0}
   - {index: 4, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 20, contraption: 1}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     fire_badger: [range_enhancement]
     sabertooth: [range_enhancement]

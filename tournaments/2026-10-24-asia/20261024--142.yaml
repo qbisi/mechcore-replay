@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [mustang, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -179,12 +179,14 @@ red:
 kind: state
 round: 2
 random_state: [1268322120762553978, 10709383142735317157, 9234988505313339847, 17689504906927011928]
-reinforce_offers:
-- {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
-- {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: phantom_ray_1x_lv1, unit: phantom_ray, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16281864593325053232, 3174039385380335145, 2858862270037584421, 18239070224991631146]
   reactor_core: 4700
@@ -193,7 +195,7 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -115}, exp: 24/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -115}, exp: 3/600, rotated: true}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [mustang, fang, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -110, y: -130}, exp: 51/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 110, y: -130}, exp: 650/650}
@@ -250,15 +252,17 @@ red:
 kind: state
 round: 3
 random_state: [12914413138351785577, 4022550144191541229, 1232809215690183577, 169793832210295418]
-reinforce_pool:
-  removed: [elite_mustang, improved_steel_ball, elite_fang, improved_tarantula, improved_void_eye]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, steel_ball.improved, fang.elite, tarantula.improved, void_eye.improved]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16281864593325053232, 3174039385380335145, 2858862270037584421, 18239070224991631146]
   reactor_core: 4700
@@ -267,7 +271,7 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     tarantula: [spider_mine]
   units:
@@ -292,7 +296,7 @@ red:
   unlocked_units: [mustang, steel_ball, fang, fire_badger, sabertooth, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -110, y: -130}, exp: 625/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: 110, y: -130}, exp: 69/1465}
@@ -312,7 +316,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 3, name: improved_overlord}
+- {type: choose_reinforce_item, index: 3, name: overlord.improved}
 - {type: buy_unit, name: tarantula}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -337,15 +341,17 @@ red:
 kind: state
 round: 4
 random_state: [4072616972668787014, 5761888783558517171, 11263153098314914542, 12409336235775216741]
-reinforce_pool:
-  removed: [elite_mustang, improved_steel_ball, elite_fang, improved_overlord, extended_range_sabertooth, improved_tarantula, improved_void_eye]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: officer, name: extended_range_marksman, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, steel_ball.improved, fang.elite, overlord.improved, sabertooth.extended_range, tarantula.improved, void_eye.improved]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: variant, name: marksman.extended_range, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16281864593325053232, 3174039385380335145, 2858862270037584421, 18239070224991631146]
   reactor_core: 4234
@@ -354,7 +360,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [cost_control_specialist, improved_overlord]
+  perks: [cost_control_specialist]
+  variants:
+    overlord: [improved]
   techs:
     tarantula: [spider_mine]
   units:
@@ -385,7 +393,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [efficient_giant_manufacturing, sabertooth_specialist]
+  perks: [efficient_giant_manufacturing, sabertooth_specialist]
   techs:
     sabertooth: [secondary_armament]
   units:
@@ -436,15 +444,17 @@ red:
 kind: state
 round: 5
 random_state: [11813120179580515369, 12845030582453914248, 14195484223540142181, 1044562985602496742]
-reinforce_pool:
-  removed: [elite_mustang, improved_steel_ball, elite_fang, improved_overlord, extended_range_sabertooth, improved_tarantula, improved_void_eye]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: marksman_3x_lv2, unit: marksman, level: 2, squads: 3, cost: 150}
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, steel_ball.improved, fang.elite, overlord.improved, sabertooth.extended_range, tarantula.improved, void_eye.improved]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: marksman_3x_lv2, unit: marksman, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [16281864593325053232, 3174039385380335145, 2858862270037584421, 18239070224991631146]
   reactor_core: 4234
@@ -453,7 +463,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [additional_deployment_slot, cost_control_specialist, improved_overlord]
+  perks: [additional_deployment_slot, cost_control_specialist]
+  variants:
+    overlord: [improved]
   techs:
     steel_ball: [kinetic_charge]
     tarantula: [spider_mine]
@@ -488,7 +500,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [additional_deployment_slot, efficient_giant_manufacturing, sabertooth_specialist]
+  perks: [additional_deployment_slot, efficient_giant_manufacturing, sabertooth_specialist]
   techs:
     sabertooth: [secondary_armament]
   units:
@@ -546,15 +558,17 @@ red:
 kind: state
 round: 6
 random_state: [16930587915073525275, 4091971243747177845, 1678203741047424380, 4783395584024713016]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, improved_steel_ball, elite_fang, improved_overlord, improved_wraith, extended_range_sabertooth, improved_tarantula, improved_void_eye]
-  added: [mass_produced_wasp, mass_produced_wraith]
-reinforce_offers:
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.improved, fang.elite, overlord.improved, wraith.improved, sabertooth.extended_range, tarantula.improved, void_eye.improved]
+      added: [wasp.mass_produced, wraith.mass_produced]
+    offers:
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16281864593325053232, 3174039385380335145, 2858862270037584421, 18239070224991631146]
   reactor_core: 2096
@@ -563,7 +577,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 21, contraption: 0}
-  officers: [additional_deployment_slot, cost_control_specialist, improved_overlord]
+  perks: [additional_deployment_slot, cost_control_specialist]
+  variants:
+    overlord: [improved]
   techs:
     steel_ball: [energy_absorption, kinetic_charge]
     tarantula: [spider_mine]
@@ -602,7 +618,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 0}
-  officers: [additional_deployment_slot, efficient_giant_manufacturing, sabertooth_specialist]
+  perks: [additional_deployment_slot, efficient_giant_manufacturing, sabertooth_specialist]
   techs:
     fire_badger: [range_enhancement]
     sabertooth: [secondary_armament]
@@ -664,15 +680,17 @@ red:
 kind: state
 round: 7
 random_state: [17784771281621012928, 18286585166706394117, 4407533118906952609, 4400412100832265470]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, improved_steel_ball, elite_fang, improved_overlord, improved_wraith, extended_range_sabertooth, improved_tarantula, improved_void_eye]
-  added: [mass_produced_wasp]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.improved, fang.elite, overlord.improved, wraith.improved, sabertooth.extended_range, tarantula.improved, void_eye.improved]
+      added: [wasp.mass_produced]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [16281864593325053232, 3174039385380335145, 2858862270037584421, 18239070224991631146]
   reactor_core: 1
@@ -681,7 +699,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 24, contraption: 0}
-  officers: [additional_deployment_slot, cost_control_specialist, improved_overlord]
+  perks: [additional_deployment_slot, cost_control_specialist]
+  variants:
+    overlord: [improved]
   techs:
     steel_ball: [energy_absorption, kinetic_charge]
     overlord: [mothership]
@@ -724,7 +744,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 25, contraption: 0}
-  officers: [additional_deployment_slot, efficient_giant_manufacturing, sabertooth_specialist]
+  perks: [additional_deployment_slot, efficient_giant_manufacturing, sabertooth_specialist]
   techs:
     wraith: [range_enhancement]
     fire_badger: [range_enhancement]

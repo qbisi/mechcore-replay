@@ -122,7 +122,7 @@ blue:
   unlocked_units: [mustang, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [mustang, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -175,15 +175,17 @@ red:
 kind: state
 round: 2
 random_state: [3131144581939980128, 12589702070279969430, 2964083215365725419, 15926123365733533616]
-reinforce_pool:
-  removed: [elite_mustang, elite_arclight, extended_range_phantom_ray, improved_void_eye]
-  added: [subsidized_arclight]
-reinforce_offers:
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: officer, name: mass_produced_phoenix, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: elite_sledgehammer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, arclight.elite, phantom_ray.extended_range, void_eye.improved]
+      added: [arclight.subsidized]
+    offers:
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: variant, name: phoenix.mass_produced, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: sledgehammer.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3061546042940021391, 1303134769201146281, 12858792240260312539, 8994775251014003329]
   reactor_core: 4933
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [mustang, arclight, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -20, y: -130}, exp: 200/750}
   - {name: vortex, index: 1, value: 100, position: {x: -120, y: -130}, exp: 144/750}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [mustang, phantom_ray, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 0, y: -160}, exp: 164/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -60, y: -180}, exp: 70/650}
@@ -233,7 +235,7 @@ blue:
 - {type: active_energy_tower_skill, name: enhanced_range}
 - {type: active_energy_tower_skill, name: high_mobility}
 red:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_phoenix}
+- {type: choose_reinforce_item, index: 1, name: phoenix.mass_produced}
 - {type: buy_unit, name: phantom_ray}
 - {type: unlock_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
@@ -244,15 +246,17 @@ red:
 kind: state
 round: 3
 random_state: [4889021337806066109, 17501469028287407735, 8019885814352882178, 8793144919263471886]
-reinforce_pool:
-  removed: [elite_mustang, elite_arclight, mass_produced_phoenix, extended_range_phantom_ray, improved_void_eye]
-  added: [subsidized_arclight]
-reinforce_offers:
-- {type: equipment, name: barrier, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, arclight.elite, phoenix.mass_produced, phantom_ray.extended_range, void_eye.improved]
+      added: [arclight.subsidized]
+    offers:
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3061546042940021391, 1303134769201146281, 12858792240260312539, 8994775251014003329]
   reactor_core: 4933
@@ -260,7 +264,7 @@ blue:
   unlocked_units: [mustang, arclight, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -20, y: -130}, exp: 350/750}
   - {name: vortex, index: 1, value: 100, position: {x: -120, y: -130}, exp: 200/750}
@@ -281,7 +285,9 @@ red:
   unlocked_units: [mustang, phoenix, phantom_ray, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [aerial_specialist, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    phoenix: [mass_produced]
   techs:
     phantom_ray: [sticky_oil_bomb]
   units:
@@ -324,15 +330,17 @@ red:
 kind: state
 round: 4
 random_state: [11739157926944626502, 11949964550738973000, 18192294319852534653, 7264303670512548205]
-reinforce_pool:
-  removed: [elite_mustang, elite_arclight, mass_produced_phoenix, extended_range_phantom_ray, improved_void_eye]
-  added: [subsidized_arclight]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: crawler_3x_lv2, unit: crawler, level: 2, squads: 3, cost: 50}
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, arclight.elite, phoenix.mass_produced, phantom_ray.extended_range, void_eye.improved]
+      added: [arclight.subsidized]
+    offers:
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: crawler_3x_lv2, unit: crawler, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [3061546042940021391, 1303134769201146281, 12858792240260312539, 8994775251014003329]
   reactor_core: 3947
@@ -342,7 +350,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     mustang: [aerial_specialization]
     sabertooth: [missile_interceptor]
@@ -368,7 +376,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [photon_coating]
   next_index: {unit: 11, contraption: 1}
-  officers: [aerial_specialist, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    phoenix: [mass_produced]
   techs:
     fire_badger: [counter_fire]
     phantom_ray: [sticky_oil_bomb]
@@ -423,15 +433,17 @@ red:
 kind: state
 round: 5
 random_state: [10927708661300452109, 17938652228558087202, 5631782579470026095, 9656570968838874549]
-reinforce_pool:
-  removed: [elite_mustang, elite_arclight, mass_produced_phoenix, improved_sabertooth, extended_range_phantom_ray, strike_hound, improved_void_eye]
-  added: [subsidized_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: officer, name: elite_crawler, cost: 0}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, arclight.elite, phoenix.mass_produced, sabertooth.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+      added: [arclight.subsidized, sabertooth.extended_range]
+    offers:
+    - {type: variant, name: crawler.elite, cost: 0}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3061546042940021391, 1303134769201146281, 12858792240260312539, 8994775251014003329]
   reactor_core: 3265
@@ -442,7 +454,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   next_index: {unit: 15, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     mustang: [aerial_specialization]
     sabertooth: [missile_interceptor]
@@ -474,7 +486,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [photon_coating]
   next_index: {unit: 17, contraption: 1}
-  officers: [aerial_specialist, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    phoenix: [mass_produced]
   techs:
     fire_badger: [counter_fire]
     phantom_ray: [sticky_oil_bomb]
@@ -517,7 +531,7 @@ blue:
 - {type: upgrade_unit, index: 7}
 - {type: upgrade_unit, index: 8}
 red:
-- {type: choose_reinforce_item, index: 0, name: elite_crawler}
+- {type: choose_reinforce_item, index: 0, name: crawler.elite}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: buy_unit, name: crawler}
 - {type: upgrade_technology, unit: phoenix, tech: quantum_reassembly}
@@ -530,15 +544,17 @@ red:
 kind: state
 round: 6
 random_state: [3868384911725680795, 18417514277314790172, 13426834765619431749, 9416007142654995528]
-reinforce_pool:
-  removed: [elite_mustang, elite_crawler, elite_arclight, mass_produced_phoenix, improved_sabertooth, extended_range_phantom_ray, strike_hound, improved_void_eye]
-  added: [subsidized_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, crawler.elite, arclight.elite, phoenix.mass_produced, sabertooth.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+      added: [arclight.subsidized, sabertooth.extended_range]
+    offers:
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3061546042940021391, 1303134769201146281, 12858792240260312539, 8994775251014003329]
   reactor_core: 1581
@@ -549,7 +565,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     mustang: [aerial_specialization]
     sabertooth: [missile_interceptor]
@@ -584,7 +600,10 @@ red:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 1}
-  officers: [aerial_specialist, elite_crawler, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    crawler: [elite]
+    phoenix: [mass_produced]
   techs:
     phoenix: [quantum_reassembly, range_enhancement]
     fire_badger: [counter_fire]
@@ -644,15 +663,17 @@ red:
 kind: state
 round: 7
 random_state: [8981845672328750484, 4993338922819362305, 6380472735382407605, 13118021067937309187]
-reinforce_pool:
-  removed: [elite_mustang, elite_crawler, elite_arclight, mass_produced_phoenix, improved_sabertooth, extended_range_phantom_ray, strike_hound, improved_void_eye]
-  added: [subsidized_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
-- {type: unit, name: fang_3x_lv3, unit: fang, level: 3, squads: 3, cost: 0}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, crawler.elite, arclight.elite, phoenix.mass_produced, sabertooth.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+      added: [arclight.subsidized, sabertooth.extended_range]
+    offers:
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: fang_3x_lv3, unit: fang, level: 3, squads: 3, cost: 0}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [3061546042940021391, 1303134769201146281, 12858792240260312539, 8994775251014003329]
   reactor_core: 1581
@@ -663,7 +684,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 21, contraption: 3}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     mustang: [aerial_specialization, range_enhancement]
     sabertooth: [missile_interceptor]
@@ -706,7 +727,10 @@ red:
   - {index: 0, name: vulcans_descent, cooldown: 3}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3}
   next_index: {unit: 20, contraption: 1}
-  officers: [aerial_specialist, elite_crawler, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    crawler: [elite]
+    phoenix: [mass_produced]
   techs:
     phoenix: [quantum_reassembly, range_enhancement]
     fire_badger: [counter_fire]
@@ -767,15 +791,17 @@ red:
 kind: state
 round: 8
 random_state: [13313059380429054867, 1131008094531035370, 10719554160367882202, 526764738728398841]
-reinforce_pool:
-  removed: [elite_mustang, elite_crawler, elite_arclight, mass_produced_phoenix, assault_scorpion, improved_sabertooth, extended_range_phantom_ray, strike_hound, improved_void_eye]
-  added: [subsidized_arclight, extended_range_sabertooth]
-reinforce_offers:
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: equipment, name: barrier, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, crawler.elite, arclight.elite, phoenix.mass_produced, scorpion.assault, sabertooth.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+      added: [arclight.subsidized, sabertooth.extended_range]
+    offers:
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3061546042940021391, 1303134769201146281, 12858792240260312539, 8994775251014003329]
   reactor_core: 1581
@@ -786,7 +812,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   next_index: {unit: 24, contraption: 4}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     mustang: [aerial_specialization, range_enhancement]
     sabertooth: [missile_interceptor]
@@ -831,7 +857,10 @@ red:
   - {index: 0, name: vulcans_descent, cooldown: 2}
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 23, contraption: 1}
-  officers: [aerial_specialist, elite_crawler, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    crawler: [elite]
+    phoenix: [mass_produced]
   techs:
     phoenix: [quantum_reassembly, range_enhancement]
     scorpion: [siege_mode, range_enhancement]
@@ -903,15 +932,17 @@ red:
 kind: state
 round: 9
 random_state: [4339529760553056701, 3425159904071671558, 9579168975480507556, 9467098158493022248]
-reinforce_pool:
-  removed: [elite_mustang, elite_crawler, elite_arclight, mass_produced_phoenix, assault_scorpion, improved_sabertooth, improved_sandworm, extended_range_phantom_ray, strike_hound, improved_void_eye]
-  added: [subsidized_arclight, extended_range_sabertooth, mass_produced_sandworm]
-reinforce_offers:
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, crawler.elite, arclight.elite, phoenix.mass_produced, scorpion.assault, sabertooth.improved, sandworm.improved, phantom_ray.extended_range, hound.strike, void_eye.improved]
+      added: [arclight.subsidized, sabertooth.extended_range, sandworm.mass_produced]
+    offers:
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3061546042940021391, 1303134769201146281, 12858792240260312539, 8994775251014003329]
   reactor_core: 1581
@@ -922,7 +953,7 @@ blue:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   next_index: {unit: 27, contraption: 8}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     mustang: [aerial_specialization, range_enhancement]
     sabertooth: [missile_interceptor]
@@ -974,7 +1005,10 @@ red:
   - {index: 0, name: vulcans_descent, cooldown: 1}
   - {index: 1, name: sticky_oil_bomb, cooldown: 1}
   next_index: {unit: 25, contraption: 1}
-  officers: [aerial_specialist, elite_crawler, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    crawler: [elite]
+    phoenix: [mass_produced]
   techs:
     phoenix: [quantum_reassembly, range_enhancement]
     scorpion: [siege_mode, range_enhancement]

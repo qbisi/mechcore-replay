@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -175,14 +175,16 @@ red:
 kind: state
 round: 2
 random_state: [13123983796967090261, 6980809889306114160, 14573239828687718401, 17309775985771008535]
-reinforce_pool:
-  removed: [elite_steel_ball, assault_fang, elite_crawler]
-reinforce_offers:
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.elite, fang.assault, crawler.elite]
+    offers:
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2683296534528838029, 16374066198613687232, 15206438441061001147, 16002819041232096575]
   reactor_core: 4700
@@ -190,7 +192,7 @@ blue:
   unlocked_units: [fang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -225}, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 140, y: -225}, exp: 59/600, rotated: true}
@@ -209,7 +211,7 @@ red:
   unlocked_units: [steel_ball, fang, sandworm]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -225,7 +227,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: assault_raiden}
+- {type: choose_reinforce_item, index: 0, name: raiden.assault}
 - {type: unlock_unit, name: vortex}
 - {type: buy_unit, name: vortex}
 - {type: buy_unit, name: vortex}
@@ -244,14 +246,16 @@ red:
 kind: state
 round: 3
 random_state: [1082948897455181728, 7811190603127421898, 17075728253060222203, 6898401810099363163]
-reinforce_pool:
-  removed: [extended_range_vulcan, elite_steel_ball, assault_fang, elite_crawler, assault_raiden]
-reinforce_offers:
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: officer, name: smart_marksman, cost: 0}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, steel_ball.elite, fang.assault, crawler.elite, raiden.assault]
+    offers:
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: variant, name: marksman.smart, cost: 0}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2683296534528838029, 16374066198613687232, 15206438441061001147, 16002819041232096575]
   reactor_core: 4032
@@ -259,7 +263,9 @@ blue:
   unlocked_units: [fang, crawler, fire_badger, vortex]
   tower_strengthen_levels: [1, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [cost_control_specialist, assault_raiden]
+  perks: [cost_control_specialist]
+  variants:
+    raiden: [assault]
   techs:
     vortex: [electromagnetic_twin]
   units:
@@ -282,7 +288,7 @@ red:
   unlocked_units: [vulcan, steel_ball, fang, sandworm]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -300,14 +306,14 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 2, name: smart_marksman}
+- {type: choose_reinforce_item, index: 2, name: marksman.smart}
 - {type: unlock_unit, name: raiden}
 - {type: buy_unit, name: raiden}
 - {type: buy_unit, name: vortex}
 - {type: move_unit, index: 9, position: {x: 200, y: -180}}
 - {type: move_unit, index: 10, position: {x: -170, y: -190}}
 red:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_overlord}
+- {type: choose_reinforce_item, index: 0, name: overlord.mass_produced}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: overlord}
 - {type: buy_unit, name: overlord}
@@ -321,14 +327,16 @@ red:
 kind: state
 round: 4
 random_state: [17672519127098385248, 3846595777048398307, 10546773244728279696, 8557569689523762655]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, elite_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, assault_raiden]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, steel_ball.elite, fang.assault, crawler.elite, overlord.mass_produced, raiden.assault]
+    offers:
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [2683296534528838029, 16374066198613687232, 15206438441061001147, 16002819041232096575]
   reactor_core: 2908
@@ -336,7 +344,10 @@ blue:
   unlocked_units: [fang, crawler, fire_badger, raiden, vortex]
   tower_strengthen_levels: [1, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [cost_control_specialist, smart_marksman, assault_raiden]
+  perks: [cost_control_specialist]
+  variants:
+    marksman: [smart]
+    raiden: [assault]
   techs:
     vortex: [electromagnetic_twin]
   units:
@@ -362,7 +373,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist, mass_produced_overlord]
+  perks: [giant_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -402,14 +415,16 @@ red:
 kind: state
 round: 5
 random_state: [9678969452843464792, 13099084707380040944, 7462816575211350737, 12219334484704295372]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, elite_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, extended_range_arclight, mass_produced_wraith, assault_raiden]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, steel_ball.elite, fang.assault, crawler.elite, overlord.mass_produced, arclight.extended_range, wraith.mass_produced, raiden.assault]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2683296534528838029, 16374066198613687232, 15206438441061001147, 16002819041232096575]
   reactor_core: 2400
@@ -417,7 +432,10 @@ blue:
   unlocked_units: [fang, crawler, arclight, fire_badger, raiden, vortex]
   tower_strengthen_levels: [1, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [cost_control_specialist, smart_marksman, assault_raiden]
+  perks: [cost_control_specialist]
+  variants:
+    marksman: [smart]
+    raiden: [assault]
   techs:
     arclight: [anti_aircraft_ammunition, charged_shot]
     raiden: [chain]
@@ -449,7 +467,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist, mass_produced_overlord]
+  perks: [giant_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     vulcan: [sticky_oil_bomb]
     steel_ball: [kinetic_charge]
@@ -497,14 +517,16 @@ red:
 kind: state
 round: 6
 random_state: [17805541090015088342, 18004844904107508945, 10821418769325353042, 10174826419017281764]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, elite_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, extended_range_arclight, mass_produced_wraith, assault_raiden]
-reinforce_offers:
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, steel_ball.elite, fang.assault, crawler.elite, overlord.mass_produced, arclight.extended_range, wraith.mass_produced, raiden.assault]
+    offers:
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2683296534528838029, 16374066198613687232, 15206438441061001147, 16002819041232096575]
   reactor_core: 1234
@@ -512,7 +534,10 @@ blue:
   unlocked_units: [fang, crawler, arclight, fire_badger, raiden, vortex]
   tower_strengthen_levels: [1, 0]
   next_index: {unit: 17, contraption: 1}
-  officers: [cost_control_specialist, smart_marksman, assault_raiden]
+  perks: [cost_control_specialist]
+  variants:
+    marksman: [smart]
+    raiden: [assault]
   techs:
     arclight: [anti_aircraft_ammunition, range_enhancement, charged_shot]
     raiden: [chain]
@@ -546,7 +571,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [giant_specialist, mass_produced_overlord]
+  perks: [giant_specialist]
+  variants:
+    overlord: [mass_produced]
   techs:
     vulcan: [sticky_oil_bomb]
     steel_ball: [kinetic_charge]
@@ -598,14 +625,16 @@ red:
 kind: state
 round: 7
 random_state: [13213991924471297829, 14127898431468965370, 16143980562705091754, 4656060929381999185]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, elite_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, extended_range_arclight, mass_produced_wraith, assault_raiden]
-reinforce_offers:
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
-- {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, steel_ball.elite, fang.assault, crawler.elite, overlord.mass_produced, arclight.extended_range, wraith.mass_produced, raiden.assault]
+    offers:
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [2683296534528838029, 16374066198613687232, 15206438441061001147, 16002819041232096575]
   reactor_core: 318
@@ -613,7 +642,10 @@ blue:
   unlocked_units: [fang, crawler, arclight, scorpion, fire_badger, raiden, vortex]
   tower_strengthen_levels: [1, 0]
   next_index: {unit: 19, contraption: 3}
-  officers: [cost_control_specialist, smart_marksman, assault_raiden]
+  perks: [cost_control_specialist]
+  variants:
+    marksman: [smart]
+    raiden: [assault]
   techs:
     arclight: [anti_aircraft_ammunition, range_enhancement, charged_shot]
     scorpion: [siege_mode]
@@ -652,7 +684,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [giant_specialist, efficient_light_manufacturing, mass_produced_overlord]
+  perks: [giant_specialist, efficient_light_manufacturing]
+  variants:
+    overlord: [mass_produced]
   techs:
     vulcan: [sticky_oil_bomb]
     steel_ball: [kinetic_charge]
@@ -711,15 +745,17 @@ red:
 kind: state
 round: 8
 random_state: [5148733461478636965, 2715736197732431577, 9258522906761361874, 12290946966038904043]
-reinforce_pool:
-  removed: [smart_marksman, extended_range_vulcan, elite_steel_ball, assault_fang, elite_crawler, mass_produced_overlord, extended_range_arclight, elite_phoenix, mass_produced_wraith, improved_scorpion, improved_sandworm, assault_raiden]
-  added: [assault_scorpion]
-reinforce_offers:
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, vulcan.extended_range, steel_ball.elite, fang.assault, crawler.elite, overlord.mass_produced, arclight.extended_range, phoenix.elite, wraith.mass_produced, scorpion.improved, sandworm.improved, raiden.assault]
+      added: [scorpion.assault]
+    offers:
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2683296534528838029, 16374066198613687232, 15206438441061001147, 16002819041232096575]
   reactor_core: 318
@@ -727,7 +763,10 @@ blue:
   unlocked_units: [fang, crawler, arclight, phoenix, scorpion, fire_badger, raiden, vortex]
   tower_strengthen_levels: [1, 0]
   next_index: {unit: 23, contraption: 5}
-  officers: [cost_control_specialist, smart_marksman, assault_raiden]
+  perks: [cost_control_specialist]
+  variants:
+    marksman: [smart]
+    raiden: [assault]
   techs:
     arclight: [anti_aircraft_ammunition, range_enhancement, charged_shot]
     phoenix: [range_enhancement, charged_shot]
@@ -772,7 +811,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 19, contraption: 0}
-  officers: [giant_specialist, efficient_light_manufacturing, mass_produced_overlord]
+  perks: [giant_specialist, efficient_light_manufacturing]
+  variants:
+    overlord: [mass_produced]
   techs:
     vulcan: [sticky_oil_bomb]
     steel_ball: [kinetic_charge]

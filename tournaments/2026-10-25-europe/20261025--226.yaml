@@ -123,7 +123,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -140,7 +140,7 @@ red:
   unlocked_units: [marksman, sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -179,14 +179,16 @@ red:
 kind: state
 round: 2
 random_state: [17847689866885501993, 6589314277987444648, 15482714157705287118, 18332893560516679474]
-reinforce_pool:
-  removed: [assault_fang, elite_sledgehammer, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: elite_mustang, cost: 0}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, sledgehammer.elite, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: variant, name: mustang.elite, cost: 0}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2483934754164774126, 14873947804562543186, 13556540468321299611, 11670770114842588910]
   reactor_core: 4700
@@ -195,7 +197,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor, secondary_heavy_armor]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -40, y: -95}, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 40, y: -95}, exp: 24/600, rotated: true}
@@ -214,7 +216,7 @@ red:
   unlocked_units: [marksman, fang, sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -160, y: -150}, exp: 546/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -150}, exp: 157/750}
@@ -241,7 +243,7 @@ blue:
 - {type: upgrade_unit, index: 3}
 - {type: release_contraption, name: missile, position: {x: 144, y: -12}}
 red:
-- {type: choose_reinforce_item, index: 1, name: elite_mustang}
+- {type: choose_reinforce_item, index: 1, name: mustang.elite}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -254,14 +256,16 @@ red:
 kind: state
 round: 3
 random_state: [7090880649234160675, 7877229523860834416, 12279762382493694334, 117655111344175443]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, assault_fang, subsidized_crawler, elite_sledgehammer, extended_range_sabertooth, strike_hound, redeployment]
-reinforce_offers:
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: officer, name: elite_phoenix, cost: 0}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, fang.assault, crawler.subsidized, sledgehammer.elite, sabertooth.extended_range, hound.strike, redeployment]
+    offers:
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: variant, name: phoenix.elite, cost: 0}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5612807106772349010, 5778351952784288295, 6856784896261011573, 2636732183827814553]
   reactor_core: 4600
@@ -272,7 +276,7 @@ blue:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 9, contraption: 1}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -40, y: -95}, exp: 106/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 40, y: -95}, exp: 145/600, rotated: true}
@@ -294,7 +298,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [marksman_specialist, elite_mustang]
+  perks: [marksman_specialist]
+  variants:
+    mustang: [elite]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -160, y: -150}, exp: 750/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -150}, exp: 317/750}
@@ -313,7 +319,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_farseer}
+- {type: choose_reinforce_item, index: 0, name: farseer.mass_produced}
 - {type: unlock_unit, name: farseer}
 - {type: buy_unit, name: farseer}
 - {type: buy_unit, name: farseer}
@@ -337,14 +343,16 @@ red:
 kind: state
 round: 4
 random_state: [748613448308469033, 7225798850054411251, 15427183152074049979, 11664758577672041592]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, assault_fang, subsidized_crawler, elite_sledgehammer, extended_range_sabertooth, mass_produced_farseer, strike_hound, redeployment]
-reinforce_offers:
-- {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, fang.assault, crawler.subsidized, sledgehammer.elite, sabertooth.extended_range, farseer.mass_produced, hound.strike, redeployment]
+    offers:
+    - {type: unit, name: wasp_2x_lv1, unit: wasp, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [4126401016746066668, 4826829279599190528, 13417448228591011879, 4492286292321762688]
   reactor_core: 4028
@@ -356,7 +364,9 @@ blue:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 11, contraption: 1}
-  officers: [secondary_equipment_expert, mass_produced_farseer]
+  perks: [secondary_equipment_expert]
+  variants:
+    farseer: [mass_produced]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -40, y: -95}, exp: 177/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 40, y: -95}, exp: 195/600, rotated: true}
@@ -381,7 +391,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor]
   next_index: {unit: 13, contraption: 0}
-  officers: [mass_production_heavy_armor, marksman_specialist, elite_mustang]
+  perks: [mass_production_heavy_armor, marksman_specialist]
+  variants:
+    mustang: [elite]
   units:
   - {name: vortex, index: 0, value: 100, level: 2, position: {x: -160, y: -150}, exp: 867/1690, equipments: [secondary_heavy_armor]}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -150}, exp: 389/750}
@@ -430,14 +442,16 @@ red:
 kind: state
 round: 5
 random_state: [9587686275796121003, 17974553699013348506, 16613610367374504322, 8932656565293756919]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, assault_fang, subsidized_crawler, elite_sledgehammer, elite_phoenix, extended_range_sabertooth, mass_produced_farseer, strike_hound, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, fang.assault, crawler.subsidized, sledgehammer.elite, phoenix.elite, sabertooth.extended_range, farseer.mass_produced, hound.strike, redeployment]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5037402556741115244, 13946494005624678603, 3186369451078011595, 16424644975576638040]
   reactor_core: 3493
@@ -450,7 +464,9 @@ blue:
   - {index: 0, name: redeployment, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 2}
-  officers: [secondary_equipment_expert, mass_produced_farseer]
+  perks: [secondary_equipment_expert]
+  variants:
+    farseer: [mass_produced]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -478,7 +494,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [mass_production_heavy_armor, marksman_specialist, elite_mustang]
+  perks: [mass_production_heavy_armor, marksman_specialist]
+  variants:
+    mustang: [elite]
   units:
   - {name: vortex, index: 0, value: 100, level: 2, position: {x: -160, y: -150}, exp: 1520/1690, equipments: [secondary_heavy_armor]}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -150}, exp: 452/750}
@@ -528,14 +546,16 @@ red:
 kind: state
 round: 6
 random_state: [15202740548328337505, 11803492141084729876, 8834206869323289571, 16220062429256808217]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, assault_fang, subsidized_crawler, elite_sledgehammer, elite_phoenix, extended_range_sabertooth, mass_produced_farseer, strike_hound, orbital_bombardment, lightning_storm, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, fang.assault, crawler.subsidized, sledgehammer.elite, phoenix.elite, sabertooth.extended_range, farseer.mass_produced, hound.strike, orbital_bombardment, lightning_storm, redeployment]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7463479512740337663, 12131526028040617836, 11889545290649016231, 4130474100818685711]
   reactor_core: 2917
@@ -549,7 +569,9 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: lightning_storm, cooldown: 0}
   next_index: {unit: 17, contraption: 2}
-  officers: [secondary_equipment_expert, mass_produced_farseer]
+  perks: [secondary_equipment_expert]
+  variants:
+    farseer: [mass_produced]
   techs:
     sabertooth: [field_maintenance]
     farseer: [scanning_radar]
@@ -582,7 +604,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 18, contraption: 0}
-  officers: [mass_production_heavy_armor, marksman_specialist, elite_mustang]
+  perks: [mass_production_heavy_armor, marksman_specialist]
+  variants:
+    mustang: [elite]
   techs:
     vortex: [mobile_power_station]
   units:
@@ -636,14 +660,16 @@ red:
 kind: state
 round: 7
 random_state: [6412969863991091618, 13468029794855837012, 6864828328265882151, 1112909922821424493]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, assault_fang, subsidized_crawler, elite_sledgehammer, elite_phoenix, extended_range_sabertooth, mass_produced_farseer, strike_hound, orbital_bombardment, lightning_storm, redeployment]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
-- {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, fang.assault, crawler.subsidized, sledgehammer.elite, phoenix.elite, sabertooth.extended_range, farseer.mass_produced, hound.strike, orbital_bombardment, lightning_storm, redeployment]
+    offers:
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
+    - {type: unit, name: scorpion_1x_lv3, unit: scorpion, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [17769561425823434652, 7694518459421605684, 8059337666784559192, 8218068907015887935]
   reactor_core: 2917
@@ -657,7 +683,9 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: lightning_storm, cooldown: 4}
   next_index: {unit: 20, contraption: 2}
-  officers: [secondary_equipment_expert, advanced_targeting_system, mass_produced_farseer]
+  perks: [secondary_equipment_expert, advanced_targeting_system]
+  variants:
+    farseer: [mass_produced]
   techs:
     sabertooth: [field_maintenance]
     farseer: [scanning_radar]
@@ -693,7 +721,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 20, contraption: 0}
-  officers: [mass_production_heavy_armor, advanced_offensive_tactics, marksman_specialist, elite_mustang]
+  perks: [mass_production_heavy_armor, advanced_offensive_tactics, marksman_specialist]
+  variants:
+    mustang: [elite]
   techs:
     vortex: [mobile_power_station]
   units:
@@ -752,14 +782,16 @@ red:
 kind: state
 round: 8
 random_state: [8626407529820493588, 2318451045955389933, 6952502231432897608, 14443191667024297897]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, assault_fang, subsidized_crawler, elite_sledgehammer, elite_phoenix, improved_wraith, assault_scorpion, extended_range_sabertooth, mass_produced_farseer, strike_hound, orbital_bombardment, lightning_storm, redeployment]
-reinforce_offers:
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, fang.assault, crawler.subsidized, sledgehammer.elite, phoenix.elite, wraith.improved, scorpion.assault, sabertooth.extended_range, farseer.mass_produced, hound.strike, orbital_bombardment, lightning_storm, redeployment]
+    offers:
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17176218928027755671, 17549057519801645296, 5677255813107156932, 18185925727230924475]
   reactor_core: 2053
@@ -773,7 +805,9 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: lightning_storm, cooldown: 3}
   next_index: {unit: 23, contraption: 2}
-  officers: [secondary_equipment_expert, advanced_targeting_system, mass_produced_farseer]
+  perks: [secondary_equipment_expert, advanced_targeting_system]
+  variants:
+    farseer: [mass_produced]
   techs:
     sabertooth: [field_maintenance]
     farseer: [scanning_radar]
@@ -812,7 +846,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 2}
   next_index: {unit: 23, contraption: 0}
-  officers: [mass_production_heavy_armor, advanced_offensive_tactics, marksman_specialist, elite_mustang]
+  perks: [mass_production_heavy_armor, advanced_offensive_tactics, marksman_specialist]
+  variants:
+    mustang: [elite]
   techs:
     vortex: [mobile_power_station]
   units:
@@ -880,14 +916,16 @@ red:
 kind: state
 round: 9
 random_state: [10723230418311361533, 8798967094103551595, 17229185254874489129, 4514145407355237942]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_mustang, assault_fang, subsidized_crawler, elite_sledgehammer, elite_phoenix, improved_wraith, assault_scorpion, extended_range_sabertooth, mass_produced_farseer, strike_hound, orbital_bombardment, lightning_storm, redeployment]
-reinforce_offers:
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 0}
-- {type: unit, name: fortress_2x_lv1, unit: fortress, level: 1, squads: 2, cost: 250}
-- {type: unit, name: arclight_2x_lv5, unit: arclight, level: 5, squads: 2, cost: 150}
-- {type: unit, name: overlord_1x_lv2, unit: overlord, level: 2, squads: 1, cost: 300}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, mustang.elite, fang.assault, crawler.subsidized, sledgehammer.elite, phoenix.elite, wraith.improved, scorpion.assault, sabertooth.extended_range, farseer.mass_produced, hound.strike, orbital_bombardment, lightning_storm, redeployment]
+    offers:
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: fortress_2x_lv1, unit: fortress, level: 1, squads: 2, cost: 250}
+    - {type: unit, name: arclight_2x_lv5, unit: arclight, level: 5, squads: 2, cost: 150}
+    - {type: unit, name: overlord_1x_lv2, unit: overlord, level: 2, squads: 1, cost: 300}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [16264070357772618460, 5989045181323008931, 3259532254640694099, 416972181721426738]
   reactor_core: 2053
@@ -902,7 +940,9 @@ blue:
   - {index: 2, name: lightning_storm, cooldown: 2}
   - {index: 3, name: wasp_swarm, cooldown: 3}
   next_index: {unit: 26, contraption: 3}
-  officers: [secondary_equipment_expert, advanced_targeting_system, mass_produced_farseer]
+  perks: [secondary_equipment_expert, advanced_targeting_system]
+  variants:
+    farseer: [mass_produced]
   techs:
     fang: [portable_shield]
     wraith: [armor_enhancement]
@@ -948,7 +988,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 1}
   next_index: {unit: 26, contraption: 0}
-  officers: [mass_production_heavy_armor, advanced_offensive_tactics, marksman_specialist, elite_mustang]
+  perks: [mass_production_heavy_armor, advanced_offensive_tactics, marksman_specialist]
+  variants:
+    mustang: [elite]
   techs:
     scorpion: [range_enhancement]
     farseer: [scanning_radar]
@@ -1020,14 +1062,16 @@ red:
 kind: state
 round: 10
 random_state: [6683810680908459290, 1192996683217147799, 5549363694183174456, 3687909653965313599]
-reinforce_pool:
-  removed: [assault_fortress, extended_range_marksman, elite_mustang, assault_fang, subsidized_crawler, elite_sledgehammer, elite_phoenix, improved_wraith, assault_scorpion, extended_range_sabertooth, mass_produced_farseer, strike_hound, orbital_bombardment, lightning_storm, redeployment]
-reinforce_offers:
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, marksman.extended_range, mustang.elite, fang.assault, crawler.subsidized, sledgehammer.elite, phoenix.elite, wraith.improved, scorpion.assault, sabertooth.extended_range, farseer.mass_produced, hound.strike, orbital_bombardment, lightning_storm, redeployment]
+    offers:
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [13214028533929818701, 11499069037832565292, 8444631427654363535, 10237292021033476231]
   reactor_core: 2053
@@ -1042,7 +1086,9 @@ blue:
   - {index: 2, name: lightning_storm, cooldown: 1}
   - {index: 3, name: wasp_swarm, cooldown: 2}
   next_index: {unit: 29, contraption: 3}
-  officers: [secondary_equipment_expert, advanced_targeting_system, mass_produced_farseer]
+  perks: [secondary_equipment_expert, advanced_targeting_system]
+  variants:
+    farseer: [mass_produced]
   techs:
     fang: [portable_shield]
     wraith: [armor_enhancement]
@@ -1090,7 +1136,9 @@ red:
   battle_skills:
   - {index: 0, name: orbital_bombardment, cooldown: 0}
   next_index: {unit: 30, contraption: 0}
-  officers: [mass_production_heavy_armor, advanced_offensive_tactics, marksman_specialist, elite_mustang]
+  perks: [mass_production_heavy_armor, advanced_offensive_tactics, marksman_specialist]
+  variants:
+    mustang: [elite]
   techs:
     fortress: [range_enhancement]
     scorpion: [range_enhancement, acid_attack]

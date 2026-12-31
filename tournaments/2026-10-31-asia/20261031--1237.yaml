@@ -124,7 +124,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -141,7 +141,7 @@ red:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -180,12 +180,14 @@ red:
 kind: state
 round: 2
 random_state: [13943050879281371718, 1051251367687947481, 16197272193552986307, 17750395282280507030]
-reinforce_offers:
-- {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2806526242724200499, 1245652420471334836, 13496014970077781904, 17873005418410599736]
   reactor_core: 4500
@@ -195,7 +197,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 260, y: -200}, exp: 185/750}
   - {name: hound, index: 1, value: 100, position: {x: -120, y: -190}, exp: 95/750}
@@ -214,7 +216,7 @@ red:
   unlocked_units: [crawler, fire_badger, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 120/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 120, y: -285}, exp: 40/450, rotated: true}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [3778821113550076707, 732800617484123905, 7718159711885989885, 14259321612683062272]
-reinforce_pool:
-  removed: [elite_wasp, elite_crawler, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: assault_fang, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, crawler.elite, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2806526242724200499, 1245652420471334836, 13496014970077781904, 17873005418410599736]
   reactor_core: 4366
@@ -268,7 +272,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 260, y: -200}, exp: 249/750}
   - {name: hound, index: 1, value: 100, position: {x: -120, y: -190}, exp: 121/750}
@@ -289,7 +293,7 @@ red:
   unlocked_units: [wasp, crawler, fire_badger, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 233/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 120, y: -285}, exp: 106/450, rotated: true}
@@ -332,15 +336,17 @@ red:
 kind: state
 round: 4
 random_state: [13154403072323349789, 16394374434836238229, 16780778508525012248, 12061321513489766882]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_crawler, extended_range_phantom_ray, strike_hound]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: officer, name: assault_fang, cost: 0}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, crawler.elite, phantom_ray.extended_range, hound.strike]
+      added: [mustang.fortified]
+    offers:
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2806526242724200499, 1245652420471334836, 13496014970077781904, 17873005418410599736]
   reactor_core: 4366
@@ -352,7 +358,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 260, y: -200}, exp: 750/750}
   - {name: hound, index: 1, value: 100, position: {x: -120, y: -190}, exp: 205/750}
@@ -375,7 +381,7 @@ red:
   unlocked_units: [wasp, mustang, crawler, fire_badger, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 1}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -290, y: -285}, exp: 233/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 120, y: -285}, exp: 176/450, rotated: true}
@@ -431,15 +437,17 @@ red:
 kind: state
 round: 5
 random_state: [11090517289188447048, 17983502675119314, 6003791682400002295, 2696710879768710400]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_crawler, extended_range_phantom_ray, strike_hound]
-  added: [fortified_mustang]
-reinforce_offers:
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 150}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: unit, name: marksman_3x_lv2, unit: marksman, level: 2, squads: 3, cost: 150}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, crawler.elite, phantom_ray.extended_range, hound.strike]
+      added: [mustang.fortified]
+    offers:
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: marksman_3x_lv2, unit: marksman, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [2806526242724200499, 1245652420471334836, 13496014970077781904, 17873005418410599736]
   reactor_core: 4366
@@ -451,7 +459,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 1}
-  officers: [additional_deployment_slot, training_specialist]
+  perks: [additional_deployment_slot, training_specialist]
   techs:
     hound: [incendiary_bomb]
   units:
@@ -480,7 +488,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 2}
-  officers: [additional_deployment_slot, speed_specialist]
+  perks: [additional_deployment_slot, speed_specialist]
   techs:
     wasp: [range_enhancement]
   units:
@@ -533,14 +541,16 @@ red:
 kind: state
 round: 6
 random_state: [9332051453318467001, 1609135153326435229, 4955152199023691390, 4574497056878581492]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_crawler, mass_produced_wraith, extended_range_phantom_ray, strike_hound]
-reinforce_offers:
-- {type: officer, name: improved_sledgehammer, cost: 0}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, crawler.elite, wraith.mass_produced, phantom_ray.extended_range, hound.strike]
+    offers:
+    - {type: variant, name: sledgehammer.improved, cost: 0}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2806526242724200499, 1245652420471334836, 13496014970077781904, 17873005418410599736]
   reactor_core: 4366
@@ -552,7 +562,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 1}
-  officers: [additional_deployment_slot, training_specialist]
+  perks: [additional_deployment_slot, training_specialist]
   techs:
     mustang: [range_enhancement]
     wraith: [degeneration_beam]
@@ -586,7 +596,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 2}
-  officers: [additional_deployment_slot, speed_specialist]
+  perks: [additional_deployment_slot, speed_specialist]
   techs:
     wasp: [ground_specialization, range_enhancement]
     mustang: [missile_interceptor]
@@ -646,15 +656,17 @@ red:
 kind: state
 round: 7
 random_state: [2591248116845673311, 7842394445418323460, 7212688909822140526, 6154281394477855172]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, elite_crawler, mass_produced_wraith, improved_sandworm, extended_range_phantom_ray, strike_hound]
-  added: [mass_produced_sandworm]
-reinforce_offers:
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, crawler.elite, wraith.mass_produced, sandworm.improved, phantom_ray.extended_range, hound.strike]
+      added: [sandworm.mass_produced]
+    offers:
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2806526242724200499, 1245652420471334836, 13496014970077781904, 17873005418410599736]
   reactor_core: 4075
@@ -666,7 +678,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 2}
-  officers: [additional_deployment_slot, training_specialist, advanced_offensive_tactics]
+  perks: [additional_deployment_slot, training_specialist, advanced_offensive_tactics]
   techs:
     mustang: [range_enhancement]
     wraith: [degeneration_beam]
@@ -700,7 +712,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 4}
-  officers: [additional_deployment_slot, advanced_offensive_tactics, speed_specialist]
+  perks: [additional_deployment_slot, advanced_offensive_tactics, speed_specialist]
   techs:
     wasp: [ground_specialization, range_enhancement]
     mustang: [missile_interceptor]

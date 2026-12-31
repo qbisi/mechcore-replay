@@ -120,7 +120,7 @@ blue:
   unlocked_units: [rhino, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [12084783985689391684, 13621136072857504012, 4291964442552216024, 10989445929133909148]
-reinforce_pool:
-  removed: [assault_fang, smart_arclight, extended_range_sabertooth, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: fortified_overlord, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.assault, arclight.smart, sabertooth.extended_range, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: variant, name: overlord.fortified, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6865624570741831883, 7461852251590540376, 5062916912267665807, 16846066318928200529]
   reactor_core: 3500
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [rhino, fang, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [rhino_specialist]
+  perks: [rhino_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 110, y: -170}, exp: 199/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 170, y: -170}, exp: 129/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -160, y: -185}, exp: 60/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 40, y: -65}, exp: 66/600, rotated: true}
@@ -222,7 +224,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: mass_produced_fortress}
+- {type: choose_reinforce_item, index: 1, name: fortress.mass_produced}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -241,14 +243,16 @@ red:
 kind: state
 round: 3
 random_state: [14571938277966753977, 9233755101968824009, 4882160387237818348, 15138014387718560431]
-reinforce_pool:
-  removed: [mass_produced_fortress, assault_fang, smart_arclight, extended_range_sabertooth, elite_tarantula, improved_void_eye, electromagnetic_impact]
-reinforce_offers:
-- {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, fang.assault, arclight.smart, sabertooth.extended_range, tarantula.elite, void_eye.improved, electromagnetic_impact]
+    offers:
+    - {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: phantom_ray_1x_lv2, unit: phantom_ray, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [6865624570741831883, 7461852251590540376, 5062916912267665807, 16846066318928200529]
   reactor_core: 2492
@@ -256,7 +260,9 @@ blue:
   unlocked_units: [rhino, fang, crawler, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [rhino_specialist, mass_produced_fortress]
+  perks: [rhino_specialist]
+  variants:
+    fortress: [mass_produced]
   techs:
     tarantula: [spider_mine]
   units:
@@ -281,7 +287,7 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   - {index: 1, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 9, contraption: 1}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -160, y: -185}, exp: 223/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 40, y: -65}, exp: 160/600, rotated: true}
@@ -323,14 +329,16 @@ red:
 kind: state
 round: 4
 random_state: [648702622456438300, 8767827863691077732, 12021733122914665481, 12392098657725907929]
-reinforce_pool:
-  removed: [mass_produced_fortress, elite_rhino, assault_fang, elite_crawler, smart_arclight, elite_phoenix, extended_range_sabertooth, elite_tarantula, improved_void_eye, electromagnetic_impact]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, rhino.elite, fang.assault, crawler.elite, arclight.smart, phoenix.elite, sabertooth.extended_range, tarantula.elite, void_eye.improved, electromagnetic_impact]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6865624570741831883, 7461852251590540376, 5062916912267665807, 16846066318928200529]
   reactor_core: 1200
@@ -338,7 +346,9 @@ blue:
   unlocked_units: [rhino, fang, crawler, phoenix, tarantula, hound, void_eye]
   tower_strengthen_levels: [1, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [rhino_specialist, mass_produced_fortress]
+  perks: [rhino_specialist]
+  variants:
+    fortress: [mass_produced]
   techs:
     tarantula: [spider_mine]
     void_eye: [suppression_shots]
@@ -369,7 +379,7 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   - {index: 1, name: heavy_missile_strike, cooldown: 2}
   next_index: {unit: 13, contraption: 1}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     rhino: [whirlwind]
   units:
@@ -418,14 +428,16 @@ red:
 kind: state
 round: 5
 random_state: [6611369313600055524, 3335926715506831820, 11636532080383886248, 7989110044435168084]
-reinforce_pool:
-  removed: [mass_produced_fortress, elite_rhino, assault_fang, elite_crawler, smart_arclight, elite_phoenix, extended_range_sabertooth, elite_tarantula, improved_void_eye, electromagnetic_impact, orbital_bombardment]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: officer, name: subsidized_marksman, cost: 100}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, rhino.elite, fang.assault, crawler.elite, arclight.smart, phoenix.elite, sabertooth.extended_range, tarantula.elite, void_eye.improved, electromagnetic_impact, orbital_bombardment]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: variant, name: marksman.subsidized, cost: 100}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6865624570741831883, 7461852251590540376, 5062916912267665807, 16846066318928200529]
   reactor_core: 1200
@@ -436,7 +448,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [rhino_specialist, mass_produced_fortress]
+  perks: [rhino_specialist]
+  variants:
+    fortress: [mass_produced]
   techs:
     tarantula: [spider_mine]
     void_eye: [suppression_shots]
@@ -469,7 +483,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 1}
   - {index: 2, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 16, contraption: 1}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     rhino: [whirlwind]
     sabertooth: [field_maintenance]
@@ -533,14 +547,16 @@ red:
 kind: state
 round: 6
 random_state: [8473807021338391639, 1269184589797065699, 105395749928898829, 900878863943599542]
-reinforce_pool:
-  removed: [mass_produced_fortress, elite_rhino, assault_fang, elite_crawler, smart_arclight, elite_phoenix, extended_range_sabertooth, elite_tarantula, improved_void_eye, electromagnetic_impact, orbital_bombardment]
-reinforce_offers:
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, rhino.elite, fang.assault, crawler.elite, arclight.smart, phoenix.elite, sabertooth.extended_range, tarantula.elite, void_eye.improved, electromagnetic_impact, orbital_bombardment]
+    offers:
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [6865624570741831883, 7461852251590540376, 5062916912267665807, 16846066318928200529]
   reactor_core: 1200
@@ -552,7 +568,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -158, y: 33}, {x: -55, y: 12}]}]}
   next_index: {unit: 18, contraption: 0}
-  officers: [rhino_specialist, mass_produced_fortress]
+  perks: [rhino_specialist]
+  variants:
+    fortress: [mass_produced]
   techs:
     fortress: [range_enhancement]
     tarantula: [spider_mine]
@@ -587,7 +605,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 0}
   - {index: 2, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 19, contraption: 4}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     rhino: [whirlwind]
     sabertooth: [field_maintenance]
@@ -651,14 +669,16 @@ red:
 kind: state
 round: 7
 random_state: [16383797498558161472, 18255064951288986736, 12376355544534321753, 6172933783393041924]
-reinforce_pool:
-  removed: [mass_produced_fortress, elite_rhino, elite_mustang, assault_fang, elite_crawler, elite_hacker, smart_arclight, elite_phoenix, extended_range_sabertooth, elite_tarantula, improved_void_eye, electromagnetic_impact, orbital_bombardment]
-reinforce_offers:
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: officer, name: mass_produced_fire_control_system, cost: 100}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: officer, name: equipment_expansion, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, rhino.elite, mustang.elite, fang.assault, crawler.elite, hacker.elite, arclight.smart, phoenix.elite, sabertooth.extended_range, tarantula.elite, void_eye.improved, electromagnetic_impact, orbital_bombardment]
+    offers:
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: perk, name: mass_produced_fire_control_system, cost: 100}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: perk, name: equipment_expansion, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6865624570741831883, 7461852251590540376, 5062916912267665807, 16846066318928200529]
   reactor_core: 945
@@ -670,7 +690,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 22, contraption: 0}
-  officers: [rhino_specialist, mass_produced_fortress]
+  perks: [rhino_specialist]
+  variants:
+    fortress: [mass_produced]
   techs:
     fortress: [range_enhancement]
     tarantula: [spider_mine]
@@ -707,7 +729,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 2}
   - {index: 2, name: orbital_bombardment, cooldown: 2}
   next_index: {unit: 23, contraption: 6}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     rhino: [whirlwind]
     mustang: [range_enhancement]

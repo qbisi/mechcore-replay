@@ -122,7 +122,7 @@ blue:
   unlocked_units: [mustang, typhoon, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -175,12 +175,14 @@ red:
 kind: state
 round: 2
 random_state: [12319945279514450527, 833249958587804327, 6659742579700367733, 15297931812065095779]
-reinforce_offers:
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: hound_1x_lv2, unit: hound, level: 2, squads: 1, cost: 0}
-- {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: hound_1x_lv2, unit: hound, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7063614708973199492, 161991320459752745, 16611352752676428125, 13929740116973641457]
   reactor_core: 4700
@@ -188,7 +190,7 @@ blue:
   unlocked_units: [mustang, crawler, typhoon, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 0, y: -210}, exp: 194/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -40, y: -210}, exp: 500/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [mustang, steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 160, y: -155}, exp: 257/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -5, y: -140}, exp: 143/600}
@@ -240,14 +242,16 @@ red:
 kind: state
 round: 3
 random_state: [18179582903783233682, 17868699255430338231, 12378666172982900347, 5559674593984894595]
-reinforce_pool:
-  removed: [elite_mustang, subsidized_steel_ball, elite_fang, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: officer, name: subsidized_crawler, cost: 100}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.elite, steel_ball.subsidized, fang.elite, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: variant, name: crawler.subsidized, cost: 100}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7063614708973199492, 161991320459752745, 16611352752676428125, 13929740116973641457]
   reactor_core: 4480
@@ -256,7 +260,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 0, y: -210}, exp: 481/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -40, y: -210}, exp: 650/650}
@@ -278,7 +282,7 @@ red:
   unlocked_units: [mustang, steel_ball, fang, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 1}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -297,7 +301,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 1, name: subsidized_crawler}
+- {type: choose_reinforce_item, index: 1, name: crawler.subsidized}
 - {type: buy_unit, name: mustang}
 - {type: buy_unit, name: mustang}
 - {type: move_unit, index: 10, position: {x: -135, y: -260}}
@@ -306,7 +310,7 @@ blue:
 - {type: upgrade_unit, index: 2}
 - {type: unlock_unit, name: marksman}
 red:
-- {type: choose_reinforce_item, index: 0, name: assault_fortress}
+- {type: choose_reinforce_item, index: 0, name: fortress.assault}
 - {type: unlock_unit, name: arclight}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: arclight}
@@ -318,14 +322,16 @@ red:
 kind: state
 round: 4
 random_state: [1508351705463181733, 15408536127249115440, 7325225559790598472, 4426877008020766378]
-reinforce_pool:
-  removed: [assault_fortress, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, smart_arclight, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, arclight.smart, hound.strike, void_eye.improved]
+    offers:
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7063614708973199492, 161991320459752745, 16611352752676428125, 13929740116973641457]
   reactor_core: 4118
@@ -334,7 +340,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [typhoon_specialist, subsidized_crawler]
+  perks: [typhoon_specialist]
+  variants:
+    crawler: [subsidized]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 0, y: -210}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: -40, y: -210}, exp: 827/1465}
@@ -359,7 +367,9 @@ red:
   unlocked_units: [mustang, steel_ball, fang, arclight, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [fortified_specialist, assault_fortress]
+  perks: [fortified_specialist]
+  variants:
+    fortress: [assault]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [shockwave]
@@ -409,14 +419,16 @@ red:
 kind: state
 round: 5
 random_state: [13902169382539698170, 14967236511237660979, 3538953656332052431, 6429720116035457588]
-reinforce_pool:
-  removed: [assault_fortress, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, smart_arclight, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 200}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 200}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, arclight.smart, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 200}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [7063614708973199492, 161991320459752745, 16611352752676428125, 13929740116973641457]
   reactor_core: 3832
@@ -426,7 +438,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight, secondary_laser_sight, secondary_laser_sight]
   next_index: {unit: 15, contraption: 0}
-  officers: [mass_produced_laser_sight, typhoon_specialist, subsidized_crawler]
+  perks: [mass_produced_laser_sight, typhoon_specialist]
+  variants:
+    crawler: [subsidized]
   units:
   - {name: void_eye, index: 0, value: 100, level: 2, position: {x: 0, y: -210}, exp: 460/1465}
   - {name: void_eye, index: 1, value: 100, level: 2, position: {x: -40, y: -210}, exp: 1465/1465}
@@ -453,7 +467,9 @@ red:
   unlocked_units: [mustang, steel_ball, fang, arclight, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 1}
-  officers: [mass_produced_laser_sight, fortified_specialist, assault_fortress]
+  perks: [mass_produced_laser_sight, fortified_specialist]
+  variants:
+    fortress: [assault]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [shockwave]
@@ -514,14 +530,16 @@ red:
 kind: state
 round: 6
 random_state: [732438214565727622, 6741218993892803512, 7226040860273543336, 17928096805726972834]
-reinforce_pool:
-  removed: [assault_fortress, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, smart_arclight, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, arclight.smart, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7063614708973199492, 161991320459752745, 16611352752676428125, 13929740116973641457]
   reactor_core: 3832
@@ -531,7 +549,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 20, contraption: 2}
-  officers: [mass_produced_laser_sight, typhoon_specialist, subsidized_crawler]
+  perks: [mass_produced_laser_sight, typhoon_specialist]
+  variants:
+    crawler: [subsidized]
   techs:
     hound: [incendiary_bomb]
   units:
@@ -565,7 +585,9 @@ red:
   unlocked_units: [mustang, steel_ball, fang, arclight, fire_badger, typhoon, farseer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 2}
-  officers: [mass_produced_laser_sight, fortified_specialist, assault_fortress]
+  perks: [mass_produced_laser_sight, fortified_specialist]
+  variants:
+    fortress: [assault]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [shockwave]
@@ -625,14 +647,16 @@ red:
 kind: state
 round: 7
 random_state: [12993966176833773850, 15628910326441540557, 9780568005675973300, 2970458365015235434]
-reinforce_pool:
-  removed: [assault_fortress, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, smart_arclight, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, arclight.smart, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7063614708973199492, 161991320459752745, 16611352752676428125, 13929740116973641457]
   reactor_core: 3148
@@ -642,7 +666,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight, secondary_laser_sight, secondary_laser_sight]
   next_index: {unit: 23, contraption: 2}
-  officers: [mass_produced_laser_sight, mass_produced_laser_sight, typhoon_specialist, subsidized_crawler]
+  perks: [mass_produced_laser_sight, mass_produced_laser_sight, typhoon_specialist]
+  variants:
+    crawler: [subsidized]
   techs:
     hound: [incendiary_bomb]
   units:
@@ -679,7 +705,9 @@ red:
   unlocked_units: [mustang, steel_ball, fang, arclight, fire_badger, typhoon, farseer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 3}
-  officers: [mass_produced_laser_sight, fortified_specialist, assault_fortress]
+  perks: [mass_produced_laser_sight, fortified_specialist]
+  variants:
+    fortress: [assault]
   techs:
     mustang: [missile_interceptor]
     steel_ball: [kinetic_charge]
@@ -746,14 +774,16 @@ red:
 kind: state
 round: 8
 random_state: [6383091240401569427, 16755509065015431928, 16982019843715543640, 17678441463748432215]
-reinforce_pool:
-  removed: [assault_fortress, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, smart_arclight, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
-- {type: unit, name: wasp_1x_lv4, unit: wasp, level: 4, squads: 1, cost: 50}
-- {type: unit, name: stormcaller_3x_lv1, unit: stormcaller, level: 1, squads: 3, cost: 50}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, arclight.smart, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: wasp_1x_lv4, unit: wasp, level: 4, squads: 1, cost: 50}
+    - {type: unit, name: stormcaller_3x_lv1, unit: stormcaller, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [7063614708973199492, 161991320459752745, 16611352752676428125, 13929740116973641457]
   reactor_core: 3148
@@ -762,7 +792,9 @@ blue:
   blueprints: [attack_enhancement_ii, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 26, contraption: 2}
-  officers: [mass_produced_laser_sight, mass_produced_laser_sight, typhoon_specialist, subsidized_crawler]
+  perks: [mass_produced_laser_sight, mass_produced_laser_sight, typhoon_specialist]
+  variants:
+    crawler: [subsidized]
   techs:
     mustang: [range_enhancement]
     hound: [incendiary_bomb]
@@ -804,7 +836,9 @@ red:
   unlocked_units: [mustang, steel_ball, fang, arclight, fire_badger, typhoon, farseer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 3}
-  officers: [mass_produced_laser_sight, fortified_specialist, assault_fortress]
+  perks: [mass_produced_laser_sight, fortified_specialist]
+  variants:
+    fortress: [assault]
   techs:
     mustang: [missile_interceptor]
     steel_ball: [kinetic_charge]
@@ -875,15 +909,17 @@ red:
 kind: state
 round: 9
 random_state: [14293016585389812726, 1461877886957143600, 5345358384386122046, 11807851306712003082]
-reinforce_pool:
-  removed: [assault_fortress, elite_mustang, subsidized_steel_ball, elite_fang, subsidized_crawler, elite_stormcaller, smart_arclight, improved_scorpion, improved_tarantula, mass_produced_farseer, strike_hound, improved_void_eye]
-  added: [extended_range_stormcaller]
-reinforce_offers:
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: officer, name: mass_produced_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.assault, mustang.elite, steel_ball.subsidized, fang.elite, crawler.subsidized, stormcaller.elite, arclight.smart, scorpion.improved, tarantula.improved, farseer.mass_produced, hound.strike, void_eye.improved]
+      added: [stormcaller.extended_range]
+    offers:
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: variant, name: rhino.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7063614708973199492, 161991320459752745, 16611352752676428125, 13929740116973641457]
   reactor_core: 3148
@@ -892,7 +928,9 @@ blue:
   blueprints: [attack_enhancement_ii, defense_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 32, contraption: 2}
-  officers: [mass_produced_laser_sight, mass_produced_laser_sight, typhoon_specialist, subsidized_crawler]
+  perks: [mass_produced_laser_sight, mass_produced_laser_sight, typhoon_specialist]
+  variants:
+    crawler: [subsidized]
   techs:
     mustang: [range_enhancement]
     stormcaller: [range_enhancement]
@@ -942,7 +980,9 @@ red:
   unlocked_units: [mustang, steel_ball, fang, arclight, fire_badger, typhoon, tarantula, farseer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 24, contraption: 4}
-  officers: [mass_produced_laser_sight, fortified_specialist, assault_fortress]
+  perks: [mass_produced_laser_sight, fortified_specialist]
+  variants:
+    fortress: [assault]
   techs:
     mustang: [missile_interceptor]
     steel_ball: [kinetic_charge]
@@ -1006,7 +1046,7 @@ blue:
 - {type: release_contraption, name: shield, position: {x: 8, y: -235}}
 - {type: release_commander_skill, index: 0, name: missile_strike, target: {area: [{x: 126, y: 144}]}}
 red:
-- {type: choose_reinforce_item, index: 0, name: elite_hacker}
+- {type: choose_reinforce_item, index: 0, name: hacker.elite}
 - {type: unlock_unit, name: hacker}
 - {type: buy_unit, name: hacker}
 - {type: buy_unit, name: hacker}

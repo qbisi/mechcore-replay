@@ -122,7 +122,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -138,7 +138,7 @@ red:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [9850763428700476478, 4383805386205237508, 11779984456294678432, 17279652597093280323]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_crawler, mass_produced_sledgehammer]
-reinforce_offers:
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, crawler.subsidized, sledgehammer.mass_produced]
+    offers:
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6551858879606558823, 18248331916219951142, 14738105559270686352, 820810929701726711]
   reactor_core: 4600
@@ -195,7 +197,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, level: 2, position: {x: 0, y: -150}, exp: 341/1465}
   - {name: marksman, index: 1, value: 100, position: {x: -120, y: -190}, exp: 255/650}
@@ -213,7 +215,7 @@ red:
   unlocked_units: [marksman, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -20}, exp: 100/450}
   - {name: crawler, index: 1, value: 100, position: {x: -95, y: -20}, exp: 8/450}
@@ -238,7 +240,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 120, y: -285}, rotated: true}
 - {type: move_unit, index: 9, position: {x: 160, y: -190}}
 red:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_fortress}
+- {type: choose_reinforce_item, index: 0, name: fortress.mass_produced}
 - {type: unlock_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -249,14 +251,16 @@ red:
 kind: state
 round: 3
 random_state: [16050246204137842474, 1507811207894557908, 12742165812499760020, 12852073868699326578]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, subsidized_crawler, mass_produced_sledgehammer]
-reinforce_offers:
-- {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
-- {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
-- {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
-- {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, crawler.subsidized, sledgehammer.mass_produced]
+    offers:
+    - {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: mustang_1x_lv2, unit: mustang, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: vortex_3x_lv1, unit: vortex, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [6551858879606558823, 18248331916219951142, 14738105559270686352, 820810929701726711]
   reactor_core: 4600
@@ -266,7 +270,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: marksman, index: 0, value: 100, level: 2, position: {x: 0, y: -150}, exp: 603/1465}
   - {name: marksman, index: 1, value: 100, position: {x: -120, y: -190}, exp: 267/650}
@@ -287,7 +291,9 @@ red:
   unlocked_units: [marksman, fang, crawler, fire_badger]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist, mass_produced_fortress]
+  perks: [giant_specialist]
+  variants:
+    fortress: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -20}, exp: 113/450}
   - {name: crawler, index: 1, value: 100, position: {x: -95, y: -20}, exp: 10/450}
@@ -327,14 +333,16 @@ red:
 kind: state
 round: 4
 random_state: [14155056063207116044, 10936242497911439934, 10801974467730528966, 17233902823244800190]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, subsidized_crawler, mass_produced_sledgehammer, improved_wraith, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: regeneration_barrier, cost: 350}
-- {type: commander_skill, name: nuke, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, crawler.subsidized, sledgehammer.mass_produced, wraith.improved, hound.strike]
+    offers:
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: regeneration_barrier, cost: 350}
+    - {type: commander_skill, name: nuke, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6551858879606558823, 18248331916219951142, 14738105559270686352, 820810929701726711]
   reactor_core: 4600
@@ -344,7 +352,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     wraith: [range_enhancement]
   units:
@@ -369,7 +377,9 @@ red:
   unlocked_units: [fortress, marksman, fang, crawler, fire_badger, hound]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 14, contraption: 0}
-  officers: [giant_specialist, mass_produced_fortress]
+  perks: [giant_specialist]
+  variants:
+    fortress: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -20}, exp: 142/450}
   - {name: crawler, index: 1, value: 100, position: {x: -95, y: -20}, exp: 13/450}
@@ -412,14 +422,16 @@ red:
 kind: state
 round: 5
 random_state: [9539016849814821148, 2857212039196141095, 6888710582829946809, 9966796637846005083]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, subsidized_crawler, mass_produced_sledgehammer, improved_wraith, strike_hound]
-reinforce_offers:
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 200}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, crawler.subsidized, sledgehammer.mass_produced, wraith.improved, hound.strike]
+    offers:
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [6551858879606558823, 18248331916219951142, 14738105559270686352, 820810929701726711]
   reactor_core: 3900
@@ -432,7 +444,7 @@ blue:
   - {index: 1, name: missile_strike, cooldown: 2}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     crawler: [replicate]
     wraith: [range_enhancement]
@@ -460,7 +472,9 @@ red:
   unlocked_units: [fortress, marksman, fang, crawler, fire_badger, hound]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 16, contraption: 0}
-  officers: [giant_specialist, mass_produced_fortress]
+  perks: [giant_specialist]
+  variants:
+    fortress: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -20}, exp: 198/450}
   - {name: crawler, index: 1, value: 100, position: {x: -95, y: -20}, exp: 28/450}
@@ -519,14 +533,16 @@ red:
 kind: state
 round: 6
 random_state: [9803040108910000667, 11456842740873039132, 16391826819563647596, 14629131554798924098]
-reinforce_pool:
-  removed: [mass_produced_fortress, subsidized_marksman, subsidized_crawler, mass_produced_sledgehammer, improved_wraith, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: officer, name: assault_fang, cost: 0}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.mass_produced, marksman.subsidized, crawler.subsidized, sledgehammer.mass_produced, wraith.improved, raiden.assault, hound.strike]
+    offers:
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6551858879606558823, 18248331916219951142, 14738105559270686352, 820810929701726711]
   reactor_core: 3900
@@ -539,7 +555,7 @@ blue:
   - {index: 1, name: missile_strike, cooldown: 1}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     crawler: [mechanical_rage, replicate]
     wraith: [range_enhancement]
@@ -572,7 +588,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 1]
   next_index: {unit: 20, contraption: 0}
-  officers: [giant_specialist, mass_produced_fortress]
+  perks: [giant_specialist]
+  variants:
+    fortress: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -185, y: -20}, exp: 239/450}
   - {name: crawler, index: 1, value: 100, position: {x: -95, y: -20}, exp: 71/450}
@@ -613,7 +631,7 @@ blue:
 - {type: release_commander_skill, index: 3, name: orbital_javelin, target: {area: [{x: 221, y: 52}]}}
 - {type: release_commander_skill, index: 2, name: mobile_beacon, target: {area: [{x: 116, y: -265}, {x: -13, y: -112}, {x: 72, y: 68}]}}
 red:
-- {type: choose_reinforce_item, index: 1, name: assault_fang}
+- {type: choose_reinforce_item, index: 1, name: fang.assault}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: buy_unit, name: fortress}
 - {type: buy_unit, name: fortress}

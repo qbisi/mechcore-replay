@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -178,12 +178,14 @@ red:
 kind: state
 round: 2
 random_state: [11223801679269225714, 7045717079328271242, 14657282694462046656, 13327938101132204421]
-reinforce_offers:
-- {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
-- {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
-- {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
-- {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: vortex_2x_lv1, unit: vortex, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [444579628168505025, 9886685082235440604, 17488021990391514963, 9448812474592638415]
   reactor_core: 4700
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [marksman, fang, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 230, y: -175}, exp: 12/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 110, y: -205}, exp: 36/600, rotated: true}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [crawler, arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -70, y: -190}, exp: 36/750}
   - {name: arclight, index: 1, value: 100, position: {x: 70, y: -190}, exp: 96/750}
@@ -247,15 +249,17 @@ red:
 kind: state
 round: 3
 random_state: [11883076136072175004, 13278521425856363183, 2500233624240729289, 16267466759992409283]
-reinforce_pool:
-  removed: [elite_marksman, improved_steel_ball, assault_fang, fortified_arclight, mass_produced_sabertooth]
-  added: [extended_range_marksman, subsidized_steel_ball]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: equipment, name: barrier, cost: 100}
-- {type: officer, name: extended_range_marksman, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.improved, fang.assault, arclight.fortified, sabertooth.mass_produced]
+      added: [marksman.extended_range, steel_ball.subsidized]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: variant, name: marksman.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [444579628168505025, 9886685082235440604, 17488021990391514963, 9448812474592638415]
   reactor_core: 4700
@@ -263,7 +267,7 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   techs:
     sabertooth: [missile_interceptor]
   units:
@@ -291,7 +295,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     arclight: [range_enhancement]
   units:
@@ -311,7 +315,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 3, name: extended_range_marksman}
+- {type: choose_reinforce_item, index: 3, name: marksman.extended_range}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: upgrade_technology, unit: fang, tech: range_enhancement}
@@ -334,15 +338,17 @@ red:
 kind: state
 round: 4
 random_state: [7509226495525054856, 4337512585005420064, 17237219860567240957, 15470371582374334745]
-reinforce_pool:
-  removed: [elite_marksman, improved_steel_ball, assault_fang, elite_crawler, fortified_arclight, mass_produced_sabertooth]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: equipment, name: barrier, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.improved, fang.assault, crawler.elite, arclight.fortified, sabertooth.mass_produced]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [444579628168505025, 9886685082235440604, 17488021990391514963, 9448812474592638415]
   reactor_core: 4700
@@ -350,7 +356,9 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [sabertooth_specialist, extended_range_marksman]
+  perks: [sabertooth_specialist]
+  variants:
+    marksman: [extended_range]
   techs:
     fang: [range_enhancement]
     sabertooth: [missile_interceptor]
@@ -381,7 +389,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     arclight: [range_enhancement, charged_shot]
   units:
@@ -436,15 +444,17 @@ red:
 kind: state
 round: 5
 random_state: [5187635514043773424, 13786905868374410939, 8633317079618215359, 15254056555776058755]
-reinforce_pool:
-  removed: [elite_marksman, improved_steel_ball, assault_fang, elite_crawler, fortified_arclight, extended_range_phoenix, mass_produced_sabertooth, orbital_javelin]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.improved, fang.assault, crawler.elite, arclight.fortified, phoenix.extended_range, sabertooth.mass_produced, orbital_javelin]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [444579628168505025, 9886685082235440604, 17488021990391514963, 9448812474592638415]
   reactor_core: 4700
@@ -454,7 +464,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 16, contraption: 1}
-  officers: [sabertooth_specialist, extended_range_marksman]
+  perks: [sabertooth_specialist]
+  variants:
+    marksman: [extended_range]
   techs:
     fang: [range_enhancement]
     phoenix: [electromagnetic_shot]
@@ -490,7 +502,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 16, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     arclight: [range_enhancement, charged_shot]
     sabertooth: [range_enhancement]
@@ -544,15 +556,17 @@ red:
 kind: state
 round: 6
 random_state: [2664291350983091723, 10305689602090720239, 12986279775363249867, 3269811571780694480]
-reinforce_pool:
-  removed: [elite_marksman, improved_steel_ball, assault_fang, elite_crawler, fortified_arclight, extended_range_phoenix, mass_produced_sabertooth, incendiary_bomb, orbital_javelin]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.improved, fang.assault, crawler.elite, arclight.fortified, phoenix.extended_range, sabertooth.mass_produced, incendiary_bomb, orbital_javelin]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [444579628168505025, 9886685082235440604, 17488021990391514963, 9448812474592638415]
   reactor_core: 4700
@@ -565,7 +579,9 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -84, y: 58}, {x: -185, y: 84}], grid_rows: {3: [0, 12, 30, 62, 255, 1023, 511, 127, 30, 14, 4, 0]}}]}
   next_index: {unit: 18, contraption: 1}
-  officers: [sabertooth_specialist, extended_range_marksman]
+  perks: [sabertooth_specialist]
+  variants:
+    marksman: [extended_range]
   techs:
     fang: [range_enhancement]
     phoenix: [electromagnetic_shot]
@@ -603,7 +619,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 2}
   next_index: {unit: 18, contraption: 3}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     arclight: [range_enhancement, charged_shot]
     sabertooth: [range_enhancement]
@@ -663,15 +679,17 @@ red:
 kind: state
 round: 7
 random_state: [10852588709615694392, 4574465951602027144, 5149533158952119835, 11704876337039381349]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, improved_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, extended_range_phoenix, mass_produced_sabertooth, incendiary_bomb, orbital_javelin]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: officer, name: mass_produced_overlord, cost: 0}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.improved, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, phoenix.extended_range, sabertooth.mass_produced, incendiary_bomb, orbital_javelin]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: variant, name: overlord.mass_produced, cost: 0}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [444579628168505025, 9886685082235440604, 17488021990391514963, 9448812474592638415]
   reactor_core: 3411
@@ -684,7 +702,9 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 2}
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 22, contraption: 3}
-  officers: [sabertooth_specialist, extended_range_marksman]
+  perks: [sabertooth_specialist]
+  variants:
+    marksman: [extended_range]
   techs:
     fang: [range_enhancement]
     sledgehammer: [armor_enhancement]
@@ -727,7 +747,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 1}
   next_index: {unit: 22, contraption: 4}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     mustang: [range_enhancement]
     arclight: [range_enhancement, charged_shot]
@@ -792,15 +812,17 @@ red:
 kind: state
 round: 8
 random_state: [15141441507645284007, 13824173829053129108, 3007544360976396926, 11440368178967693208]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, improved_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, extended_range_phoenix, mass_produced_sabertooth, incendiary_bomb, orbital_javelin]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.improved, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, phoenix.extended_range, sabertooth.mass_produced, incendiary_bomb, orbital_javelin]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [444579628168505025, 9886685082235440604, 17488021990391514963, 9448812474592638415]
   reactor_core: 2607
@@ -813,7 +835,9 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 1}
   - {index: 2, name: sticky_oil_bomb, cooldown: 1}
   next_index: {unit: 24, contraption: 4}
-  officers: [sabertooth_specialist, extended_range_marksman]
+  perks: [sabertooth_specialist]
+  variants:
+    marksman: [extended_range]
   techs:
     fang: [range_enhancement]
     sledgehammer: [armor_enhancement]
@@ -858,7 +882,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 0}
   next_index: {unit: 24, contraption: 5}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     mustang: [range_enhancement, armor_piercing_bullets]
     arclight: [range_enhancement, charged_shot]
@@ -922,15 +946,17 @@ red:
 kind: state
 round: 9
 random_state: [10144303228289507901, 8835338896019391261, 12234811699978367578, 4874355346796458667]
-reinforce_pool:
-  removed: [elite_marksman, subsidized_mustang, improved_steel_ball, assault_fang, elite_crawler, mass_produced_sledgehammer, fortified_arclight, extended_range_phoenix, mass_produced_sabertooth, incendiary_bomb, orbital_javelin]
-  added: [subsidized_steel_ball]
-reinforce_offers:
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, mustang.subsidized, steel_ball.improved, fang.assault, crawler.elite, sledgehammer.mass_produced, arclight.fortified, phoenix.extended_range, sabertooth.mass_produced, incendiary_bomb, orbital_javelin]
+      added: [steel_ball.subsidized]
+    offers:
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [444579628168505025, 9886685082235440604, 17488021990391514963, 9448812474592638415]
   reactor_core: 1095
@@ -943,7 +969,9 @@ blue:
   - {index: 1, name: incendiary_bomb, cooldown: 0}
   - {index: 2, name: sticky_oil_bomb, cooldown: 0}
   next_index: {unit: 26, contraption: 6}
-  officers: [advanced_defensive_tactics, sabertooth_specialist, extended_range_marksman]
+  perks: [advanced_defensive_tactics, sabertooth_specialist]
+  variants:
+    marksman: [extended_range]
   techs:
     fang: [range_enhancement]
     sledgehammer: [armor_enhancement]
@@ -990,7 +1018,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 26, contraption: 6}
-  officers: [advanced_offensive_tactics, typhoon_specialist]
+  perks: [advanced_offensive_tactics, typhoon_specialist]
   techs:
     mustang: [range_enhancement, armor_piercing_bullets]
     arclight: [range_enhancement, charged_shot]

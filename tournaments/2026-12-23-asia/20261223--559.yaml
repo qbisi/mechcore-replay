@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, fang]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -170,14 +170,16 @@ red:
 kind: state
 round: 2
 random_state: [17415888273138737841, 5386670698769745067, 15981239201265072340, 3778044497785623973]
-reinforce_pool:
-  removed: [improved_steel_ball, assault_fang, subsidized_crawler, elite_sledgehammer]
-reinforce_offers:
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: assault_melting_point, cost: 0}
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, fang.assault, crawler.subsidized, sledgehammer.elite]
+    offers:
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: melting_point.assault, cost: 0}
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3713992115866655615, 2662135458059939366, 8525415691507900593, 3344521759409104899]
   reactor_core: 5200
@@ -185,7 +187,7 @@ blue:
   unlocked_units: [steel_ball, fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -135}, exp: 253/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -115}, exp: 127/600, rotated: true}
@@ -203,7 +205,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -223,7 +225,7 @@ blue:
 - {type: move_unit, index: 6, position: {x: 55, y: -120}}
 - {type: unlock_unit, name: mountain}
 red:
-- {type: choose_reinforce_item, index: 0, name: assault_vulcan}
+- {type: choose_reinforce_item, index: 0, name: vulcan.assault}
 - {type: buy_unit, name: steel_ball}
 - {type: move_unit, index: 5, position: {x: -275, y: -300}}
 - {type: upgrade_unit, index: 3}
@@ -232,14 +234,16 @@ red:
 kind: state
 round: 3
 random_state: [3035670792155872052, 14213941079973144909, 3443756793769910579, 18207409006702242186]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, improved_steel_ball, assault_fang, subsidized_crawler, elite_sledgehammer]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, steel_ball.improved, fang.assault, crawler.subsidized, sledgehammer.elite]
+    offers:
+    - {type: unit, name: farseer_1x_lv1, unit: farseer, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [3713992115866655615, 2662135458059939366, 8525415691507900593, 3344521759409104899]
   reactor_core: 4800
@@ -247,7 +251,7 @@ blue:
   unlocked_units: [steel_ball, fang, sledgehammer, mountain]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [advanced_shield_device, giant_specialist]
+  perks: [advanced_shield_device, giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -135}, exp: 464/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -115}, exp: 259/600, rotated: true}
@@ -266,7 +270,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [elite_specialist, assault_vulcan]
+  perks: [elite_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -299,14 +305,16 @@ red:
 kind: state
 round: 4
 random_state: [5194707998850542549, 15401305507858751020, 4535581863529429293, 6200474283661506049]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, improved_steel_ball, assault_fang, subsidized_crawler, elite_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, steel_ball.improved, fang.assault, crawler.subsidized, sledgehammer.elite]
+    offers:
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3713992115866655615, 2662135458059939366, 8525415691507900593, 3344521759409104899]
   reactor_core: 4800
@@ -314,7 +322,7 @@ blue:
   unlocked_units: [wasp, steel_ball, fang, sledgehammer, mountain]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [advanced_shield_device, giant_specialist]
+  perks: [advanced_shield_device, giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -135}, exp: 541/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -115}, exp: 314/600, rotated: true}
@@ -335,7 +343,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [elite_specialist, assault_vulcan]
+  perks: [elite_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -368,14 +378,16 @@ red:
 kind: state
 round: 5
 random_state: [14955609867855511095, 5830487385581200413, 8908468657497635425, 7704257285534905050]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, assault_melting_point, improved_steel_ball, assault_fang, subsidized_crawler, elite_sledgehammer]
-reinforce_offers:
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: officer, name: elite_tarantula, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, melting_point.assault, steel_ball.improved, fang.assault, crawler.subsidized, sledgehammer.elite]
+    offers:
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: variant, name: tarantula.elite, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3713992115866655615, 2662135458059939366, 8525415691507900593, 3344521759409104899]
   reactor_core: 4466
@@ -383,7 +395,7 @@ blue:
   unlocked_units: [wasp, steel_ball, fang, sledgehammer, mountain]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [advanced_shield_device, giant_specialist]
+  perks: [advanced_shield_device, giant_specialist]
   techs:
     mountain: [extended_range_ammo]
   units:
@@ -408,7 +420,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 10, contraption: 0}
-  officers: [elite_specialist, assault_vulcan]
+  perks: [elite_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -448,14 +462,16 @@ red:
 kind: state
 round: 6
 random_state: [5418873424160130083, 16313376358163427261, 12361290771350760763, 13904881019293285546]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, assault_melting_point, improved_steel_ball, assault_fang, subsidized_crawler, elite_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, melting_point.assault, steel_ball.improved, fang.assault, crawler.subsidized, sledgehammer.elite]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3713992115866655615, 2662135458059939366, 8525415691507900593, 3344521759409104899]
   reactor_core: 4466
@@ -463,7 +479,7 @@ blue:
   unlocked_units: [wasp, steel_ball, fang, sledgehammer, mountain]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [advanced_shield_device, giant_specialist]
+  perks: [advanced_shield_device, giant_specialist]
   techs:
     mountain: [extended_range_ammo]
   units:
@@ -489,7 +505,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 10, contraption: 2}
-  officers: [elite_specialist, assault_vulcan]
+  perks: [elite_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     melting_point: [energy_absorption]
     steel_ball: [energy_absorption, kinetic_charge]
@@ -532,14 +550,16 @@ red:
 kind: state
 round: 7
 random_state: [13457956980454031665, 176494098150282871, 4221644514331922116, 1636791839508973235]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, assault_melting_point, improved_steel_ball, assault_fang, subsidized_crawler, elite_sledgehammer]
-reinforce_offers:
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
-- {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
-- {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, melting_point.assault, steel_ball.improved, fang.assault, crawler.subsidized, sledgehammer.elite]
+    offers:
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: phoenix_2x_lv2, unit: phoenix, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: arclight_2x_lv4, unit: arclight, level: 4, squads: 2, cost: 50}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [3713992115866655615, 2662135458059939366, 8525415691507900593, 3344521759409104899]
   reactor_core: 4466
@@ -548,7 +568,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [advanced_shield_device, giant_specialist, efficient_giant_manufacturing]
+  perks: [advanced_shield_device, giant_specialist, efficient_giant_manufacturing]
   techs:
     wasp: [ground_specialization]
     mountain: [extended_range_ammo]
@@ -578,7 +598,9 @@ red:
   - {index: 0, name: missile_strike, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 2}
-  officers: [super_supply_enhancement, elite_specialist, assault_vulcan]
+  perks: [super_supply_enhancement, elite_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     melting_point: [energy_absorption]
     steel_ball: [energy_absorption, kinetic_charge]
@@ -627,14 +649,16 @@ red:
 kind: state
 round: 8
 random_state: [6394809343647250857, 4926023584444047691, 12052996677309840639, 11052915892845991719]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, assault_melting_point, mass_produced_wasp, improved_steel_ball, assault_fang, subsidized_crawler, elite_sledgehammer, mass_produced_phoenix]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, melting_point.assault, wasp.mass_produced, steel_ball.improved, fang.assault, crawler.subsidized, sledgehammer.elite, phoenix.mass_produced]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3713992115866655615, 2662135458059939366, 8525415691507900593, 3344521759409104899]
   reactor_core: 4416
@@ -643,7 +667,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [advanced_shield_device, giant_specialist, efficient_giant_manufacturing]
+  perks: [advanced_shield_device, giant_specialist, efficient_giant_manufacturing]
   techs:
     wasp: [ground_specialization]
     mountain: [extended_range_ammo]
@@ -675,7 +699,9 @@ red:
   - {index: 0, name: missile_strike, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 2}
-  officers: [super_supply_enhancement, elite_specialist, assault_vulcan]
+  perks: [super_supply_enhancement, elite_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     melting_point: [energy_absorption, range_enhancement]
     steel_ball: [energy_absorption, kinetic_charge]
@@ -732,14 +758,16 @@ red:
 kind: state
 round: 9
 random_state: [32610395929647064, 271729089490793189, 642509950767731960, 12052770126308225850]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, assault_melting_point, mass_produced_wasp, improved_steel_ball, assault_fang, subsidized_crawler, elite_sledgehammer, mass_produced_phoenix]
-reinforce_offers:
-- {type: unit, name: hound_3x_lv3, unit: hound, level: 3, squads: 3, cost: 250}
-- {type: unit, name: vortex_3x_lv3, unit: vortex, level: 3, squads: 3, cost: 100}
-- {type: unit, name: fortress_1x_lv2, unit: fortress, level: 2, squads: 1, cost: 150}
-- {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, melting_point.assault, wasp.mass_produced, steel_ball.improved, fang.assault, crawler.subsidized, sledgehammer.elite, phoenix.mass_produced]
+    offers:
+    - {type: unit, name: hound_3x_lv3, unit: hound, level: 3, squads: 3, cost: 250}
+    - {type: unit, name: vortex_3x_lv3, unit: vortex, level: 3, squads: 3, cost: 100}
+    - {type: unit, name: fortress_1x_lv2, unit: fortress, level: 2, squads: 1, cost: 150}
+    - {type: unit, name: wraith_1x_lv3, unit: wraith, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [3713992115866655615, 2662135458059939366, 8525415691507900593, 3344521759409104899]
   reactor_core: 2766
@@ -748,7 +776,7 @@ blue:
   blueprints: [attack_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [advanced_shield_device, giant_specialist, efficient_giant_manufacturing]
+  perks: [advanced_shield_device, giant_specialist, efficient_giant_manufacturing]
   techs:
     wasp: [ground_specialization]
     mustang: [aerial_specialization]
@@ -785,7 +813,9 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 18, contraption: 5}
-  officers: [super_supply_enhancement, elite_specialist, assault_vulcan]
+  perks: [super_supply_enhancement, elite_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     melting_point: [energy_absorption, range_enhancement]
     steel_ball: [energy_absorption, kinetic_charge]
@@ -845,15 +875,17 @@ red:
 kind: state
 round: 10
 random_state: [11764283176664348700, 457077846259870958, 13024458175747997778, 3880282773374250267]
-reinforce_pool:
-  removed: [advanced_shield_device, assault_vulcan, assault_melting_point, mass_produced_wasp, elite_mustang, improved_steel_ball, assault_fang, subsidized_crawler, elite_sledgehammer, mass_produced_phoenix, improved_wraith]
-  added: [fortified_mustang, mass_produced_wraith]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: elite_tarantula, cost: 0}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_shield_device, vulcan.assault, melting_point.assault, wasp.mass_produced, mustang.elite, steel_ball.improved, fang.assault, crawler.subsidized, sledgehammer.elite, phoenix.mass_produced, wraith.improved]
+      added: [mustang.fortified, wraith.mass_produced]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: variant, name: tarantula.elite, cost: 0}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [3713992115866655615, 2662135458059939366, 8525415691507900593, 3344521759409104899]
   reactor_core: 1266
@@ -862,7 +894,7 @@ blue:
   blueprints: [attack_enhancement_ii]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 3}
-  officers: [advanced_shield_device, giant_specialist, efficient_giant_manufacturing]
+  perks: [advanced_shield_device, giant_specialist, efficient_giant_manufacturing]
   techs:
     wasp: [ground_specialization]
     mustang: [aerial_specialization]
@@ -902,7 +934,9 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 20, contraption: 5}
-  officers: [super_supply_enhancement, elite_specialist, assault_vulcan]
+  perks: [super_supply_enhancement, elite_specialist]
+  variants:
+    vulcan: [assault]
   techs:
     melting_point: [energy_absorption, range_enhancement]
     steel_ball: [energy_absorption, kinetic_charge]

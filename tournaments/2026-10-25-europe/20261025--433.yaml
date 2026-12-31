@@ -122,7 +122,7 @@ blue:
   unlocked_units: [sledgehammer, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [steel_ball, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -180,14 +180,16 @@ red:
 kind: state
 round: 2
 random_state: [6551930589616200176, 13205222264512702980, 2748477146907560299, 1457062724566732784]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, elite_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: officer, name: improved_phoenix, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: officer, name: mass_produced_melting_point, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, sledgehammer.elite, hound.strike]
+    offers:
+    - {type: variant, name: phoenix.improved, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: variant, name: melting_point.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2430881612223484199, 14564623644590114956, 991873180528272685, 13881815895796488841]
   reactor_core: 5300
@@ -198,7 +200,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 250, y: -60}, exp: 729/750}
   - {name: vortex, index: 1, value: 100, position: {x: 130, y: -70}, exp: 194/750}
@@ -216,7 +218,7 @@ red:
   unlocked_units: [steel_ball, crawler, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 120, y: -190}, exp: 125/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 405/750}
@@ -232,7 +234,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: improved_phoenix}
+- {type: choose_reinforce_item, index: 0, name: phoenix.improved}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 0}}
 - {type: unlock_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
@@ -254,14 +256,16 @@ red:
 kind: state
 round: 3
 random_state: [12430403603911574403, 6023580087669993787, 1025129932900151897, 9517204758568203779]
-reinforce_pool:
-  removed: [improved_steel_ball, subsidized_crawler, elite_sledgehammer, improved_phoenix, strike_hound]
-reinforce_offers:
-- {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, crawler.subsidized, sledgehammer.elite, phoenix.improved, hound.strike]
+    offers:
+    - {type: unit, name: arclight_3x_lv1, unit: arclight, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [2430881612223484199, 14564623644590114956, 991873180528272685, 13881815895796488841]
   reactor_core: 5300
@@ -272,7 +276,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [fortified_specialist, improved_phoenix]
+  perks: [fortified_specialist]
+  variants:
+    phoenix: [improved]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 250, y: -60}, exp: 750/750}
   - {name: vortex, index: 1, value: 100, position: {x: 130, y: -70}, exp: 494/750}
@@ -293,7 +299,7 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   - {index: 1, name: heavy_missile_strike, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 120, y: -190}, exp: 254/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 565/750}
@@ -348,14 +354,16 @@ red:
 kind: state
 round: 4
 random_state: [17406006179523509267, 713199379882464803, 6441087222573373907, 646848728217023874]
-reinforce_pool:
-  removed: [elite_wasp, improved_steel_ball, subsidized_crawler, elite_sledgehammer, improved_phoenix, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: elite_mustang, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, steel_ball.improved, crawler.subsidized, sledgehammer.elite, phoenix.improved, hound.strike]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: variant, name: mustang.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2430881612223484199, 14564623644590114956, 991873180528272685, 13881815895796488841]
   reactor_core: 5300
@@ -366,7 +374,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [fortified_specialist, improved_phoenix]
+  perks: [fortified_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     vortex: [field_maintenance]
   units:
@@ -396,7 +406,7 @@ red:
   - {index: 1, name: heavy_missile_strike, cooldown: 2}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: 120, y: -190}, exp: 510/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 720/750}
@@ -444,15 +454,17 @@ red:
 kind: state
 round: 5
 random_state: [9052400231702873985, 10353838548387994984, 12501112868828159145, 11866390931738284048]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, improved_steel_ball, subsidized_crawler, elite_sledgehammer, smart_arclight, improved_phoenix, strike_hound]
-  added: [subsidized_mustang]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.improved, crawler.subsidized, sledgehammer.elite, arclight.smart, phoenix.improved, hound.strike]
+      added: [mustang.subsidized]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2430881612223484199, 14564623644590114956, 991873180528272685, 13881815895796488841]
   reactor_core: 5300
@@ -464,7 +476,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 17, contraption: 1}
-  officers: [fortified_specialist, improved_phoenix]
+  perks: [fortified_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     arclight: [range_enhancement]
     vortex: [field_maintenance]
@@ -500,7 +514,7 @@ red:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 16, contraption: 0}
-  officers: [missile_specialist]
+  perks: [missile_specialist]
   techs:
     steel_ball: [kinetic_charge]
     hound: [range_enhancement]
@@ -565,15 +579,17 @@ red:
 kind: state
 round: 6
 random_state: [5322273625286285203, 18404451416927280446, 16335669770430083294, 6555146904588359972]
-reinforce_pool:
-  removed: [elite_wasp, elite_mustang, improved_steel_ball, subsidized_crawler, elite_sledgehammer, smart_arclight, improved_phoenix, strike_hound, redeployment]
-  added: [subsidized_mustang]
-reinforce_offers:
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.elite, mustang.elite, steel_ball.improved, crawler.subsidized, sledgehammer.elite, arclight.smart, phoenix.improved, hound.strike, redeployment]
+      added: [mustang.subsidized]
+    offers:
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2430881612223484199, 14564623644590114956, 991873180528272685, 13881815895796488841]
   reactor_core: 5300
@@ -587,7 +603,9 @@ blue:
   - {index: 2, name: redeployment, cooldown: 0}
   - {index: 3, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 1}
-  officers: [fortified_specialist, improved_phoenix]
+  perks: [fortified_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     arclight: [range_enhancement]
     vortex: [field_maintenance]
@@ -626,7 +644,7 @@ red:
   - {index: 2, name: field_recovery, cooldown: 0}
   - {index: 3, name: electromagnetic_impact, cooldown: 1}
   next_index: {unit: 19, contraption: 1}
-  officers: [super_supply_enhancement, missile_specialist]
+  perks: [super_supply_enhancement, missile_specialist]
   techs:
     steel_ball: [kinetic_charge]
     hound: [range_enhancement]

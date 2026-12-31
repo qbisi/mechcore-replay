@@ -121,7 +121,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core]
   next_index: {unit: 5, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [11579824580484329290, 1317447102514281390, 8287834662838815538, 4884237757923181102]
-reinforce_pool:
-  removed: [fortified_mustang, elite_fang, subsidized_arclight, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: equipment, name: vanguard_module, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.elite, arclight.subsidized, void_eye.improved]
+    offers:
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: equipment, name: vanguard_module, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17328259760076578631, 18181513964225026169, 1119192503806827795, 11001690687148622135]
   reactor_core: 5000
@@ -194,7 +196,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_amplifying_core]
   next_index: {unit: 7, contraption: 0}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -10, y: -160}, exp: 306/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -110, y: -160}, exp: 591/650}
@@ -214,7 +216,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 5, y: -210}, exp: 313/600}
   - {name: fang, index: 1, value: 100, position: {x: -95, y: -210}, exp: 66/600}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [5121632799249267893, 3679188274435207707, 6089520814347378673, 11695981038138634691]
-reinforce_pool:
-  removed: [fortified_mustang, elite_fang, subsidized_arclight, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_fortress, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.elite, arclight.subsidized, void_eye.improved]
+    offers:
+    - {type: variant, name: fortress.improved, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10702300441168250377, 262270119496849965, 10578879701060862548, 804398994112357259]
   reactor_core: 5000
@@ -264,7 +268,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [vanguard_module, basic_fire_control_system]
   next_index: {unit: 9, contraption: 1}
-  officers: [basic_equipment_specialist]
+  perks: [basic_equipment_specialist]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -289,7 +293,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     mustang: [range_enhancement]
   units:
@@ -319,7 +323,7 @@ blue:
 - {type: active_blueprint, name: attack_enhancement}
 - {type: active_blueprint, name: defense_enhancement}
 red:
-- {type: choose_reinforce_item, index: 0, name: improved_fortress}
+- {type: choose_reinforce_item, index: 0, name: fortress.improved}
 - {type: buy_unit, name: mustang}
 - {type: buy_unit, name: mustang}
 - {type: move_unit, index: 8, position: {x: -245, y: -190}}
@@ -328,14 +332,16 @@ red:
 kind: state
 round: 4
 random_state: [7202349691539569937, 13660554273220004699, 869903826235579534, 17259716251281832745]
-reinforce_pool:
-  removed: [improved_fortress, fortified_mustang, elite_fang, subsidized_arclight, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, mustang.fortified, fang.elite, arclight.subsidized, void_eye.improved]
+    offers:
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: centurion_1x_lv2, unit: centurion, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [11244428733276733359, 426236459113700976, 10149135657061041245, 1672173641514280654]
   reactor_core: 4677
@@ -345,7 +351,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [vanguard_module, basic_laser_sight]
   next_index: {unit: 11, contraption: 1}
-  officers: [basic_equipment_specialist, supply_enhancement]
+  perks: [basic_equipment_specialist, supply_enhancement]
   techs:
     void_eye: [suppression_shots]
   units:
@@ -372,7 +378,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist, improved_fortress]
+  perks: [training_specialist]
+  variants:
+    fortress: [improved]
   techs:
     mustang: [range_enhancement]
   units:
@@ -421,14 +429,16 @@ red:
 kind: state
 round: 5
 random_state: [3405301959140475173, 4425638717073717827, 7149670042885643292, 2134663230455069734]
-reinforce_pool:
-  removed: [improved_fortress, fortified_mustang, elite_fang, subsidized_arclight, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: commander_skill, name: lightning_storm, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, mustang.fortified, fang.elite, arclight.subsidized, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: commander_skill, name: lightning_storm, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10291488790033172241, 1530817663665874306, 9750006037407628274, 511090782340090846]
   reactor_core: 4677
@@ -438,7 +448,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [basic_fire_control_system]
   next_index: {unit: 14, contraption: 1}
-  officers: [basic_equipment_specialist, supply_enhancement]
+  perks: [basic_equipment_specialist, supply_enhancement]
   techs:
     tarantula: [armor_enhancement]
     void_eye: [suppression_shots]
@@ -470,7 +480,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 13, contraption: 0}
-  officers: [training_specialist, improved_fortress]
+  perks: [training_specialist]
+  variants:
+    fortress: [improved]
   techs:
     mustang: [missile_interceptor, range_enhancement]
   units:
@@ -515,14 +527,16 @@ red:
 kind: state
 round: 6
 random_state: [14157106777079166621, 13957530336006306584, 15013895321662919951, 5380775036511201222]
-reinforce_pool:
-  removed: [improved_fortress, fortified_mustang, elite_fang, subsidized_arclight, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, mustang.fortified, fang.elite, arclight.subsidized, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [11311910114874534221, 2063425844486691169, 1479337057264073955, 2723413633237959805]
   reactor_core: 4677
@@ -534,7 +548,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 16, contraption: 1}
-  officers: [basic_equipment_specialist, supply_enhancement]
+  perks: [basic_equipment_specialist, supply_enhancement]
   techs:
     tarantula: [armor_enhancement]
     void_eye: [range_enhancement, suppression_shots]
@@ -569,7 +583,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [training_specialist, improved_fortress]
+  perks: [training_specialist]
+  variants:
+    fortress: [improved]
   techs:
     fortress: [range_enhancement]
     mustang: [missile_interceptor, range_enhancement]
@@ -626,15 +642,17 @@ red:
 kind: state
 round: 7
 random_state: [953759706900580462, 8165892988328393740, 14369345201374285899, 8761025935904134824]
-reinforce_pool:
-  removed: [improved_fortress, assault_melting_point, fortified_mustang, elite_fang, elite_stormcaller, subsidized_arclight, improved_tarantula, improved_void_eye]
-  added: [assault_stormcaller]
-reinforce_offers:
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, melting_point.assault, mustang.fortified, fang.elite, stormcaller.elite, arclight.subsidized, tarantula.improved, void_eye.improved]
+      added: [stormcaller.assault]
+    offers:
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11930803746740188241, 10727171589310778575, 991727175264064942, 17556024400435959084]
   reactor_core: 4677
@@ -646,7 +664,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 19, contraption: 1}
-  officers: [basic_equipment_specialist, supply_enhancement]
+  perks: [basic_equipment_specialist, supply_enhancement]
   techs:
     melting_point: [range_enhancement]
     tarantula: [armor_enhancement]
@@ -685,7 +703,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 17, contraption: 0}
-  officers: [training_specialist, improved_fortress]
+  perks: [training_specialist]
+  variants:
+    fortress: [improved]
   techs:
     fortress: [range_enhancement]
     mustang: [missile_interceptor, range_enhancement]
@@ -742,15 +762,17 @@ red:
 kind: state
 round: 8
 random_state: [269421963929943796, 17972998435322327892, 14853616120176250945, 3695964524504634747]
-reinforce_pool:
-  removed: [improved_fortress, assault_melting_point, fortified_mustang, elite_fang, elite_stormcaller, subsidized_arclight, improved_tarantula, improved_void_eye]
-  added: [assault_stormcaller]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, melting_point.assault, mustang.fortified, fang.elite, stormcaller.elite, arclight.subsidized, tarantula.improved, void_eye.improved]
+      added: [stormcaller.assault]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14046635287766003122, 4363840629661658416, 10025746450722349567, 7727170837145621043]
   reactor_core: 4677
@@ -762,7 +784,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 22, contraption: 1}
-  officers: [basic_equipment_specialist, supply_enhancement, efficient_light_manufacturing]
+  perks: [basic_equipment_specialist, supply_enhancement, efficient_light_manufacturing]
   techs:
     melting_point: [range_enhancement]
     mustang: [missile_interceptor]
@@ -805,7 +827,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [training_specialist, efficient_tech_research, improved_fortress]
+  perks: [training_specialist, efficient_tech_research]
+  variants:
+    fortress: [improved]
   techs:
     fortress: [range_enhancement, launcher_overload, solid_shot]
     mustang: [missile_interceptor, range_enhancement]

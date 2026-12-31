@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -137,7 +137,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -176,14 +176,16 @@ red:
 kind: state
 round: 2
 random_state: [8262231794133593004, 3975963927220592147, 14293444016932979977, 8068028881653123029]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, strike_hound]
-reinforce_offers:
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: elite_stormcaller, cost: 0}
-- {type: officer, name: extended_range_arclight, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, sledgehammer.extended_range, hound.strike]
+    offers:
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: stormcaller.elite, cost: 0}
+    - {type: variant, name: arclight.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2624447056761401873, 12343764366004607957, 12001546845872683261, 2573911933719270842]
   reactor_core: 4576
@@ -191,7 +193,7 @@ blue:
   unlocked_units: [marksman, sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -50, y: -250}, exp: 51/750}
   - {name: hound, index: 1, value: 100, position: {x: -110, y: -250}, exp: 39/750}
@@ -210,7 +212,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 0, y: -245}, exp: 176/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 160, y: -245}, exp: 103/600, rotated: true}
@@ -225,7 +227,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: extended_range_arclight}
+- {type: choose_reinforce_item, index: 3, name: arclight.extended_range}
 - {type: unlock_unit, name: fang}
 - {type: buy_unit, name: fang}
 - {type: buy_unit, name: fang}
@@ -247,14 +249,16 @@ red:
 kind: state
 round: 3
 random_state: [3060460752407283312, 6340722839186571501, 15442260557946882479, 3268652428535803575]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, extended_range_arclight, strike_hound]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
-- {type: unit, name: sabertooth_2x_lv1, unit: sabertooth, level: 1, squads: 2, cost: 100}
-- {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
-- {type: unit, name: crawler_2x_lv2, unit: crawler, level: 2, squads: 2, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.extended_range, hound.strike]
+    offers:
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: sabertooth_2x_lv1, unit: sabertooth, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: stormcaller_1x_lv2, unit: stormcaller, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: crawler_2x_lv2, unit: crawler, level: 2, squads: 2, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [2624447056761401873, 12343764366004607957, 12001546845872683261, 2573911933719270842]
   reactor_core: 4308
@@ -262,7 +266,9 @@ blue:
   unlocked_units: [marksman, fang, sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -50, y: -250}, exp: 166/750}
   - {name: hound, index: 1, value: 100, position: {x: -110, y: -250}, exp: 96/750}
@@ -285,7 +291,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 9, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: fang, index: 0, value: 100, position: {x: 0, y: -245}, exp: 227/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 160, y: -245}, exp: 479/600, rotated: true}
@@ -331,14 +337,16 @@ red:
 kind: state
 round: 4
 random_state: [8896849239890848827, 14661410383901910827, 17607122160310745822, 7960035838955293228]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, extended_range_arclight, strike_hound]
-reinforce_offers:
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.extended_range, hound.strike]
+    offers:
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2624447056761401873, 12343764366004607957, 12001546845872683261, 2573911933719270842]
   reactor_core: 4308
@@ -346,7 +354,9 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, crawler, sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [cost_control_specialist, extended_range_arclight]
+  perks: [cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -376,7 +386,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system, secondary_fire_control_system]
   next_index: {unit: 13, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     steel_ball: [energy_absorption]
   units:
@@ -424,15 +434,17 @@ red:
 kind: state
 round: 5
 random_state: [18277642725222636056, 8073516424931209797, 1362805792327078236, 3811975634521177703]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, extended_range_arclight, improved_scorpion, strike_hound]
-  added: [assault_scorpion]
-reinforce_offers:
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.extended_range, scorpion.improved, hound.strike]
+      added: [scorpion.assault]
+    offers:
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2624447056761401873, 12343764366004607957, 12001546845872683261, 2573911933719270842]
   reactor_core: 4308
@@ -441,7 +453,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [super_supply_enhancement, cost_control_specialist, extended_range_arclight]
+  perks: [super_supply_enhancement, cost_control_specialist]
+  variants:
+    arclight: [extended_range]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [shockwave]
@@ -474,7 +488,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight, secondary_fire_control_system]
   next_index: {unit: 16, contraption: 0}
-  officers: [super_supply_enhancement, secondary_equipment_expert]
+  perks: [super_supply_enhancement, secondary_equipment_expert]
   techs:
     steel_ball: [energy_absorption]
   units:
@@ -500,7 +514,7 @@ red:
 kind: action
 round: 5
 blue:
-- {type: choose_reinforce_item, index: 0, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 0, name: scorpion.assault}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: arclight}
 - {type: unlock_unit, name: scorpion}
@@ -535,14 +549,16 @@ red:
 kind: state
 round: 6
 random_state: [384590935236957650, 891570942642357826, 7863172270983204079, 4753173301016691050]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, extended_range_sledgehammer, extended_range_arclight, improved_scorpion, strike_hound]
-reinforce_offers:
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, sledgehammer.extended_range, arclight.extended_range, scorpion.improved, hound.strike]
+    offers:
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [2624447056761401873, 12343764366004607957, 12001546845872683261, 2573911933719270842]
   reactor_core: 3086
@@ -551,7 +567,10 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 20, contraption: 0}
-  officers: [super_supply_enhancement, cost_control_specialist, extended_range_arclight, assault_scorpion]
+  perks: [super_supply_enhancement, cost_control_specialist]
+  variants:
+    arclight: [extended_range]
+    scorpion: [assault]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [shockwave]
@@ -588,7 +607,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 19, contraption: 0}
-  officers: [super_supply_enhancement, secondary_equipment_expert]
+  perks: [super_supply_enhancement, secondary_equipment_expert]
   techs:
     steel_ball: [energy_absorption]
     arclight: [range_enhancement]
@@ -654,15 +673,17 @@ red:
 kind: state
 round: 7
 random_state: [14213838221851265101, 3329442006456452307, 8948691317029327745, 2829476399013734311]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, elite_stormcaller, extended_range_sledgehammer, extended_range_arclight, improved_wraith, improved_scorpion, strike_hound]
-  added: [subsidized_stormcaller, mass_produced_wraith]
-reinforce_offers:
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, stormcaller.elite, sledgehammer.extended_range, arclight.extended_range, wraith.improved, scorpion.improved, hound.strike]
+      added: [stormcaller.subsidized, wraith.mass_produced]
+    offers:
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2624447056761401873, 12343764366004607957, 12001546845872683261, 2573911933719270842]
   reactor_core: 1888
@@ -671,7 +692,10 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 25, contraption: 0}
-  officers: [super_supply_enhancement, cost_control_specialist, extended_range_arclight, assault_scorpion]
+  perks: [super_supply_enhancement, cost_control_specialist]
+  variants:
+    arclight: [extended_range]
+    scorpion: [assault]
   techs:
     steel_ball: [kinetic_charge]
     stormcaller: [electromagnetic_explosion]
@@ -714,7 +738,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 23, contraption: 0}
-  officers: [super_supply_enhancement, secondary_equipment_expert]
+  perks: [super_supply_enhancement, secondary_equipment_expert]
   techs:
     steel_ball: [energy_absorption]
     arclight: [shockwave, range_enhancement]
@@ -787,15 +811,17 @@ red:
 kind: state
 round: 8
 random_state: [12732907286822865757, 3681877101257944927, 2275819069746499342, 15076077374883237390]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, elite_stormcaller, extended_range_sledgehammer, extended_range_arclight, improved_wraith, improved_scorpion, strike_hound]
-  added: [subsidized_stormcaller, mass_produced_wraith]
-reinforce_offers:
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, stormcaller.elite, sledgehammer.extended_range, arclight.extended_range, wraith.improved, scorpion.improved, hound.strike]
+      added: [stormcaller.subsidized, wraith.mass_produced]
+    offers:
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2624447056761401873, 12343764366004607957, 12001546845872683261, 2573911933719270842]
   reactor_core: 942
@@ -804,7 +830,10 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 28, contraption: 0}
-  officers: [super_supply_enhancement, cost_control_specialist, extended_range_arclight, assault_scorpion]
+  perks: [super_supply_enhancement, cost_control_specialist]
+  variants:
+    arclight: [extended_range]
+    scorpion: [assault]
   techs:
     steel_ball: [mechanical_division, kinetic_charge]
     stormcaller: [electromagnetic_explosion]
@@ -850,7 +879,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 26, contraption: 0}
-  officers: [super_supply_enhancement, secondary_equipment_expert]
+  perks: [super_supply_enhancement, secondary_equipment_expert]
   techs:
     marksman: [range_enhancement]
     steel_ball: [energy_absorption]
@@ -930,15 +959,17 @@ red:
 kind: state
 round: 9
 random_state: [15926029926346218615, 14451547813037724951, 14555112878812313163, 6760620303836464858]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, elite_stormcaller, extended_range_sledgehammer, extended_range_arclight, improved_wraith, improved_scorpion, strike_hound]
-  added: [subsidized_stormcaller, mass_produced_wraith]
-reinforce_offers:
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: officer, name: fortified_overlord, cost: 0}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, stormcaller.elite, sledgehammer.extended_range, arclight.extended_range, wraith.improved, scorpion.improved, hound.strike]
+      added: [stormcaller.subsidized, wraith.mass_produced]
+    offers:
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: variant, name: overlord.fortified, cost: 0}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [2624447056761401873, 12343764366004607957, 12001546845872683261, 2573911933719270842]
   reactor_core: 942
@@ -950,7 +981,10 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -259, y: 31}, {x: -157, y: 59}], grid_rows: {0: [], 1: [240, 1020, 2046, 2046, 4095, 4095, 4095, 2047, 1022, 1022, 508, 240], 2: [240, 1020, 2046, 2046, 1023, 511, 511, 255, 254, 126, 124, 112], 3: [240, 508, 254, 254, 127, 127, 63, 63, 62, 62, 60, 48]}}]}
   next_index: {unit: 30, contraption: 0}
-  officers: [super_supply_enhancement, cost_control_specialist, extended_range_arclight, assault_scorpion]
+  perks: [super_supply_enhancement, cost_control_specialist]
+  variants:
+    arclight: [extended_range]
+    scorpion: [assault]
   techs:
     steel_ball: [mechanical_division, kinetic_charge]
     fang: [ignite]
@@ -998,7 +1032,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 28, contraption: 2}
-  officers: [super_supply_enhancement, secondary_equipment_expert]
+  perks: [super_supply_enhancement, secondary_equipment_expert]
   techs:
     marksman: [range_enhancement]
     steel_ball: [energy_absorption]

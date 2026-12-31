@@ -122,7 +122,7 @@ blue:
   unlocked_units: [fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [14200176776855595822, 541233046607004962, 12020201011411109713, 6825854702702613236]
-reinforce_pool:
-  removed: [elite_marksman, elite_steel_ball, subsidized_crawler, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: assault_melting_point, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.elite, crawler.subsidized, void_eye.improved]
+    offers:
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: melting_point.assault, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [450777692196813552, 17204361498488007196, 16938800921733985445, 3803580981869479455]
   reactor_core: 4750
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [marksman, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 160, y: -130}, exp: 427/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 50, y: -180}, exp: 151/650, rotated: true}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [marksman, steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 195, y: -220}, exp: 270/450}
   - {name: crawler, index: 1, value: 100, position: {x: -205, y: -220}, exp: 16/450}
@@ -235,7 +237,7 @@ blue:
 - {type: unlock_unit, name: mustang}
 - {type: release_commander_skill, index: 0, name: missile_strike, target: {area: [{x: -202, y: 169}]}}
 red:
-- {type: choose_reinforce_item, index: 2, name: assault_melting_point}
+- {type: choose_reinforce_item, index: 2, name: melting_point.assault}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: unlock_unit, name: melting_point}
 - {type: buy_unit, name: melting_point}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [2722778996209078915, 1939256527238438564, 9552721985693174858, 14321366167707776072]
-reinforce_pool:
-  removed: [elite_marksman, assault_melting_point, elite_steel_ball, subsidized_crawler, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
-- {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
-- {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.assault, steel_ball.elite, crawler.subsidized, void_eye.improved]
+    offers:
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: centurion_1x_lv1, unit: centurion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: hound_3x_lv1, unit: hound, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: sabertooth_1x_lv2, unit: sabertooth, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [450777692196813552, 17204361498488007196, 16938800921733985445, 3803580981869479455]
   reactor_core: 4250
@@ -262,7 +266,7 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 8, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 160, y: -130}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 50, y: -180}, exp: 438/650, rotated: true}
@@ -282,7 +286,9 @@ red:
   unlocked_units: [marksman, melting_point, steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [giant_specialist, assault_melting_point]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [assault]
   techs:
     melting_point: [energy_absorption]
   units:
@@ -324,14 +330,16 @@ red:
 kind: state
 round: 4
 random_state: [6412681755665890264, 3995616322861627032, 13527077053795535280, 13058078946265767058]
-reinforce_pool:
-  removed: [elite_marksman, assault_melting_point, berserk_rhino, elite_steel_ball, subsidized_crawler, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: improved_sledgehammer, cost: 0}
-- {type: officer, name: elite_wasp, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.assault, rhino.berserk, steel_ball.elite, crawler.subsidized, void_eye.improved]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: variant, name: sledgehammer.improved, cost: 0}
+    - {type: variant, name: wasp.elite, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [450777692196813552, 17204361498488007196, 16938800921733985445, 3803580981869479455]
   reactor_core: 4250
@@ -341,7 +349,7 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 11, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -366,7 +374,9 @@ red:
   unlocked_units: [marksman, melting_point, rhino, mustang, steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist, assault_melting_point]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [assault]
   techs:
     melting_point: [energy_absorption]
   units:
@@ -387,7 +397,7 @@ red:
 kind: action
 round: 4
 blue:
-- {type: choose_reinforce_item, index: 2, name: elite_wasp}
+- {type: choose_reinforce_item, index: 2, name: wasp.elite}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: buy_unit, name: wasp}
@@ -396,7 +406,7 @@ blue:
 - {type: upgrade_unit, index: 2}
 - {type: strengthen_tower, tower: 0}
 red:
-- {type: choose_reinforce_item, index: 2, name: elite_wasp}
+- {type: choose_reinforce_item, index: 2, name: wasp.elite}
 - {type: unlock_unit, name: vulcan}
 - {type: buy_unit, name: vulcan}
 - {type: move_unit, index: 10, position: {x: -210, y: -270}}
@@ -406,14 +416,16 @@ red:
 kind: state
 round: 5
 random_state: [9973321091438334918, 11151640575720737792, 15429197763011167606, 17797556891195716914]
-reinforce_pool:
-  removed: [elite_marksman, assault_melting_point, berserk_rhino, elite_wasp, elite_steel_ball, subsidized_crawler, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 150}
-- {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.assault, rhino.berserk, wasp.elite, steel_ball.elite, crawler.subsidized, void_eye.improved]
+    offers:
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 150}
+    - {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [450777692196813552, 17204361498488007196, 16938800921733985445, 3803580981869479455]
   reactor_core: 4250
@@ -423,7 +435,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [elite_specialist, elite_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [elite]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -450,7 +464,10 @@ red:
   unlocked_units: [marksman, vulcan, melting_point, rhino, mustang, steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 1}
-  officers: [giant_specialist, assault_melting_point, elite_wasp]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [assault]
+    wasp: [elite]
   techs:
     melting_point: [energy_absorption]
   units:
@@ -503,14 +520,16 @@ red:
 kind: state
 round: 6
 random_state: [7056021335257435538, 15499367151044996325, 11091303987844415862, 11095414557101679940]
-reinforce_pool:
-  removed: [elite_marksman, assault_melting_point, berserk_rhino, elite_wasp, elite_steel_ball, subsidized_crawler, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_tarantula, cost: 0}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.assault, rhino.berserk, wasp.elite, steel_ball.elite, crawler.subsidized, void_eye.improved]
+    offers:
+    - {type: variant, name: tarantula.improved, cost: 0}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [450777692196813552, 17204361498488007196, 16938800921733985445, 3803580981869479455]
   reactor_core: 4250
@@ -520,7 +539,9 @@ blue:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 18, contraption: 0}
-  officers: [elite_specialist, elite_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [elite]
   techs:
     fang: [ignite]
     crawler: [mechanical_rage]
@@ -553,7 +574,10 @@ red:
   unlocked_units: [marksman, vulcan, melting_point, rhino, mustang, steel_ball, fang, crawler, overlord]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 1}
-  officers: [giant_specialist, assault_melting_point, elite_wasp]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [assault]
+    wasp: [elite]
   techs:
     melting_point: [energy_absorption, energy_diffraction]
   units:
@@ -594,7 +618,7 @@ blue:
 - {type: move_unit, index: 19, position: {x: 270, y: -55}, rotated: true}
 - {type: upgrade_unit, index: 1}
 red:
-- {type: choose_reinforce_item, index: 0, name: improved_tarantula}
+- {type: choose_reinforce_item, index: 0, name: tarantula.improved}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: upgrade_technology, unit: marksman, tech: electromagnetic_shot}
 - {type: upgrade_technology, unit: crawler, tech: replicate}
@@ -610,14 +634,16 @@ red:
 kind: state
 round: 7
 random_state: [18114709484206188220, 3319699266703400821, 1197553179845606857, 7405065452631746749]
-reinforce_pool:
-  removed: [elite_marksman, assault_melting_point, berserk_rhino, elite_wasp, elite_steel_ball, subsidized_crawler, elite_stormcaller, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.assault, rhino.berserk, wasp.elite, steel_ball.elite, crawler.subsidized, stormcaller.elite, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [450777692196813552, 17204361498488007196, 16938800921733985445, 3803580981869479455]
   reactor_core: 3522
@@ -629,7 +655,9 @@ blue:
   - {index: 0, name: missile_strike, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [elite_specialist, elite_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [elite]
   techs:
     marksman: [electromagnetic_shot]
     fang: [ignite]
@@ -665,7 +693,11 @@ red:
   unlocked_units: [fortress, marksman, vulcan, melting_point, rhino, mustang, steel_ball, fang, crawler, overlord]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 2}
-  officers: [giant_specialist, assault_melting_point, elite_wasp, improved_tarantula]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [assault]
+    wasp: [elite]
+    tarantula: [improved]
   techs:
     marksman: [electromagnetic_shot]
     melting_point: [energy_absorption, energy_diffraction]
@@ -726,14 +758,16 @@ red:
 kind: state
 round: 8
 random_state: [8811781738329665107, 8372540464166418057, 6247262380229389407, 8339733387708467410]
-reinforce_pool:
-  removed: [elite_marksman, assault_melting_point, berserk_rhino, elite_wasp, elite_steel_ball, subsidized_crawler, elite_stormcaller, improved_tarantula, improved_void_eye, nuke, redeployment]
-reinforce_offers:
-- {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 150}
-- {type: unit, name: sledgehammer_3x_lv1, unit: sledgehammer, level: 1, squads: 3, cost: 0}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.assault, rhino.berserk, wasp.elite, steel_ball.elite, crawler.subsidized, stormcaller.elite, tarantula.improved, void_eye.improved, nuke, redeployment]
+    offers:
+    - {type: unit, name: sabertooth_1x_lv5, unit: sabertooth, level: 5, squads: 1, cost: 150}
+    - {type: unit, name: sledgehammer_3x_lv1, unit: sledgehammer, level: 1, squads: 3, cost: 0}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [450777692196813552, 17204361498488007196, 16938800921733985445, 3803580981869479455]
   reactor_core: 3522
@@ -746,7 +780,9 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: nuke, cooldown: 0}
   next_index: {unit: 20, contraption: 3}
-  officers: [elite_specialist, elite_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [elite]
   techs:
     marksman: [electromagnetic_shot]
     fang: [ignite]
@@ -787,7 +823,11 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 17, contraption: 3}
-  officers: [giant_specialist, assault_melting_point, elite_wasp, improved_tarantula]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [assault]
+    wasp: [elite]
+    tarantula: [improved]
   techs:
     marksman: [electromagnetic_shot]
     melting_point: [energy_absorption, energy_diffraction]
@@ -854,14 +894,16 @@ red:
 kind: state
 round: 9
 random_state: [9497366202528130160, 4387038478530059342, 12400975291802375736, 9973338891016943418]
-reinforce_pool:
-  removed: [elite_marksman, assault_melting_point, berserk_rhino, elite_wasp, elite_steel_ball, assault_fang, subsidized_crawler, elite_stormcaller, improved_tarantula, improved_void_eye, nuke, redeployment]
-reinforce_offers:
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.assault, rhino.berserk, wasp.elite, steel_ball.elite, fang.assault, crawler.subsidized, stormcaller.elite, tarantula.improved, void_eye.improved, nuke, redeployment]
+    offers:
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [450777692196813552, 17204361498488007196, 16938800921733985445, 3803580981869479455]
   reactor_core: 3522
@@ -874,7 +916,9 @@ blue:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: nuke, cooldown: 4}
   next_index: {unit: 21, contraption: 4}
-  officers: [elite_specialist, elite_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [elite]
   techs:
     marksman: [electromagnetic_shot]
     wasp: [electromagnetic_shot]
@@ -916,7 +960,11 @@ red:
   battle_skills:
   - {index: 0, name: redeployment, cooldown: 0}
   next_index: {unit: 19, contraption: 3}
-  officers: [giant_specialist, assault_melting_point, elite_wasp, improved_tarantula]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [assault]
+    wasp: [elite]
+    tarantula: [improved]
   techs:
     marksman: [electromagnetic_shot]
     melting_point: [energy_absorption, energy_diffraction]
@@ -988,14 +1036,16 @@ red:
 kind: state
 round: 10
 random_state: [11148922254601874573, 3157310800674846789, 8832867921273782166, 16867609447428215922]
-reinforce_pool:
-  removed: [elite_marksman, assault_melting_point, berserk_rhino, elite_wasp, elite_steel_ball, assault_fang, subsidized_crawler, elite_stormcaller, improved_tarantula, improved_void_eye, nuke, redeployment]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: equipment, name: barrier, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.assault, rhino.berserk, wasp.elite, steel_ball.elite, fang.assault, crawler.subsidized, stormcaller.elite, tarantula.improved, void_eye.improved, nuke, redeployment]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [450777692196813552, 17204361498488007196, 16938800921733985445, 3803580981869479455]
   reactor_core: 3056
@@ -1009,7 +1059,9 @@ blue:
   - {index: 2, name: nuke, cooldown: 3}
   - {index: 3, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 23, contraption: 4}
-  officers: [elite_specialist, elite_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [elite]
   techs:
     marksman: [electromagnetic_shot]
     wasp: [electromagnetic_shot]
@@ -1052,7 +1104,11 @@ red:
   - {index: 0, name: redeployment, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 19, contraption: 6}
-  officers: [giant_specialist, assault_melting_point, elite_wasp, improved_tarantula]
+  perks: [giant_specialist]
+  variants:
+    melting_point: [assault]
+    wasp: [elite]
+    tarantula: [improved]
   techs:
     marksman: [electromagnetic_shot]
     melting_point: [energy_absorption, energy_diffraction, range_enhancement]

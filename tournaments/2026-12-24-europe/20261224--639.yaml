@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [3929320450169554477, 14306143174576544453, 6847101160570101263, 16117126669995099785]
-reinforce_pool:
-  removed: [smart_marksman, elite_crawler, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: mass_produced_phoenix, cost: 0}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, crawler.elite, tarantula.elite]
+    offers:
+    - {type: variant, name: phoenix.mass_produced, cost: 0}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11667224951951311245, 2623591350176039379, 6598352633272755161, 13569568873677062577]
   reactor_core: 4300
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 160, y: -100}, exp: 431/650}
   - {name: marksman, index: 1, value: 100, position: {x: 70, y: -110}, exp: 325/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [crawler, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -145, y: -190}, exp: 6/450}
   - {name: crawler, index: 1, value: 100, position: {x: -260, y: -275}, rotated: true}
@@ -234,7 +236,7 @@ blue:
 - {type: active_blueprint, name: attack_enhancement}
 - {type: active_blueprint, name: defense_enhancement}
 red:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_phoenix}
+- {type: choose_reinforce_item, index: 0, name: phoenix.mass_produced}
 - {type: unlock_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
 - {type: buy_unit, name: phoenix}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [5886048808270675383, 1220740612149174725, 8434081820160561519, 10771619157556002263]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, elite_crawler, mass_produced_phoenix, elite_tarantula]
-reinforce_offers:
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.elite, phoenix.mass_produced, tarantula.elite]
+    offers:
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11667224951951311245, 2623591350176039379, 6598352633272755161, 13569568873677062577]
   reactor_core: 4096
@@ -264,7 +268,7 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 160, y: -100}, exp: 457/650}
   - {name: marksman, index: 1, value: 100, position: {x: 70, y: -110}, exp: 650/650}
@@ -285,7 +289,9 @@ red:
   unlocked_units: [crawler, phoenix, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 1}
-  officers: [aerial_specialist, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    phoenix: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -145, y: -190}, exp: 17/450}
   - {name: crawler, index: 1, value: 100, position: {x: -260, y: -275}, exp: 450/450, rotated: true}
@@ -330,14 +336,16 @@ red:
 kind: state
 round: 4
 random_state: [1460108757236183304, 8919608524067758664, 8372192153736747652, 5396578823258682026]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, elite_crawler, mass_produced_phoenix, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
-- {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.elite, phoenix.mass_produced, tarantula.elite]
+    offers:
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: arclight_2x_lv3, unit: arclight, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: wasp_1x_lv3, unit: wasp, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [11667224951951311245, 2623591350176039379, 6598352633272755161, 13569568873677062577]
   reactor_core: 4096
@@ -348,7 +356,7 @@ blue:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 3}
   next_index: {unit: 13, contraption: 1}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 160, y: -100}, exp: 650/650}
   - {name: marksman, index: 1, value: 100, level: 2, position: {x: 70, y: -110}, exp: 863/1465}
@@ -374,7 +382,9 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 3}
   next_index: {unit: 13, contraption: 1}
-  officers: [aerial_specialist, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    phoenix: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -145, y: -190}, exp: 19/450}
   - {name: crawler, index: 1, value: 100, position: {x: -260, y: -275}, exp: 450/450, rotated: true}
@@ -426,14 +436,16 @@ red:
 kind: state
 round: 5
 random_state: [395028149781581772, 5176811184560352574, 11616270423553375045, 16574933766418838275]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, elite_crawler, mass_produced_phoenix, elite_tarantula, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.elite, phoenix.mass_produced, tarantula.elite, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11667224951951311245, 2623591350176039379, 6598352633272755161, 13569568873677062577]
   reactor_core: 4096
@@ -444,7 +456,7 @@ blue:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 2}
   next_index: {unit: 17, contraption: 2}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -478,7 +490,9 @@ red:
   - {index: 0, name: rhino_assault, cooldown: 2}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 17, contraption: 3}
-  officers: [aerial_specialist, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    phoenix: [mass_produced]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -546,14 +560,16 @@ red:
 kind: state
 round: 6
 random_state: [3489440326514256013, 2673291081035087393, 2859485073328364315, 16681789603553247229]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, elite_crawler, mass_produced_phoenix, elite_tarantula, extended_range_phantom_ray]
-reinforce_offers:
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: equipment, name: regeneration_barrier, cost: 350}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.elite, phoenix.mass_produced, tarantula.elite, phantom_ray.extended_range]
+    offers:
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: equipment, name: regeneration_barrier, cost: 350}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11667224951951311245, 2623591350176039379, 6598352633272755161, 13569568873677062577]
   reactor_core: 4096
@@ -566,7 +582,7 @@ blue:
   - {index: 1, name: rhino_assault, cooldown: 3}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 6}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -605,7 +621,9 @@ red:
   - {index: 0, name: rhino_assault, cooldown: 1}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 6}
-  officers: [aerial_specialist, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    phoenix: [mass_produced]
   techs:
     tarantula: [range_enhancement]
     phantom_ray: [stealth_cloak]
@@ -689,14 +707,16 @@ red:
 kind: state
 round: 7
 random_state: [13035311636353575879, 18243227825375499905, 4595230518738478575, 16014994499487627274]
-reinforce_pool:
-  removed: [smart_marksman, assault_fang, elite_crawler, mass_produced_phoenix, elite_tarantula, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 50}
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
-- {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, fang.assault, crawler.elite, phoenix.mass_produced, tarantula.elite, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: wasp_2x_lv2, unit: wasp, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [11667224951951311245, 2623591350176039379, 6598352633272755161, 13569568873677062577]
   reactor_core: 2762
@@ -709,7 +729,7 @@ blue:
   - {index: 1, name: rhino_assault, cooldown: 2}
   - {index: 2, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 23, contraption: 11}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -749,7 +769,9 @@ red:
   - {index: 0, name: rhino_assault, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 23, contraption: 12}
-  officers: [aerial_specialist, mass_produced_phoenix]
+  perks: [aerial_specialist]
+  variants:
+    phoenix: [mass_produced]
   techs:
     tarantula: [range_enhancement]
     phantom_ray: [stealth_cloak]

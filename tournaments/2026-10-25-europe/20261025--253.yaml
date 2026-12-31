@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -173,12 +173,14 @@ red:
 kind: state
 round: 2
 random_state: [18111861848197889125, 15610143737119905514, 1522281842201114959, 3126431968545671462]
-reinforce_offers:
-- {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
-- {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
-- {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: mustang_1x_lv1, unit: mustang, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15731970421248009307, 13044696789493377608, 11322027384129041780, 7268405780872455488]
   reactor_core: 5020
@@ -186,7 +188,7 @@ blue:
   unlocked_units: [marksman, steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 0, y: -210}, exp: 80/750}
   - {name: arclight, index: 1, value: 100, position: {x: -120, y: -210}, exp: 80/750}
@@ -204,7 +206,7 @@ red:
   unlocked_units: [marksman, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -100, y: -140}, exp: 16/750}
   - {name: arclight, index: 1, value: 100, position: {x: 100, y: -140}, exp: 50/750}
@@ -244,14 +246,16 @@ red:
 kind: state
 round: 3
 random_state: [127290139223225517, 7820851062616420500, 539628804143817043, 1274248462568972407]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, assault_fang, improved_sledgehammer, fortified_arclight]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.assault, sledgehammer.improved, arclight.fortified]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15731970421248009307, 13044696789493377608, 11322027384129041780, 7268405780872455488]
   reactor_core: 4680
@@ -259,7 +263,7 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -283,7 +287,7 @@ red:
   unlocked_units: [marksman, fang, crawler, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -100, y: -140}, exp: 163/750}
   - {name: arclight, index: 1, value: 100, position: {x: 100, y: -140}, exp: 443/750}
@@ -303,7 +307,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 2, name: improved_overlord}
+- {type: choose_reinforce_item, index: 2, name: overlord.improved}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
@@ -325,14 +329,16 @@ red:
 kind: state
 round: 4
 random_state: [11317257647811238314, 5019216194495015922, 2968815897978561725, 10275814488631930268]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, assault_fang, improved_overlord, assault_stormcaller, improved_sledgehammer, fortified_arclight]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.assault, overlord.improved, stormcaller.assault, sledgehammer.improved, arclight.fortified]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15731970421248009307, 13044696789493377608, 11322027384129041780, 7268405780872455488]
   reactor_core: 4680
@@ -340,7 +346,9 @@ blue:
   unlocked_units: [marksman, steel_ball, fang, stormcaller, sledgehammer, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [speed_specialist, improved_overlord]
+  perks: [speed_specialist]
+  variants:
+    overlord: [improved]
   techs:
     steel_ball: [kinetic_charge]
   units:
@@ -367,7 +375,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     marksman: [range_enhancement]
   units:
@@ -417,14 +425,16 @@ red:
 kind: state
 round: 5
 random_state: [18159896481263088175, 13998230921582563891, 5806112644394883658, 9820970544860907056]
-reinforce_pool:
-  removed: [subsidized_marksman, fortified_mustang, improved_steel_ball, assault_fang, improved_overlord, assault_stormcaller, improved_sledgehammer, fortified_arclight]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: improved_phoenix, cost: 0}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.fortified, steel_ball.improved, fang.assault, overlord.improved, stormcaller.assault, sledgehammer.improved, arclight.fortified]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: variant, name: phoenix.improved, cost: 0}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15731970421248009307, 13044696789493377608, 11322027384129041780, 7268405780872455488]
   reactor_core: 4160
@@ -433,7 +443,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [improved_firepower_control_system]
   next_index: {unit: 16, contraption: 0}
-  officers: [speed_specialist, improved_overlord]
+  perks: [speed_specialist]
+  variants:
+    overlord: [improved]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [range_enhancement]
@@ -466,7 +478,7 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 16, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]
@@ -504,7 +516,7 @@ blue:
 - {type: upgrade_unit, index: 2}
 - {type: release_commander_skill, index: 0, name: shield_airdrop, target: {area: [{x: -90, y: -165}]}}
 red:
-- {type: choose_reinforce_item, index: 2, name: improved_phoenix}
+- {type: choose_reinforce_item, index: 2, name: phoenix.improved}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -523,14 +535,16 @@ red:
 kind: state
 round: 6
 random_state: [11396196537752899761, 11014412122237145008, 17448708676295639537, 3953288552728446397]
-reinforce_pool:
-  removed: [subsidized_marksman, fortified_mustang, improved_steel_ball, assault_fang, improved_overlord, assault_stormcaller, improved_sledgehammer, fortified_arclight, improved_phoenix]
-reinforce_offers:
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.fortified, steel_ball.improved, fang.assault, overlord.improved, stormcaller.assault, sledgehammer.improved, arclight.fortified, phoenix.improved]
+    offers:
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: raiden_1x_lv1, unit: raiden, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [15731970421248009307, 13044696789493377608, 11322027384129041780, 7268405780872455488]
   reactor_core: 4160
@@ -541,7 +555,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -90, y: -165}}]}
   next_index: {unit: 18, contraption: 0}
-  officers: [speed_specialist, improved_overlord]
+  perks: [speed_specialist]
+  variants:
+    overlord: [improved]
   techs:
     steel_ball: [kinetic_charge]
     arclight: [shockwave, range_enhancement]
@@ -576,7 +592,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 19, contraption: 0}
-  officers: [fortified_specialist, improved_phoenix]
+  perks: [fortified_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]
@@ -637,14 +655,16 @@ red:
 kind: state
 round: 7
 random_state: [381164312113496247, 1338058825423925877, 7501346189038866031, 8682037681292429564]
-reinforce_pool:
-  removed: [subsidized_marksman, fortified_mustang, improved_steel_ball, assault_fang, improved_overlord, assault_stormcaller, improved_sledgehammer, fortified_arclight, improved_phoenix, mass_produced_sabertooth]
-reinforce_offers:
-- {type: officer, name: mass_produced_rhino, cost: 0}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.fortified, steel_ball.improved, fang.assault, overlord.improved, stormcaller.assault, sledgehammer.improved, arclight.fortified, phoenix.improved, sabertooth.mass_produced]
+    offers:
+    - {type: variant, name: rhino.mass_produced, cost: 0}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15731970421248009307, 13044696789493377608, 11322027384129041780, 7268405780872455488]
   reactor_core: 4160
@@ -655,7 +675,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 22, contraption: 0}
-  officers: [speed_specialist, improved_overlord]
+  perks: [speed_specialist]
+  variants:
+    overlord: [improved]
   techs:
     rhino: [wreckage_recycling]
     steel_ball: [kinetic_charge]
@@ -696,7 +718,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 0}
   next_index: {unit: 21, contraption: 1}
-  officers: [fortified_specialist, improved_phoenix]
+  perks: [fortified_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]
@@ -766,14 +790,16 @@ red:
 kind: state
 round: 8
 random_state: [1525068871996577776, 2309195881816547586, 13530865318175622745, 42671742732549686]
-reinforce_pool:
-  removed: [subsidized_marksman, fortified_mustang, improved_steel_ball, assault_fang, improved_overlord, assault_stormcaller, improved_sledgehammer, fortified_arclight, improved_phoenix, mass_produced_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, mustang.fortified, steel_ball.improved, fang.assault, overlord.improved, stormcaller.assault, sledgehammer.improved, arclight.fortified, phoenix.improved, sabertooth.mass_produced]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15731970421248009307, 13044696789493377608, 11322027384129041780, 7268405780872455488]
   reactor_core: 4160
@@ -785,7 +811,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 25, contraption: 0}
-  officers: [speed_specialist, improved_overlord]
+  perks: [speed_specialist]
+  variants:
+    overlord: [improved]
   techs:
     rhino: [wreckage_recycling]
     steel_ball: [kinetic_charge]
@@ -830,7 +858,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 2}
   next_index: {unit: 24, contraption: 2}
-  officers: [fortified_specialist, improved_phoenix]
+  perks: [fortified_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]
@@ -905,14 +935,16 @@ red:
 kind: state
 round: 9
 random_state: [15575842282964232656, 10966285975901052686, 3846257099882723657, 5151175026150864796]
-reinforce_pool:
-  removed: [advanced_missile_device, subsidized_marksman, fortified_mustang, improved_steel_ball, assault_fang, improved_overlord, assault_stormcaller, improved_sledgehammer, fortified_arclight, improved_phoenix, mass_produced_sabertooth]
-reinforce_offers:
-- {type: unit, name: fire_badger_2x_lv3, unit: fire_badger, level: 3, squads: 2, cost: 250}
-- {type: unit, name: sandworm_2x_lv1, unit: sandworm, level: 1, squads: 2, cost: 250}
-- {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 150}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.subsidized, mustang.fortified, steel_ball.improved, fang.assault, overlord.improved, stormcaller.assault, sledgehammer.improved, arclight.fortified, phoenix.improved, sabertooth.mass_produced]
+    offers:
+    - {type: unit, name: fire_badger_2x_lv3, unit: fire_badger, level: 3, squads: 2, cost: 250}
+    - {type: unit, name: sandworm_2x_lv1, unit: sandworm, level: 1, squads: 2, cost: 250}
+    - {type: unit, name: melting_point_1x_lv2, unit: melting_point, level: 2, squads: 1, cost: 150}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [15731970421248009307, 13044696789493377608, 11322027384129041780, 7268405780872455488]
   reactor_core: 4160
@@ -925,7 +957,9 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   - {index: 1, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 28, contraption: 0}
-  officers: [speed_specialist, improved_overlord]
+  perks: [speed_specialist]
+  variants:
+    overlord: [improved]
   techs:
     rhino: [wreckage_recycling]
     steel_ball: [kinetic_charge]
@@ -973,7 +1007,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 1}
   next_index: {unit: 27, contraption: 3}
-  officers: [advanced_missile_device, fortified_specialist, improved_phoenix]
+  perks: [advanced_missile_device, fortified_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]
@@ -1055,14 +1091,16 @@ red:
 kind: state
 round: 10
 random_state: [9949897522233121586, 2641632230341693752, 11353267126890672299, 15072194333345500955]
-reinforce_pool:
-  removed: [advanced_missile_device, subsidized_marksman, fortified_mustang, improved_steel_ball, assault_fang, improved_overlord, assault_stormcaller, improved_sledgehammer, fortified_arclight, improved_phoenix, mass_produced_sabertooth, assault_raiden]
-reinforce_offers:
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, marksman.subsidized, mustang.fortified, steel_ball.improved, fang.assault, overlord.improved, stormcaller.assault, sledgehammer.improved, arclight.fortified, phoenix.improved, sabertooth.mass_produced, raiden.assault]
+    offers:
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [15731970421248009307, 13044696789493377608, 11322027384129041780, 7268405780872455488]
   reactor_core: 1709
@@ -1074,7 +1112,9 @@ blue:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   - {index: 1, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 32, contraption: 0}
-  officers: [speed_specialist, improved_overlord]
+  perks: [speed_specialist]
+  variants:
+    overlord: [improved]
   techs:
     rhino: [wreckage_recycling]
     steel_ball: [kinetic_charge]
@@ -1126,7 +1166,9 @@ red:
   battle_skills:
   - {index: 0, name: missile_strike, cooldown: 0}
   next_index: {unit: 32, contraption: 5}
-  officers: [advanced_missile_device, fortified_specialist, improved_phoenix]
+  perks: [advanced_missile_device, fortified_specialist]
+  variants:
+    phoenix: [improved]
   techs:
     marksman: [range_enhancement]
     mustang: [missile_interceptor]

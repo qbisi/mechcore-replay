@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [marksman, steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [3543152593507950470, 17567409929835201118, 17084640980500003592, 6186589259069122676]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_steel_ball, elite_crawler, improved_sledgehammer, extended_range_sabertooth, extended_range_phantom_ray]
-reinforce_offers:
-- {type: officer, name: quick_teleport, cost: 0}
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.subsidized, crawler.elite, sledgehammer.improved, sabertooth.extended_range, phantom_ray.extended_range]
+    offers:
+    - {type: perk, name: quick_teleport, cost: 0}
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12926468414700599290, 3152092260355581129, 7841008082492953320, 4973204787998585942]
   reactor_core: 4400
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, sledgehammer, phantom_ray]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 110, y: -180}, exp: 77/650}
   - {name: marksman, index: 1, value: 100, position: {x: 0, y: -190}, exp: 78/650}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [marksman, steel_ball, crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 120, y: -155}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -160, y: -155}, exp: 61/450, rotated: true}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [2205170099058066214, 10892503171780775883, 15991543901673006451, 2522042944727347144]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_steel_ball, elite_crawler, improved_sledgehammer, extended_range_sabertooth, extended_range_phantom_ray]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.subsidized, crawler.elite, sledgehammer.improved, sabertooth.extended_range, phantom_ray.extended_range]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12926468414700599290, 3152092260355581129, 7841008082492953320, 4973204787998585942]
   reactor_core: 3700
@@ -263,7 +267,7 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 8, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 110, y: -180}, exp: 128/650}
   - {name: marksman, index: 1, value: 100, position: {x: 0, y: -190}, exp: 122/650}
@@ -286,7 +290,7 @@ red:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -113, y: -123}}]}
   next_index: {unit: 9, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 120, y: -155}, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -160, y: -155}, exp: 171/450, rotated: true}
@@ -304,14 +308,14 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 3, name: improved_wasp}
+- {type: choose_reinforce_item, index: 3, name: wasp.improved}
 - {type: unlock_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
 - {type: buy_unit, name: scorpion}
 - {type: move_unit, index: 8, position: {x: 45, y: -175}}
 - {type: move_unit, index: 9, position: {x: -165, y: -185}}
 red:
-- {type: choose_reinforce_item, index: 3, name: improved_wasp}
+- {type: choose_reinforce_item, index: 3, name: wasp.improved}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: buy_unit, name: mustang}
 - {type: buy_unit, name: mustang}
@@ -322,14 +326,16 @@ red:
 kind: state
 round: 4
 random_state: [2912420088563557449, 9938743663142923738, 13503081228847744510, 16478567763360129852]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_wasp, subsidized_steel_ball, elite_crawler, improved_sledgehammer, extended_range_sabertooth, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, wasp.improved, steel_ball.subsidized, crawler.elite, sledgehammer.improved, sabertooth.extended_range, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: typhoon_1x_lv2, unit: typhoon, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [12926468414700599290, 3152092260355581129, 7841008082492953320, 4973204787998585942]
   reactor_core: 2896
@@ -339,7 +345,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist, improved_wasp]
+  perks: [cost_control_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 110, y: -180}, exp: 160/650}
   - {name: marksman, index: 1, value: 100, position: {x: 0, y: -190}, exp: 183/650}
@@ -364,7 +372,9 @@ red:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 1, standing: [{position: {x: -113, y: -123}}]}
   next_index: {unit: 11, contraption: 0}
-  officers: [marksman_specialist, improved_wasp]
+  perks: [marksman_specialist]
+  variants:
+    wasp: [improved]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 120, y: -155}, exp: 50/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -160, y: -155}, exp: 237/450, rotated: true}
@@ -408,14 +418,16 @@ red:
 kind: state
 round: 5
 random_state: [4522991750279813897, 15066606546147839630, 9235859428452877387, 18306413189124609401]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_rhino, improved_wasp, subsidized_mustang, subsidized_steel_ball, elite_crawler, improved_sledgehammer, improved_scorpion, extended_range_sabertooth, improved_sandworm, extended_range_phantom_ray]
-reinforce_offers:
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, rhino.elite, wasp.improved, mustang.subsidized, steel_ball.subsidized, crawler.elite, sledgehammer.improved, scorpion.improved, sabertooth.extended_range, sandworm.improved, phantom_ray.extended_range]
+    offers:
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12926468414700599290, 3152092260355581129, 7841008082492953320, 4973204787998585942]
   reactor_core: 2896
@@ -425,7 +437,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 14, contraption: 1}
-  officers: [cost_control_specialist, improved_wasp]
+  perks: [cost_control_specialist]
+  variants:
+    wasp: [improved]
   techs:
     rhino: [combat_evolvement]
     scorpion: [range_enhancement]
@@ -457,7 +471,9 @@ red:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [marksman_specialist, improved_wasp]
+  perks: [marksman_specialist]
+  variants:
+    wasp: [improved]
   techs:
     sandworm: [replicate]
   units:
@@ -509,14 +525,16 @@ red:
 kind: state
 round: 6
 random_state: [7975802279869244838, 11883850648950418563, 16174322340132930229, 12006320709770201262]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_rhino, improved_wasp, subsidized_mustang, subsidized_steel_ball, elite_crawler, improved_sledgehammer, improved_scorpion, extended_range_sabertooth, improved_sandworm, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, rhino.elite, wasp.improved, mustang.subsidized, steel_ball.subsidized, crawler.elite, sledgehammer.improved, scorpion.improved, sabertooth.extended_range, sandworm.improved, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [12926468414700599290, 3152092260355581129, 7841008082492953320, 4973204787998585942]
   reactor_core: 2896
@@ -526,7 +544,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2}
   next_index: {unit: 16, contraption: 2}
-  officers: [cost_control_specialist, improved_wasp]
+  perks: [cost_control_specialist]
+  variants:
+    wasp: [improved]
   techs:
     rhino: [combat_evolvement]
     scorpion: [range_enhancement]
@@ -561,7 +581,9 @@ red:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 2, standing: [{position: {x: -108, y: -138}}]}
   next_index: {unit: 16, contraption: 0}
-  officers: [marksman_specialist, improved_wasp]
+  perks: [marksman_specialist]
+  variants:
+    wasp: [improved]
   techs:
     mustang: [missile_interceptor]
     sabertooth: [field_maintenance]
@@ -618,14 +640,16 @@ red:
 kind: state
 round: 7
 random_state: [15056553352579719029, 8428899313929228863, 16432509360763299871, 10742124256664614029]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_rhino, improved_wasp, subsidized_mustang, subsidized_steel_ball, elite_crawler, assault_stormcaller, improved_sledgehammer, improved_scorpion, extended_range_sabertooth, improved_sandworm, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, rhino.elite, wasp.improved, mustang.subsidized, steel_ball.subsidized, crawler.elite, stormcaller.assault, sledgehammer.improved, scorpion.improved, sabertooth.extended_range, sandworm.improved, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12926468414700599290, 3152092260355581129, 7841008082492953320, 4973204787998585942]
   reactor_core: 2246
@@ -635,7 +659,9 @@ blue:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 1}
   next_index: {unit: 19, contraption: 2}
-  officers: [cost_control_specialist, improved_wasp]
+  perks: [cost_control_specialist]
+  variants:
+    wasp: [improved]
   techs:
     rhino: [combat_evolvement]
     scorpion: [range_enhancement]
@@ -673,7 +699,9 @@ red:
   battle_skills:
   - {index: 0, name: shield_airdrop, cooldown: 1, standing: [{position: {x: -108, y: -138}}]}
   next_index: {unit: 20, contraption: 0}
-  officers: [marksman_specialist, improved_wasp]
+  perks: [marksman_specialist]
+  variants:
+    wasp: [improved]
   techs:
     mustang: [missile_interceptor]
     stormcaller: [range_enhancement]

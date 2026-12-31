@@ -120,7 +120,7 @@ blue:
   unlocked_units: [steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [mustang, typhoon, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -174,12 +174,14 @@ red:
 kind: state
 round: 2
 random_state: [15392904394351750719, 73159763049851905, 9376937539760861492, 7377652085152976768]
-reinforce_offers:
-- {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
-- {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
-- {type: unit, name: hound_1x_lv2, unit: hound, level: 2, squads: 1, cost: 0}
-- {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: wasp_1x_lv1, unit: wasp, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: hound_1x_lv2, unit: hound, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18205319514032654270, 10954249144327079437, 5267504858599035248, 7064678800179166076]
   reactor_core: 3833
@@ -187,7 +189,7 @@ blue:
   unlocked_units: [steel_ball, crawler, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -10, y: -160}, exp: 189/750}
   - {name: arclight, index: 1, value: 100, position: {x: -120, y: -160}, exp: 102/750}
@@ -205,7 +207,7 @@ red:
   unlocked_units: [mustang, arclight, typhoon, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 110, y: -170}, exp: 478/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -170}, exp: 49/650}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [8528026366031681085, 9397131859834413796, 3559118968361193318, 3710653465226407122]
-reinforce_pool:
-  removed: [improved_wasp, fortified_mustang, improved_steel_ball, subsidized_crawler, elite_arclight, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, mustang.fortified, steel_ball.improved, crawler.subsidized, arclight.elite, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18205319514032654270, 10954249144327079437, 5267504858599035248, 7064678800179166076]
   reactor_core: 3180
@@ -261,7 +265,7 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -10, y: -160}, exp: 288/750}
   - {name: arclight, index: 1, value: 100, position: {x: -120, y: -160}, exp: 388/750}
@@ -284,7 +288,7 @@ red:
   unlocked_units: [wasp, mustang, crawler, arclight, typhoon, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     arclight: [charged_shot]
   units:
@@ -304,7 +308,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 1, name: improved_war_factory}
+- {type: choose_reinforce_item, index: 1, name: war_factory.improved}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 0}}
 - {type: buy_unit, name: fang}
@@ -331,14 +335,16 @@ red:
 kind: state
 round: 4
 random_state: [10468411193238077963, 7200203385874670198, 7808258354213364622, 16778502892059679435]
-reinforce_pool:
-  removed: [improved_wasp, fortified_mustang, improved_steel_ball, assault_fang, subsidized_crawler, elite_arclight, improved_war_factory, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, mustang.fortified, steel_ball.improved, fang.assault, crawler.subsidized, arclight.elite, war_factory.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18205319514032654270, 10954249144327079437, 5267504858599035248, 7064678800179166076]
   reactor_core: 2413
@@ -350,7 +356,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 116, y: 123}, {x: 11, y: 123}]}]}
   next_index: {unit: 15, contraption: 0}
-  officers: [supply_specialist, improved_war_factory]
+  perks: [supply_specialist]
+  variants:
+    war_factory: [improved]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -10, y: -160}, exp: 597/750}
   - {name: arclight, index: 1, value: 100, position: {x: -120, y: -160}, exp: 690/750}
@@ -378,7 +386,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     arclight: [range_enhancement, charged_shot]
   units:
@@ -400,7 +408,7 @@ red:
 kind: action
 round: 4
 blue:
-- {type: choose_reinforce_item, index: 2, name: extended_range_stormcaller}
+- {type: choose_reinforce_item, index: 2, name: stormcaller.extended_range}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 4}}
 - {type: unlock_unit, name: stormcaller}
 - {type: buy_unit, name: stormcaller}
@@ -428,14 +436,16 @@ red:
 kind: state
 round: 5
 random_state: [4543825035056254086, 7914393062725190079, 13775919502782536048, 164315010167184447]
-reinforce_pool:
-  removed: [improved_wasp, fortified_mustang, improved_steel_ball, assault_fang, subsidized_crawler, extended_range_stormcaller, elite_arclight, improved_war_factory, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, mustang.fortified, steel_ball.improved, fang.assault, crawler.subsidized, stormcaller.extended_range, arclight.elite, war_factory.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [18205319514032654270, 10954249144327079437, 5267504858599035248, 7064678800179166076]
   reactor_core: 2413
@@ -447,7 +457,10 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 18, contraption: 0}
-  officers: [supply_specialist, extended_range_stormcaller, improved_war_factory]
+  perks: [supply_specialist]
+  variants:
+    stormcaller: [extended_range]
+    war_factory: [improved]
   techs:
     arclight: [range_enhancement]
   units:
@@ -479,7 +492,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     arclight: [range_enhancement, charged_shot]
   units:
@@ -528,15 +541,17 @@ red:
 kind: state
 round: 6
 random_state: [15896242410889089859, 8381452044137033771, 17309941577758925769, 7870440735791599141]
-reinforce_pool:
-  removed: [improved_wasp, fortified_mustang, improved_steel_ball, assault_fang, subsidized_crawler, extended_range_stormcaller, elite_arclight, improved_phoenix, improved_war_factory, improved_void_eye]
-  added: [mass_produced_phoenix]
-reinforce_offers:
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, mustang.fortified, steel_ball.improved, fang.assault, crawler.subsidized, stormcaller.extended_range, arclight.elite, phoenix.improved, war_factory.improved, void_eye.improved]
+      added: [phoenix.mass_produced]
+    offers:
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18205319514032654270, 10954249144327079437, 5267504858599035248, 7064678800179166076]
   reactor_core: 2413
@@ -548,7 +563,10 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 1}
   next_index: {unit: 21, contraption: 0}
-  officers: [supply_specialist, extended_range_stormcaller, improved_war_factory]
+  perks: [supply_specialist]
+  variants:
+    stormcaller: [extended_range]
+    war_factory: [improved]
   techs:
     arclight: [range_enhancement]
   units:
@@ -582,7 +600,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     arclight: [range_enhancement, charged_shot]
     war_factory: [missile_interceptor]
@@ -639,15 +657,17 @@ red:
 kind: state
 round: 7
 random_state: [9112676866272642863, 15459994321401431194, 11325762936107826734, 2678232481526605244]
-reinforce_pool:
-  removed: [improved_wasp, fortified_mustang, improved_steel_ball, assault_fang, subsidized_crawler, extended_range_stormcaller, elite_arclight, improved_phoenix, improved_war_factory, improved_wraith, improved_void_eye, acid_blast]
-  added: [mass_produced_phoenix, mass_produced_wraith]
-reinforce_offers:
-- {type: equipment, name: nullifier_armor, cost: 300}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [wasp.improved, mustang.fortified, steel_ball.improved, fang.assault, crawler.subsidized, stormcaller.extended_range, arclight.elite, phoenix.improved, war_factory.improved, wraith.improved, void_eye.improved, acid_blast]
+      added: [phoenix.mass_produced, wraith.mass_produced]
+    offers:
+    - {type: equipment, name: nullifier_armor, cost: 300}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18205319514032654270, 10954249144327079437, 5267504858599035248, 7064678800179166076]
   reactor_core: 2413
@@ -659,7 +679,10 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 0}
   next_index: {unit: 23, contraption: 2}
-  officers: [supply_specialist, extended_range_stormcaller, improved_war_factory]
+  perks: [supply_specialist]
+  variants:
+    stormcaller: [extended_range]
+    war_factory: [improved]
   techs:
     arclight: [range_enhancement]
   units:
@@ -697,7 +720,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: acid_blast, cooldown: 3}
   next_index: {unit: 21, contraption: 2}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     arclight: [range_enhancement, charged_shot]
     war_factory: [missile_interceptor]
@@ -757,15 +780,17 @@ red:
 kind: state
 round: 8
 random_state: [6032402581108816362, 2076350042760832281, 5661985506140363682, 8270167798128161152]
-reinforce_pool:
-  removed: [advanced_power_system, improved_wasp, fortified_mustang, improved_steel_ball, assault_fang, subsidized_crawler, improved_overlord, extended_range_stormcaller, elite_arclight, improved_phoenix, improved_war_factory, improved_wraith, improved_void_eye, acid_blast]
-  added: [fortified_overlord, mass_produced_phoenix, mass_produced_wraith]
-reinforce_offers:
-- {type: equipment, name: dominator_module, cost: 100}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: equipment, name: vanguard_module, cost: 0}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_power_system, wasp.improved, mustang.fortified, steel_ball.improved, fang.assault, crawler.subsidized, overlord.improved, stormcaller.extended_range, arclight.elite, phoenix.improved, war_factory.improved, wraith.improved, void_eye.improved, acid_blast]
+      added: [overlord.fortified, phoenix.mass_produced, wraith.mass_produced]
+    offers:
+    - {type: equipment, name: dominator_module, cost: 100}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: equipment, name: vanguard_module, cost: 0}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [18205319514032654270, 10954249144327079437, 5267504858599035248, 7064678800179166076]
   reactor_core: 2413
@@ -777,7 +802,10 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -31, y: 0}, {x: 66, y: 39}], grid_rows: {0: [], 1: [], 2: [], 3: [240, 1020, 2046, 2046, 4095, 4095, 4095, 4095, 2046, 2046, 1020, 240], 4: [240, 1020, 2046, 2046, 2047, 2047, 2047, 2047, 2046, 2046, 1020, 240], 5: [240, 1020, 1022, 1022, 1023, 2047, 2047, 4095, 2046, 2046, 1020, 240], 6: [240, 252, 510, 510, 1023, 1023, 2047, 4095, 2046, 2046, 1020, 240]}}]}
   next_index: {unit: 24, contraption: 2}
-  officers: [supply_specialist, advanced_power_system, extended_range_stormcaller, improved_war_factory]
+  perks: [supply_specialist, advanced_power_system]
+  variants:
+    stormcaller: [extended_range]
+    war_factory: [improved]
   techs:
     arclight: [range_enhancement]
     war_factory: [high_explosive_ammo]
@@ -816,7 +844,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: acid_blast, cooldown: 2}
   next_index: {unit: 23, contraption: 4}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     overlord: [mothership]
     arclight: [range_enhancement, charged_shot]

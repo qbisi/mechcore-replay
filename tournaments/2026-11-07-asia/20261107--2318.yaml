@@ -122,7 +122,7 @@ blue:
   unlocked_units: [marksman, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -140,7 +140,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -184,12 +184,14 @@ red:
 kind: state
 round: 2
 random_state: [16487507476098825802, 429023204266918465, 541394627897547416, 8135359624824849437]
-reinforce_offers:
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
-- {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
-- {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: marksman_1x_lv3, unit: marksman, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: arclight_2x_lv1, unit: arclight, level: 1, squads: 2, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5167330776220903274, 11088325114670191611, 2879506712930224215, 10751319309915065749]
   reactor_core: 4200
@@ -200,7 +202,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 50, y: -150}, exp: 347/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -130, y: -150}, exp: 106/650}
@@ -223,7 +225,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 100, y: -130}, equipments: [small_amplifying_core]}
   - {name: vortex, index: 1, value: 100, position: {x: 0, y: -130}, exp: 40/750}
@@ -266,14 +268,16 @@ red:
 kind: state
 round: 3
 random_state: [9586379145490474350, 6036831955415907354, 1178607996007145139, 1526656327240283535]
-reinforce_pool:
-  removed: [elite_marksman, elite_crawler, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_vulcan, cost: 50}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, crawler.elite, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: vulcan.extended_range, cost: 50}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5167330776220903274, 11088325114670191611, 2879506712930224215, 10751319309915065749]
   reactor_core: 4200
@@ -284,7 +288,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 50, y: -150}, exp: 582/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -130, y: -150}, exp: 303/650}
@@ -311,7 +315,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 100, y: -130}, exp: 76/750, equipments: [small_amplifying_core]}
   - {name: vortex, index: 1, value: 100, position: {x: 0, y: -130}, exp: 104/750}
@@ -328,7 +332,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 0, name: extended_range_vulcan}
+- {type: choose_reinforce_item, index: 0, name: vulcan.extended_range}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 3}}
 - {type: unlock_unit, name: vulcan}
 - {type: buy_unit, name: vulcan}
@@ -352,14 +356,16 @@ red:
 kind: state
 round: 4
 random_state: [5011605171735413, 6302439665981340441, 7398699347296499981, 8096186230175113013]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, elite_crawler, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, crawler.elite, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5167330776220903274, 11088325114670191611, 2879506712930224215, 10751319309915065749]
   reactor_core: 4200
@@ -370,7 +376,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [marksman_specialist, extended_range_vulcan]
+  perks: [marksman_specialist]
+  variants:
+    vulcan: [extended_range]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 50, y: -150}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -130, y: -150}, exp: 317/650}
@@ -398,7 +406,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -447,14 +455,16 @@ red:
 kind: state
 round: 5
 random_state: [6359299393550799304, 7629813936792317922, 17934684310219745744, 11177588460088350282]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, elite_crawler, improved_tarantula, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: subsidized_arclight, cost: 100}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, crawler.elite, tarantula.improved, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: arclight.subsidized, cost: 100}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5167330776220903274, 11088325114670191611, 2879506712930224215, 10751319309915065749]
   reactor_core: 3000
@@ -465,7 +475,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [marksman_specialist, extended_range_vulcan]
+  perks: [marksman_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     marksman: [range_enhancement]
   units:
@@ -497,7 +509,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 16, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     tarantula: [field_maintenance, range_enhancement]
   units:
@@ -553,14 +565,16 @@ red:
 kind: state
 round: 6
 random_state: [14851431278678432867, 15066451341951949060, 10850414166642477239, 12427663558211941878]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, elite_crawler, improved_tarantula, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, crawler.elite, tarantula.improved, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [5167330776220903274, 11088325114670191611, 2879506712930224215, 10751319309915065749]
   reactor_core: 2500
@@ -571,7 +585,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 2}
-  officers: [marksman_specialist, extended_range_vulcan]
+  perks: [marksman_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     vulcan: [range_enhancement]
@@ -606,7 +622,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_javelin, cooldown: 2}
   next_index: {unit: 18, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     tarantula: [field_maintenance, range_enhancement]
   units:
@@ -666,14 +682,16 @@ red:
 kind: state
 round: 7
 random_state: [10070002168269772459, 15972514511987219315, 15603056956751181108, 8066730718782673975]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, elite_crawler, improved_tarantula, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: officer, name: extended_range_sabertooth, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, crawler.elite, tarantula.improved, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: variant, name: sabertooth.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5167330776220903274, 11088325114670191611, 2879506712930224215, 10751319309915065749]
   reactor_core: 2500
@@ -684,7 +702,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 2}
-  officers: [marksman_specialist, extended_range_vulcan]
+  perks: [marksman_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     vulcan: [range_enhancement]
@@ -724,7 +744,7 @@ red:
   - {index: 1, name: orbital_javelin, cooldown: 1}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -48, y: 172}, {x: 56, y: 171}]}]}
   next_index: {unit: 22, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     marksman: [range_enhancement]
     tarantula: [field_maintenance, range_enhancement]
@@ -790,14 +810,16 @@ red:
 kind: state
 round: 8
 random_state: [14266656618012182159, 5960976425839745051, 17473104215727705162, 7273072130730811885]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, elite_crawler, improved_tarantula, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, crawler.elite, tarantula.improved, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5167330776220903274, 11088325114670191611, 2879506712930224215, 10751319309915065749]
   reactor_core: 2500
@@ -809,7 +831,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 27, contraption: 2}
-  officers: [mass_production_fire_control_system, marksman_specialist, extended_range_vulcan]
+  perks: [mass_production_fire_control_system, marksman_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     vulcan: [best_partner, range_enhancement]
@@ -851,7 +875,7 @@ red:
   - {index: 1, name: orbital_javelin, cooldown: 0}
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 24, contraption: 2}
-  officers: [secondary_equipment_expert, advanced_defensive_tactics]
+  perks: [secondary_equipment_expert, advanced_defensive_tactics]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     tarantula: [field_maintenance, range_enhancement, spider_mine]
@@ -891,7 +915,7 @@ blue:
 - {type: active_blueprint, name: attack_enhancement_ii}
 - {type: unlock_unit, name: fire_badger}
 red:
-- {type: choose_reinforce_item, index: 2, name: extended_range_stormcaller}
+- {type: choose_reinforce_item, index: 2, name: stormcaller.extended_range}
 - {type: active_energy_tower_skill, name: rapid_resupply}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 19}}
 - {type: buy_unit, name: stormcaller}
@@ -917,14 +941,16 @@ red:
 kind: state
 round: 9
 random_state: [17474051416909532640, 14204941647831488824, 5042230894208083767, 114320040922720215]
-reinforce_pool:
-  removed: [elite_marksman, extended_range_vulcan, elite_crawler, extended_range_stormcaller, improved_tarantula, improved_void_eye, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 100}
-- {type: unit, name: sandworm_1x_lv2, unit: sandworm, level: 2, squads: 1, cost: 200}
-- {type: unit, name: typhoon_3x_lv1, unit: typhoon, level: 1, squads: 3, cost: 250}
-- {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 0}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, vulcan.extended_range, crawler.elite, stormcaller.extended_range, tarantula.improved, void_eye.improved, orbital_javelin]
+    offers:
+    - {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 100}
+    - {type: unit, name: sandworm_1x_lv2, unit: sandworm, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: typhoon_3x_lv1, unit: typhoon, level: 1, squads: 3, cost: 250}
+    - {type: unit, name: phantom_ray_2x_lv2, unit: phantom_ray, level: 2, squads: 2, cost: 0}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [5167330776220903274, 11088325114670191611, 2879506712930224215, 10751319309915065749]
   reactor_core: 2500
@@ -935,7 +961,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 29, contraption: 2}
-  officers: [mass_production_fire_control_system, marksman_specialist, extended_range_vulcan]
+  perks: [mass_production_fire_control_system, marksman_specialist]
+  variants:
+    vulcan: [extended_range]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     vulcan: [best_partner, range_enhancement]
@@ -978,7 +1006,9 @@ red:
   - {index: 1, name: orbital_javelin, cooldown: 3}
   - {index: 2, name: sticky_oil_bomb, cooldown: 1}
   next_index: {unit: 27, contraption: 5}
-  officers: [secondary_equipment_expert, advanced_defensive_tactics, extended_range_stormcaller]
+  perks: [secondary_equipment_expert, advanced_defensive_tactics]
+  variants:
+    stormcaller: [extended_range]
   techs:
     marksman: [electromagnetic_shot, range_enhancement]
     stormcaller: [electromagnetic_explosion]

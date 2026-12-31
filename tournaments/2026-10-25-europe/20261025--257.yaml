@@ -122,7 +122,7 @@ blue:
   unlocked_units: [steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [marksman, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -177,14 +177,16 @@ red:
 kind: state
 round: 2
 random_state: [17586601106810473828, 11726711495361893725, 17998626528743983496, 16410377139073938780]
-reinforce_pool:
-  removed: [elite_marksman, improved_steel_ball, subsidized_crawler, subsidized_arclight, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.improved, crawler.subsidized, arclight.subsidized, tarantula.improved]
+    offers:
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1008147689028273648, 14549215678566869430, 4466903153573794284, 16037166134932995084]
   reactor_core: 5000
@@ -192,7 +194,7 @@ blue:
   unlocked_units: [steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 2}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 185, y: -250}, exp: 89/450}
   - {name: crawler, index: 1, value: 100, position: {x: 170, y: -285}, exp: 167/450, rotated: true}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [marksman, arclight, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -80, y: -190}, exp: 178/650}
   - {name: marksman, index: 1, value: 100, position: {x: 0, y: -190}, exp: 276/650}
@@ -227,7 +229,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: assault_raiden}
+- {type: choose_reinforce_item, index: 0, name: raiden.assault}
 - {type: unlock_unit, name: marksman}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [10823565875618948524, 14071791704087698882, 1558638956566880544, 9802868003332677622]
-reinforce_pool:
-  removed: [elite_marksman, improved_steel_ball, subsidized_crawler, subsidized_arclight, improved_tarantula, assault_raiden]
-reinforce_offers:
-- {type: unit, name: fang_3x_lv1, unit: fang, level: 1, squads: 3, cost: 50}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, steel_ball.improved, crawler.subsidized, arclight.subsidized, tarantula.improved, raiden.assault]
+    offers:
+    - {type: unit, name: fang_3x_lv1, unit: fang, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: vortex_2x_lv2, unit: vortex, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [1008147689028273648, 14549215678566869430, 4466903153573794284, 16037166134932995084]
   reactor_core: 5000
@@ -261,7 +265,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 3}
-  officers: [fortified_specialist, assault_raiden]
+  perks: [fortified_specialist]
+  variants:
+    raiden: [assault]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 185, y: -250}, exp: 176/450}
   - {name: crawler, index: 1, value: 100, position: {x: 170, y: -285}, exp: 254/450, rotated: true}
@@ -281,7 +287,7 @@ red:
   unlocked_units: [marksman, arclight, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 2}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -80, y: -190}, exp: 301/650}
   - {name: marksman, index: 1, value: 100, position: {x: 0, y: -190}, exp: 283/650}
@@ -321,14 +327,16 @@ red:
 kind: state
 round: 4
 random_state: [16682680849123825227, 1441741504226867995, 17030042591280547720, 3743342835948155593]
-reinforce_pool:
-  removed: [elite_marksman, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, subsidized_arclight, improved_tarantula, assault_raiden]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.subsidized, tarantula.improved, raiden.assault]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1008147689028273648, 14549215678566869430, 4466903153573794284, 16037166134932995084]
   reactor_core: 4652
@@ -337,7 +345,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 4}
-  officers: [fortified_specialist, assault_raiden]
+  perks: [fortified_specialist]
+  variants:
+    raiden: [assault]
   techs:
     wasp: [energy_shield]
   units:
@@ -361,7 +371,7 @@ red:
   unlocked_units: [marksman, fang, arclight, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 4}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement]
   units:
@@ -411,14 +421,16 @@ red:
 kind: state
 round: 5
 random_state: [1448009750386510403, 334412992929467331, 9564048381475703773, 8555964804910621039]
-reinforce_pool:
-  removed: [elite_marksman, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, subsidized_arclight, improved_tarantula, assault_raiden]
-reinforce_offers:
-- {type: officer, name: supply_enhancement, cost: 100}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.subsidized, tarantula.improved, raiden.assault]
+    offers:
+    - {type: perk, name: supply_enhancement, cost: 100}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1008147689028273648, 14549215678566869430, 4466903153573794284, 16037166134932995084]
   reactor_core: 4652
@@ -427,7 +439,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 6}
-  officers: [advanced_defensive_tactics, fortified_specialist, assault_raiden]
+  perks: [advanced_defensive_tactics, fortified_specialist]
+  variants:
+    raiden: [assault]
   techs:
     wasp: [energy_shield]
   units:
@@ -454,7 +468,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [heavy_armor]
   next_index: {unit: 14, contraption: 4}
-  officers: [marksman_specialist]
+  perks: [marksman_specialist]
   techs:
     marksman: [range_enhancement]
     typhoon: [range_enhancement]
@@ -511,14 +525,16 @@ red:
 kind: state
 round: 6
 random_state: [15430778443646361959, 6194078940247310502, 9362350139291184510, 13356490128779514362]
-reinforce_pool:
-  removed: [elite_marksman, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, subsidized_arclight, improved_tarantula, assault_raiden]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.subsidized, tarantula.improved, raiden.assault]
+    offers:
+    - {type: unit, name: rhino_2x_lv2, unit: rhino, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [1008147689028273648, 14549215678566869430, 4466903153573794284, 16037166134932995084]
   reactor_core: 3471
@@ -527,7 +543,9 @@ blue:
   blueprints: [defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 7}
-  officers: [advanced_defensive_tactics, supply_enhancement, fortified_specialist, assault_raiden]
+  perks: [advanced_defensive_tactics, supply_enhancement, fortified_specialist]
+  variants:
+    raiden: [assault]
   techs:
     wasp: [energy_shield]
     fire_badger: [scorching_charge]
@@ -556,7 +574,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [heavy_armor]
   next_index: {unit: 17, contraption: 4}
-  officers: [supply_enhancement, marksman_specialist]
+  perks: [supply_enhancement, marksman_specialist]
   techs:
     marksman: [range_enhancement]
     arclight: [charged_shot]
@@ -624,14 +642,16 @@ red:
 kind: state
 round: 7
 random_state: [1283297386079049052, 961513977708364973, 15518855788987047247, 9034641482636651832]
-reinforce_pool:
-  removed: [elite_marksman, elite_rhino, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, subsidized_arclight, mass_produced_wraith, improved_tarantula, assault_raiden]
-reinforce_offers:
-- {type: officer, name: improved_scorpion, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.elite, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.subsidized, wraith.mass_produced, tarantula.improved, raiden.assault]
+    offers:
+    - {type: variant, name: scorpion.improved, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1008147689028273648, 14549215678566869430, 4466903153573794284, 16037166134932995084]
   reactor_core: 3471
@@ -642,7 +662,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 8}
-  officers: [advanced_defensive_tactics, supply_enhancement, fortified_specialist, assault_raiden]
+  perks: [advanced_defensive_tactics, supply_enhancement, fortified_specialist]
+  variants:
+    raiden: [assault]
   techs:
     wasp: [energy_shield]
     fire_badger: [scorching_charge]
@@ -674,7 +696,7 @@ red:
   unlocked_units: [marksman, rhino, fang, arclight, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 21, contraption: 7}
-  officers: [supply_enhancement, marksman_specialist]
+  perks: [supply_enhancement, marksman_specialist]
   techs:
     marksman: [range_enhancement]
     rhino: [combat_evolvement]
@@ -746,14 +768,16 @@ red:
 kind: state
 round: 8
 random_state: [10333005613009426155, 2535868571208767487, 1639216659262443640, 13199508108832828803]
-reinforce_pool:
-  removed: [elite_marksman, elite_rhino, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, subsidized_arclight, mass_produced_wraith, improved_tarantula, assault_raiden]
-reinforce_offers:
-- {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
-- {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 200}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_400, cost: -400}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.elite, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, arclight.subsidized, wraith.mass_produced, tarantula.improved, raiden.assault]
+    offers:
+    - {type: unit, name: farseer_1x_lv3, unit: farseer, level: 3, squads: 1, cost: 100}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 200}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_400, cost: -400}
 blue:
   random_state: [1008147689028273648, 14549215678566869430, 4466903153573794284, 16037166134932995084]
   reactor_core: 3471
@@ -765,7 +789,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: underground_threat, cooldown: 3}
   next_index: {unit: 21, contraption: 10}
-  officers: [advanced_defensive_tactics, supply_enhancement, fortified_specialist, assault_raiden]
+  perks: [advanced_defensive_tactics, supply_enhancement, fortified_specialist]
+  variants:
+    raiden: [assault]
   techs:
     wasp: [energy_shield]
     fire_badger: [scorching_charge]
@@ -803,7 +829,7 @@ red:
   unlocked_units: [marksman, rhino, fang, arclight, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 24, contraption: 9}
-  officers: [supply_enhancement, marksman_specialist]
+  perks: [supply_enhancement, marksman_specialist]
   techs:
     marksman: [range_enhancement, elite_marksman]
     rhino: [combat_evolvement]
@@ -885,14 +911,16 @@ red:
 kind: state
 round: 9
 random_state: [1815801349117826974, 18272400361839472236, 16192235895657019563, 10706541605757258525]
-reinforce_pool:
-  removed: [elite_marksman, elite_rhino, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, mass_produced_overlord, subsidized_arclight, mass_produced_wraith, improved_tarantula, assault_raiden, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: officer, name: assault_stormcaller, cost: 0}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.elite, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, overlord.mass_produced, arclight.subsidized, wraith.mass_produced, tarantula.improved, raiden.assault, void_eye.improved]
+    offers:
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: variant, name: stormcaller.assault, cost: 0}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1008147689028273648, 14549215678566869430, 4466903153573794284, 16037166134932995084]
   reactor_core: 2479
@@ -905,7 +933,9 @@ blue:
   - {index: 1, name: underground_threat, cooldown: 2}
   - {index: 2, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: 229, y: 98}, {x: 124, y: 101}]}]}
   next_index: {unit: 26, contraption: 15}
-  officers: [advanced_defensive_tactics, supply_enhancement, fortified_specialist, assault_raiden]
+  perks: [advanced_defensive_tactics, supply_enhancement, fortified_specialist]
+  variants:
+    raiden: [assault]
   techs:
     wasp: [energy_shield]
     fire_badger: [scorching_charge]
@@ -950,7 +980,7 @@ red:
   unlocked_units: [marksman, rhino, fang, overlord, arclight, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 27, contraption: 12}
-  officers: [supply_enhancement, marksman_specialist]
+  perks: [supply_enhancement, marksman_specialist]
   techs:
     marksman: [range_enhancement, elite_marksman]
     rhino: [combat_evolvement]
@@ -1036,14 +1066,16 @@ red:
 kind: state
 round: 10
 random_state: [311994830231307836, 18103340869530995597, 13194169245985568224, 17524257676572119671]
-reinforce_pool:
-  removed: [elite_marksman, elite_rhino, improved_wasp, improved_steel_ball, assault_fang, subsidized_crawler, mass_produced_overlord, subsidized_arclight, mass_produced_wraith, improved_tarantula, assault_raiden, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.elite, wasp.improved, steel_ball.improved, fang.assault, crawler.subsidized, overlord.mass_produced, arclight.subsidized, wraith.mass_produced, tarantula.improved, raiden.assault, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1008147689028273648, 14549215678566869430, 4466903153573794284, 16037166134932995084]
   reactor_core: 2479
@@ -1056,7 +1088,9 @@ blue:
   - {index: 1, name: underground_threat, cooldown: 1}
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 29, contraption: 18}
-  officers: [advanced_defensive_tactics, supply_enhancement, fortified_specialist, assault_raiden]
+  perks: [advanced_defensive_tactics, supply_enhancement, fortified_specialist]
+  variants:
+    raiden: [assault]
   techs:
     wasp: [energy_shield, ground_specialization]
     crawler: [mechanical_rage]
@@ -1105,7 +1139,7 @@ red:
   unlocked_units: [marksman, rhino, fang, overlord, arclight, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 30, contraption: 12}
-  officers: [supply_enhancement, marksman_specialist]
+  perks: [supply_enhancement, marksman_specialist]
   techs:
     marksman: [range_enhancement, elite_marksman]
     rhino: [combat_evolvement]

@@ -120,7 +120,7 @@ blue:
   unlocked_units: [arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [steel_ball, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -177,14 +177,16 @@ red:
 kind: state
 round: 2
 random_state: [829355070071622929, 3457820496678288857, 4011005959602667538, 9584035653536590770]
-reinforce_pool:
-  removed: [subsidized_steel_ball, subsidized_crawler, extended_range_arclight, mass_produced_sabertooth]
-reinforce_offers:
-- {type: officer, name: mass_produced_wraith, cost: 0}
-- {type: officer, name: extended_range_marksman, cost: 50}
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, crawler.subsidized, arclight.extended_range, sabertooth.mass_produced]
+    offers:
+    - {type: variant, name: wraith.mass_produced, cost: 0}
+    - {type: variant, name: marksman.extended_range, cost: 50}
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11730607285574077323, 8987230301203574747, 12271594632780883050, 4189440126295652760]
   reactor_core: 4500
@@ -192,7 +194,7 @@ blue:
   unlocked_units: [crawler, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -70, y: -80}, exp: 201/750}
   - {name: arclight, index: 1, value: 100, position: {x: -140, y: -80}, exp: 211/750}
@@ -210,7 +212,7 @@ red:
   unlocked_units: [steel_ball, crawler, arclight]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 150, y: -90}, exp: 14/750}
   - {name: arclight, index: 1, value: 100, position: {x: 240, y: -80}, exp: 260/750}
@@ -226,7 +228,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_wraith}
+- {type: choose_reinforce_item, index: 0, name: wraith.mass_produced}
 - {type: unlock_unit, name: wraith}
 - {type: buy_unit, name: wraith}
 - {type: buy_unit, name: crawler}
@@ -234,7 +236,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: -145, y: -190}}
 - {type: release_contraption, name: missile, position: {x: 141, y: -170}}
 red:
-- {type: choose_reinforce_item, index: 0, name: mass_produced_wraith}
+- {type: choose_reinforce_item, index: 0, name: wraith.mass_produced}
 - {type: unlock_unit, name: wraith}
 - {type: buy_unit, name: wraith}
 - {type: buy_unit, name: crawler}
@@ -245,14 +247,16 @@ red:
 kind: state
 round: 3
 random_state: [17145971162034649642, 305085021171300780, 10653805597122530907, 9243359350655295986]
-reinforce_pool:
-  removed: [subsidized_steel_ball, subsidized_crawler, extended_range_arclight, mass_produced_wraith, mass_produced_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: improved_wasp, cost: 50}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, crawler.subsidized, arclight.extended_range, wraith.mass_produced, sabertooth.mass_produced]
+    offers:
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: variant, name: wasp.improved, cost: 50}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11730607285574077323, 8987230301203574747, 12271594632780883050, 4189440126295652760]
   reactor_core: 4500
@@ -260,7 +264,9 @@ blue:
   unlocked_units: [crawler, arclight, wraith, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 1}
-  officers: [speed_specialist, mass_produced_wraith]
+  perks: [speed_specialist]
+  variants:
+    wraith: [mass_produced]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -70, y: -80}, exp: 520/750}
   - {name: arclight, index: 1, value: 100, position: {x: -140, y: -80}, exp: 540/750}
@@ -280,7 +286,9 @@ red:
   unlocked_units: [steel_ball, crawler, arclight, wraith]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_wraith]
+  perks: [quick_supply_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     arclight: [charged_shot]
   units:
@@ -325,14 +333,16 @@ red:
 kind: state
 round: 4
 random_state: [9708669645833826095, 2623495700038346146, 11630368087561748843, 12103596374952086472]
-reinforce_pool:
-  removed: [subsidized_steel_ball, subsidized_crawler, extended_range_arclight, mass_produced_wraith, mass_produced_sabertooth]
-reinforce_offers:
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, crawler.subsidized, arclight.extended_range, wraith.mass_produced, sabertooth.mass_produced]
+    offers:
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: fang_3x_lv2, unit: fang, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [11730607285574077323, 8987230301203574747, 12271594632780883050, 4189440126295652760]
   reactor_core: 4250
@@ -344,7 +354,9 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 3}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 1}
-  officers: [speed_specialist, mass_produced_wraith]
+  perks: [speed_specialist]
+  variants:
+    wraith: [mass_produced]
   units:
   - {name: arclight, index: 1, value: 100, position: {x: -140, y: -80}, exp: 750/750}
   - {name: arclight, index: 2, value: 100, position: {x: -210, y: -80}, exp: 628/750}
@@ -368,7 +380,9 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 12, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_wraith]
+  perks: [quick_supply_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     arclight: [charged_shot]
     wraith: [degeneration_beam]
@@ -426,15 +440,17 @@ red:
 kind: state
 round: 5
 random_state: [8242219754575674211, 365898876458847280, 3399350597407208402, 12409496184594268221]
-reinforce_pool:
-  removed: [elite_rhino, subsidized_steel_ball, subsidized_crawler, extended_range_arclight, mass_produced_wraith, assault_scorpion, mass_produced_sabertooth]
-  added: [berserk_rhino]
-reinforce_offers:
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: commander_skill, name: ion_blast, cost: 200}
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [rhino.elite, steel_ball.subsidized, crawler.subsidized, arclight.extended_range, wraith.mass_produced, scorpion.assault, sabertooth.mass_produced]
+      added: [rhino.berserk]
+    offers:
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: commander_skill, name: ion_blast, cost: 200}
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11730607285574077323, 8987230301203574747, 12271594632780883050, 4189440126295652760]
   reactor_core: 2664
@@ -446,7 +462,9 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [speed_specialist, mass_produced_wraith]
+  perks: [speed_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     wraith: [range_enhancement]
   units:
@@ -477,7 +495,9 @@ red:
   - {index: 0, name: underground_threat, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [quick_supply_specialist, mass_produced_wraith]
+  perks: [quick_supply_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     marksman: [aerial_specialization]
     arclight: [charged_shot]
@@ -544,15 +564,17 @@ red:
 kind: state
 round: 6
 random_state: [11807111134316230875, 15553415461494315152, 3246048582382415319, 12974513192935832264]
-reinforce_pool:
-  removed: [extended_range_marksman, elite_rhino, subsidized_steel_ball, subsidized_crawler, extended_range_arclight, mass_produced_wraith, assault_scorpion, mass_produced_sabertooth, ion_blast]
-  added: [berserk_rhino]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.extended_range, rhino.elite, steel_ball.subsidized, crawler.subsidized, arclight.extended_range, wraith.mass_produced, scorpion.assault, sabertooth.mass_produced, ion_blast]
+      added: [rhino.berserk]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11730607285574077323, 8987230301203574747, 12271594632780883050, 4189440126295652760]
   reactor_core: 1226
@@ -564,7 +586,9 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 1}
-  officers: [mass_produced_heavy_armor, speed_specialist, mass_produced_wraith]
+  perks: [mass_produced_heavy_armor, speed_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     wraith: [range_enhancement]
     scorpion: [range_enhancement]
@@ -600,7 +624,9 @@ red:
   - {index: 2, name: ion_blast, cooldown: 0}
   - {index: 3, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 20, contraption: 1}
-  officers: [quick_supply_specialist, mass_produced_wraith]
+  perks: [quick_supply_specialist]
+  variants:
+    wraith: [mass_produced]
   techs:
     marksman: [aerial_specialization]
     arclight: [charged_shot]

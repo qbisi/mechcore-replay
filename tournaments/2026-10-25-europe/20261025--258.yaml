@@ -124,7 +124,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -141,7 +141,7 @@ red:
   unlocked_units: [crawler, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -184,14 +184,16 @@ red:
 kind: state
 round: 2
 random_state: [16080411709579923037, 14203356728220422881, 17693345580315092031, 10309023709835438504]
-reinforce_pool:
-  removed: [subsidized_steel_ball, elite_crawler, elite_arclight, mass_produced_sabertooth]
-reinforce_offers:
-- {type: officer, name: extended_range_phoenix, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, crawler.elite, arclight.elite, sabertooth.mass_produced]
+    offers:
+    - {type: variant, name: phoenix.extended_range, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11257938274996656794, 5907853092547148437, 18425213452566633276, 12544763116361033120]
   reactor_core: 4700
@@ -201,7 +203,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 1}
-  officers: [training_specialist]
+  perks: [training_specialist]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -222,7 +224,7 @@ red:
   unlocked_units: [crawler, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -55, y: -170}, exp: 81/450}
   - {name: crawler, index: 1, value: 100, position: {x: -105, y: -170}, exp: 95/450}
@@ -238,11 +240,11 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: extended_range_phoenix}
+- {type: choose_reinforce_item, index: 0, name: phoenix.extended_range}
 - {type: buy_unit, name: crawler}
 - {type: move_unit, index: 7, position: {x: 290, y: -35}, rotated: true}
 red:
-- {type: choose_reinforce_item, index: 3, name: extended_range_fortress}
+- {type: choose_reinforce_item, index: 3, name: fortress.extended_range}
 - {type: buy_unit, name: arclight}
 - {type: buy_unit, name: arclight}
 - {type: active_energy_tower_skill, name: mass_recruitment}
@@ -255,14 +257,16 @@ red:
 kind: state
 round: 3
 random_state: [10709044021676562096, 13496164147205275173, 2646406171127597163, 1945593987064253253]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_steel_ball, elite_crawler, elite_arclight, extended_range_phoenix, mass_produced_sabertooth]
-reinforce_offers:
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, steel_ball.subsidized, crawler.elite, arclight.elite, phoenix.extended_range, sabertooth.mass_produced]
+    offers:
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11257938274996656794, 5907853092547148437, 18425213452566633276, 12544763116361033120]
   reactor_core: 4000
@@ -272,7 +276,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 8, contraption: 1}
-  officers: [training_specialist, extended_range_phoenix]
+  perks: [training_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -294,7 +300,9 @@ red:
   unlocked_units: [fortress, crawler, arclight, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist, extended_range_fortress]
+  perks: [giant_specialist]
+  variants:
+    fortress: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -55, y: -170}, exp: 328/450}
   - {name: crawler, index: 1, value: 100, position: {x: -105, y: -170}, exp: 287/450}
@@ -333,14 +341,16 @@ red:
 kind: state
 round: 4
 random_state: [4997728223796667619, 11567517458011891811, 9431197227955912920, 4026518990988740643]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_steel_ball, elite_crawler, elite_arclight, extended_range_phoenix, mass_produced_sabertooth]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, steel_ball.subsidized, crawler.elite, arclight.elite, phoenix.extended_range, sabertooth.mass_produced]
+    offers:
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: melting_point_1x_lv1, unit: melting_point, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [11257938274996656794, 5907853092547148437, 18425213452566633276, 12544763116361033120]
   reactor_core: 2708
@@ -351,7 +361,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 9, contraption: 1}
-  officers: [training_specialist, extended_range_phoenix]
+  perks: [training_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     steel_ball: [fortified_target_lock]
     crawler: [mechanical_rage]
@@ -376,7 +388,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [absorption_module]
   next_index: {unit: 12, contraption: 0}
-  officers: [giant_specialist, extended_range_fortress]
+  perks: [giant_specialist]
+  variants:
+    fortress: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -55, y: -170}, exp: 450/450}
   - {name: crawler, index: 1, value: 100, position: {x: -105, y: -170}, exp: 450/450}
@@ -422,14 +436,16 @@ red:
 kind: state
 round: 5
 random_state: [4804455397143929185, 9562789301093634563, 10646817274696084395, 5273924891371999146]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_steel_ball, elite_crawler, elite_stormcaller, elite_arclight, extended_range_phoenix, mass_produced_sabertooth, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, steel_ball.subsidized, crawler.elite, stormcaller.elite, arclight.elite, phoenix.extended_range, sabertooth.mass_produced, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [11257938274996656794, 5907853092547148437, 18425213452566633276, 12544763116361033120]
   reactor_core: 1870
@@ -439,7 +455,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 13, contraption: 1}
-  officers: [training_specialist, extended_range_phoenix]
+  perks: [training_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     steel_ball: [fortified_target_lock]
     crawler: [mechanical_rage, impact_drill]
@@ -469,7 +487,9 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [absorption_module]
   next_index: {unit: 14, contraption: 0}
-  officers: [giant_specialist, extended_range_fortress]
+  perks: [giant_specialist]
+  variants:
+    fortress: [extended_range]
   techs:
     arclight: [range_enhancement]
     sabertooth: [range_enhancement]
@@ -519,14 +539,16 @@ red:
 kind: state
 round: 6
 random_state: [15178030295279552837, 4249830562202178235, 12702960758608727813, 9271163362108830134]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_steel_ball, elite_crawler, elite_stormcaller, elite_arclight, extended_range_phoenix, mass_produced_sabertooth, extended_range_phantom_ray]
-reinforce_offers:
-- {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
-- {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
-- {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, steel_ball.subsidized, crawler.elite, stormcaller.elite, arclight.elite, phoenix.extended_range, sabertooth.mass_produced, phantom_ray.extended_range]
+    offers:
+    - {type: unit, name: mustang_2x_lv2, unit: mustang, level: 2, squads: 2, cost: 200}
+    - {type: unit, name: overlord_1x_lv1, unit: overlord, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
+    - {type: unit, name: typhoon_2x_lv1, unit: typhoon, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [11257938274996656794, 5907853092547148437, 18425213452566633276, 12544763116361033120]
   reactor_core: 116
@@ -537,7 +559,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: underground_threat, cooldown: 3}
   next_index: {unit: 15, contraption: 2}
-  officers: [training_specialist, extended_range_phoenix]
+  perks: [training_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     steel_ball: [fortified_target_lock, range_enhancement]
     crawler: [mechanical_rage, impact_drill]
@@ -568,7 +592,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 0}
-  officers: [giant_specialist, extended_range_fortress]
+  perks: [giant_specialist]
+  variants:
+    fortress: [extended_range]
   techs:
     arclight: [range_enhancement]
     sabertooth: [range_enhancement]

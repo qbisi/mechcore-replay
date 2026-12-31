@@ -122,7 +122,7 @@ blue:
   unlocked_units: [crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [crawler, sledgehammer, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [15749745853123110936, 6702485787997889148, 6539805327829139981, 6660137952858395830]
-reinforce_pool:
-  removed: [elite_marksman, elite_fang, elite_crawler, elite_sledgehammer, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: mass_produced_fortress, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.elite, crawler.elite, sledgehammer.elite, tarantula.improved]
+    offers:
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: fortress.mass_produced, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5790101131288386726, 6499795836706965075, 17188842332023972177, 2741329235033703628]
   reactor_core: 4160
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [fang, crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 210, y: -115}, exp: 383/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 135, y: -190}, exp: 91/450}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [marksman, crawler, sledgehammer, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -250, y: -285}, exp: 40/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 5, y: -300}, exp: 161/450}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 0, name: extended_range_stormcaller}
+- {type: choose_reinforce_item, index: 0, name: stormcaller.extended_range}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {construction: 1}}
 - {type: unlock_unit, name: stormcaller}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [6785984097701554695, 7692757927875464317, 10386037756956974590, 10041492097536668429]
-reinforce_pool:
-  removed: [elite_marksman, elite_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, improved_tarantula]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.elite, crawler.elite, stormcaller.extended_range, sledgehammer.elite, tarantula.improved]
+    offers:
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: hound_2x_lv2, unit: hound, level: 2, squads: 2, cost: 100}
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: scorpion_1x_lv1, unit: scorpion, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [5790101131288386726, 6499795836706965075, 17188842332023972177, 2741329235033703628]
   reactor_core: 3310
@@ -266,7 +270,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [aerial_specialist, extended_range_stormcaller]
+  perks: [aerial_specialist]
+  variants:
+    stormcaller: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 210, y: -115}, exp: 410/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 135, y: -190}, exp: 191/450}
@@ -288,7 +294,7 @@ red:
   battle_skills:
   - {index: 0, name: rhino_assault, cooldown: 3}
   next_index: {unit: 10, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -250, y: -285}, exp: 87/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 5, y: -300}, exp: 188/450}
@@ -336,14 +342,16 @@ red:
 kind: state
 round: 4
 random_state: [4278234516359561212, 3915622761442708360, 6442275400579992004, 7990938321633742392]
-reinforce_pool:
-  removed: [elite_marksman, elite_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, mass_produced_scorpion, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: additional_deployment_slot, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, fang.elite, crawler.elite, stormcaller.extended_range, sledgehammer.elite, scorpion.mass_produced, tarantula.improved]
+    offers:
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: perk, name: additional_deployment_slot, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5790101131288386726, 6499795836706965075, 17188842332023972177, 2741329235033703628]
   reactor_core: 2307
@@ -354,7 +362,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [aerial_specialist, extended_range_stormcaller]
+  perks: [aerial_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -381,7 +391,7 @@ red:
   - {index: 0, name: rhino_assault, cooldown: 2}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 14, contraption: 1}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -436,14 +446,16 @@ red:
 kind: state
 round: 5
 random_state: [3837553965887360988, 4265669264611961109, 11133571468269431825, 7215190713658135584]
-reinforce_pool:
-  removed: [elite_marksman, mass_produced_rhino, elite_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, mass_produced_scorpion, improved_tarantula]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: officer, name: super_supply_enhancement, cost: 250}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.mass_produced, fang.elite, crawler.elite, stormcaller.extended_range, sledgehammer.elite, scorpion.mass_produced, tarantula.improved]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: perk, name: super_supply_enhancement, cost: 250}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5790101131288386726, 6499795836706965075, 17188842332023972177, 2741329235033703628]
   reactor_core: 2021
@@ -454,7 +466,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [super_supply_enhancement, aerial_specialist, extended_range_stormcaller]
+  perks: [super_supply_enhancement, aerial_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -486,7 +500,7 @@ red:
   - {index: 2, name: sticky_oil_bomb, cooldown: 3}
   - {index: 3, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 1}
-  officers: [super_supply_enhancement, fire_badger_specialist]
+  perks: [super_supply_enhancement, fire_badger_specialist]
   techs:
     sledgehammer: [mechanical_rage]
   units:
@@ -547,14 +561,16 @@ red:
 kind: state
 round: 6
 random_state: [16056426839543189586, 14044173799938569435, 8440112236963904883, 8504239773264489147]
-reinforce_pool:
-  removed: [elite_marksman, mass_produced_rhino, elite_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, mass_produced_scorpion, improved_tarantula]
-reinforce_offers:
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
-- {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.mass_produced, fang.elite, crawler.elite, stormcaller.extended_range, sledgehammer.elite, scorpion.mass_produced, tarantula.improved]
+    offers:
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: arclight_3x_lv2, unit: arclight, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: hound_3x_lv2, unit: hound, level: 2, squads: 3, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [5790101131288386726, 6499795836706965075, 17188842332023972177, 2741329235033703628]
   reactor_core: 2021
@@ -565,7 +581,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 2}
-  officers: [super_supply_enhancement, super_supply_enhancement, aerial_specialist, extended_range_stormcaller]
+  perks: [super_supply_enhancement, super_supply_enhancement, aerial_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -601,7 +619,7 @@ red:
   - {index: 2, name: sticky_oil_bomb, cooldown: 2}
   - {index: 3, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 3}
-  officers: [super_supply_enhancement, super_supply_enhancement, fire_badger_specialist]
+  perks: [super_supply_enhancement, super_supply_enhancement, fire_badger_specialist]
   techs:
     sledgehammer: [range_enhancement, mechanical_rage]
   units:
@@ -664,14 +682,16 @@ red:
 kind: state
 round: 7
 random_state: [12833019475200121350, 16664197056114510535, 14509574234449888001, 9669260999683239206]
-reinforce_pool:
-  removed: [elite_marksman, mass_produced_rhino, elite_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, fortified_arclight, mass_produced_scorpion, improved_tarantula]
-reinforce_offers:
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.mass_produced, fang.elite, crawler.elite, stormcaller.extended_range, sledgehammer.elite, arclight.fortified, scorpion.mass_produced, tarantula.improved]
+    offers:
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5790101131288386726, 6499795836706965075, 17188842332023972177, 2741329235033703628]
   reactor_core: 1073
@@ -682,7 +702,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 4}
-  officers: [super_supply_enhancement, super_supply_enhancement, aerial_specialist, extended_range_stormcaller]
+  perks: [super_supply_enhancement, super_supply_enhancement, aerial_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     scorpion: [range_enhancement]
     tarantula: [range_enhancement]
@@ -723,7 +745,7 @@ red:
   - {index: 2, name: sticky_oil_bomb, cooldown: 1}
   - {index: 3, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 3}
-  officers: [super_supply_enhancement, super_supply_enhancement, fire_badger_specialist]
+  perks: [super_supply_enhancement, super_supply_enhancement, fire_badger_specialist]
   techs:
     sledgehammer: [range_enhancement, mechanical_rage, armor_piercing_bullets]
     arclight: [range_enhancement]
@@ -805,14 +827,16 @@ red:
 kind: state
 round: 8
 random_state: [18377667314169626010, 16989258602323379067, 9106088197272463182, 12157384935916880563]
-reinforce_pool:
-  removed: [elite_marksman, mass_produced_rhino, elite_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, fortified_arclight, mass_produced_scorpion, improved_tarantula, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.mass_produced, fang.elite, crawler.elite, stormcaller.extended_range, sledgehammer.elite, arclight.fortified, scorpion.mass_produced, tarantula.improved, redeployment]
+    offers:
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5790101131288386726, 6499795836706965075, 17188842332023972177, 2741329235033703628]
   reactor_core: 1073
@@ -824,7 +848,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: redeployment, cooldown: 0}
   next_index: {unit: 25, contraption: 5}
-  officers: [super_supply_enhancement, super_supply_enhancement, aerial_specialist, extended_range_stormcaller]
+  perks: [super_supply_enhancement, super_supply_enhancement, aerial_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     scorpion: [range_enhancement]
     tarantula: [range_enhancement, spider_mine]
@@ -869,7 +895,7 @@ red:
   - {index: 3, name: field_recovery, cooldown: 0}
   - {index: 4, name: photon_emission, cooldown: 3}
   next_index: {unit: 27, contraption: 7}
-  officers: [super_supply_enhancement, super_supply_enhancement, fire_badger_specialist]
+  perks: [super_supply_enhancement, super_supply_enhancement, fire_badger_specialist]
   techs:
     sledgehammer: [range_enhancement, mechanical_rage, armor_piercing_bullets]
     arclight: [shockwave, range_enhancement]
@@ -959,14 +985,16 @@ red:
 kind: state
 round: 9
 random_state: [14115670132030006456, 13955853985125839761, 1312109447334727791, 3756426665079215708]
-reinforce_pool:
-  removed: [elite_marksman, mass_produced_rhino, elite_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, fortified_arclight, mass_produced_scorpion, improved_tarantula, redeployment]
-reinforce_offers:
-- {type: unit, name: wraith_3x_lv1, unit: wraith, level: 1, squads: 3, cost: 250}
-- {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 100}
-- {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 100}
-- {type: unit, name: vortex_3x_lv3, unit: vortex, level: 3, squads: 3, cost: 100}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.mass_produced, fang.elite, crawler.elite, stormcaller.extended_range, sledgehammer.elite, arclight.fortified, scorpion.mass_produced, tarantula.improved, redeployment]
+    offers:
+    - {type: unit, name: wraith_3x_lv1, unit: wraith, level: 1, squads: 3, cost: 250}
+    - {type: unit, name: raiden_1x_lv2, unit: raiden, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: void_eye_3x_lv3, unit: void_eye, level: 3, squads: 3, cost: 100}
+    - {type: unit, name: vortex_3x_lv3, unit: vortex, level: 3, squads: 3, cost: 100}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [5790101131288386726, 6499795836706965075, 17188842332023972177, 2741329235033703628]
   reactor_core: 1073
@@ -979,7 +1007,9 @@ blue:
   - {index: 1, name: redeployment, cooldown: 0}
   - {index: 2, name: smoke_bomb, cooldown: 3}
   next_index: {unit: 28, contraption: 9}
-  officers: [super_supply_enhancement, super_supply_enhancement, aerial_specialist, extended_range_stormcaller]
+  perks: [super_supply_enhancement, super_supply_enhancement, aerial_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     crawler: [subterranean_blitz]
     scorpion: [range_enhancement]
@@ -1031,7 +1061,7 @@ red:
   - {index: 4, name: photon_emission, cooldown: 2}
   - {index: 5, name: smoke_bomb, cooldown: 3}
   next_index: {unit: 30, contraption: 11}
-  officers: [super_supply_enhancement, super_supply_enhancement, fire_badger_specialist]
+  perks: [super_supply_enhancement, super_supply_enhancement, fire_badger_specialist]
   techs:
     sledgehammer: [range_enhancement, mechanical_rage, armor_piercing_bullets]
     hacker: [range_enhancement]
@@ -1111,14 +1141,16 @@ red:
 kind: state
 round: 10
 random_state: [10200314066198456200, 10083734080471779041, 9565751207197077719, 700990248729957840]
-reinforce_pool:
-  removed: [elite_marksman, mass_produced_rhino, elite_fang, elite_crawler, extended_range_stormcaller, elite_sledgehammer, fortified_hacker, fortified_arclight, mass_produced_scorpion, improved_tarantula, assault_raiden, redeployment]
-reinforce_offers:
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, rhino.mass_produced, fang.elite, crawler.elite, stormcaller.extended_range, sledgehammer.elite, hacker.fortified, arclight.fortified, scorpion.mass_produced, tarantula.improved, raiden.assault, redeployment]
+    offers:
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5790101131288386726, 6499795836706965075, 17188842332023972177, 2741329235033703628]
   reactor_core: 373
@@ -1131,7 +1163,9 @@ blue:
   - {index: 1, name: redeployment, cooldown: 0}
   - {index: 2, name: smoke_bomb, cooldown: 2}
   next_index: {unit: 34, contraption: 11}
-  officers: [super_supply_enhancement, super_supply_enhancement, aerial_specialist, extended_range_stormcaller]
+  perks: [super_supply_enhancement, super_supply_enhancement, aerial_specialist]
+  variants:
+    stormcaller: [extended_range]
   techs:
     crawler: [subterranean_blitz]
     stormcaller: [electromagnetic_explosion]
@@ -1189,7 +1223,7 @@ red:
   - {index: 4, name: photon_emission, cooldown: 1}
   - {index: 5, name: smoke_bomb, cooldown: 2}
   next_index: {unit: 34, contraption: 11}
-  officers: [super_supply_enhancement, super_supply_enhancement, fire_badger_specialist]
+  perks: [super_supply_enhancement, super_supply_enhancement, fire_badger_specialist]
   techs:
     sledgehammer: [range_enhancement, mechanical_rage, armor_piercing_bullets]
     hacker: [range_enhancement]

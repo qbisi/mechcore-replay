@@ -120,7 +120,7 @@ blue:
   unlocked_units: [tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -171,14 +171,16 @@ red:
 kind: state
 round: 2
 random_state: [5899002712764405931, 7096766234338407335, 12073329772221830885, 11337504031641891967]
-reinforce_pool:
-  removed: [elite_fang, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: officer, name: extended_range_fortress, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: variant, name: fortress.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1460578759935628162, 16934483851095729482, 15253164928249711428, 13396916552967380570]
   reactor_core: 3800
@@ -186,7 +188,7 @@ blue:
   unlocked_units: [tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -60, y: -160}, exp: 296/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -10, y: -160}, exp: 248/650}
@@ -204,7 +206,7 @@ red:
   unlocked_units: [fang, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -200, y: -190}, exp: 287/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -110, y: -200}, exp: 106/650}
@@ -242,14 +244,16 @@ red:
 kind: state
 round: 3
 random_state: [10040922046631237317, 7770296728076690898, 15911399945756986349, 3485623710253885207]
-reinforce_pool:
-  removed: [elite_fang, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_overlord, cost: 50}
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: variant, name: overlord.improved, cost: 50}
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1460578759935628162, 16934483851095729482, 15253164928249711428, 13396916552967380570]
   reactor_core: 3800
@@ -259,7 +263,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 9, contraption: 0}
-  officers: [supply_specialist]
+  perks: [supply_specialist]
   techs:
     tarantula: [armor_enhancement]
   units:
@@ -283,7 +287,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 10, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -200, y: -190}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -110, y: -200}, exp: 106/650}
@@ -314,7 +318,7 @@ blue:
 - {type: move_unit, index: 11, position: {x: 240, y: -160}}
 - {type: upgrade_unit, index: 6}
 red:
-- {type: choose_reinforce_item, index: 0, name: improved_overlord}
+- {type: choose_reinforce_item, index: 0, name: overlord.improved}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 1, name: field_recovery, target: {construction: 0}}
 - {type: buy_unit, name: phoenix}
@@ -329,14 +333,16 @@ red:
 kind: state
 round: 4
 random_state: [1166698422379022172, 202696892080419330, 2690356195006467094, 11061738604771333824]
-reinforce_pool:
-  removed: [elite_fang, improved_overlord, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: unit, name: crawler_3x_lv2, unit: crawler, level: 2, squads: 3, cost: 50}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fang.elite, overlord.improved, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: marksman_2x_lv3, unit: marksman, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: crawler_3x_lv2, unit: crawler, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [1460578759935628162, 16934483851095729482, 15253164928249711428, 13396916552967380570]
   reactor_core: 3200
@@ -346,7 +352,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [supply_specialist, mass_produced_laser_sight]
+  perks: [supply_specialist, mass_produced_laser_sight]
   techs:
     tarantula: [armor_enhancement]
   units:
@@ -375,7 +381,9 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [cost_control_specialist, improved_overlord]
+  perks: [cost_control_specialist]
+  variants:
+    overlord: [improved]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: -200, y: -190}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: -110, y: -200}, exp: 422/650}
@@ -427,14 +435,16 @@ red:
 kind: state
 round: 5
 random_state: [981470467700256256, 18240193904356736079, 12218334285288715273, 8332358927634431027]
-reinforce_pool:
-  removed: [fortified_mustang, elite_fang, elite_crawler, improved_overlord, elite_phoenix, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: equipment, name: anti_interference_module, cost: 0}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: commander_skill, name: acid_blast, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.elite, crawler.elite, overlord.improved, phoenix.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: equipment, name: anti_interference_module, cost: 0}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: commander_skill, name: acid_blast, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1460578759935628162, 16934483851095729482, 15253164928249711428, 13396916552967380570]
   reactor_core: 3200
@@ -444,7 +454,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 17, contraption: 0}
-  officers: [supply_specialist, mass_produced_laser_sight]
+  perks: [supply_specialist, mass_produced_laser_sight]
   techs:
     tarantula: [armor_enhancement]
   units:
@@ -478,7 +488,9 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 19, contraption: 0}
-  officers: [cost_control_specialist, improved_overlord]
+  perks: [cost_control_specialist]
+  variants:
+    overlord: [improved]
   techs:
     phoenix: [range_enhancement]
   units:
@@ -535,14 +547,16 @@ red:
 kind: state
 round: 6
 random_state: [17653360321277088828, 7648616824651546846, 16747447100572143, 11347814657535819169]
-reinforce_pool:
-  removed: [fortified_mustang, elite_fang, elite_crawler, improved_overlord, elite_phoenix, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: absorption_module, cost: 100}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.elite, crawler.elite, overlord.improved, phoenix.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: equipment, name: absorption_module, cost: 100}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1460578759935628162, 16934483851095729482, 15253164928249711428, 13396916552967380570]
   reactor_core: 3200
@@ -552,7 +566,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 20, contraption: 0}
-  officers: [supply_specialist, mass_produced_laser_sight, mass_production_heavy_armor]
+  perks: [supply_specialist, mass_produced_laser_sight, mass_production_heavy_armor]
   techs:
     tarantula: [armor_enhancement]
     void_eye: [range_enhancement]
@@ -591,7 +605,9 @@ red:
   - {index: 1, name: field_recovery, cooldown: 0}
   - {index: 2, name: missile_strike, cooldown: 2}
   next_index: {unit: 22, contraption: 0}
-  officers: [cost_control_specialist, improved_overlord]
+  perks: [cost_control_specialist]
+  variants:
+    overlord: [improved]
   techs:
     arclight: [range_enhancement]
     phoenix: [range_enhancement]
@@ -657,14 +673,16 @@ red:
 kind: state
 round: 7
 random_state: [10268782944180857444, 11659291307246348852, 5163776560741614602, 12538248091648964070]
-reinforce_pool:
-  removed: [fortified_mustang, elite_fang, elite_crawler, improved_overlord, elite_phoenix, elite_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 50}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 100}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, fang.elite, crawler.elite, overlord.improved, phoenix.elite, tarantula.elite, void_eye.improved]
+    offers:
+    - {type: unit, name: fire_badger_2x_lv2, unit: fire_badger, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: centurion_1x_lv3, unit: centurion, level: 3, squads: 1, cost: 100}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [1460578759935628162, 16934483851095729482, 15253164928249711428, 13396916552967380570]
   reactor_core: 3200
@@ -675,7 +693,7 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: underground_threat, cooldown: 3}
   next_index: {unit: 22, contraption: 0}
-  officers: [supply_specialist, mass_produced_laser_sight, mass_production_heavy_armor]
+  perks: [supply_specialist, mass_produced_laser_sight, mass_production_heavy_armor]
   techs:
     mustang: [range_enhancement]
     tarantula: [armor_enhancement]
@@ -718,7 +736,9 @@ red:
   - {index: 2, name: missile_strike, cooldown: 1}
   - {index: 3, name: underground_threat, cooldown: 0}
   next_index: {unit: 25, contraption: 0}
-  officers: [cost_control_specialist, improved_overlord]
+  perks: [cost_control_specialist]
+  variants:
+    overlord: [improved]
   techs:
     arclight: [shockwave, range_enhancement]
     phoenix: [range_enhancement]

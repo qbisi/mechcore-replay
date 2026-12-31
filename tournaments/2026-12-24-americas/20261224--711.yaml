@@ -120,7 +120,7 @@ blue:
   unlocked_units: [tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: void_eye, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -174,12 +174,14 @@ red:
 kind: state
 round: 2
 random_state: [1727182965364931096, 17864883216041109475, 18328146884310784192, 14959848815588872681]
-reinforce_offers:
-- {type: unit, name: sabertooth_1x_lv1, unit: sabertooth, level: 1, squads: 1, cost: 0}
-- {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
-- {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: sabertooth_1x_lv1, unit: sabertooth, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: steel_ball_1x_lv1, unit: steel_ball, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: hound_2x_lv1, unit: hound, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5092779411188665757, 17331877641968182017, 7327752097204587267, 11432894404819103898]
   reactor_core: 4900
@@ -187,7 +189,7 @@ blue:
   unlocked_units: [crawler, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, position: {x: 90, y: -150}, exp: 650/650}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -150}, exp: 329/650}
@@ -205,7 +207,7 @@ red:
   unlocked_units: [crawler, fire_badger, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 90, y: -105}, exp: 155/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 135, y: -190}, exp: 76/450}
@@ -240,14 +242,16 @@ red:
 kind: state
 round: 3
 random_state: [8899144199666234540, 12325877183345858350, 1251044885904934180, 18432374490187778728]
-reinforce_pool:
-  removed: [elite_rhino, assault_fang, subsidized_crawler, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_arclight, cost: 50}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [rhino.elite, fang.assault, crawler.subsidized, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: arclight.extended_range, cost: 50}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5092779411188665757, 17331877641968182017, 7327752097204587267, 11432894404819103898]
   reactor_core: 4599
@@ -255,7 +259,7 @@ blue:
   unlocked_units: [rhino, fang, crawler, tarantula, void_eye]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: void_eye, index: 0, value: 100, level: 2, position: {x: 90, y: -150}, exp: 726/1465}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -150}, exp: 374/650}
@@ -277,7 +281,7 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 90, y: -105}, exp: 313/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: 135, y: -190}, exp: 338/450}
@@ -295,7 +299,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 2, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 2, name: scorpion.assault}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 7}}
 - {type: unlock_unit, name: scorpion}
@@ -304,7 +308,7 @@ blue:
 - {type: move_unit, index: 10, position: {x: -145, y: -115}}
 - {type: move_unit, index: 11, position: {x: -70, y: -115}, rotated: true}
 red:
-- {type: choose_reinforce_item, index: 2, name: assault_scorpion}
+- {type: choose_reinforce_item, index: 2, name: scorpion.assault}
 - {type: active_blueprint, name: field_recovery}
 - {type: release_commander_skill, index: 0, name: field_recovery, target: {unit: 7}}
 - {type: buy_unit, name: void_eye}
@@ -322,14 +326,16 @@ red:
 kind: state
 round: 4
 random_state: [14347839644533981884, 15031628982905419800, 14189947696094580656, 5989511066484159329]
-reinforce_pool:
-  removed: [elite_rhino, assault_fang, subsidized_crawler, assault_scorpion, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: improved_fortress, cost: 0}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: commander_skill, name: nuke, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [rhino.elite, fang.assault, crawler.subsidized, scorpion.assault, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: fortress.improved, cost: 0}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: commander_skill, name: nuke, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5092779411188665757, 17331877641968182017, 7327752097204587267, 11432894404819103898]
   reactor_core: 4233
@@ -340,7 +346,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [elite_specialist, assault_scorpion]
+  perks: [elite_specialist]
+  variants:
+    scorpion: [assault]
   units:
   - {name: void_eye, index: 0, value: 100, level: 2, position: {x: 90, y: -150}, exp: 1465/1465}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -150}, exp: 624/650}
@@ -365,7 +373,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 13, contraption: 0}
-  officers: [speed_specialist, assault_scorpion]
+  perks: [speed_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     void_eye: [charged_shot]
   units:
@@ -413,14 +423,16 @@ red:
 kind: state
 round: 5
 random_state: [17951721152643655158, 17444761024503294051, 2906006793268108638, 16621663050518601506]
-reinforce_pool:
-  removed: [elite_rhino, assault_fang, subsidized_crawler, assault_scorpion, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
-- {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [rhino.elite, fang.assault, crawler.subsidized, scorpion.assault, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: phoenix_2x_lv1, unit: phoenix, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: wraith_2x_lv1, unit: wraith, level: 1, squads: 2, cost: 200}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 200}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [5092779411188665757, 17331877641968182017, 7327752097204587267, 11432894404819103898]
   reactor_core: 3437
@@ -431,7 +443,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [efficient_light_manufacturing, elite_specialist, assault_scorpion]
+  perks: [efficient_light_manufacturing, elite_specialist]
+  variants:
+    scorpion: [assault]
   units:
   - {name: void_eye, index: 0, value: 100, level: 3, position: {x: 90, y: -150}, exp: 266/2315}
   - {name: void_eye, index: 1, value: 100, position: {x: 0, y: -150}, exp: 650/650}
@@ -457,7 +471,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [efficient_light_manufacturing, speed_specialist, assault_scorpion]
+  perks: [efficient_light_manufacturing, speed_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     void_eye: [charged_shot]
   units:
@@ -513,15 +529,17 @@ red:
 kind: state
 round: 6
 random_state: [13072937041695272682, 11986971186760307009, 5931988504132413798, 7804907819141811333]
-reinforce_pool:
-  removed: [elite_rhino, assault_fang, subsidized_crawler, elite_phoenix, assault_scorpion, improved_tarantula, improved_void_eye]
-  added: [extended_range_phoenix]
-reinforce_offers:
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: officer, name: improved_fortress, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [rhino.elite, fang.assault, crawler.subsidized, phoenix.elite, scorpion.assault, tarantula.improved, void_eye.improved]
+      added: [phoenix.extended_range]
+    offers:
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: variant, name: fortress.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5092779411188665757, 17331877641968182017, 7327752097204587267, 11432894404819103898]
   reactor_core: 2570
@@ -532,7 +550,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 0}
-  officers: [efficient_light_manufacturing, elite_specialist, assault_scorpion]
+  perks: [efficient_light_manufacturing, elite_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     typhoon: [range_enhancement]
   units:
@@ -563,7 +583,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 2}
-  officers: [efficient_light_manufacturing, speed_specialist, assault_scorpion]
+  perks: [efficient_light_manufacturing, speed_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     fire_badger: [range_enhancement]
     void_eye: [charged_shot]
@@ -635,14 +657,16 @@ red:
 kind: state
 round: 7
 random_state: [9324577251446671562, 2298238893941937897, 14475173501011851208, 976979828997127711]
-reinforce_pool:
-  removed: [advanced_missile_device, advanced_power_system, elite_rhino, assault_fang, subsidized_crawler, elite_phoenix, assault_scorpion, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_war_factory, cost: 0}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: commander_skill, name: mobilize_battleship, cost: 250}
-- {type: equipment, name: nullifier_armor, cost: 300}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, advanced_power_system, rhino.elite, fang.assault, crawler.subsidized, phoenix.elite, scorpion.assault, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: war_factory.extended_range, cost: 0}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: commander_skill, name: mobilize_battleship, cost: 250}
+    - {type: equipment, name: nullifier_armor, cost: 300}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5092779411188665757, 17331877641968182017, 7327752097204587267, 11432894404819103898]
   reactor_core: 2570
@@ -653,7 +677,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 4}
-  officers: [advanced_missile_device, efficient_light_manufacturing, elite_specialist, assault_scorpion]
+  perks: [advanced_missile_device, efficient_light_manufacturing, elite_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     phoenix: [range_enhancement]
     typhoon: [wreckage_detonation, range_enhancement]
@@ -686,7 +712,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 24, contraption: 3}
-  officers: [advanced_power_system, efficient_light_manufacturing, speed_specialist, assault_scorpion]
+  perks: [advanced_power_system, efficient_light_manufacturing, speed_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     fire_badger: [range_enhancement]
     void_eye: [charged_shot]
@@ -765,14 +793,16 @@ red:
 kind: state
 round: 8
 random_state: [15879851461868366728, 16761033126527254044, 3012703290831574665, 3789917477242204634]
-reinforce_pool:
-  removed: [advanced_missile_device, advanced_power_system, elite_rhino, assault_fang, subsidized_crawler, elite_phoenix, assault_scorpion, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, advanced_power_system, rhino.elite, fang.assault, crawler.subsidized, phoenix.elite, scorpion.assault, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5092779411188665757, 17331877641968182017, 7327752097204587267, 11432894404819103898]
   reactor_core: 1771
@@ -784,7 +814,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 3, standing: [{control_points: [{x: -205, y: 19}, {x: -100, y: 22}]}]}
   next_index: {unit: 23, contraption: 9}
-  officers: [advanced_missile_device, efficient_light_manufacturing, elite_specialist, assault_scorpion]
+  perks: [advanced_missile_device, efficient_light_manufacturing, elite_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     phoenix: [range_enhancement]
     typhoon: [wreckage_detonation, range_enhancement]
@@ -819,7 +851,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 27, contraption: 7}
-  officers: [advanced_power_system, efficient_light_manufacturing, speed_specialist, assault_scorpion]
+  perks: [advanced_power_system, efficient_light_manufacturing, speed_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     phoenix: [range_enhancement]
     fire_badger: [range_enhancement]
@@ -901,14 +935,16 @@ red:
 kind: state
 round: 9
 random_state: [5331105795973433321, 3941250319850481629, 5557648525249687088, 14193421270258052964]
-reinforce_pool:
-  removed: [advanced_missile_device, advanced_power_system, elite_rhino, assault_fang, subsidized_crawler, elite_phoenix, assault_scorpion, improved_tarantula, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: officer, name: improved_steel_ball, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: nuke, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, advanced_power_system, rhino.elite, fang.assault, crawler.subsidized, phoenix.elite, scorpion.assault, tarantula.improved, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: variant, name: steel_ball.improved, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: nuke, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5092779411188665757, 17331877641968182017, 7327752097204587267, 11432894404819103898]
   reactor_core: 1771
@@ -920,7 +956,9 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: sticky_oil_bomb, cooldown: 2}
   next_index: {unit: 26, contraption: 9}
-  officers: [advanced_missile_device, efficient_light_manufacturing, elite_specialist, assault_scorpion]
+  perks: [advanced_missile_device, efficient_light_manufacturing, elite_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     phoenix: [range_enhancement]
     typhoon: [field_reassembly, wreckage_detonation, range_enhancement]
@@ -958,7 +996,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 30, contraption: 7}
-  officers: [advanced_power_system, efficient_light_manufacturing, speed_specialist, assault_scorpion]
+  perks: [advanced_power_system, efficient_light_manufacturing, speed_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     phoenix: [range_enhancement]
     scorpion: [range_enhancement]
@@ -1048,14 +1088,16 @@ red:
 kind: state
 round: 10
 random_state: [9759779369744163067, 3929091258788516391, 12362846936275550471, 17322228094601197078]
-reinforce_pool:
-  removed: [advanced_missile_device, advanced_power_system, elite_rhino, assault_fang, subsidized_crawler, elite_phoenix, assault_scorpion, improved_tarantula, strike_hound, improved_void_eye, electromagnetic_impact]
-reinforce_offers:
-- {type: unit, name: mustang_2x_lv3, unit: mustang, level: 3, squads: 2, cost: 200}
-- {type: unit, name: marksman_3x_lv3, unit: marksman, level: 3, squads: 3, cost: 0}
-- {type: unit, name: tarantula_3x_lv2, unit: tarantula, level: 2, squads: 3, cost: 250}
-- {type: unit, name: vulcan_2x_lv1, unit: vulcan, level: 1, squads: 2, cost: 150}
-- {type: supply, name: refund_600, cost: -600}
+mode_state:
+  reinforce:
+    pool:
+      removed: [advanced_missile_device, advanced_power_system, rhino.elite, fang.assault, crawler.subsidized, phoenix.elite, scorpion.assault, tarantula.improved, hound.strike, void_eye.improved, electromagnetic_impact]
+    offers:
+    - {type: unit, name: mustang_2x_lv3, unit: mustang, level: 3, squads: 2, cost: 200}
+    - {type: unit, name: marksman_3x_lv3, unit: marksman, level: 3, squads: 3, cost: 0}
+    - {type: unit, name: tarantula_3x_lv2, unit: tarantula, level: 2, squads: 3, cost: 250}
+    - {type: unit, name: vulcan_2x_lv1, unit: vulcan, level: 1, squads: 2, cost: 150}
+    - {type: supply, name: refund_600, cost: -600}
 blue:
   random_state: [5092779411188665757, 17331877641968182017, 7327752097204587267, 11432894404819103898]
   reactor_core: 490
@@ -1068,7 +1110,9 @@ blue:
   - {index: 1, name: sticky_oil_bomb, cooldown: 1}
   - {index: 2, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 29, contraption: 14}
-  officers: [advanced_missile_device, efficient_light_manufacturing, elite_specialist, assault_scorpion]
+  perks: [advanced_missile_device, efficient_light_manufacturing, elite_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     crawler: [subterranean_blitz]
     phoenix: [range_enhancement]
@@ -1110,7 +1154,9 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 32, contraption: 15}
-  officers: [advanced_power_system, efficient_light_manufacturing, speed_specialist, assault_scorpion]
+  perks: [advanced_power_system, efficient_light_manufacturing, speed_specialist]
+  variants:
+    scorpion: [assault]
   techs:
     phoenix: [range_enhancement]
     scorpion: [range_enhancement]

@@ -122,7 +122,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -177,14 +177,16 @@ red:
 kind: state
 round: 2
 random_state: [7895643389982635526, 11529029765831083166, 5449591924593418281, 1993677555271600715]
-reinforce_pool:
-  removed: [subsidized_steel_ball, subsidized_crawler, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: assault_scorpion, cost: 50}
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, crawler.subsidized, hound.strike, void_eye.improved]
+    offers:
+    - {type: variant, name: scorpion.assault, cost: 50}
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5677629928406724971, 8439340378032623801, 8442648640111581251, 13239778184932900627]
   reactor_core: 5000
@@ -194,7 +196,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 6, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -20}}
   - {name: crawler, index: 1, value: 100, position: {x: -185, y: -20}}
@@ -212,7 +214,7 @@ red:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core, secondary_fire_control_system]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -170}, exp: 305/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -150}, exp: 95/750}
@@ -227,7 +229,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: mass_produced_farseer}
+- {type: choose_reinforce_item, index: 3, name: farseer.mass_produced}
 - {type: unlock_unit, name: farseer}
 - {type: buy_unit, name: farseer}
 - {type: buy_unit, name: steel_ball}
@@ -247,14 +249,16 @@ red:
 kind: state
 round: 3
 random_state: [16631589576244423498, 2011137584978485277, 16855365478235975183, 9484310088577578430]
-reinforce_pool:
-  removed: [subsidized_steel_ball, subsidized_crawler, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
-- {type: unit, name: fang_2x_lv2, unit: fang, level: 2, squads: 2, cost: 0}
-- {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, crawler.subsidized, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: unit, name: wraith_1x_lv1, unit: wraith, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 150}
+    - {type: unit, name: fang_2x_lv2, unit: fang, level: 2, squads: 2, cost: 0}
+    - {type: unit, name: wasp_1x_lv2, unit: wasp, level: 2, squads: 1, cost: 50}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [5677629928406724971, 8439340378032623801, 8442648640111581251, 13239778184932900627]
   reactor_core: 5000
@@ -264,7 +268,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [training_specialist, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    farseer: [mass_produced]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -135, y: -20}}
   - {name: crawler, index: 1, value: 100, position: {x: -185, y: -20}}
@@ -286,7 +292,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 0, y: -170}, exp: 750/750}
   - {name: vortex, index: 1, value: 100, position: {x: 120, y: -150}, exp: 177/750}
@@ -327,14 +333,16 @@ red:
 kind: state
 round: 4
 random_state: [2081464862449869396, 13369151847121954599, 48607856046711520, 1261702638140666246]
-reinforce_pool:
-  removed: [fortified_mustang, subsidized_steel_ball, subsidized_crawler, mass_produced_wraith, mass_produced_farseer, strike_hound, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: subsidized_marksman, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, steel_ball.subsidized, crawler.subsidized, wraith.mass_produced, farseer.mass_produced, hound.strike, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: marksman.subsidized, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5677629928406724971, 8439340378032623801, 8442648640111581251, 13239778184932900627]
   reactor_core: 3448
@@ -344,7 +352,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 10, contraption: 0}
-  officers: [training_specialist, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     steel_ball: [energy_absorption]
     wraith: [degeneration_beam]
@@ -371,7 +381,7 @@ red:
   battle_skills:
   - {index: 0, name: electromagnetic_impact, cooldown: 2}
   next_index: {unit: 14, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     mustang: [missile_interceptor]
   units:
@@ -413,14 +423,16 @@ red:
 kind: state
 round: 5
 random_state: [17806651095533279819, 14490797169675155421, 17474524148464292626, 4095269237743613853]
-reinforce_pool:
-  removed: [fortified_mustang, subsidized_steel_ball, subsidized_crawler, mass_produced_wraith, mass_produced_farseer, strike_hound, improved_void_eye, electromagnetic_blast]
-reinforce_offers:
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.fortified, steel_ball.subsidized, crawler.subsidized, wraith.mass_produced, farseer.mass_produced, hound.strike, void_eye.improved, electromagnetic_blast]
+    offers:
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: tarantula_1x_lv3, unit: tarantula, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [5677629928406724971, 8439340378032623801, 8442648640111581251, 13239778184932900627]
   reactor_core: 2054
@@ -431,7 +443,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: electromagnetic_blast, cooldown: 0}
   next_index: {unit: 11, contraption: 1}
-  officers: [training_specialist, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     steel_ball: [energy_absorption]
     wraith: [degeneration_beam]
@@ -461,7 +475,7 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 1}
   - {index: 1, name: electromagnetic_blast, cooldown: 4}
   next_index: {unit: 16, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     mustang: [missile_interceptor]
   units:
@@ -515,14 +529,16 @@ red:
 kind: state
 round: 6
 random_state: [15996431354223466317, 4332136211496810073, 15804258664544815669, 7396456193070787763]
-reinforce_pool:
-  removed: [extended_range_vulcan, fortified_mustang, subsidized_steel_ball, subsidized_crawler, mass_produced_wraith, mass_produced_sandworm, mass_produced_farseer, strike_hound, improved_void_eye, electromagnetic_blast]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.fortified, steel_ball.subsidized, crawler.subsidized, wraith.mass_produced, sandworm.mass_produced, farseer.mass_produced, hound.strike, void_eye.improved, electromagnetic_blast]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5677629928406724971, 8439340378032623801, 8442648640111581251, 13239778184932900627]
   reactor_core: 2054
@@ -533,7 +549,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: electromagnetic_blast, cooldown: 0}
   next_index: {unit: 13, contraption: 1}
-  officers: [training_specialist, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     steel_ball: [energy_absorption]
     wraith: [degeneration_beam]
@@ -565,7 +583,7 @@ red:
   - {index: 0, name: electromagnetic_impact, cooldown: 0}
   - {index: 1, name: electromagnetic_blast, cooldown: 3}
   next_index: {unit: 19, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     mustang: [missile_interceptor]
   units:
@@ -624,14 +642,16 @@ red:
 kind: state
 round: 7
 random_state: [10777066405930459471, 4336352286979530129, 9343989347393462487, 9391871650380656854]
-reinforce_pool:
-  removed: [extended_range_vulcan, fortified_mustang, subsidized_steel_ball, subsidized_crawler, mass_produced_wraith, mass_produced_sandworm, mass_produced_farseer, strike_hound, improved_void_eye, electromagnetic_blast]
-reinforce_offers:
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: equipment, name: steel_ball_production_line, cost: 200}
-- {type: commander_skill, name: vulcans_descent, cost: 200}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.fortified, steel_ball.subsidized, crawler.subsidized, wraith.mass_produced, sandworm.mass_produced, farseer.mass_produced, hound.strike, void_eye.improved, electromagnetic_blast]
+    offers:
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: equipment, name: steel_ball_production_line, cost: 200}
+    - {type: commander_skill, name: vulcans_descent, cost: 200}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5677629928406724971, 8439340378032623801, 8442648640111581251, 13239778184932900627]
   reactor_core: 2054
@@ -642,7 +662,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: electromagnetic_blast, cooldown: 4}
   next_index: {unit: 14, contraption: 1}
-  officers: [training_specialist, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     steel_ball: [energy_absorption]
     wraith: [degeneration_beam]
@@ -678,7 +700,7 @@ red:
   - {index: 2, name: electromagnetic_impact, cooldown: 2}
   - {index: 3, name: field_recovery, cooldown: 0}
   next_index: {unit: 21, contraption: 2}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     mustang: [missile_interceptor]
     fire_badger: [scorching_charge]
@@ -746,14 +768,16 @@ red:
 kind: state
 round: 8
 random_state: [4196387980309229969, 14621932410526412205, 1783494958333361486, 9072930819516599654]
-reinforce_pool:
-  removed: [extended_range_vulcan, fortified_mustang, subsidized_steel_ball, subsidized_crawler, mass_produced_wraith, mass_produced_sandworm, mass_produced_farseer, strike_hound, improved_void_eye, electromagnetic_blast]
-reinforce_offers:
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: officer, name: fortified_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [vulcan.extended_range, mustang.fortified, steel_ball.subsidized, crawler.subsidized, wraith.mass_produced, sandworm.mass_produced, farseer.mass_produced, hound.strike, void_eye.improved, electromagnetic_blast]
+    offers:
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: variant, name: hacker.fortified, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [5677629928406724971, 8439340378032623801, 8442648640111581251, 13239778184932900627]
   reactor_core: 10
@@ -764,7 +788,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: electromagnetic_blast, cooldown: 3}
   next_index: {unit: 16, contraption: 2}
-  officers: [training_specialist, mass_produced_farseer]
+  perks: [training_specialist]
+  variants:
+    farseer: [mass_produced]
   techs:
     steel_ball: [energy_absorption]
     wraith: [degeneration_beam]
@@ -804,7 +830,7 @@ red:
   - {index: 3, name: field_recovery, cooldown: 0}
   - {index: 4, name: missile_strike, cooldown: 2}
   next_index: {unit: 24, contraption: 3}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   techs:
     mustang: [missile_interceptor]
     fire_badger: [scorching_charge]
@@ -842,7 +868,7 @@ red:
 kind: action
 round: 8
 blue:
-- {type: choose_reinforce_item, index: 3, name: fortified_hacker}
+- {type: choose_reinforce_item, index: 3, name: hacker.fortified}
 - {type: unlock_unit, name: hacker}
 - {type: active_energy_tower_skill, name: elite_recruitment}
 - {type: buy_unit, name: hacker}

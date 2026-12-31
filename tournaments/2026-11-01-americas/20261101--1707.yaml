@@ -123,7 +123,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight]
   next_index: {unit: 5, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -142,7 +142,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -184,14 +184,16 @@ red:
 kind: state
 round: 2
 random_state: [13316201885378900537, 9738117765170601236, 10465702345135414488, 10572008639328764069]
-reinforce_pool:
-  removed: [improved_steel_ball, elite_fang, fortified_arclight, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: officer, name: improved_wraith, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: commander_skill, name: wasp_swarm, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, fang.elite, arclight.fortified, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: variant, name: wraith.improved, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: commander_skill, name: wasp_swarm, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [7891898428570606645, 2546684750594398688, 2410360720066181230, 13379335699270613245]
   reactor_core: 4200
@@ -200,7 +202,7 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_fire_control_system]
   next_index: {unit: 7, contraption: 0}
-  officers: [secondary_equipment_expert]
+  perks: [secondary_equipment_expert]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -200, y: -170}, exp: 145/750}
   - {name: arclight, index: 1, value: 100, position: {x: -140, y: -150}, exp: 91/750}
@@ -221,7 +223,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -225}, exp: 132/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -225}, rotated: true}
@@ -237,7 +239,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 1, name: improved_wraith}
+- {type: choose_reinforce_item, index: 1, name: wraith.improved}
 - {type: unlock_unit, name: wraith}
 - {type: buy_unit, name: wraith}
 - {type: use_equipment, name: secondary_fire_control_system, index: 7}
@@ -253,14 +255,16 @@ red:
 kind: state
 round: 3
 random_state: [16493672044768563043, 16088482911114461257, 4531165589601597981, 11201747458749014410]
-reinforce_pool:
-  removed: [improved_steel_ball, elite_fang, fortified_arclight, improved_wraith, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: officer, name: mass_production_heavy_armor, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, fang.elite, arclight.fortified, wraith.improved, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: perk, name: mass_production_heavy_armor, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [17833957011629636904, 8043800339774062011, 316837098465485915, 17015641039531468277]
   reactor_core: 4200
@@ -269,7 +273,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [small_amplifying_core]
   next_index: {unit: 8, contraption: 0}
-  officers: [secondary_equipment_expert, improved_wraith]
+  perks: [secondary_equipment_expert]
+  variants:
+    wraith: [improved]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: -200, y: -170}, exp: 396/750}
   - {name: arclight, index: 1, value: 100, position: {x: -140, y: -150}, exp: 283/750}
@@ -291,7 +297,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -140, y: -225}, exp: 132/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: 0, y: -225}, rotated: true}
@@ -330,14 +336,16 @@ red:
 kind: state
 round: 4
 random_state: [8012310969769054254, 2175509655601935915, 2575190063761062984, 7678331324704583074]
-reinforce_pool:
-  removed: [improved_steel_ball, elite_fang, fortified_arclight, improved_wraith, extended_range_sabertooth, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.improved, fang.elite, arclight.fortified, wraith.improved, sabertooth.extended_range, void_eye.improved]
+    offers:
+    - {type: unit, name: stormcaller_1x_lv3, unit: stormcaller, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [8429634575775802726, 11293340162073830600, 5804647390061271411, 6560003513245678678]
   reactor_core: 3524
@@ -346,7 +354,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor]
   next_index: {unit: 9, contraption: 0}
-  officers: [secondary_equipment_expert, efficient_tech_research, improved_wraith]
+  perks: [secondary_equipment_expert, efficient_tech_research]
+  variants:
+    wraith: [improved]
   techs:
     void_eye: [aerial_mode]
   units:
@@ -371,7 +381,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 11, contraption: 0}
-  officers: [training_specialist, efficient_tech_research]
+  perks: [training_specialist, efficient_tech_research]
   techs:
     marksman: [aerial_specialization]
     steel_ball: [kinetic_charge]
@@ -419,14 +429,16 @@ red:
 kind: state
 round: 5
 random_state: [17460896199378113679, 10896122861703120506, 3607394015533752024, 6348422706826693750]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, fortified_arclight, improved_wraith, mass_produced_scorpion, extended_range_sabertooth, improved_sandworm, improved_void_eye]
-reinforce_offers:
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: fortified_mustang, cost: 50}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: commander_skill, name: nuke, cost: 250}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, arclight.fortified, wraith.improved, scorpion.mass_produced, sabertooth.extended_range, sandworm.improved, void_eye.improved]
+    offers:
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: mustang.fortified, cost: 50}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: commander_skill, name: nuke, cost: 250}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [12920759739535932920, 13314983536183711965, 2767378203082734613, 5986366882828998024]
   reactor_core: 2130
@@ -436,7 +448,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_heavy_armor, secondary_heavy_armor]
   next_index: {unit: 11, contraption: 0}
-  officers: [secondary_equipment_expert, efficient_tech_research, improved_wraith]
+  perks: [secondary_equipment_expert, efficient_tech_research]
+  variants:
+    wraith: [improved]
   techs:
     scorpion: [siege_mode]
     void_eye: [aerial_mode]
@@ -465,7 +479,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [training_specialist, efficient_tech_research]
+  perks: [training_specialist, efficient_tech_research]
   techs:
     marksman: [aerial_specialization]
     steel_ball: [kinetic_charge]
@@ -519,14 +533,16 @@ red:
 kind: state
 round: 6
 random_state: [11834754292670034404, 15963078786665417699, 13146680593266227389, 1779370772378570661]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_steel_ball, elite_fang, fortified_arclight, improved_wraith, mass_produced_scorpion, extended_range_sabertooth, improved_sandworm, improved_void_eye]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: officer, name: efficient_light_manufacturing, cost: 300}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, steel_ball.improved, fang.elite, arclight.fortified, wraith.improved, scorpion.mass_produced, sabertooth.extended_range, sandworm.improved, void_eye.improved]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: perk, name: efficient_light_manufacturing, cost: 300}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6382806330062532781, 3305681348646476080, 3521112981417525741, 1849498934867759177]
   reactor_core: 468
@@ -536,7 +552,9 @@ blue:
   tower_strengthen_levels: [0, 0]
   equipments: [secondary_laser_sight, secondary_heavy_armor, secondary_heavy_armor]
   next_index: {unit: 14, contraption: 0}
-  officers: [secondary_equipment_expert, efficient_tech_research, improved_wraith]
+  perks: [secondary_equipment_expert, efficient_tech_research]
+  variants:
+    wraith: [improved]
   techs:
     fang: [portable_shield]
     wraith: [range_enhancement]
@@ -570,7 +588,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [training_specialist, efficient_tech_research]
+  perks: [training_specialist, efficient_tech_research]
   techs:
     marksman: [aerial_specialization]
     steel_ball: [kinetic_charge]

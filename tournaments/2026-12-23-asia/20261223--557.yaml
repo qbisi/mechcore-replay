@@ -120,7 +120,7 @@ blue:
   unlocked_units: [arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: arclight, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: arclight, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [marksman, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -174,14 +174,16 @@ red:
 kind: state
 round: 2
 random_state: [3497838019549606648, 15875313274495902106, 4768161496468083565, 9859789189851741212]
-reinforce_pool:
-  removed: [subsidized_marksman, fortified_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: mining_outpost, cost: 50}
-- {type: officer, name: advanced_shield_device, cost: 0}
-- {type: officer, name: mass_produced_wasp, cost: 0}
-- {type: officer, name: elite_rhino, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, arclight.fortified, sabertooth.improved]
+    offers:
+    - {type: perk, name: mining_outpost, cost: 50}
+    - {type: perk, name: advanced_shield_device, cost: 0}
+    - {type: variant, name: wasp.mass_produced, cost: 0}
+    - {type: variant, name: rhino.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14067421699899893009, 12650801482426777891, 59611708491371751, 12123103783052919320]
   reactor_core: 3400
@@ -189,7 +191,7 @@ blue:
   unlocked_units: [marksman, arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 110, y: -160}, exp: 33/750}
   - {name: arclight, index: 1, value: 100, position: {x: -110, y: -160}, exp: 22/750}
@@ -207,7 +209,7 @@ red:
   unlocked_units: [marksman, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [elite_specialist]
+  perks: [elite_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -160, y: -170}, exp: 216/650}
   - {name: marksman, index: 1, value: 100, position: {x: -70, y: -170}, exp: 466/650}
@@ -222,7 +224,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: elite_rhino}
+- {type: choose_reinforce_item, index: 3, name: rhino.elite}
 - {type: unlock_unit, name: crawler}
 - {type: buy_unit, name: crawler}
 - {type: buy_unit, name: crawler}
@@ -232,7 +234,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: 210, y: -285}, rotated: true}
 - {type: move_unit, index: 9, position: {x: -110, y: -180}}
 red:
-- {type: choose_reinforce_item, index: 2, name: mass_produced_wasp}
+- {type: choose_reinforce_item, index: 2, name: wasp.mass_produced}
 - {type: unlock_unit, name: wasp}
 - {type: buy_unit, name: wasp}
 - {type: buy_unit, name: marksman}
@@ -241,14 +243,16 @@ red:
 kind: state
 round: 3
 random_state: [7474874703649297964, 12726579356898168578, 1662792993316945497, 10314714128000233078]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_rhino, mass_produced_wasp, subsidized_crawler, fortified_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, rhino.elite, wasp.mass_produced, crawler.subsidized, arclight.fortified, sabertooth.improved]
+    offers:
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14067421699899893009, 12650801482426777891, 59611708491371751, 12123103783052919320]
   reactor_core: 3100
@@ -256,7 +260,9 @@ blue:
   unlocked_units: [marksman, crawler, arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [typhoon_specialist, elite_rhino]
+  perks: [typhoon_specialist]
+  variants:
+    rhino: [elite]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 110, y: -160}, exp: 55/750}
   - {name: arclight, index: 1, value: 100, position: {x: -110, y: -160}, exp: 56/750}
@@ -277,7 +283,9 @@ red:
   unlocked_units: [marksman, wasp, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [elite_specialist, mass_produced_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [mass_produced]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -160, y: -170}, exp: 446/650}
   - {name: marksman, index: 1, value: 100, position: {x: -70, y: -170}, exp: 541/650}
@@ -317,14 +325,16 @@ red:
 kind: state
 round: 4
 random_state: [5508374019315598876, 10592394563438022779, 2756939285218964081, 12522156274515529720]
-reinforce_pool:
-  removed: [subsidized_marksman, elite_rhino, mass_produced_wasp, subsidized_crawler, fortified_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, rhino.elite, wasp.mass_produced, crawler.subsidized, arclight.fortified, sabertooth.improved]
+    offers:
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: phoenix_1x_lv3, unit: phoenix, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [14067421699899893009, 12650801482426777891, 59611708491371751, 12123103783052919320]
   reactor_core: 2063
@@ -332,7 +342,9 @@ blue:
   unlocked_units: [marksman, wasp, crawler, arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [efficient_giant_manufacturing, typhoon_specialist, elite_rhino]
+  perks: [efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    rhino: [elite]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 110, y: -160}, exp: 133/750}
   - {name: arclight, index: 1, value: 100, position: {x: -110, y: -160}, exp: 252/750}
@@ -356,7 +368,9 @@ red:
   unlocked_units: [marksman, wasp, mustang, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [elite_specialist, mass_produced_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [mass_produced]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -160, y: -170}, exp: 650/650}
   - {name: marksman, index: 1, value: 100, position: {x: -70, y: -170}, exp: 650/650}
@@ -408,14 +422,16 @@ red:
 kind: state
 round: 5
 random_state: [14609892277268883382, 16187514991030153558, 2135801138327371488, 15630311331835988664]
-reinforce_pool:
-  removed: [improved_fortress, subsidized_marksman, elite_rhino, mass_produced_wasp, subsidized_crawler, fortified_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: commander_skill, name: nuke, cost: 200}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: equipment, name: super_heavy_armor, cost: 200}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.subsidized, rhino.elite, wasp.mass_produced, crawler.subsidized, arclight.fortified, sabertooth.improved]
+    offers:
+    - {type: commander_skill, name: nuke, cost: 200}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: equipment, name: super_heavy_armor, cost: 200}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14067421699899893009, 12650801482426777891, 59611708491371751, 12123103783052919320]
   reactor_core: 614
@@ -423,7 +439,9 @@ blue:
   unlocked_units: [fortress, marksman, wasp, mustang, crawler, arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 17, contraption: 0}
-  officers: [efficient_giant_manufacturing, typhoon_specialist, elite_rhino]
+  perks: [efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    rhino: [elite]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 110, y: -160}, exp: 266/750}
   - {name: arclight, index: 1, value: 100, position: {x: -110, y: -160}, exp: 488/750}
@@ -451,7 +469,9 @@ red:
   unlocked_units: [fortress, marksman, wasp, mustang, steel_ball, crawler, fire_badger]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 16, contraption: 1}
-  officers: [elite_specialist, mass_produced_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [mass_produced]
   units:
   - {name: marksman, index: 0, value: 100, level: 2, position: {x: -160, y: -170}, exp: 367/1465}
   - {name: marksman, index: 1, value: 100, level: 2, position: {x: -70, y: -170}, exp: 699/1465}
@@ -500,14 +520,16 @@ red:
 kind: state
 round: 6
 random_state: [9531622992486201301, 16954143868316811762, 14636287466292317326, 17773456225478326099]
-reinforce_pool:
-  removed: [improved_fortress, subsidized_marksman, elite_rhino, mass_produced_wasp, subsidized_crawler, fortified_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: officer, name: mass_produced_heavy_armor, cost: 100}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: equipment, name: anti_air_radar, cost: 200}
-- {type: officer, name: mass_produced_phoenix, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.subsidized, rhino.elite, wasp.mass_produced, crawler.subsidized, arclight.fortified, sabertooth.improved]
+    offers:
+    - {type: perk, name: mass_produced_heavy_armor, cost: 100}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: equipment, name: anti_air_radar, cost: 200}
+    - {type: variant, name: phoenix.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14067421699899893009, 12650801482426777891, 59611708491371751, 12123103783052919320]
   reactor_core: 614
@@ -515,7 +537,9 @@ blue:
   unlocked_units: [fortress, marksman, wasp, mustang, crawler, arclight, sabertooth, typhoon]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 19, contraption: 3}
-  officers: [efficient_giant_manufacturing, typhoon_specialist, elite_rhino]
+  perks: [efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    rhino: [elite]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 110, y: -160}, exp: 614/750}
   - {name: arclight, index: 1, value: 100, position: {x: -110, y: -160}, exp: 750/750}
@@ -548,7 +572,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 1}
-  officers: [elite_specialist, mass_produced_wasp]
+  perks: [elite_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     fortress: [anti_air_barrage]
   units:
@@ -603,14 +629,16 @@ red:
 kind: state
 round: 7
 random_state: [3141800712673061948, 233007041479213222, 1754040667417543408, 10774195501753659296]
-reinforce_pool:
-  removed: [improved_fortress, subsidized_marksman, elite_rhino, mass_produced_wasp, subsidized_crawler, fortified_arclight, improved_sabertooth]
-reinforce_offers:
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
-- {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
-- {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
-- {type: supply, name: refund_350, cost: -350}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.subsidized, rhino.elite, wasp.mass_produced, crawler.subsidized, arclight.fortified, sabertooth.improved]
+    offers:
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: stormcaller_2x_lv2, unit: stormcaller, level: 2, squads: 2, cost: 50}
+    - {type: unit, name: tarantula_2x_lv2, unit: tarantula, level: 2, squads: 2, cost: 50}
+    - {type: supply, name: refund_350, cost: -350}
 blue:
   random_state: [14067421699899893009, 12650801482426777891, 59611708491371751, 12123103783052919320]
   reactor_core: 614
@@ -619,7 +647,9 @@ blue:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 21, contraption: 4}
-  officers: [mass_produced_heavy_armor, efficient_giant_manufacturing, typhoon_specialist, elite_rhino]
+  perks: [mass_produced_heavy_armor, efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    rhino: [elite]
   units:
   - {name: arclight, index: 0, value: 100, position: {x: 110, y: -160}, exp: 750/750}
   - {name: arclight, index: 1, value: 100, position: {x: -110, y: -160}, exp: 750/750}
@@ -654,7 +684,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 3}
-  officers: [mass_produced_heavy_armor, elite_specialist, mass_produced_wasp]
+  perks: [mass_produced_heavy_armor, elite_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     fortress: [anti_air_barrage]
   units:
@@ -710,15 +742,17 @@ red:
 kind: state
 round: 8
 random_state: [7972847243459939159, 16151547806919164602, 13234590900900536715, 10433223553680981885]
-reinforce_pool:
-  removed: [improved_fortress, subsidized_marksman, elite_rhino, mass_produced_wasp, subsidized_crawler, fortified_arclight, improved_scorpion, improved_sabertooth, mass_produced_farseer]
-  added: [assault_scorpion]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: equipment, name: improved_firepower_control_system, cost: 50}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: commander_skill, name: missile_strike, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.subsidized, rhino.elite, wasp.mass_produced, crawler.subsidized, arclight.fortified, scorpion.improved, sabertooth.improved, farseer.mass_produced]
+      added: [scorpion.assault]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: equipment, name: improved_firepower_control_system, cost: 50}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: commander_skill, name: missile_strike, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [14067421699899893009, 12650801482426777891, 59611708491371751, 12123103783052919320]
   reactor_core: 614
@@ -727,7 +761,9 @@ blue:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 25, contraption: 4}
-  officers: [mass_produced_heavy_armor, efficient_giant_manufacturing, typhoon_specialist, elite_rhino]
+  perks: [mass_produced_heavy_armor, efficient_giant_manufacturing, typhoon_specialist]
+  variants:
+    rhino: [elite]
   techs:
     scorpion: [range_enhancement]
   units:
@@ -768,7 +804,9 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 4}
-  officers: [mass_produced_heavy_armor, elite_specialist, mass_produced_wasp]
+  perks: [mass_produced_heavy_armor, elite_specialist]
+  variants:
+    wasp: [mass_produced]
   techs:
     fortress: [anti_air_barrage]
   units:

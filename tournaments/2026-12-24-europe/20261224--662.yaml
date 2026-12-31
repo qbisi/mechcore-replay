@@ -120,7 +120,7 @@ blue:
   unlocked_units: [sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -174,12 +174,14 @@ red:
 kind: state
 round: 2
 random_state: [15302661084696938757, 9099100725155806627, 10361220248391735533, 488096593512960545]
-reinforce_offers:
-- {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
-- {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
-- {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
-- {type: unit, name: sledgehammer_1x_lv1, unit: sledgehammer, level: 1, squads: 1, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: marksman_2x_lv1, unit: marksman, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: fang_2x_lv1, unit: fang, level: 1, squads: 2, cost: 50}
+    - {type: unit, name: void_eye_1x_lv3, unit: void_eye, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: sledgehammer_1x_lv1, unit: sledgehammer, level: 1, squads: 1, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [596354614474089590, 13472006494989805029, 823278303012372660, 7778380129369728847]
   reactor_core: 4200
@@ -187,7 +189,7 @@ blue:
   unlocked_units: [fortress, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -220, y: -110}, exp: 21/750}
   - {name: hound, index: 1, value: 100, position: {x: -110, y: -100}, exp: 15/750}
@@ -205,7 +207,7 @@ red:
   unlocked_units: [arclight, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: 50, y: -150}, exp: 216/750}
   - {name: vortex, index: 1, value: 100, position: {x: -50, y: -150}, exp: 6/750}
@@ -243,14 +245,16 @@ red:
 kind: state
 round: 3
 random_state: [5786911482337385343, 15655279215797743704, 6021701024696786422, 8904376351707265183]
-reinforce_pool:
-  removed: [extended_range_arclight, extended_range_sabertooth, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_phoenix, cost: 0}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: equipment, name: dominion_core, cost: 50}
-- {type: officer, name: mass_produced_fire_control_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [arclight.extended_range, sabertooth.extended_range, hound.strike]
+    offers:
+    - {type: variant, name: phoenix.mass_produced, cost: 0}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: equipment, name: dominion_core, cost: 50}
+    - {type: perk, name: mass_produced_fire_control_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [596354614474089590, 13472006494989805029, 823278303012372660, 7778380129369728847]
   reactor_core: 3499
@@ -258,7 +262,7 @@ blue:
   unlocked_units: [fortress, fang, crawler, sabertooth, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 1}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   techs:
     sabertooth: [range_enhancement]
   units:
@@ -280,7 +284,7 @@ red:
   unlocked_units: [marksman, crawler, arclight, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     arclight: [charged_shot]
   units:
@@ -302,7 +306,7 @@ red:
 kind: action
 round: 3
 blue:
-- {type: choose_reinforce_item, index: 1, name: assault_raiden}
+- {type: choose_reinforce_item, index: 1, name: raiden.assault}
 - {type: unlock_unit, name: raiden}
 - {type: buy_unit, name: raiden}
 - {type: buy_unit, name: fang}
@@ -323,14 +327,16 @@ red:
 kind: state
 round: 4
 random_state: [17427003620014459458, 13928848878968174318, 8164866061060712221, 12974832776478529674]
-reinforce_pool:
-  removed: [extended_range_arclight, extended_range_sabertooth, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: officer, name: advanced_defensive_tactics, cost: 300}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [arclight.extended_range, sabertooth.extended_range, raiden.assault, hound.strike]
+    offers:
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: perk, name: advanced_defensive_tactics, cost: 300}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [596354614474089590, 13472006494989805029, 823278303012372660, 7778380129369728847]
   reactor_core: 2247
@@ -338,7 +344,9 @@ blue:
   unlocked_units: [fortress, fang, crawler, sabertooth, raiden, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 1}
-  officers: [giant_specialist, assault_raiden]
+  perks: [giant_specialist]
+  variants:
+    raiden: [assault]
   techs:
     sabertooth: [range_enhancement]
   units:
@@ -362,7 +370,7 @@ red:
   unlocked_units: [marksman, crawler, arclight, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 15, contraption: 0}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     arclight: [range_enhancement, charged_shot]
   units:
@@ -416,14 +424,16 @@ red:
 kind: state
 round: 5
 random_state: [5024586689726341741, 9051005657974993794, 8080983544120598358, 6988161764952335897]
-reinforce_pool:
-  removed: [smart_marksman, mass_produced_wasp, extended_range_arclight, extended_range_sabertooth, assault_raiden, strike_hound, incendiary_bomb]
-reinforce_offers:
-- {type: commander_skill, name: photon_emission, cost: 100}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.mass_produced, arclight.extended_range, sabertooth.extended_range, raiden.assault, hound.strike, incendiary_bomb]
+    offers:
+    - {type: commander_skill, name: photon_emission, cost: 100}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [596354614474089590, 13472006494989805029, 823278303012372660, 7778380129369728847]
   reactor_core: 2247
@@ -433,7 +443,9 @@ blue:
   battle_skills:
   - {index: 0, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 14, contraption: 1}
-  officers: [giant_specialist, assault_raiden]
+  perks: [giant_specialist]
+  variants:
+    raiden: [assault]
   techs:
     sabertooth: [range_enhancement]
   units:
@@ -460,7 +472,7 @@ red:
   unlocked_units: [marksman, crawler, arclight, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 18, contraption: 3}
-  officers: [cost_control_specialist]
+  perks: [cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     arclight: [range_enhancement, charged_shot]
@@ -514,14 +526,16 @@ red:
 kind: state
 round: 6
 random_state: [5912297923905194109, 5479836612638148616, 4548156938094161430, 17975544077230730891]
-reinforce_pool:
-  removed: [smart_marksman, mass_produced_wasp, extended_range_arclight, extended_range_sabertooth, assault_raiden, strike_hound, incendiary_bomb, orbital_javelin]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, wasp.mass_produced, arclight.extended_range, sabertooth.extended_range, raiden.assault, hound.strike, incendiary_bomb, orbital_javelin]
+    offers:
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: centurion_2x_lv1, unit: centurion, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [596354614474089590, 13472006494989805029, 823278303012372660, 7778380129369728847]
   reactor_core: 1546
@@ -532,7 +546,9 @@ blue:
   - {index: 0, name: incendiary_bomb, cooldown: 2}
   - {index: 1, name: orbital_javelin, cooldown: 3}
   next_index: {unit: 16, contraption: 1}
-  officers: [giant_specialist, assault_raiden]
+  perks: [giant_specialist]
+  variants:
+    raiden: [assault]
   techs:
     sabertooth: [range_enhancement]
     hound: [range_enhancement]
@@ -562,7 +578,7 @@ red:
   unlocked_units: [marksman, mustang, crawler, arclight, fire_badger, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 21, contraption: 4}
-  officers: [advanced_targeting_system, cost_control_specialist]
+  perks: [advanced_targeting_system, cost_control_specialist]
   techs:
     marksman: [range_enhancement]
     arclight: [range_enhancement, charged_shot]

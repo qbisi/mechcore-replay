@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -138,7 +138,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [1991421337708891523, 14490255010396386379, 7612172765886249791, 15025671283936901743]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_crawler, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: officer, name: improved_void_eye, cost: 0}
-- {type: officer, name: extended_range_arclight, cost: 50}
-- {type: equipment, name: deployment_module, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, crawler.subsidized, tarantula.elite]
+    offers:
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: variant, name: void_eye.improved, cost: 0}
+    - {type: variant, name: arclight.extended_range, cost: 50}
+    - {type: equipment, name: deployment_module, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1949312032705356955, 4190450274339271305, 6175028870062389309, 15685979677896690323]
   reactor_core: 4079
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [marksman, crawler, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 0, y: -100}, exp: 30/650}
   - {name: marksman, index: 1, value: 100, position: {x: -50, y: -100}, exp: 80/650}
@@ -213,7 +215,7 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -205}, exp: 53/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -5, y: -300}, exp: 275/450}
@@ -237,7 +239,7 @@ blue:
 - {type: move_unit, index: 8, position: {x: -145, y: -190}}
 - {type: move_unit, index: 9, position: {x: 145, y: -190}}
 red:
-- {type: choose_reinforce_item, index: 0, name: improved_sandworm}
+- {type: choose_reinforce_item, index: 0, name: sandworm.improved}
 - {type: active_energy_tower_skill, name: elite_recruitment}
 - {type: buy_unit, name: marksman}
 - {type: buy_unit, name: marksman}
@@ -248,14 +250,16 @@ red:
 kind: state
 round: 3
 random_state: [15348912858460859563, 8447040726054705045, 1655498029461563694, 12404208879955611731]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_crawler, improved_sandworm, elite_tarantula]
-reinforce_offers:
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: equipment, name: barrier, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, crawler.subsidized, sandworm.improved, tarantula.elite]
+    offers:
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1949312032705356955, 4190450274339271305, 6175028870062389309, 15685979677896690323]
   reactor_core: 3679
@@ -263,7 +267,7 @@ blue:
   unlocked_units: [marksman, crawler, typhoon, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 0, y: -100}, exp: 164/650}
   - {name: marksman, index: 1, value: 100, position: {x: -50, y: -100}, exp: 125/650}
@@ -286,7 +290,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [training_specialist, improved_sandworm]
+  perks: [training_specialist]
+  variants:
+    sandworm: [improved]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -205}, exp: 111/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -5, y: -300}, exp: 313/450}
@@ -327,14 +333,16 @@ red:
 kind: state
 round: 4
 random_state: [2725264146655902307, 3258943285397176861, 8854491757771554487, 40773735962290370]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_crawler, improved_sandworm, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, crawler.subsidized, sandworm.improved, tarantula.elite]
+    offers:
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: scorpion_1x_lv2, unit: scorpion, level: 2, squads: 1, cost: 50}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [1949312032705356955, 4190450274339271305, 6175028870062389309, 15685979677896690323]
   reactor_core: 3679
@@ -344,7 +352,7 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 13, contraption: 1}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     tarantula: [range_enhancement]
   units:
@@ -374,7 +382,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 11, contraption: 0}
-  officers: [training_specialist, improved_sandworm]
+  perks: [training_specialist]
+  variants:
+    sandworm: [improved]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 140, y: -205}, exp: 188/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -5, y: -300}, exp: 359/450}
@@ -421,14 +431,16 @@ red:
 kind: state
 round: 5
 random_state: [1062348121442071678, 11047176517696553885, 306428098521993460, 2501096656151902756]
-reinforce_pool:
-  removed: [extended_range_fortress, subsidized_marksman, subsidized_crawler, assault_scorpion, improved_sandworm, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.extended_range, marksman.subsidized, crawler.subsidized, scorpion.assault, sandworm.improved, tarantula.elite]
+    offers:
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1949312032705356955, 4190450274339271305, 6175028870062389309, 15685979677896690323]
   reactor_core: 3679
@@ -440,7 +452,7 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 2}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 1}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     scorpion: [range_enhancement]
     tarantula: [range_enhancement]
@@ -473,7 +485,9 @@ red:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 14, contraption: 1}
-  officers: [training_specialist, improved_sandworm]
+  perks: [training_specialist]
+  variants:
+    sandworm: [improved]
   techs:
     marksman: [range_enhancement]
   units:
@@ -524,14 +538,16 @@ red:
 kind: state
 round: 6
 random_state: [7912600774724437991, 11066553562200340862, 15691551772626583655, 10660563430982733044]
-reinforce_pool:
-  removed: [equipment_expansion, extended_range_fortress, subsidized_marksman, subsidized_crawler, assault_scorpion, improved_sandworm, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
-- {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
-- {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [equipment_expansion, fortress.extended_range, marksman.subsidized, crawler.subsidized, scorpion.assault, sandworm.improved, tarantula.elite]
+    offers:
+    - {type: unit, name: vortex_3x_lv2, unit: vortex, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
+    - {type: unit, name: void_eye_3x_lv2, unit: void_eye, level: 2, squads: 3, cost: 50}
+    - {type: unit, name: sledgehammer_2x_lv2, unit: sledgehammer, level: 2, squads: 2, cost: 150}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [1949312032705356955, 4190450274339271305, 6175028870062389309, 15685979677896690323]
   reactor_core: 3679
@@ -543,7 +559,7 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 18, contraption: 4}
-  officers: [equipment_expansion, typhoon_specialist]
+  perks: [equipment_expansion, typhoon_specialist]
   techs:
     scorpion: [range_enhancement]
     tarantula: [range_enhancement]
@@ -581,7 +597,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 2}
-  officers: [training_specialist, advanced_offensive_tactics, improved_sandworm]
+  perks: [training_specialist, advanced_offensive_tactics]
+  variants:
+    sandworm: [improved]
   techs:
     marksman: [range_enhancement]
   units:
@@ -639,15 +657,17 @@ red:
 kind: state
 round: 7
 random_state: [11358457099655407713, 2114472882327771307, 5589093547195802994, 16086189356094966756]
-reinforce_pool:
-  removed: [equipment_expansion, extended_range_fortress, subsidized_marksman, assault_vulcan, subsidized_crawler, elite_sledgehammer, assault_scorpion, improved_sandworm, elite_tarantula, mass_produced_farseer]
-  added: [mass_produced_sledgehammer]
-reinforce_offers:
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: orbital_javelin, cost: 200}
-- {type: equipment, name: haste_module, cost: 0}
-- {type: officer, name: mass_production_fire_control_system, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [equipment_expansion, fortress.extended_range, marksman.subsidized, vulcan.assault, crawler.subsidized, sledgehammer.elite, scorpion.assault, sandworm.improved, tarantula.elite, farseer.mass_produced]
+      added: [sledgehammer.mass_produced]
+    offers:
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: orbital_javelin, cost: 200}
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: perk, name: mass_production_fire_control_system, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [1949312032705356955, 4190450274339271305, 6175028870062389309, 15685979677896690323]
   reactor_core: 3479
@@ -659,7 +679,7 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 22, contraption: 5}
-  officers: [equipment_expansion, typhoon_specialist]
+  perks: [equipment_expansion, typhoon_specialist]
   techs:
     marksman: [range_enhancement]
     scorpion: [range_enhancement]
@@ -701,7 +721,9 @@ red:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 2}
-  officers: [training_specialist, advanced_offensive_tactics, improved_sandworm]
+  perks: [training_specialist, advanced_offensive_tactics]
+  variants:
+    sandworm: [improved]
   techs:
     fortress: [barrier]
     marksman: [range_enhancement]

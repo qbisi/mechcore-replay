@@ -120,7 +120,7 @@ blue:
   unlocked_units: [fang, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: fang, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [steel_ball, crawler]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -173,14 +173,16 @@ red:
 kind: state
 round: 2
 random_state: [5203167769920810810, 15191375609061894075, 1987870643573457864, 6005545349085305714]
-reinforce_pool:
-  removed: [subsidized_steel_ball, elite_fang, subsidized_crawler, mass_produced_sledgehammer, assault_raiden]
-reinforce_offers:
-- {type: officer, name: berserk_rhino, cost: 0}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: officer, name: extended_range_stormcaller, cost: 50}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, fang.elite, crawler.subsidized, sledgehammer.mass_produced, raiden.assault]
+    offers:
+    - {type: variant, name: rhino.berserk, cost: 0}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: variant, name: stormcaller.extended_range, cost: 50}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4569296532250560602, 13039134784596250142, 11044638453762616671, 5818885026402526678]
   reactor_core: 4600
@@ -188,7 +190,7 @@ blue:
   unlocked_units: [fang, sledgehammer, raiden]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 6, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -230, y: -185}, exp: 134/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -100, y: -115}, exp: 123/600, rotated: true}
@@ -205,7 +207,7 @@ red:
   unlocked_units: [steel_ball, crawler, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [speed_specialist]
+  perks: [speed_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 280, y: -45}, exp: 12/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -280, y: -45}, exp: 24/450, rotated: true}
@@ -225,7 +227,7 @@ blue:
 - {type: move_unit, index: 6, position: {x: 275, y: -170}}
 - {type: unlock_unit, name: wasp}
 red:
-- {type: choose_reinforce_item, index: 1, name: extended_range_phantom_ray}
+- {type: choose_reinforce_item, index: 1, name: phantom_ray.extended_range}
 - {type: unlock_unit, name: phantom_ray}
 - {type: buy_unit, name: phantom_ray}
 - {type: buy_unit, name: hound}
@@ -236,14 +238,16 @@ red:
 kind: state
 round: 3
 random_state: [7713922665260887593, 5853224117865645150, 12246610584859803374, 4759020369423414205]
-reinforce_pool:
-  removed: [subsidized_steel_ball, elite_fang, subsidized_crawler, mass_produced_sledgehammer, extended_range_phantom_ray, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: equipment, name: haste_module, cost: 0}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: equipment, name: explosive_ammo, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, fang.elite, crawler.subsidized, sledgehammer.mass_produced, phantom_ray.extended_range, raiden.assault, hound.strike]
+    offers:
+    - {type: equipment, name: haste_module, cost: 0}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: equipment, name: explosive_ammo, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4569296532250560602, 13039134784596250142, 11044638453762616671, 5818885026402526678]
   reactor_core: 3991
@@ -251,7 +255,7 @@ blue:
   unlocked_units: [wasp, fang, sledgehammer, raiden]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: fang, index: 0, value: 100, position: {x: -230, y: -185}, exp: 248/600, rotated: true}
   - {name: fang, index: 1, value: 100, position: {x: -100, y: -115}, exp: 225/600, rotated: true}
@@ -269,7 +273,9 @@ red:
   unlocked_units: [steel_ball, crawler, phantom_ray, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 1}
-  officers: [speed_specialist, extended_range_phantom_ray]
+  perks: [speed_specialist]
+  variants:
+    phantom_ray: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: 280, y: -45}, exp: 24/450, rotated: true}
   - {name: crawler, index: 1, value: 100, position: {x: -280, y: -45}, exp: 24/450, rotated: true}
@@ -307,14 +313,16 @@ red:
 kind: state
 round: 4
 random_state: [3590202061560502010, 4959238172541496295, 14564117389167107781, 13313532793056621835]
-reinforce_pool:
-  removed: [subsidized_steel_ball, elite_fang, subsidized_crawler, mass_produced_sledgehammer, extended_range_phantom_ray, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
-- {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [steel_ball.subsidized, fang.elite, crawler.subsidized, sledgehammer.mass_produced, phantom_ray.extended_range, raiden.assault, hound.strike]
+    offers:
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: fire_badger_1x_lv3, unit: fire_badger, level: 3, squads: 1, cost: 0}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [4569296532250560602, 13039134784596250142, 11044638453762616671, 5818885026402526678]
   reactor_core: 3857
@@ -322,7 +330,7 @@ blue:
   unlocked_units: [wasp, mustang, fang, sledgehammer, raiden]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     wasp: [electromagnetic_shot]
   units:
@@ -345,7 +353,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 1}
-  officers: [efficient_giant_manufacturing, speed_specialist, extended_range_phantom_ray]
+  perks: [efficient_giant_manufacturing, speed_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     hound: [incendiary_bomb]
   units:
@@ -391,14 +401,16 @@ red:
 kind: state
 round: 5
 random_state: [425921707391734337, 2091304894279336478, 5789873531518473192, 4956162326992282038]
-reinforce_pool:
-  removed: [berserk_rhino, improved_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, mass_produced_sledgehammer, extended_range_phantom_ray, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: officer, name: assault_vulcan, cost: 0}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [rhino.berserk, wasp.improved, steel_ball.subsidized, fang.elite, crawler.subsidized, sledgehammer.mass_produced, phantom_ray.extended_range, raiden.assault, hound.strike]
+    offers:
+    - {type: variant, name: vulcan.assault, cost: 0}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4569296532250560602, 13039134784596250142, 11044638453762616671, 5818885026402526678]
   reactor_core: 3522
@@ -406,7 +418,7 @@ blue:
   unlocked_units: [marksman, rhino, wasp, mustang, fang, sledgehammer, raiden]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 13, contraption: 0}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     rhino: [field_maintenance, combat_evolvement]
     wasp: [electromagnetic_shot]
@@ -434,7 +446,9 @@ red:
   blueprints: [attack_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 14, contraption: 2}
-  officers: [efficient_giant_manufacturing, speed_specialist, extended_range_phantom_ray]
+  perks: [efficient_giant_manufacturing, speed_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     rhino: [field_maintenance]
     hound: [incendiary_bomb]
@@ -484,14 +498,16 @@ red:
 kind: state
 round: 6
 random_state: [9433200302579280986, 912574278870660813, 17181166558650120870, 14158755445201347958]
-reinforce_pool:
-  removed: [berserk_rhino, improved_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, mass_produced_sledgehammer, extended_range_phantom_ray, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
-- {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
-- {type: unit, name: marksman_2x_lv4, unit: marksman, level: 4, squads: 2, cost: 150}
-- {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [rhino.berserk, wasp.improved, steel_ball.subsidized, fang.elite, crawler.subsidized, sledgehammer.mass_produced, phantom_ray.extended_range, raiden.assault, hound.strike]
+    offers:
+    - {type: unit, name: typhoon_1x_lv3, unit: typhoon, level: 3, squads: 1, cost: 200}
+    - {type: unit, name: sandworm_1x_lv1, unit: sandworm, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: marksman_2x_lv4, unit: marksman, level: 4, squads: 2, cost: 150}
+    - {type: unit, name: scorpion_2x_lv1, unit: scorpion, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [4569296532250560602, 13039134784596250142, 11044638453762616671, 5818885026402526678]
   reactor_core: 3522
@@ -501,7 +517,7 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 16, contraption: 1}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     rhino: [field_maintenance, combat_evolvement]
     wasp: [electromagnetic_shot]
@@ -534,7 +550,9 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 3}
   next_index: {unit: 16, contraption: 2}
-  officers: [efficient_giant_manufacturing, speed_specialist, extended_range_phantom_ray]
+  perks: [efficient_giant_manufacturing, speed_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     rhino: [field_maintenance]
     hound: [incendiary_bomb]
@@ -586,15 +604,17 @@ red:
 kind: state
 round: 7
 random_state: [15714073825714957727, 18184849273903148856, 2864457013635355169, 1515132488755608386]
-reinforce_pool:
-  removed: [elite_marksman, improved_melting_point, berserk_rhino, improved_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, mass_produced_sledgehammer, extended_range_phantom_ray, assault_raiden, strike_hound]
-  added: [extended_range_marksman]
-reinforce_offers:
-- {type: equipment, name: dominion_core, cost: 100}
-- {type: commander_skill, name: incendiary_bomb, cost: 100}
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.elite, melting_point.improved, rhino.berserk, wasp.improved, steel_ball.subsidized, fang.elite, crawler.subsidized, sledgehammer.mass_produced, phantom_ray.extended_range, raiden.assault, hound.strike]
+      added: [marksman.extended_range]
+    offers:
+    - {type: equipment, name: dominion_core, cost: 100}
+    - {type: commander_skill, name: incendiary_bomb, cost: 100}
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4569296532250560602, 13039134784596250142, 11044638453762616671, 5818885026402526678]
   reactor_core: 2721
@@ -604,7 +624,7 @@ blue:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 2}
   next_index: {unit: 18, contraption: 2}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     melting_point: [electromagnetic_barrage]
     rhino: [field_maintenance, combat_evolvement]
@@ -641,7 +661,9 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 2}
   next_index: {unit: 20, contraption: 2}
-  officers: [efficient_giant_manufacturing, speed_specialist, extended_range_phantom_ray]
+  perks: [efficient_giant_manufacturing, speed_specialist]
+  variants:
+    phantom_ray: [extended_range]
   techs:
     marksman: [doubleshot]
     rhino: [field_maintenance]
@@ -687,7 +709,7 @@ blue:
 - {type: unlock_unit, name: vulcan}
 - {type: release_commander_skill, index: 1, name: incendiary_bomb, target: {area: [{x: -3, y: 49}, {x: 136, y: 50}]}}
 red:
-- {type: choose_reinforce_item, index: 2, name: fortified_farseer}
+- {type: choose_reinforce_item, index: 2, name: farseer.fortified}
 - {type: buy_unit, name: farseer}
 - {type: buy_unit, name: phantom_ray}
 - {type: upgrade_technology, unit: centurion, tech: summon_hounds}
@@ -703,15 +725,17 @@ red:
 kind: state
 round: 8
 random_state: [15738085390508880082, 16414622860677774662, 3352935561446532927, 2351831821390858527]
-reinforce_pool:
-  removed: [improved_fortress, elite_marksman, improved_melting_point, berserk_rhino, improved_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, mass_produced_sledgehammer, extended_range_phantom_ray, fortified_farseer, assault_raiden, strike_hound, incendiary_bomb]
-  added: [extended_range_fortress, extended_range_marksman]
-reinforce_offers:
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: tank_production_line, cost: 200}
-- {type: equipment, name: portable_shield, cost: 150}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.elite, melting_point.improved, rhino.berserk, wasp.improved, steel_ball.subsidized, fang.elite, crawler.subsidized, sledgehammer.mass_produced, phantom_ray.extended_range, farseer.fortified, raiden.assault, hound.strike, incendiary_bomb]
+      added: [fortress.extended_range, marksman.extended_range]
+    offers:
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: tank_production_line, cost: 200}
+    - {type: equipment, name: portable_shield, cost: 150}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [4569296532250560602, 13039134784596250142, 11044638453762616671, 5818885026402526678]
   reactor_core: 1244
@@ -722,7 +746,7 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 1}
   - {index: 1, name: incendiary_bomb, cooldown: 3}
   next_index: {unit: 20, contraption: 3}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     fortress: [anti_air_barrage]
     melting_point: [energy_absorption, electromagnetic_barrage]
@@ -762,7 +786,10 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 1}
   next_index: {unit: 22, contraption: 3}
-  officers: [efficient_giant_manufacturing, speed_specialist, extended_range_phantom_ray, fortified_farseer]
+  perks: [efficient_giant_manufacturing, speed_specialist]
+  variants:
+    phantom_ray: [extended_range]
+    farseer: [fortified]
   techs:
     marksman: [doubleshot]
     rhino: [field_maintenance]
@@ -827,15 +854,17 @@ red:
 kind: state
 round: 9
 random_state: [1129841035676338236, 7126079860882778085, 13041610536975716698, 14678044387511709398]
-reinforce_pool:
-  removed: [improved_fortress, elite_marksman, improved_melting_point, berserk_rhino, improved_wasp, subsidized_steel_ball, elite_fang, subsidized_crawler, mass_produced_sledgehammer, extended_range_phantom_ray, fortified_farseer, assault_raiden, strike_hound, incendiary_bomb]
-  added: [extended_range_fortress, extended_range_marksman]
-reinforce_offers:
-- {type: unit, name: vulcan_2x_lv1, unit: vulcan, level: 1, squads: 2, cost: 250}
-- {type: unit, name: sandworm_1x_lv2, unit: sandworm, level: 2, squads: 1, cost: 200}
-- {type: unit, name: tarantula_2x_lv3, unit: tarantula, level: 3, squads: 2, cost: 250}
-- {type: unit, name: stormcaller_2x_lv3, unit: stormcaller, level: 3, squads: 2, cost: 200}
-- {type: supply, name: refund_500, cost: -500}
+mode_state:
+  reinforce:
+    pool:
+      removed: [fortress.improved, marksman.elite, melting_point.improved, rhino.berserk, wasp.improved, steel_ball.subsidized, fang.elite, crawler.subsidized, sledgehammer.mass_produced, phantom_ray.extended_range, farseer.fortified, raiden.assault, hound.strike, incendiary_bomb]
+      added: [fortress.extended_range, marksman.extended_range]
+    offers:
+    - {type: unit, name: vulcan_2x_lv1, unit: vulcan, level: 1, squads: 2, cost: 250}
+    - {type: unit, name: sandworm_1x_lv2, unit: sandworm, level: 2, squads: 1, cost: 200}
+    - {type: unit, name: tarantula_2x_lv3, unit: tarantula, level: 3, squads: 2, cost: 250}
+    - {type: unit, name: stormcaller_2x_lv3, unit: stormcaller, level: 3, squads: 2, cost: 200}
+    - {type: supply, name: refund_500, cost: -500}
 blue:
   random_state: [4569296532250560602, 13039134784596250142, 11044638453762616671, 5818885026402526678]
   reactor_core: 454
@@ -846,7 +875,7 @@ blue:
   - {index: 0, name: underground_threat, cooldown: 0}
   - {index: 1, name: incendiary_bomb, cooldown: 2}
   next_index: {unit: 22, contraption: 5}
-  officers: [giant_specialist, efficient_giant_manufacturing]
+  perks: [giant_specialist, efficient_giant_manufacturing]
   techs:
     fortress: [anti_air_barrage]
     melting_point: [energy_absorption, electromagnetic_barrage]
@@ -889,7 +918,10 @@ red:
   battle_skills:
   - {index: 0, name: underground_threat, cooldown: 0}
   next_index: {unit: 24, contraption: 5}
-  officers: [efficient_giant_manufacturing, speed_specialist, extended_range_phantom_ray, fortified_farseer]
+  perks: [efficient_giant_manufacturing, speed_specialist]
+  variants:
+    phantom_ray: [extended_range]
+    farseer: [fortified]
   techs:
     marksman: [doubleshot]
     rhino: [field_maintenance]

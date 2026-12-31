@@ -122,7 +122,7 @@ blue:
   unlocked_units: [crawler, sledgehammer]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -139,7 +139,7 @@ red:
   unlocked_units: [typhoon, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: vortex, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: vortex, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [8258046045462910850, 17417155939827415185, 17973727019209487870, 14122811177658576337]
-reinforce_pool:
-  removed: [subsidized_crawler, mass_produced_sledgehammer, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_farseer, cost: 0}
-- {type: commander_skill, name: mobile_beacon_card, cost: 0}
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: improved_sandworm, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, sledgehammer.mass_produced, tarantula.improved, hound.strike]
+    offers:
+    - {type: variant, name: farseer.mass_produced, cost: 0}
+    - {type: commander_skill, name: mobile_beacon_card, cost: 0}
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: variant, name: sandworm.improved, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10333128292140562606, 11665283356997266717, 9513886665049703590, 5675025112997096754]
   reactor_core: 3900
@@ -193,7 +195,7 @@ blue:
   unlocked_units: [crawler, sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [aerial_specialist]
+  perks: [aerial_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -265, y: -230}, exp: 149/450}
   - {name: crawler, index: 1, value: 100, position: {x: 5, y: -250}, exp: 20/450}
@@ -212,7 +214,7 @@ red:
   unlocked_units: [crawler, typhoon, tarantula, vortex]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   units:
   - {name: vortex, index: 0, value: 100, position: {x: -90, y: -170}, exp: 248/750}
   - {name: vortex, index: 1, value: 100, position: {x: 80, y: -170}, exp: 236/750}
@@ -228,7 +230,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 3, name: improved_sandworm}
+- {type: choose_reinforce_item, index: 3, name: sandworm.improved}
 - {type: buy_unit, name: sledgehammer}
 - {type: buy_unit, name: hound}
 - {type: move_unit, index: 7, position: {x: 195, y: -170}}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [16177986180860152922, 2548326100056322070, 8895400276417278491, 12873935172433716287]
-reinforce_pool:
-  removed: [subsidized_crawler, mass_produced_sledgehammer, improved_sandworm, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: equipment, name: barrier, cost: 100}
-- {type: commander_skill, name: electromagnetic_impact, cost: 50}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, sledgehammer.mass_produced, sandworm.improved, tarantula.improved, hound.strike]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: equipment, name: barrier, cost: 100}
+    - {type: commander_skill, name: electromagnetic_impact, cost: 50}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10333128292140562606, 11665283356997266717, 9513886665049703590, 5675025112997096754]
   reactor_core: 3300
@@ -261,7 +265,9 @@ blue:
   unlocked_units: [crawler, sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 9, contraption: 0}
-  officers: [aerial_specialist, improved_sandworm]
+  perks: [aerial_specialist]
+  variants:
+    sandworm: [improved]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -265, y: -230}, exp: 291/450}
   - {name: crawler, index: 1, value: 100, position: {x: 5, y: -250}, exp: 71/450}
@@ -285,7 +291,7 @@ red:
   battle_skills:
   - {index: 0, name: mobile_beacon_card, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -327,14 +333,16 @@ red:
 kind: state
 round: 4
 random_state: [10971441093783550183, 5990973337538518623, 3268120912997516331, 10917784976193161650]
-reinforce_pool:
-  removed: [subsidized_crawler, mass_produced_sledgehammer, improved_sandworm, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
-- {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [crawler.subsidized, sledgehammer.mass_produced, sandworm.improved, tarantula.improved, hound.strike]
+    offers:
+    - {type: unit, name: void_eye_2x_lv3, unit: void_eye, level: 3, squads: 2, cost: 100}
+    - {type: unit, name: phantom_ray_1x_lv3, unit: phantom_ray, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [10333128292140562606, 11665283356997266717, 9513886665049703590, 5675025112997096754]
   reactor_core: 2346
@@ -342,7 +350,9 @@ blue:
   unlocked_units: [crawler, sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 11, contraption: 0}
-  officers: [aerial_specialist, efficient_giant_manufacturing, improved_sandworm]
+  perks: [aerial_specialist, efficient_giant_manufacturing]
+  variants:
+    sandworm: [improved]
   techs:
     hound: [chamber_compression]
   units:
@@ -371,7 +381,7 @@ red:
   - {index: 0, name: mobile_beacon_card, cooldown: 0}
   - {index: 1, name: rhino_assault, cooldown: 3}
   next_index: {unit: 12, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     vortex: [machine_learning]
   units:
@@ -420,14 +430,16 @@ red:
 kind: state
 round: 5
 random_state: [2979545473176182211, 10471803484112707583, 3331862927614367656, 5031576112908011066]
-reinforce_pool:
-  removed: [subsidized_mustang, subsidized_crawler, mass_produced_sledgehammer, mass_produced_wraith, improved_sandworm, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: advanced_power_system, cost: 100}
-- {type: officer, name: extended_range_phoenix, cost: 0}
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: equipment, name: enhancement_module, cost: 200}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [mustang.subsidized, crawler.subsidized, sledgehammer.mass_produced, wraith.mass_produced, sandworm.improved, tarantula.improved, hound.strike]
+    offers:
+    - {type: perk, name: advanced_power_system, cost: 100}
+    - {type: variant, name: phoenix.extended_range, cost: 0}
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: equipment, name: enhancement_module, cost: 200}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [10333128292140562606, 11665283356997266717, 9513886665049703590, 5675025112997096754]
   reactor_core: 1131
@@ -438,7 +450,9 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [aerial_specialist, efficient_giant_manufacturing, improved_sandworm]
+  perks: [aerial_specialist, efficient_giant_manufacturing]
+  variants:
+    sandworm: [improved]
   techs:
     hound: [chamber_compression]
   units:
@@ -470,7 +484,7 @@ red:
   - {index: 1, name: rhino_assault, cooldown: 2}
   - {index: 2, name: field_recovery, cooldown: 0}
   next_index: {unit: 15, contraption: 0}
-  officers: [typhoon_specialist]
+  perks: [typhoon_specialist]
   techs:
     vortex: [machine_learning]
   units:

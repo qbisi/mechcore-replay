@@ -120,7 +120,7 @@ blue:
   unlocked_units: [crawler, fire_badger, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [marksman, sabertooth, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: 20, y: -160}}
@@ -170,14 +170,16 @@ red:
 kind: state
 round: 2
 random_state: [13460962102913197674, 5753817590072416411, 8867720710583058039, 1584602795604441431]
-reinforce_pool:
-  removed: [subsidized_marksman, subsidized_crawler, extended_range_sabertooth, improved_tarantula]
-reinforce_offers:
-- {type: officer, name: fortified_farseer, cost: 0}
-- {type: equipment, name: photon_coating, cost: 0}
-- {type: officer, name: improved_melting_point, cost: 0}
-- {type: officer, name: mass_produced_sledgehammer, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, crawler.subsidized, sabertooth.extended_range, tarantula.improved]
+    offers:
+    - {type: variant, name: farseer.fortified, cost: 0}
+    - {type: equipment, name: photon_coating, cost: 0}
+    - {type: variant, name: melting_point.improved, cost: 0}
+    - {type: variant, name: sledgehammer.mass_produced, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9043199075436806108, 3815636593578939370, 6747200024125626024, 14585546289309402336]
   reactor_core: 3400
@@ -185,7 +187,7 @@ blue:
   unlocked_units: [crawler, fire_badger, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fire_badger_specialist]
+  perks: [fire_badger_specialist]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -203,7 +205,7 @@ red:
   unlocked_units: [marksman, crawler, sabertooth, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [sabertooth_specialist]
+  perks: [sabertooth_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -100, y: -170}, exp: 113/650}
   - {name: marksman, index: 1, value: 100, position: {x: -160, y: -160}, exp: 255/650}
@@ -218,12 +220,12 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: improved_melting_point}
+- {type: choose_reinforce_item, index: 2, name: melting_point.improved}
 - {type: buy_unit, name: fire_badger}
 - {type: move_unit, index: 5, position: {x: -15, y: -200}}
 - {type: unlock_unit, name: melting_point}
 red:
-- {type: choose_reinforce_item, index: 2, name: improved_melting_point}
+- {type: choose_reinforce_item, index: 2, name: melting_point.improved}
 - {type: unlock_unit, name: void_eye}
 - {type: buy_unit, name: void_eye}
 - {type: buy_unit, name: void_eye}
@@ -235,14 +237,16 @@ red:
 kind: state
 round: 3
 random_state: [5704662778345783702, 9204290938132310477, 11208168213579978713, 13986301071344354653]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_melting_point, subsidized_crawler, extended_range_sabertooth, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: officer, name: mass_produced_sandworm, cost: 0}
-- {type: commander_skill, name: redeployment, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: efficient_tech_research, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, melting_point.improved, crawler.subsidized, sabertooth.extended_range, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: variant, name: sandworm.mass_produced, cost: 0}
+    - {type: commander_skill, name: redeployment, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: perk, name: efficient_tech_research, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [9043199075436806108, 3815636593578939370, 6747200024125626024, 14585546289309402336]
   reactor_core: 2502
@@ -250,7 +254,9 @@ blue:
   unlocked_units: [melting_point, crawler, fire_badger, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fire_badger_specialist, improved_melting_point]
+  perks: [fire_badger_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -271,7 +277,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 10, contraption: 0}
-  officers: [sabertooth_specialist, improved_melting_point]
+  perks: [sabertooth_specialist]
+  variants:
+    melting_point: [improved]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: -100, y: -170}, exp: 171/650}
   - {name: marksman, index: 1, value: 100, position: {x: -160, y: -160}, exp: 516/650}
@@ -308,14 +316,16 @@ red:
 kind: state
 round: 4
 random_state: [1437870114124401799, 11161519750751715671, 10977841779825072851, 15360204099553162589]
-reinforce_pool:
-  removed: [subsidized_marksman, improved_melting_point, subsidized_crawler, extended_range_sabertooth, improved_tarantula, improved_void_eye]
-reinforce_offers:
-- {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
-- {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
-- {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
-- {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
-- {type: supply, name: refund_150, cost: -150}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.subsidized, melting_point.improved, crawler.subsidized, sabertooth.extended_range, tarantula.improved, void_eye.improved]
+    offers:
+    - {type: unit, name: rhino_2x_lv1, unit: rhino, level: 1, squads: 2, cost: 0}
+    - {type: unit, name: fortress_1x_lv1, unit: fortress, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: vulcan_1x_lv1, unit: vulcan, level: 1, squads: 1, cost: 100}
+    - {type: unit, name: stormcaller_2x_lv1, unit: stormcaller, level: 1, squads: 2, cost: 0}
+    - {type: supply, name: refund_150, cost: -150}
 blue:
   random_state: [9043199075436806108, 3815636593578939370, 6747200024125626024, 14585546289309402336]
   reactor_core: 1903
@@ -323,7 +333,9 @@ blue:
   unlocked_units: [melting_point, crawler, sledgehammer, fire_badger, sabertooth]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 8, contraption: 0}
-  officers: [fire_badger_specialist, improved_melting_point]
+  perks: [fire_badger_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     sabertooth: [field_maintenance]
   units:
@@ -345,7 +357,9 @@ red:
   blueprints: [attack_enhancement, defense_enhancement]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 12, contraption: 0}
-  officers: [efficient_tech_research, sabertooth_specialist, improved_melting_point]
+  perks: [efficient_tech_research, sabertooth_specialist]
+  variants:
+    melting_point: [improved]
   techs:
     sabertooth: [field_maintenance]
   units:

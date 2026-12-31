@@ -120,7 +120,7 @@ blue:
   unlocked_units: [marksman, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: marksman, index: 1, value: 100, source: joined, position: {x: -20, y: -160}}
@@ -136,7 +136,7 @@ red:
   unlocked_units: [sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, source: joined, position: {x: 0, y: -160}}
   - {name: hound, index: 1, value: 100, source: joined, position: {x: 0, y: -140}}
@@ -174,12 +174,14 @@ red:
 kind: state
 round: 2
 random_state: [14863160010902427474, 10960031766242845192, 3102569660839030297, 2620674764484802503]
-reinforce_offers:
-- {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
-- {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
-- {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
-- {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    offers:
+    - {type: unit, name: fire_badger_1x_lv1, unit: fire_badger, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: arclight_1x_lv3, unit: arclight, level: 3, squads: 1, cost: 50}
+    - {type: unit, name: phoenix_1x_lv1, unit: phoenix, level: 1, squads: 1, cost: 50}
+    - {type: unit, name: rhino_1x_lv1, unit: rhino, level: 1, squads: 1, cost: 50}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6413119921387356563, 164122024371473370, 15976768387882144146, 1717621698207164653]
   reactor_core: 4800
@@ -187,7 +189,7 @@ blue:
   unlocked_units: [marksman, crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 80, y: -140}, exp: 197/650}
   - {name: marksman, index: 1, value: 100, position: {x: -90, y: -140}, exp: 456/650}
@@ -205,7 +207,7 @@ red:
   unlocked_units: [crawler, sledgehammer, hound]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 7, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -140, y: -190}, exp: 250/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 31/750}
@@ -246,14 +248,16 @@ red:
 kind: state
 round: 3
 random_state: [10710308267535080283, 18210300968663061079, 14445852919332229303, 4261156679521095720]
-reinforce_pool:
-  removed: [smart_marksman, elite_crawler, mass_produced_sledgehammer, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_laser_sight, cost: 100}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: officer, name: elite_hacker, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, crawler.elite, sledgehammer.mass_produced, tarantula.improved, hound.strike]
+    offers:
+    - {type: perk, name: mass_produced_laser_sight, cost: 100}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: variant, name: hacker.elite, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6413119921387356563, 164122024371473370, 15976768387882144146, 1717621698207164653]
   reactor_core: 4393
@@ -264,7 +268,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 10, contraption: 0}
-  officers: [giant_specialist]
+  perks: [giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 80, y: -140}, exp: 428/650}
   - {name: marksman, index: 1, value: 100, position: {x: -90, y: -140}, exp: 650/650}
@@ -286,7 +290,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 11, contraption: 0}
-  officers: [fortified_specialist]
+  perks: [fortified_specialist]
   units:
   - {name: hound, index: 0, value: 100, position: {x: -140, y: -190}, exp: 622/750}
   - {name: hound, index: 1, value: 100, position: {x: 0, y: -190}, exp: 406/750}
@@ -333,14 +337,16 @@ red:
 kind: state
 round: 4
 random_state: [18347271797807888100, 9488612874562254566, 9285428927603795584, 8425325735509285390]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_mustang, elite_crawler, mass_produced_sledgehammer, improved_tarantula, strike_hound]
-reinforce_offers:
-- {type: commander_skill, name: rhino_assault, cost: 50}
-- {type: officer, name: mass_produced_fire_control_system, cost: 100}
-- {type: commander_skill, name: redeployment, cost: 0}
-- {type: officer, name: efficient_giant_manufacturing, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.subsidized, crawler.elite, sledgehammer.mass_produced, tarantula.improved, hound.strike]
+    offers:
+    - {type: commander_skill, name: rhino_assault, cost: 50}
+    - {type: perk, name: mass_produced_fire_control_system, cost: 100}
+    - {type: commander_skill, name: redeployment, cost: 0}
+    - {type: perk, name: efficient_giant_manufacturing, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6413119921387356563, 164122024371473370, 15976768387882144146, 1717621698207164653]
   reactor_core: 3785
@@ -351,7 +357,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 1}
-  officers: [mass_produced_laser_sight, giant_specialist]
+  perks: [mass_produced_laser_sight, giant_specialist]
   units:
   - {name: marksman, index: 0, value: 100, position: {x: 80, y: -140}, exp: 552/650}
   - {name: marksman, index: 1, value: 100, level: 2, position: {x: -90, y: -140}, exp: 239/1465}
@@ -375,7 +381,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 0}
-  officers: [mass_produced_laser_sight, fortified_specialist]
+  perks: [mass_produced_laser_sight, fortified_specialist]
   techs:
     hound: [chamber_compression]
   units:
@@ -421,14 +427,16 @@ red:
 kind: state
 round: 5
 random_state: [14458677619210375734, 18152593904512779271, 10452349629365193556, 3306056345593557955]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_mustang, elite_crawler, mass_produced_sledgehammer, improved_tarantula, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: officer, name: improved_war_factory, cost: 0}
-- {type: equipment, name: mustang_production_line, cost: 200}
-- {type: equipment, name: amplifying_core, cost: 150}
-- {type: officer, name: advanced_offensive_tactics, cost: 350}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.subsidized, crawler.elite, sledgehammer.mass_produced, tarantula.improved, raiden.assault, hound.strike]
+    offers:
+    - {type: variant, name: war_factory.improved, cost: 0}
+    - {type: equipment, name: mustang_production_line, cost: 200}
+    - {type: equipment, name: amplifying_core, cost: 150}
+    - {type: perk, name: advanced_offensive_tactics, cost: 350}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6413119921387356563, 164122024371473370, 15976768387882144146, 1717621698207164653]
   reactor_core: 3765
@@ -439,7 +447,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 14, contraption: 1}
-  officers: [mass_produced_laser_sight, giant_specialist, efficient_giant_manufacturing]
+  perks: [mass_produced_laser_sight, giant_specialist, efficient_giant_manufacturing]
   techs:
     raiden: [range_enhancement]
   units:
@@ -466,7 +474,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 0}
-  officers: [mass_produced_laser_sight, efficient_giant_manufacturing, fortified_specialist]
+  perks: [mass_produced_laser_sight, efficient_giant_manufacturing, fortified_specialist]
   techs:
     hound: [chamber_compression]
   units:
@@ -511,14 +519,16 @@ red:
 kind: state
 round: 6
 random_state: [9190865034070968591, 10737681272471894248, 8367290242349645375, 15903340227069670667]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_mustang, elite_crawler, mass_produced_sledgehammer, improved_tarantula, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
-- {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
-- {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
-- {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_250, cost: -250}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.subsidized, crawler.elite, sledgehammer.mass_produced, tarantula.improved, raiden.assault, hound.strike]
+    offers:
+    - {type: unit, name: phoenix_1x_lv4, unit: phoenix, level: 4, squads: 1, cost: 150}
+    - {type: unit, name: sabertooth_2x_lv2, unit: sabertooth, level: 2, squads: 2, cost: 150}
+    - {type: unit, name: wraith_1x_lv2, unit: wraith, level: 2, squads: 1, cost: 0}
+    - {type: unit, name: farseer_2x_lv1, unit: farseer, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_250, cost: -250}
 blue:
   random_state: [6413119921387356563, 164122024371473370, 15976768387882144146, 1717621698207164653]
   reactor_core: 3765
@@ -529,7 +539,7 @@ blue:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 16, contraption: 2}
-  officers: [mass_produced_laser_sight, advanced_offensive_tactics, giant_specialist, efficient_giant_manufacturing]
+  perks: [mass_produced_laser_sight, advanced_offensive_tactics, giant_specialist, efficient_giant_manufacturing]
   techs:
     mustang: [range_enhancement]
     raiden: [range_enhancement]
@@ -558,7 +568,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 17, contraption: 0}
-  officers: [mass_produced_laser_sight, efficient_giant_manufacturing, fortified_specialist]
+  perks: [mass_produced_laser_sight, efficient_giant_manufacturing, fortified_specialist]
   techs:
     melting_point: [range_enhancement]
     hound: [chamber_compression]
@@ -620,14 +630,16 @@ red:
 kind: state
 round: 7
 random_state: [596160467717650122, 5472058188642556041, 9490204130113434894, 16372116607017350872]
-reinforce_pool:
-  removed: [smart_marksman, improved_melting_point, subsidized_mustang, elite_crawler, mass_produced_sledgehammer, improved_tarantula, mass_produced_farseer, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: officer, name: mass_produced_sabertooth, cost: 0}
-- {type: commander_skill, name: intensive_training, cost: 50}
-- {type: equipment, name: nano_repair_kit, cost: 100}
-- {type: commander_skill, name: shield_airdrop, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, melting_point.improved, mustang.subsidized, crawler.elite, sledgehammer.mass_produced, tarantula.improved, farseer.mass_produced, raiden.assault, hound.strike]
+    offers:
+    - {type: variant, name: sabertooth.mass_produced, cost: 0}
+    - {type: commander_skill, name: intensive_training, cost: 50}
+    - {type: equipment, name: nano_repair_kit, cost: 100}
+    - {type: commander_skill, name: shield_airdrop, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6413119921387356563, 164122024371473370, 15976768387882144146, 1717621698207164653]
   reactor_core: 2415
@@ -639,7 +651,7 @@ blue:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: mobile_beacon, cooldown: 0}
   next_index: {unit: 21, contraption: 2}
-  officers: [mass_produced_laser_sight, advanced_offensive_tactics, giant_specialist, efficient_giant_manufacturing]
+  perks: [mass_produced_laser_sight, advanced_offensive_tactics, giant_specialist, efficient_giant_manufacturing]
   techs:
     mustang: [range_enhancement]
     raiden: [range_enhancement]
@@ -672,7 +684,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 20, contraption: 1}
-  officers: [mass_produced_laser_sight, efficient_giant_manufacturing, fortified_specialist]
+  perks: [mass_produced_laser_sight, efficient_giant_manufacturing, fortified_specialist]
   techs:
     melting_point: [range_enhancement]
     hound: [range_enhancement, chamber_compression]
@@ -738,14 +750,16 @@ red:
 kind: state
 round: 8
 random_state: [2589836422494770888, 15843300032018048101, 4307129244221890220, 15985352863235395778]
-reinforce_pool:
-  removed: [smart_marksman, improved_melting_point, subsidized_mustang, elite_crawler, mass_produced_sledgehammer, mass_produced_scorpion, improved_tarantula, mass_produced_farseer, assault_raiden, strike_hound]
-reinforce_offers:
-- {type: officer, name: assault_fortress, cost: 50}
-- {type: officer, name: advanced_targeting_system, cost: 400}
-- {type: commander_skill, name: electromagnetic_blast, cost: 200}
-- {type: officer, name: extended_range_phantom_ray, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, melting_point.improved, mustang.subsidized, crawler.elite, sledgehammer.mass_produced, scorpion.mass_produced, tarantula.improved, farseer.mass_produced, raiden.assault, hound.strike]
+    offers:
+    - {type: variant, name: fortress.assault, cost: 50}
+    - {type: perk, name: advanced_targeting_system, cost: 400}
+    - {type: commander_skill, name: electromagnetic_blast, cost: 200}
+    - {type: variant, name: phantom_ray.extended_range, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [6413119921387356563, 164122024371473370, 15976768387882144146, 1717621698207164653]
   reactor_core: 1371
@@ -758,7 +772,7 @@ blue:
   - {index: 1, name: mobile_beacon, cooldown: 0}
   - {index: 2, name: intensive_training, cooldown: 1}
   next_index: {unit: 24, contraption: 2}
-  officers: [mass_produced_laser_sight, advanced_offensive_tactics, giant_specialist, efficient_giant_manufacturing]
+  perks: [mass_produced_laser_sight, advanced_offensive_tactics, giant_specialist, efficient_giant_manufacturing]
   techs:
     mustang: [range_enhancement]
     scorpion: [range_enhancement]
@@ -796,7 +810,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: intensive_training, cooldown: 1}
   next_index: {unit: 22, contraption: 1}
-  officers: [mass_produced_laser_sight, efficient_giant_manufacturing, fortified_specialist]
+  perks: [mass_produced_laser_sight, efficient_giant_manufacturing, fortified_specialist]
   techs:
     melting_point: [range_enhancement]
     hound: [range_enhancement, chamber_compression]

@@ -122,7 +122,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 5, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: 5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: 5, y: -180}}
@@ -138,7 +138,7 @@ red:
   unlocked_units: [crawler, tarantula]
   tower_strengthen_levels: [0, 0]
   next_index: {unit: 5, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   units:
   - {name: crawler, index: 0, value: 100, source: joined, position: {x: -5, y: -160}}
   - {name: crawler, index: 1, value: 100, source: joined, position: {x: -5, y: -140}}
@@ -178,14 +178,16 @@ red:
 kind: state
 round: 2
 random_state: [13768891219456917905, 15819650931050115107, 4299720978278111292, 7011452942483393156]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_crawler, mass_produced_sabertooth, elite_tarantula]
-reinforce_offers:
-- {type: officer, name: assault_fang, cost: 0}
-- {type: officer, name: fortified_overlord, cost: 0}
-- {type: officer, name: extended_range_phoenix, cost: 0}
-- {type: officer, name: strike_hound, cost: 0}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, crawler.subsidized, sabertooth.mass_produced, tarantula.elite]
+    offers:
+    - {type: variant, name: fang.assault, cost: 0}
+    - {type: variant, name: overlord.fortified, cost: 0}
+    - {type: variant, name: phoenix.extended_range, cost: 0}
+    - {type: variant, name: hound.strike, cost: 0}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8070179478926297913, 5455455918547408872, 8836205706879499133, 15053810274144974721]
   reactor_core: 3898
@@ -195,7 +197,7 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 7, contraption: 0}
-  officers: [training_specialist]
+  perks: [training_specialist]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -175, y: -220}, exp: 108/450}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: 5, y: -240}, exp: 118/1014}
@@ -216,7 +218,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 6, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     crawler: [mechanical_rage]
   units:
@@ -231,7 +233,7 @@ red:
 kind: action
 round: 2
 blue:
-- {type: choose_reinforce_item, index: 2, name: extended_range_phoenix}
+- {type: choose_reinforce_item, index: 2, name: phoenix.extended_range}
 - {type: unlock_unit, name: steel_ball}
 - {type: buy_unit, name: steel_ball}
 - {type: buy_unit, name: steel_ball}
@@ -253,14 +255,16 @@ red:
 kind: state
 round: 3
 random_state: [18085550455105224522, 11047055958982587414, 3549874515464336673, 9297676056983876435]
-reinforce_pool:
-  removed: [smart_marksman, subsidized_crawler, extended_range_phoenix, mass_produced_sabertooth, elite_tarantula]
-reinforce_offers:
-- {type: unit, name: fang_3x_lv1, unit: fang, level: 1, squads: 3, cost: 50}
-- {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
-- {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
-- {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
-- {type: supply, name: refund_100, cost: -100}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, crawler.subsidized, phoenix.extended_range, sabertooth.mass_produced, tarantula.elite]
+    offers:
+    - {type: unit, name: fang_3x_lv1, unit: fang, level: 1, squads: 3, cost: 50}
+    - {type: unit, name: typhoon_1x_lv1, unit: typhoon, level: 1, squads: 1, cost: 0}
+    - {type: unit, name: phantom_ray_2x_lv1, unit: phantom_ray, level: 1, squads: 2, cost: 150}
+    - {type: unit, name: fire_badger_2x_lv1, unit: fire_badger, level: 1, squads: 2, cost: 100}
+    - {type: supply, name: refund_100, cost: -100}
 blue:
   random_state: [8070179478926297913, 5455455918547408872, 8836205706879499133, 15053810274144974721]
   reactor_core: 3204
@@ -270,7 +274,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 0}
   next_index: {unit: 9, contraption: 0}
-  officers: [training_specialist, extended_range_phoenix]
+  perks: [training_specialist]
+  variants:
+    phoenix: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -175, y: -220}, exp: 134/450}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: 5, y: -240}, exp: 228/1014}
@@ -293,7 +299,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 8, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     mustang: [high_explosive_ammo]
     crawler: [mechanical_rage]
@@ -334,14 +340,16 @@ red:
 kind: state
 round: 4
 random_state: [6151321016544510898, 14185416713721544874, 9854557198355704875, 3108538530423032195]
-reinforce_pool:
-  removed: [smart_marksman, fortified_mustang, subsidized_steel_ball, subsidized_crawler, extended_range_phoenix, improved_scorpion, mass_produced_sabertooth, elite_tarantula, extended_range_phantom_ray]
-reinforce_offers:
-- {type: commander_skill, name: orbital_bombardment, cost: 150}
-- {type: officer, name: advanced_missile_device, cost: 0}
-- {type: officer, name: mass_produced_rhino, cost: 0}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.fortified, steel_ball.subsidized, crawler.subsidized, phoenix.extended_range, scorpion.improved, sabertooth.mass_produced, tarantula.elite, phantom_ray.extended_range]
+    offers:
+    - {type: commander_skill, name: orbital_bombardment, cost: 150}
+    - {type: perk, name: advanced_missile_device, cost: 0}
+    - {type: variant, name: rhino.mass_produced, cost: 0}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8070179478926297913, 5455455918547408872, 8836205706879499133, 15053810274144974721]
   reactor_core: 2783
@@ -351,7 +359,9 @@ blue:
   battle_skills:
   - {index: 0, name: intensive_training, cooldown: 1}
   next_index: {unit: 12, contraption: 1}
-  officers: [training_specialist, extended_range_phoenix]
+  perks: [training_specialist]
+  variants:
+    phoenix: [extended_range]
   units:
   - {name: crawler, index: 0, value: 100, position: {x: -175, y: -220}, exp: 177/450}
   - {name: crawler, index: 1, value: 100, level: 2, position: {x: 5, y: -240}, exp: 374/1014}
@@ -377,7 +387,7 @@ red:
   battle_skills:
   - {index: 0, name: field_recovery, cooldown: 0}
   next_index: {unit: 12, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     mustang: [high_explosive_ammo]
     crawler: [mechanical_rage]
@@ -419,15 +429,17 @@ red:
 kind: state
 round: 5
 random_state: [3597156900706569242, 17706216518480230327, 4028308778264608778, 9906631301651706854]
-reinforce_pool:
-  removed: [smart_marksman, fortified_mustang, subsidized_steel_ball, subsidized_crawler, improved_sledgehammer, extended_range_phoenix, improved_wraith, improved_scorpion, mass_produced_sabertooth, elite_tarantula, extended_range_phantom_ray, orbital_bombardment]
-  added: [mass_produced_sledgehammer, mass_produced_wraith]
-reinforce_offers:
-- {type: commander_skill, name: underground_threat, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: equipment, name: laser_sights, cost: 50}
-- {type: commander_skill, name: smoke_bomb, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.fortified, steel_ball.subsidized, crawler.subsidized, sledgehammer.improved, phoenix.extended_range, wraith.improved, scorpion.improved, sabertooth.mass_produced, tarantula.elite, phantom_ray.extended_range, orbital_bombardment]
+      added: [sledgehammer.mass_produced, wraith.mass_produced]
+    offers:
+    - {type: commander_skill, name: underground_threat, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: equipment, name: laser_sights, cost: 50}
+    - {type: commander_skill, name: smoke_bomb, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8070179478926297913, 5455455918547408872, 8836205706879499133, 15053810274144974721]
   reactor_core: 1745
@@ -438,7 +450,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 13, contraption: 1}
-  officers: [training_specialist, extended_range_phoenix]
+  perks: [training_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     fire_badger: [range_enhancement]
   units:
@@ -468,7 +482,7 @@ red:
   - {index: 0, name: field_recovery, cooldown: 0}
   - {index: 1, name: orbital_bombardment, cooldown: 4}
   next_index: {unit: 13, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     mustang: [high_explosive_ammo]
     crawler: [mechanical_rage]
@@ -519,15 +533,17 @@ red:
 kind: state
 round: 6
 random_state: [1203590770291043421, 9611539883588798810, 4243882749292292783, 1818162500233760340]
-reinforce_pool:
-  removed: [smart_marksman, fortified_mustang, subsidized_steel_ball, subsidized_crawler, elite_stormcaller, improved_sledgehammer, extended_range_phoenix, improved_wraith, improved_scorpion, mass_produced_sabertooth, elite_tarantula, extended_range_phantom_ray, orbital_bombardment]
-  added: [subsidized_stormcaller, mass_produced_sledgehammer]
-reinforce_offers:
-- {type: commander_skill, name: shield_airdrop, cost: 50}
-- {type: equipment, name: heavy_armor, cost: 50}
-- {type: officer, name: assault_raiden, cost: 0}
-- {type: officer, name: equipment_expansion, cost: 100}
-- {type: supply, name: refund_50, cost: -50}
+mode_state:
+  reinforce:
+    pool:
+      removed: [marksman.smart, mustang.fortified, steel_ball.subsidized, crawler.subsidized, stormcaller.elite, sledgehammer.improved, phoenix.extended_range, wraith.improved, scorpion.improved, sabertooth.mass_produced, tarantula.elite, phantom_ray.extended_range, orbital_bombardment]
+      added: [stormcaller.subsidized, sledgehammer.mass_produced]
+    offers:
+    - {type: commander_skill, name: shield_airdrop, cost: 50}
+    - {type: equipment, name: heavy_armor, cost: 50}
+    - {type: variant, name: raiden.assault, cost: 0}
+    - {type: perk, name: equipment_expansion, cost: 100}
+    - {type: supply, name: refund_50, cost: -50}
 blue:
   random_state: [8070179478926297913, 5455455918547408872, 8836205706879499133, 15053810274144974721]
   reactor_core: 746
@@ -538,7 +554,9 @@ blue:
   - {index: 0, name: intensive_training, cooldown: 1}
   - {index: 1, name: orbital_bombardment, cooldown: 3}
   next_index: {unit: 15, contraption: 1}
-  officers: [training_specialist, extended_range_phoenix]
+  perks: [training_specialist]
+  variants:
+    phoenix: [extended_range]
   techs:
     wraith: [range_enhancement]
     fire_badger: [range_enhancement]
@@ -572,7 +590,7 @@ red:
   - {index: 1, name: orbital_bombardment, cooldown: 3}
   - {index: 2, name: underground_threat, cooldown: 3}
   next_index: {unit: 15, contraption: 0}
-  officers: [quick_supply_specialist]
+  perks: [quick_supply_specialist]
   techs:
     mustang: [high_explosive_ammo]
     crawler: [mechanical_rage]
